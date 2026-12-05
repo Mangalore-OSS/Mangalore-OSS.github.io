@@ -1,0 +1,52 @@
+{
+  "title": "Mangalore place-name meanings",
+  "status": "starter community-sourced dataset",
+  "date_accessed": "2026-06-17",
+  "primary_source": "reddit_place_names_1975pac",
+  "place_meaning_count": 108,
+  "source_count": 18,
+  "claim_variant_count": 19,
+  "files": {
+    "place_meanings": "place_meanings.csv",
+    "source_manifest": "source_manifest.csv",
+    "claim_variants": "claim_variants.csv",
+    "quality_flags": "quality_flags.csv",
+    "data_dictionary": "data_dictionary.csv",
+    "place_locations": "place_locations.csv",
+    "map_context": "map_context.geojson",
+    "tag_tree": "tag_tree.csv",
+    "root_lexicon": "root_lexicon.csv",
+    "name_tags": "name_tags.csv",
+    "name_corpus": "name_corpus.csv",
+    "name_terrain": "name_terrain.csv",
+    "terrain_tests": "terrain_tests.csv",
+    "terrain_anova": "terrain_anova.json"
+  },
+  "caveats": [
+    "This is a community-sourced starter dataset, not an authoritative etymology reference.",
+    "Rows should be checked against gazetteers, local-language sources, historical maps, or other primary references before use as facts.",
+    "Some Reddit threads contain jokes, folklore, deleted comments, image-only source material, and conflicting explanations.",
+    "Several names may refer to neighborhoods, circles, roads, buildings, or bus-stand areas rather than one stable geography.",
+    "Map points are approximate: each row records how it was placed, and generic words (Kudru, Uliya, Chowki) and the city name itself (Kudla) are left unplaced.",
+    "map_context.geojson is derived from OpenStreetMap data, © OpenStreetMap contributors, ODbL.",
+    "District comes from point-in-polygon with OpenStreetMap district boundaries; OpenStreetMap coverage differs between districts (Udupi is thinner than Dakshina Kannada).",
+    "Root matches in name_corpus.csv are inferred from spelling with the root lexicon; they show where a root appears, not what a place means.",
+    "Terrain and shop associations in terrain_tests.csv are associations across names, not causes or etymologies; neighbouring names share ground, so p-values come from permutations within 0.2 degree cells.",
+    "Elevation is from AWS Terrain Tiles (Mapzen Terrarium, mostly SRTM); shops are OpenStreetMap points, mapped far more densely in towns than villages.",
+    "District comes from point-in-polygon with OpenStreetMap district boundaries; OpenStreetMap coverage differs between districts (Udupi is thinner than Dakshina Kannada)."
+  ],
+  "located_count": 81,
+  "root_count": 73,
+  "tag_count": 41,
+  "corpus_name_count": 2335,
+  "corpus_names_with_root": 1387,
+  "corpus_by_district": {
+    "Dakshina Kannada": 767,
+    "Uttara Kannada": 737,
+    "Kasaragod": 441,
+    "Udupi": 390
+  },
+  "corpus_coverage": "Kasaragod, Dakshina Kannada, Udupi and Uttara Kannada districts, OpenStreetMap places between 12.45 and 15.00 N (Manjeshwar to Karwar, past Ankola), plus named streets in Mangaluru and Udupi",
+  "terrain_name_count": 2275,
+  "terrain_rows_tested": 65
+}

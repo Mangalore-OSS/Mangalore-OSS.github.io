@@ -1,0 +1,194 @@
+{
+ "unit": "place names with exactly one top-level theme (streets excluded)",
+ "n": 1008,
+ "themes": {
+  "built": {
+   "n": 89,
+   "elevation_m": {
+    "median": 56.0,
+    "q1": 31.0,
+    "q3": 125.0
+   },
+   "relief_m": {
+    "median": 2.7,
+    "q1": -4.0,
+    "q3": 13.9
+   },
+   "slope_deg": {
+    "median": 3.0,
+    "q1": 2.2,
+    "q3": 3.9
+   },
+   "coast_km": {
+    "median": 9.39,
+    "q1": 3.08,
+    "q3": 21.56
+   },
+   "shops_per_km2": {
+    "median": 0.33,
+    "q1": 0.09,
+    "q3": 1.51
+   }
+  },
+  "land": {
+   "n": 284,
+   "elevation_m": {
+    "median": 84.0,
+    "q1": 30.75,
+    "q3": 130.0
+   },
+   "relief_m": {
+    "median": -3.5,
+    "q1": -17.02,
+    "q3": 4.65
+   },
+   "slope_deg": {
+    "median": 3.8,
+    "q1": 2.6,
+    "q3": 5.25
+   },
+   "coast_km": {
+    "median": 11.27,
+    "q1": 3.63,
+    "q3": 22.49
+   },
+   "shops_per_km2": {
+    "median": 0.26,
+    "q1": 0.06,
+    "q3": 0.69
+   }
+  },
+  "qualifier": {
+   "n": 23,
+   "elevation_m": {
+    "median": 37.0,
+    "q1": 10.0,
+    "q3": 106.0
+   },
+   "relief_m": {
+    "median": -12.0,
+    "q1": -16.45,
+    "q3": -0.65
+   },
+   "slope_deg": {
+    "median": 3.0,
+    "q1": 2.0,
+    "q3": 4.3
+   },
+   "coast_km": {
+    "median": 4.98,
+    "q1": 0.94,
+    "q3": 13.38
+   },
+   "shops_per_km2": {
+    "median": 0.24,
+    "q1": 0.08,
+    "q3": 0.36
+   }
+  },
+  "settlement": {
+   "n": 534,
+   "elevation_m": {
+    "median": 83.0,
+    "q1": 29.0,
+    "q3": 155.75
+   },
+   "relief_m": {
+    "median": -3.8,
+    "q1": -17.18,
+    "q3": 3.98
+   },
+   "slope_deg": {
+    "median": 3.6,
+    "q1": 2.42,
+    "q3": 5.47
+   },
+   "coast_km": {
+    "median": 12.28,
+    "q1": 3.48,
+    "q3": 25.7
+   },
+   "shops_per_km2": {
+    "median": 0.35,
+    "q1": 0.06,
+    "q3": 0.95
+   }
+  },
+  "water": {
+   "n": 71,
+   "elevation_m": {
+    "median": 51.0,
+    "q1": 20.5,
+    "q3": 98.5
+   },
+   "relief_m": {
+    "median": -3.3,
+    "q1": -13.0,
+    "q3": 3.65
+   },
+   "slope_deg": {
+    "median": 3.3,
+    "q1": 2.25,
+    "q3": 4.15
+   },
+   "coast_km": {
+    "median": 5.45,
+    "q1": 1.95,
+    "q3": 18.87
+   },
+   "shops_per_km2": {
+    "median": 0.33,
+    "q1": 0.1,
+    "q3": 0.92
+   }
+  }
+ },
+ "tests": {
+  "elevation_m": {
+   "anova_F": 4.69,
+   "anova_p": 0.0009450504202473228,
+   "anova_on": "log(1+x)",
+   "eta_squared": 0.014,
+   "kruskal_H": 17.29,
+   "kruskal_p": 0.0017008295928173831,
+   "epsilon_squared": 0.013
+  },
+  "relief_m": {
+   "anova_F": 2.9,
+   "anova_p": 0.02110818639867486,
+   "anova_on": "raw",
+   "eta_squared": 0.012,
+   "kruskal_H": 20.83,
+   "kruskal_p": 0.0003421558488490165,
+   "epsilon_squared": 0.017
+  },
+  "slope_deg": {
+   "anova_F": 4.15,
+   "anova_p": 0.002454456406487424,
+   "anova_on": "log(1+x)",
+   "eta_squared": 0.017,
+   "kruskal_H": 16.57,
+   "kruskal_p": 0.002341488356472395,
+   "epsilon_squared": 0.013
+  },
+  "coast_km": {
+   "anova_F": 4.53,
+   "anova_p": 0.0012475819818393568,
+   "anova_on": "log(1+x)",
+   "eta_squared": 0.014,
+   "kruskal_H": 16.77,
+   "kruskal_p": 0.002144912542813593,
+   "epsilon_squared": 0.013
+  },
+  "shops_per_km2": {
+   "anova_F": 2.0,
+   "anova_p": 0.09307308134040612,
+   "anova_on": "log(1+x)",
+   "eta_squared": 0.003,
+   "kruskal_H": 5.95,
+   "kruskal_p": 0.20324063173060694,
+   "epsilon_squared": 0.002
+  }
+ },
+ "caveat": "Neighbouring names share terrain, so ANOVA and Kruskal-Wallis p-values here overstate certainty; read the effect sizes, and the within-area permutation p-values in terrain_tests.csv."
+}

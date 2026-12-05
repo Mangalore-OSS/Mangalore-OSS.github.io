@@ -17,6 +17,7 @@
       --hue-warm: calc(var(--hue-primary) + var(--hue-step));
       --hue-green: 148;
       --hue-gold: 42;
+      --hue-violet: 272;
       --page: hsla(var(--hue-primary), 44%, 97%, 1);
       --paper: hsla(var(--hue-primary), 46%, 99%, 1);
       --panel: hsla(var(--hue-primary), 38%, 94%, 1);
@@ -33,6 +34,7 @@
       --chart-c: hsla(var(--hue-green), 30%, 38%, 1);
       --news: hsla(var(--hue-green), 31%, 36%, 1);
       --tender: hsla(var(--hue-gold), 45%, 36%, 1);
+      --places: hsla(var(--hue-violet), 28%, 44%, 1);
       --focus: hsla(var(--hue-primary), 42%, 28%, 1);
       --gutter: clamp(18px, 4vw, 58px);
       --section-gap: clamp(34px, 5vw, 68px);
@@ -59,6 +61,7 @@
       --chart-c: hsla(var(--hue-green), 38%, 66%, 1);
       --news: hsla(var(--hue-green), 40%, 66%, 1);
       --tender: hsla(var(--hue-gold), 48%, 66%, 1);
+      --places: hsla(var(--hue-violet), 38%, 72%, 1);
       --focus: hsla(var(--hue-primary), 48%, 82%, 1);
       --surface-shadow: 0 18px 44px hsla(0, 0%, 0%, 0.22);
     }
@@ -515,6 +518,17 @@
                     <p>Search projects, amounts, documents, status, and named parties.</p>
                   </div>
                   <span class="open-action">Open records <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </a>
+
+              <a class="view-row" href="visualization/place-name-meanings/" style="--row-color: var(--places);">
+                <div class="view-row-main">
+                  <span class="row-icon" aria-hidden="true"><i class="fa-solid fa-signs-post"></i></span>
+                  <div>
+                    <h3>Place-name meanings</h3>
+                    <p>Browse what local place names are said to mean, with conflicting stories side by side.</p>
+                  </div>
+                  <span class="open-action">Open names <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                 </div>
               </a>
             </div>

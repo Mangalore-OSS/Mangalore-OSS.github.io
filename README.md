@@ -41,6 +41,15 @@ Searchable public-safe extract of Mangaluru Smart City tender, project, work-ord
 - Data: [`data/smart-city-tenders/`](data/smart-city-tenders/)
 - Scope: selected public-record corpus around Mangaluru Smart City and related public works.
 
+### Place-name meanings
+
+What Mangaluru-area place names mean: a community list from r/mangalore, the word pieces inside names along the coast, and where each meaning comes from. Opens with a short scroll film, then a searchable map and explorer.
+
+- View: [`visualization/place-name-meanings/`](visualization/place-name-meanings/)
+- Data: [`data/place-name-meanings/`](data/place-name-meanings/)
+- Scope: 111 listed names with meanings, about 2,250 more coast names from OpenStreetMap read for their word pieces, 18 sources (Reddit threads and Tulu research blog posts), and 19 follow-up or conflicting claims.
+- Note: These are source-finding and normalization files, not authoritative etymology claims.
+
 ## Repository layout
 
 ```text

@@ -1,0 +1,92 @@
+file,column,description
+place_meanings.csv,entry_id,Stable identifier for the extracted place-name row.
+place_meanings.csv,place_name,Place name or grouped place-name label as written in the source compilation.
+place_meanings.csv,meaning_or_origin,Community-sourced meaning or origin summary.
+place_meanings.csv,primary_source_id,Source identifier joining to source_manifest.csv.
+place_meanings.csv,claim_status,Extraction status for the row; currently community_compilation for all initial rows.
+source_manifest.csv,source_id,Stable source identifier used by data files.
+source_manifest.csv,source_title,Post title.
+source_manifest.csv,subreddit,Subreddit where the post appears; blank for non-Reddit sources.
+source_manifest.csv,reddit_post_id,Reddit post id from the URL; blank for non-Reddit sources.
+source_manifest.csv,source_url,Public URL of the source.
+source_manifest.csv,source_type,"Source form such as community_compilation, discussion, image_discussion, or blog_post."
+source_manifest.csv,source_status,Role of this source in the dataset.
+source_manifest.csv,date_accessed,Date the source was accessed for this dataset.
+source_manifest.csv,notes,Short caveat or extraction note for the source.
+claim_variants.csv,variant_id,"Stable identifier for a follow-up, conflicting, or candidate claim."
+claim_variants.csv,place_name,Place name or topic the variant refers to.
+claim_variants.csv,claim_summary,Short summary of the candidate or conflicting claim.
+claim_variants.csv,source_ids,Semicolon-separated source IDs supporting or mentioning the variant.
+claim_variants.csv,relationship_to_main_entry,How the variant relates to the main place_meanings.csv entry.
+claim_variants.csv,verification_status,Current verification level for the variant claim.
+claim_variants.csv,notes,Short caveat or next-step note.
+quality_flags.csv,flag_id,Stable quality/caveat identifier.
+quality_flags.csv,flag_label,Reader-facing flag label.
+quality_flags.csv,description,Meaning of the flag.
+place_locations.csv,entry_id,Joins to place_meanings.csv.
+place_locations.csv,place_name,Place name as written in place_meanings.csv.
+place_locations.csv,lat,Approximate latitude (WGS84); blank when the name could not be placed.
+place_locations.csv,lon,Approximate longitude (WGS84); blank when the name could not be placed.
+place_locations.csv,method,"How the point was found: ward_centroid, news_map_point, osm_poi, osm_road_midpoint, or nominatim_search (OpenStreetMap search, bounded to coastal Dakshina Kannada and Udupi)."
+place_locations.csv,precision,"What the point stands for, such as ward, junction, road, suburb, village or a landmark type."
+place_locations.csv,matched_name,The map name that was matched or searched for when it differs from the list's spelling.
+place_locations.csv,osm_display_name,OpenStreetMap's full name for a search result.
+place_locations.csv,note,Why a name is unplaced (generic word or no confident match).
+tag_tree.csv,tag_id,Dotted tag id; each dot is one level (land.field.open).
+tag_tree.csv,parent_id,Parent tag id; blank for top-level tags.
+tag_tree.csv,label,Readable tag name.
+tag_tree.csv,description,What the tag covers.
+root_lexicon.csv,root_id,Stable root identifier.
+root_lexicon.csv,root,The root as usually written.
+root_lexicon.csv,forms,Pipe-separated spellings matched in names. A trailing hyphen (kal-) matches only before a consonant.
+root_lexicon.csv,position,"Where a form may sit in a word: suffix, prefix, word (whole word) or any."
+root_lexicon.csv,gloss,Meaning of the root.
+root_lexicon.csv,tag_id,"Tag the root maps to, from tag_tree.csv."
+root_lexicon.csv,language_hint,"Likely language of the root. Editor's hint, not separately sourced."
+root_lexicon.csv,confidence,"high, medium or low: how safely the root can be read from spelling alone."
+root_lexicon.csv,source_ids,Semicolon-separated source ids supporting the gloss.
+root_lexicon.csv,list_examples,Names in place_meanings.csv whose listed meaning supports the gloss.
+root_lexicon.csv,gloss_basis,"Where the gloss comes from: list, blog, claim_variant, editor_note."
+root_lexicon.csv,notes,"Conflicts, caveats and credits."
+name_tags.csv,entry_id,Joins to place_meanings.csv.
+name_tags.csv,place_name,Place name.
+name_tags.csv,tag_id,Tag from tag_tree.csv.
+name_tags.csv,basis,list_meaning (the listed meaning mentions it) or name_root (the name contains a lexicon root).
+name_tags.csv,root_id,"Root from root_lexicon.csv, for name_root rows."
+name_tags.csv,matched,The meaning word or name word that matched.
+name_tags.csv,evidence,Short explanation of the match.
+root_lexicon.csv,form_languages,"Optional per-spelling language, form:language pairs separated by | (hosa:Kannada|posa:Tulu). Overrides language_hint for that spelling."
+name_tags.csv,language,"Language of the matched spelling, from the root lexicon's form_languages, else its language_hint. A hint, not verified."
+name_corpus.csv,corpus_id,Stable identifier within this build.
+name_corpus.csv,name,"English or romanised name from OpenStreetMap (name:en, else name)."
+name_corpus.csv,name_type,"OpenStreetMap place type (village, hamlet, locality, neighbourhood, suburb, quarter, town, city), street, or ward."
+name_corpus.csv,lat,"Latitude of the OpenStreetMap label point (areas) or node (points), or a street's centre."
+name_corpus.csv,lon,"Longitude, as for lat."
+name_corpus.csv,district,District by point-in-polygon with OpenStreetMap district boundaries (admin_level 5).
+name_corpus.csv,name_kn,"Kannada-script name from OpenStreetMap (name:kn), where mapped."
+name_corpus.csv,name_ml,"Malayalam-script name from OpenStreetMap (name:ml), mostly in Kasaragod."
+name_corpus.csv,source,"Where the name comes from (OpenStreetMap, ODbL)."
+name_corpus.csv,main_list_entry_id,entry_id in place_meanings.csv when the same name is in the community list.
+name_corpus.csv,root_ids,Semicolon-separated roots from root_lexicon.csv found in the name.
+name_corpus.csv,tag_ids,Tags of those roots.
+name_corpus.csv,matched_forms,"The spelling of each root that matched, in the same order as root_ids."
+name_corpus.csv,languages,"Language of each matched spelling, in the same order as root_ids (form_languages, else the root's language_hint). Unverified hints."
+name_corpus.csv,basis,"inferred_from_root_lexicon when any root matched: a guess from spelling, not a sourced meaning."
+name_terrain.csv,corpus_id,Row in name_corpus.csv.
+name_terrain.csv,geometry,"How the name is measured: area (village, town, city, suburb), point (hamlet, locality, neighbourhood, quarter) or line (street)."
+name_terrain.csv,sample_radius_km,"Radius of the disc the ground is summarised over: about a village's size for areas, 150 m for points."
+name_terrain.csv,elevation_m,"Median land elevation over the disc, in metres (SRTM via AWS Terrain Tiles)."
+name_terrain.csv,relief_m,"Elevation minus the average ground within about 2 km: positive on a rise, negative in a valley."
+name_terrain.csv,slope_deg,"Median slope over the disc, in degrees."
+name_terrain.csv,span_m,"Highest minus lowest ground in the disc, in metres."
+name_terrain.csv,coast_km,"Straight-line distance from the point to the sea, in km."
+name_terrain.csv,shops_per_km2,"Shops and everyday amenities mapped in OpenStreetMap per km², spread over about 2 km."
+terrain_tests.csv,level,"all (every place), tag, or root."
+terrain_tests.csv,n,Places (not streets) carrying the tag or root.
+terrain_tests.csv,<measure>_median,Median of the measure for those places.
+terrain_tests.csv,<measure>_auc,Chance that one of its places scores higher than a place without it (0.5 = no difference).
+terrain_tests.csv,<measure>_cut,Threshold that best separates its places from the rest (Youden's J).
+terrain_tests.csv,<measure>_side,above or below: which side of the cut its places fall on.
+terrain_tests.csv,<measure>_p,"Two-sided p from 999 shuffles of the label within 0.2 degree cells, so a root is compared with its own neighbours."
+terrain_tests.csv,<measure>_q,Benjamini-Hochberg adjusted p across all rows for that measure.
+terrain_anova.json,tests,"One-way ANOVA (on log(1+x) except relief), eta squared, Kruskal-Wallis H and epsilon squared across top-level themes, for places with exactly one theme."

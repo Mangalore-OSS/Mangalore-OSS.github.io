@@ -1,0 +1,14 @@
+flag_id,flag_label,description
+community_compilation,Community compilation,Claim is copied or summarized from a public Reddit community post and is not independently verified in this dataset.
+candidate_source,Candidate source,Thread appears relevant for later extraction but was not fully normalized into place-level rows.
+duplicate_repost,Duplicate repost,Source repeats another Reddit post and should not be counted as independent support.
+conflicting_claim_source,Conflicting claim source,Source contains a meaning or origin that conflicts with the main community compilation.
+image_discussion,Image discussion,Source post depends on an image; text should be transcribed and checked before extraction.
+needs_verification,Needs verification,"Claim should be checked against gazetteers, local-language references, maps, inscriptions, or other stronger sources."
+requires_location_disambiguation,Requires location disambiguation,"Claim may refer to a circle, neighborhood, road, building, bus stand, or other nearby place rather than one stable geography."
+folklore_or_unverified,Folklore or unverified,"Claim is presented as folklore, memory, or anecdote rather than a verified etymology."
+primary_source,Primary source,Main source used to build the place-name rows; still community-sourced and not independently verified.
+community_sourced,Community sourced,Claim comes from Reddit posts or comments and is not independently verified in this dataset.
+needs_primary_source,Needs primary source,Claim cites a secondary article or gazetteer mention; the original source should be checked before use.
+partly_supported_by_external_link,Partly supported by external link,A linked external article supports part of the claim; the full claim is still unverified.
+secondary_source,Secondary source,Non-Reddit source such as a blog post; gives an independent reading but is not an authoritative reference.
