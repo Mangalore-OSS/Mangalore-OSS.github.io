@@ -982,7 +982,6 @@
         applySearch(li.dataset.sgTag ? { tag: li.dataset.sgTag } : { place: li.dataset.sgPlace }, jump);
         close(); if (jump) input.blur();
       };
-      return { draw };
       box.addEventListener("pointerdown", (e) => e.preventDefault()); // keep focus in the field
       box.addEventListener("click", (e) => pick(e.target.closest("[role=option]")));
       input.addEventListener("input", () => { if (live) { state.shown = 1; render(); } draw(); });
@@ -1004,6 +1003,7 @@
         input.setAttribute("aria-activedescendant", opts[active].id);
         opts[active].scrollIntoView({ block: "nearest" });
       });
+      return { draw };
     }
 
     function toggleTag(id) { state.tags.has(id) ? state.tags.delete(id) : state.tags.add(id); state.shown = 1; render(); }
