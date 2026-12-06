@@ -170,12 +170,12 @@
     .scrub .read {
       position: absolute; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 700 13px/1 Nunito, sans-serif; color: var(--muted);
       text-shadow: 0 0 6px var(--tile), 0 0 3px var(--tile), 0 0 1px var(--tile);
-      transform: translate(12px, -50%);
+      right: 44px; justify-content: flex-end;
     }
     .scrub .read i { color: var(--c); font-size: 15px; }
     .scrub .read b { color: var(--c); font: 900 17px/1 Raleway, sans-serif; }
-    .scrub .read.b { margin-top: -16px; } .scrub .read.d { margin-top: 16px; }
-    .scrub.left .read { transform: translate(calc(-100% - 12px), -50%); }
+    /* The two readouts stand still at the top right, where the lines never reach; only the dots move. */
+    .scrub .read.b { top: 0; } .scrub .read.d { top: 22px; }
     .scrub .yr { position: absolute; bottom: 0; transform: translateX(-50%); font: 800 12px/1 Nunito, sans-serif; color: var(--ink); }
     #birth-art.scrubbing .end, #birth-art.scrubbing .start, #birth-art.scrubbing .years { opacity: 0; }
     #birth-art .start, #birth-art .years { transition: opacity 0.3s; }
@@ -193,6 +193,22 @@
     .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font: 800 13px/1.3 Nunito, sans-serif; }
     .amount { font: 900 clamp(30px, 3vw, 40px)/1 Raleway, sans-serif; letter-spacing: -0.02em; margin-top: 4px; }
     .amount small { font: 700 14px/1.3 Nunito, sans-serif; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+
+    /* 5. City buses: the real route network at night, with buses moving through a sped-up day. */
+    .t-bus { grid-column: span 12; grid-row: span 3; background: hsla(200, 30%, 7%, 1); color: hsla(45, 40%, 95%, 1); outline-color: hsla(40, 60%, 90%, 0.08);
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(20px, 3vw, 48px); align-items: end; }
+    .t-bus:hover { outline-color: hsla(40, 95%, 64%, 0.4); }
+    .t-bus .kicker { --k: hsla(40, 95%, 64%, 1); }
+    .t-bus .go, .t-bus:hover .go { color: hsla(40, 95%, 66%, 1); }
+    .t-bus .copy { grid-column: 1; grid-row: 1; }
+    .t-bus p { color: hsla(200, 14%, 74%, 1); }
+    .t-bus .big { font: 900 clamp(48px, 5vw, 76px)/0.9 Raleway, sans-serif; letter-spacing: -0.04em; margin: 14px 0 0; color: hsla(45, 40%, 95%, 1); }
+    .t-bus .big small { font: 800 clamp(16px, 1.5vw, 20px)/1.2 Raleway, sans-serif; letter-spacing: 0; margin-left: 10px; color: hsla(200, 14%, 78%, 1); }
+    .t-bus .warn { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; font: 700 13.5px/1.4 Nunito, sans-serif; color: hsla(40, 95%, 66%, 1); max-width: 46ch; }
+    .t-bus .art { position: relative; inset: auto; grid-column: 2; grid-row: 1; align-self: stretch; margin: -8px -12px -12px 0; }
+    .t-bus canvas { display: block; width: 100%; height: 100%; }
+    .t-bus .clock { position: absolute; right: 8px; bottom: 4px; font: 800 13px/1 Nunito, sans-serif; color: hsla(200, 14%, 72%, 1); font-variant-numeric: tabular-nums; }
+    .t-bus .clock b { color: hsla(40, 95%, 66%, 1); font: 900 18px/1 Raleway, sans-serif; margin-right: 8px; }
 
     /* 6. Open data: a quiet strip. */
     .t-data { grid-column: span 12; grid-row: span 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: calc(var(--pad-y) - 4px) var(--pad-x); }
@@ -218,6 +234,9 @@
       .t-news .copy { grid-column: 1; grid-row: 2; }
       .t-places { min-height: 300px; }
       .t-birth .art { min-height: 150px; }
+      .t-bus { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+      .t-bus .art { grid-column: 1; grid-row: 1; height: 240px; margin: 28px 0 0; }
+      .t-bus .copy { grid-column: 1; grid-row: 2; }
       .t-data { flex-direction: column; align-items: flex-start; }
       .files { margin-left: 0; flex-wrap: wrap; }
       .t-data .go { position: absolute; }
@@ -271,8 +290,8 @@
         <div class="art" aria-hidden="true"><svg id="birth-art"></svg>
           <div class="scrub" id="birth-scrub">
             <i class="guide"></i><i class="pip b"></i><i class="pip d"></i>
-            <span class="read b"><i class="fa-solid fa-baby"></i><b></b> babies born</span>
-            <span class="read d"><i class="fa-solid fa-bed-pulse"></i><b></b> deaths</span>
+            <span class="read b"><i class="fa-solid fa-baby"></i><b></b> babies born per 1,000 people</span>
+            <span class="read d"><i class="fa-solid fa-bed-pulse"></i><b></b> deaths per 1,000 people</span>
             <span class="yr"></span>
           </div></div>
         <div class="copy">
@@ -293,6 +312,18 @@
           <h2>Smart City tenders</h2>
           <div class="amount">₹332 crore<small>in work orders</small></div>
           <p>34 projects with their documents, amounts and status. Search them all.</p>
+        </div>
+      </a>
+
+      <a class="tile t-bus" href="visualization/dk-bus-routes/">
+        <div class="art" aria-hidden="true"><canvas id="bus-art"></canvas><span class="clock" id="bus-clock"></span></div>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="copy">
+          <span class="kicker"><i class="fa-solid fa-bus-simple" aria-hidden="true"></i> 3D map · route finder</span>
+          <p class="big">239<small>city bus routes</small></p>
+          <h2>Which bus goes there?</h2>
+          <p>Type any two places, even a landmark or a road, and see which routes link them, where you might change, and a rough idea of times. Or watch the buses cross the city through a day.</p>
+          <p class="warn"><i class="fa-solid fa-triangle-exclamation"></i>Old route lists, 2015 to 2023. Times are rough guesses from listed frequencies, not a timetable. Check before you travel.</p>
         </div>
       </a>
 
@@ -542,13 +573,12 @@
         f = Math.max(0, Math.min(23, f));
         const px = geo.x(f), k = Math.round(f);
         guide.style.left = `${px}px`; yr.style.left = `${px}px`;
-        pipB.style.left = readB.style.left = `${px}px`; pipD.style.left = readD.style.left = `${px}px`;
-        pipB.style.top = readB.style.top = `${geo.y(at(B, f))}px`;
-        pipD.style.top = readD.style.top = `${geo.y(at(D, f))}px`;
+        pipB.style.left = `${px}px`; pipD.style.left = `${px}px`;
+        pipB.style.top = `${geo.y(at(B, f))}px`;
+        pipD.style.top = `${geo.y(at(D, f))}px`;
         readB.querySelector('b').textContent = B[k].toFixed(1);
         readD.querySelector('b').textContent = D[k].toFixed(1);
         yr.textContent = 2001 + k;
-        scrub.classList.toggle('left', px > geo.W * 0.62);
       };
       const showScrub = (on) => { scrub.classList.toggle('on', on); svg.classList.toggle('scrubbing', on); };
       // The lines draw themselves from 2001 to 2024, with the baby and the bed riding the tips.
@@ -598,6 +628,70 @@
       const waffle = document.getElementById('waffle');
       waffle.innerHTML = STATUS.flatMap(([, n, c]) => Array.from({ length: n }, () => `<i style="--c: ${c}"></i>`)).join('');
       document.getElementById('tender-legend').innerHTML = STATUS.map(([s, n, c]) => `<span style="color: ${c}">${n} ${s}</span>`).join('');
+    }
+
+    // ---- Buses: the drawn route lines (simplified), and buses moving along them through a day, 6 am to 9 pm.
+    // Departures follow each route's listed frequency, staggered, at about 18 km/h, like the map's own simulation.
+    {
+      const tile = document.querySelector('.t-bus'), canvas = document.getElementById('bus-art'), clock = document.getElementById('bus-clock');
+      const ctx = canvas.getContext('2d'), base = document.createElement('canvas'), bctx = base.getContext('2d');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let data = null, lines = [], fit = null, visible = false, sim = 8 * 60, last = 0;
+      const KM_PER_PX = 110.57 / (600 / 0.28), PX_PER_MIN = (18 / 60) / KM_PER_PX;
+      const gapOf = (f) => { f = (f || '').toLowerCase(); const m = f.match(/(\d+)\s*min/), h = f.match(/(\d+)\s*hour/);
+        return m ? +m[1] : /half an hour/.test(f) ? 30 : h ? +h[1] * 60 : 60; };
+      const layout = () => {
+        if (!data) return;
+        const r = canvas.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+        canvas.width = base.width = Math.round(r.width * dpr); canvas.height = base.height = Math.round(r.height * dpr);
+        const k = Math.min(r.width / data.w, r.height / data.h) * 1.05;
+        fit = { k: k * dpr, x: (r.width - data.w * k) / 2 * dpr + 10 * dpr, y: (r.height - data.h * k) / 2 * dpr, dpr };
+        bctx.clearRect(0, 0, base.width, base.height);
+        bctx.lineCap = bctx.lineJoin = 'round'; bctx.lineWidth = 1.1 * dpr; bctx.strokeStyle = 'hsla(40, 60%, 70%, 0.13)';
+        for (const l of lines) { bctx.beginPath(); l.p.forEach(([x, y], i) => (i ? bctx.lineTo : bctx.moveTo).call(bctx, fit.x + x * fit.k, fit.y + y * fit.k)); bctx.stroke(); }
+      };
+      const at = (l, d) => { // point at distance d along a line
+        let lo = 0, hi = l.cum.length - 1;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; if (l.cum[m] < d) lo = m; else hi = m; }
+        const t = (d - l.cum[lo]) / ((l.cum[hi] - l.cum[lo]) || 1), a = l.p[lo], b = l.p[hi];
+        return [fit.x + (a[0] + (b[0] - a[0]) * t) * fit.k, fit.y + (a[1] + (b[1] - a[1]) * t) * fit.k];
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(base, 0, 0);
+        ctx.globalCompositeOperation = 'lighter';
+        let n = 0;
+        for (const l of lines) {
+          const one = l.len / PX_PER_MIN, cycle = 2 * one + 6;
+          for (let d = 360 + l.off; d <= 1260; d += l.gap) {
+            const e = sim - d; if (e < 0 || e >= cycle) continue;
+            const km = e < one ? e / one * l.len : e < one + 6 ? l.len : l.len * (1 - (e - one - 6) / one);
+            const [x, y] = at(l, km); n++;
+            ctx.fillStyle = 'hsla(38, 95%, 60%, 0.11)'; ctx.beginPath(); ctx.arc(x, y, 3.6 * fit.dpr, 0, 7); ctx.fill();
+            ctx.fillStyle = 'hsla(45, 100%, 86%, 0.8)'; ctx.beginPath(); ctx.arc(x, y, 1.2 * fit.dpr, 0, 7); ctx.fill();
+          }
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        clock.innerHTML = `<b>${String(Math.floor(sim / 60)).padStart(2, '0')}:${String(Math.floor(sim % 60)).padStart(2, '0')}</b>${n} buses`;
+      };
+      const loop = (now) => {
+        if (!visible) { last = 0; return; }
+        const dt = last ? Math.min(100, now - last) : 0; last = now;
+        sim += dt / 1000 * 14; if (sim > 21.5 * 60) sim = 6 * 60; // a day in about a minute
+        draw(); requestAnimationFrame(loop);
+      };
+      fetch('data/dk-bus/home_preview.json').then((r) => r.json()).then((j) => {
+        data = j;
+        lines = j.lines.map(([no, freq, flat], i) => {
+          const p = []; for (let k = 0; k < flat.length; k += 2) p.push([flat[k], flat[k + 1]]);
+          const cum = [0]; for (let k = 1; k < p.length; k++) cum.push(cum[k - 1] + Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]));
+          const gap = gapOf(freq);
+          return { p, cum, len: cum[cum.length - 1], gap, off: Math.round(((i + 1) * 0.618034 % 1) * Math.min(gap, 60)) };
+        }).filter((l) => l.len > 6);
+        layout(); draw();
+        if (!reduced) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) requestAnimationFrame(loop); }).observe(tile);
+      }).catch(() => {});
+      addEventListener('resize', () => { layout(); draw(); });
     }
 
   </script>

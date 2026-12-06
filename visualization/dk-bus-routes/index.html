@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mangaluru city buses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css?v=14">
+<script>
+  // set the theme before paint so there is no flash
+  (function () {
+    var s = localStorage.getItem("busSkin");
+    if (s === "night" || s === "monsoon") document.documentElement.dataset.theme = "dark";
+  })();
+</script>
+</head>
+<body>
+<div id="map" aria-label="Map of Mangaluru city bus routes"></div>
+<div id="loader" aria-hidden="true"><div class="loader-sheen"></div><div class="loader-note"><span class="loader-dot"></span>Drawing the hills and roads</div></div>
+
+<a class="brand glass" href="../../" aria-label="Back to Mangalore datasets"><i class="fa-solid fa-bus-simple"></i>Mangaluru buses <small>city routes</small></a>
+
+<div class="search-wrap">
+  <div class="notice glass" role="note">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span><b>Old data: buses from 2015 to 2023.</b> Routes come from operator lists of 2015–2017 and a Wikipedia table marked out of date since 2023. Routes, numbers and timings may have changed. We are updating this.</span>
+  </div>
+  <div class="search glass" role="search">
+    <div class="search-row">
+      <i class="fa-solid fa-magnifying-glass" id="place-icon"></i>
+      <span class="dot" id="from-dot" hidden></span>
+      <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search a place, landmark or route number" aria-label="Search">
+      <div class="seg" role="group" aria-label="Search mode">
+        <button type="button" data-mode="place" aria-pressed="true">Place</button>
+        <button type="button" data-mode="trip" aria-pressed="false">A → B</button>
+      </div>
+      <button class="icon" id="clear" type="button" aria-label="Clear search" hidden><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="to-row" hidden>
+      <div class="divider"></div>
+      <div class="search-row">
+        <span class="dot end"></span>
+        <input id="to" type="text" autocomplete="off" spellcheck="false" placeholder="To: any place, road or landmark" aria-label="To">
+        <button class="icon" id="swap" type="button" aria-label="Swap from and to"><i class="fa-solid fa-arrow-right-arrow-left fa-rotate-90"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="results glass" id="results" hidden>
+    <div class="results-head" id="results-head"></div>
+    <div class="results-list" id="results-list"></div>
+  </div>
+</div>
+
+<div class="top-right">
+  <button class="fab glass" id="gear" type="button" aria-label="Map settings" aria-expanded="false" aria-controls="settings"><i class="fa-solid fa-gear"></i></button>
+</div>
+<div class="settings glass" id="settings" hidden>
+  <div class="set-head">Skin</div>
+  <div id="skins" class="skins" role="group" aria-label="Skin"></div>
+  <div class="set-head">Relief <span id="relief-val"></span></div>
+  <input id="relief" type="range" min="1" max="4" step="0.1" aria-label="Terrain relief">
+  <button class="set-toggle" id="tg-contours" type="button"><span>Contour lines</span><i class="fa-solid fa-toggle-on"></i></button>
+  <button class="set-toggle" id="tg-stops" type="button"><span>Bus stops</span><i class="fa-solid fa-toggle-on"></i></button>
+</div>
+
+<div class="controls">
+  <button class="fab glass" id="north" type="button" aria-label="Face north"><span id="north-inner"><span class="n">N</span><i class="fa-solid fa-caret-up"></i></span></button>
+  <button class="fab glass" id="tilt" type="button" aria-label="Switch 2D or 3D">2D</button>
+  <button class="fab glass" id="zin" type="button" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+  <button class="fab glass" id="zout" type="button" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+</div>
+
+<div class="timebar" id="timebar">
+  <div class="time-panel glass" id="time-panel" hidden>
+    <div class="time-row">
+      <button class="icon" id="play" type="button" aria-label="Play the day"><i class="fa-solid fa-play"></i></button>
+      <input id="slider" type="range" min="0" max="1439" step="1" aria-label="Time of day">
+      <button class="icon" id="now" type="button" aria-label="Back to now" title="Back to now"><i class="fa-solid fa-clock-rotate-left"></i></button>
+    </div>
+    <div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <div class="time-note">Bus positions and trip times are simulated from each route’s listed frequency at about 18 km/h, with routes spread across each hour. Not live tracking or a timetable.</div>
+  </div>
+  <div class="time-pill glass">
+    <button class="pill-btn" id="time-pill" type="button" aria-expanded="false" aria-controls="time-panel" aria-label="Show the time slider">
+      <i class="fa-solid fa-chevron-up chev"></i><span id="clock">--:--</span><span class="live" id="clock-note"></span>
+    </button>
+    <button class="pill-play" id="play-mini" type="button" aria-label="Play the day"><i class="fa-solid fa-play"></i></button>
+  </div>
+</div>
+
+<button class="about-btn glass" id="about-btn" type="button" aria-label="About this map" aria-expanded="false"><i class="fa-solid fa-info"></i></button>
+<div class="about glass" id="about" hidden>
+  <div class="about-body">
+    <p><b>How old this is.</b> The route list is from the Dakshina Kannada Bus Operators' Association website, archived March 2015 to May 2017, and the Wikipedia "Mangaluru City Bus routes" table (new numbers and frequencies), which has been flagged as out of date since January 2023. Buses may no longer run this way.</p>
+    <p><b>What this shows.</b> Private and city bus routes in Mangaluru from those two lists. Lines are approximate: a router joins the named places along roads, which may not be the bus's exact path.</p>
+    <p><b>Moving buses</b> are a simulation from the listed frequency, between 6 am and 9 pm, at about 18 km/h. There is no public live bus feed.</p>
+    <p><b>Places</b> were matched to OpenStreetMap, Wikidata and ward maps. Some stop names could not be placed yet, so some routes are drawn only in part.</p>
+    <p><b>Data and code.</b> All files are open: <a href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/tree/main/data/dk-bus">data/dk-bus</a> (CSV, GeoJSON, JSON) and the scripts that built them in <a href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/tree/main/scripts/dk-bus">scripts/dk-bus</a>.</p>
+    <p><b>Sources.</b> Wikipedia "Mangaluru City Bus routes"; Dakshina Kannada Bus Operators' Association routes page via the Wayback Machine; OpenStreetMap; Wikidata. Map: OpenFreeMap, OpenMapTiles, © OpenStreetMap contributors. Terrain and contour lines: Mapterhorn elevation tiles (Copernicus). Routing: OSRM.</p>
+  </div>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/maplibre-contour@0.2.0/dist/index.min.js"></script>
+<script src="app.js?v=14"></script>
+</body>
+</html>

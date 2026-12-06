@@ -51,6 +51,15 @@ What Mangaluru-area place names mean: a community list from r/mangalore, the wor
 - Scope: 111 listed names with meanings, about 2,250 more coast names from OpenStreetMap read for their word pieces, 18 sources (Reddit threads and Tulu research blog posts), and 19 follow-up or conflicting claims.
 - Note: These are source-finding and normalization files, not authoritative etymology claims.
 
+### Mangaluru city buses
+
+A 3D terrain map of the numbered city bus routes. Search any place, landmark or road, with forgiving spelling. Find routes that link two places, including one change, with rough times. Or watch simulated buses move through a day; hover a bus to see its route.
+
+- View: [`visualization/dk-bus-routes/`](visualization/dk-bus-routes/)
+- Data: [`data/dk-bus/`](data/dk-bus/) · scripts: [`scripts/dk-bus/`](scripts/dk-bus/)
+- Scope: 239 routes (228 drawn), 214 stop names (166 placed), 2,317 searchable places.
+- Note: the route lists are old: the operators' association list (archived 2015–2017) and a Wikipedia table flagged out of date since 2023. Route lines are approximate, and bus times are simulated from listed frequencies, not a timetable.
+
 ## Repository layout
 
 ```text

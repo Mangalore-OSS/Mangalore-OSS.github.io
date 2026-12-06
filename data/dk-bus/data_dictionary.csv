@@ -1,0 +1,30 @@
+file,column,meaning
+city_routes_combined.csv,route_no,Route number in the newer numbering (Wikipedia). Blank when the route is only in the 2017 list.
+city_routes_combined.csv,old_route_no,Route number in the older numbering (2015–2017 operators' list). Used to join the two lists.
+city_routes_combined.csv,origin,Start of the route.
+city_routes_combined.csv,destination,End of the route.
+city_routes_combined.csv,via_wikipedia,Stops along the way as listed on Wikipedia.
+city_routes_combined.csv,via_dkboa_2017,Stops along the way as listed by the operators' association (2017 capture).
+city_routes_combined.csv,frequency,"How often buses run, as written on Wikipedia (for example ""Every 15 mins"")."
+city_routes_combined.csv,dkboa_destination_2017,End point in the 2017 list when it differs.
+city_routes_combined.csv,in_wikipedia,1 if the route is in the Wikipedia table.
+city_routes_combined.csv,in_dkboa_2017,1 if the route is in the 2017 operators' list.
+city_routes_combined.csv,dkboa_wayback_url,Wayback capture the 2017 row was read from.
+wikipedia_city_routes.csv,wikipedia_revid,Wikipedia revision id the row was read from.
+dkboa_routes_wayback.csv,capture_timestamp,Wayback capture time (YYYYMMDDhhmmss).
+dkboa_routes_wayback.csv,capture_date,Capture date.
+dkboa_routes_wayback.csv,via,Stops along the way.
+stop_names.csv,stop_name,A stop or place name as written in a route list.
+stop_names.csv,normalized,"Lower-case, punctuation-free form used for matching."
+stop_names.csv,route_mentions,How many route rows mention this name.
+stop_names.csv,lat,Latitude (WGS84). Blank if not placed.
+stop_names.csv,lon,Longitude (WGS84). Blank if not placed.
+stop_names.csv,location_source,"How it was placed: osm:<kind>, wikidata:<id>, ward_centroid:<ward>, same_as:<name> (spelling variant), part:<word> (part of a longer name) or nominatim:<result>."
+stop_names.csv,location_confidence,high (exact OSM or known stop) / medium (alias or prefix match) / low (place search or part of a name).
+city_routes.geojson,points_used,The placed stops the line was drawn through.
+city_routes.geojson,names_not_located,Stops on the route that could not be placed (the line skips them).
+city_routes.geojson,geometry_quality,road_routed or not_drawn.
+city_stops.geojson,confidence,Same as location_confidence.
+city_stops.geojson,source,Same as location_source.
+places_search.json,(array),"[name, kind, lon, lat, main_name]. kind is bus stop, area, road, a landmark type (hospital, college, place of worship…), or building. main_name is set when name is an alternative name."
+osm_bus_stops.csv,name_kn,Kannada name from OpenStreetMap where mapped.
