@@ -7,545 +7,599 @@
   <meta name="description" content="Public data views for Mangaluru, Dakshina Kannada, and nearby Karnataka areas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <style>
     :root {
       color-scheme: light;
       --hue-primary: 210;
       --hue-step: 30;
-      --hue-warm: calc(var(--hue-primary) + var(--hue-step));
-      --hue-green: 148;
-      --hue-gold: 42;
-      --hue-violet: 272;
-      --page: hsla(var(--hue-primary), 44%, 97%, 1);
-      --paper: hsla(var(--hue-primary), 46%, 99%, 1);
-      --panel: hsla(var(--hue-primary), 38%, 94%, 1);
-      --panel-warm: hsla(var(--hue-warm), 44%, 93%, 0.7);
-      --ink: hsla(var(--hue-primary), 18%, 10%, 1);
-      --muted: hsla(var(--hue-primary), 10%, 40%, 1);
-      --subtle: hsla(var(--hue-primary), 10%, 40%, 0.72);
-      --faded: hsla(var(--hue-primary), 10%, 40%, 0.5);
-      --rule: hsla(var(--hue-primary), 22%, 52%, 0.18);
-      --accent: hsla(var(--hue-primary), 30%, 16%, 1);
-      --accent-ink: hsla(var(--hue-primary), 58%, 98%, 1);
-      --chart-a: hsla(var(--hue-primary), 38%, 42%, 1);
-      --chart-b: hsla(var(--hue-warm), 36%, 43%, 1);
-      --chart-c: hsla(var(--hue-green), 30%, 38%, 1);
-      --news: hsla(var(--hue-green), 31%, 36%, 1);
-      --tender: hsla(var(--hue-gold), 45%, 36%, 1);
-      --places: hsla(var(--hue-violet), 28%, 44%, 1);
-      --focus: hsla(var(--hue-primary), 42%, 28%, 1);
-      --gutter: clamp(18px, 4vw, 58px);
-      --section-gap: clamp(34px, 5vw, 68px);
-      --radius: 24px;
-      --radius-soft: 18px;
-      --surface-shadow: 0 18px 44px hsla(var(--hue-primary), 30%, 20%, 0.06);
+      --page: hsla(var(--hue-primary), 40%, 97%, 1);
+      --tile: hsla(var(--hue-primary), 40%, 100%, 1);
+      --tile-line: hsla(var(--hue-primary), 25%, 50%, 0.14);
+      --tile-line-hover: hsla(var(--hue-primary), 25%, 40%, 0.34);
+      --ink: hsla(var(--hue-primary), 22%, 11%, 1);
+      --muted: hsla(var(--hue-primary), 10%, 38%, 1);
+      --faint: hsla(var(--hue-primary), 10%, 40%, 0.6);
+      --news: hsla(28, 92%, 58%, 1);
+      --places: hsla(272, 42%, 50%, 1);
+      --places-wash: hsla(272, 60%, 97%, 1);
+      --places-2: hsla(300, 40%, 46%, 1);
+      --birth: hsla(200, 70%, 40%, 1);
+      --death: hsla(8, 70%, 52%, 1);
+      --tender: hsla(42, 80%, 40%, 1);
+      --tender-wash: hsla(42, 80%, 96%, 1);
+      --grid: hsla(var(--hue-primary), 20%, 50%, 0.14);
+      --radius: 28px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --page: hsla(var(--hue-primary), 24%, 10%, 1);
-      --paper: hsla(var(--hue-primary), 20%, 15%, 1);
-      --panel: hsla(var(--hue-primary), 19%, 18%, 1);
-      --panel-warm: hsla(var(--hue-warm), 18%, 19%, 0.78);
-      --ink: hsla(var(--hue-primary), 42%, 94%, 1);
-      --muted: hsla(var(--hue-primary), 16%, 70%, 1);
-      --subtle: hsla(var(--hue-primary), 16%, 70%, 0.74);
-      --faded: hsla(var(--hue-primary), 16%, 70%, 0.5);
-      --rule: hsla(var(--hue-primary), 18%, 72%, 0.16);
-      --accent: hsla(var(--hue-primary), 52%, 89%, 1);
-      --accent-ink: hsla(var(--hue-primary), 24%, 13%, 1);
-      --chart-a: hsla(var(--hue-primary), 46%, 68%, 1);
-      --chart-b: hsla(var(--hue-warm), 46%, 68%, 1);
-      --chart-c: hsla(var(--hue-green), 38%, 66%, 1);
-      --news: hsla(var(--hue-green), 40%, 66%, 1);
-      --tender: hsla(var(--hue-gold), 48%, 66%, 1);
-      --places: hsla(var(--hue-violet), 38%, 72%, 1);
-      --focus: hsla(var(--hue-primary), 48%, 82%, 1);
-      --surface-shadow: 0 18px 44px hsla(0, 0%, 0%, 0.22);
+      --page: hsla(var(--hue-primary), 26%, 7%, 1);
+      --tile: hsla(var(--hue-primary), 22%, 11%, 1);
+      --tile-line: hsla(var(--hue-primary), 30%, 80%, 0.08);
+      --tile-line-hover: hsla(var(--hue-primary), 30%, 80%, 0.24);
+      --ink: hsla(var(--hue-primary), 40%, 95%, 1);
+      --muted: hsla(var(--hue-primary), 14%, 70%, 1);
+      --faint: hsla(var(--hue-primary), 14%, 70%, 0.55);
+      --places: hsla(272, 60%, 76%, 1);
+      --places-wash: hsla(272, 26%, 13%, 1);
+      --places-2: hsla(310, 55%, 76%, 1);
+      --birth: hsla(200, 70%, 66%, 1);
+      --death: hsla(8, 80%, 68%, 1);
+      --tender: hsla(42, 80%, 64%, 1);
+      --tender-wash: hsla(42, 24%, 11%, 1);
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      margin: 0;
-      background: var(--page);
-      color: var(--ink);
-      font-family: "Nunito", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
+      margin: 0; background: var(--page); color: var(--ink);
+      font: 500 16px/1.5 Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
+    /* Side margins grow with the screen: close on a phone, roomy on a laptop. */
+    .shell { --gutter: clamp(18px, 7vw, 112px); width: min(1180px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 28px 0 64px; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    /* ---- Top bar: brand left, two quiet icon buttons right. */
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 800 15px/1.1 Raleway, sans-serif; }
+    .brand i { color: var(--news); font-size: 18px; }
+    .actions { display: flex; gap: 4px; }
+    .icon-btn {
+      width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; border-radius: 50%;
+      color: var(--muted); font-size: 16px; cursor: pointer; transition: color 0.2s;
     }
+    .icon-btn:hover { color: var(--ink); }
 
-    button {
-      font: inherit;
+    /* ---- Hero. */
+    .hero { padding: clamp(48px, 9vw, 104px) 0 clamp(28px, 4vw, 44px); max-width: 760px; }
+    .eyebrow { margin: 0 0 14px; font: 800 13px/1 Nunito, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+    h1 { margin: 0; font: 900 clamp(44px, 7.4vw, 92px)/0.98 Raleway, sans-serif; letter-spacing: -0.035em; }
+    h1 em { font-style: normal; color: var(--news); }
+    .lede { margin: 20px 0 0; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); }
+
+    /* ---- The mosaic. Every tile is one filled surface; what sits on it is drawn or coloured type, never another box. */
+    .mosaic { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 132px; gap: 16px; }
+    .tile {
+      position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tile);
+      outline: 1px solid var(--tile-line); outline-offset: -1px; transition: outline-color 0.3s;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      /* Inner space grows a little with the screen: a touch more on laptops, more again on large screens. */
+      --pad-y: clamp(26px, 1.4vw + 14px, 36px); --pad-x: clamp(28px, 1.6vw + 14px, 40px); padding: var(--pad-y) var(--pad-x);
     }
-
-    i {
-      line-height: 1;
+    .tile:hover, .tile:focus-visible { outline-color: var(--tile-line-hover); }
+    .tile:focus-visible { outline-width: 2px; }
+    .kicker { display: flex; align-items: center; gap: 8px; font: 800 12px/1 Nunito, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--k, var(--faint)); }
+    .tile h2 { margin: 10px 0 0; font: 800 clamp(22px, 2.2vw, 28px)/1.12 Raleway, sans-serif; letter-spacing: -0.015em; }
+    .tile p { margin: 8px 0 0; color: var(--muted); font-size: 15px; max-width: 46ch; }
+    .copy { position: relative; z-index: 1; }
+    /* The way in: an arrow in the corner that leans forward on hover. */
+    .go {
+      position: absolute; z-index: 2; top: calc(var(--pad-y) - 2px); right: calc(var(--pad-x) - 4px); font-size: 17px; color: var(--faint);
+      transform: rotate(-45deg); transition: transform 0.45s var(--ease), color 0.3s;
     }
+    .tile:hover .go { transform: rotate(0deg) translateX(3px); color: var(--ink); }
+    .art { position: absolute; inset: 0; pointer-events: none; }
+    .art svg { display: block; width: 100%; height: 100%; }
 
-    a:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 4px;
-      border-radius: var(--radius);
+    /* 1. News: the film's own look, always night. */
+    .t-news { grid-column: span 8; grid-row: span 4; background: hsla(222, 44%, 7%, 1); color: hsla(210, 40%, 96%, 1); outline-color: hsla(210, 40%, 90%, 0.08); }
+    .t-news:hover { outline-color: hsla(28, 92%, 70%, 0.4); }
+    .t-news p { color: hsla(215, 18%, 76%, 1); }
+    .t-news .go, .t-news:hover .go { color: hsla(28, 92%, 66%, 1); }
+    .t-news .kicker { --k: hsla(28, 92%, 66%, 1); }
+    .t-news .big { font: 900 clamp(60px, 6.2vw, 96px)/0.9 Raleway, sans-serif; letter-spacing: -0.04em; margin: 0; }
+    .t-news .big small { display: block; font: 800 clamp(18px, 1.8vw, 24px)/1.2 Raleway, sans-serif; letter-spacing: 0; margin-top: 8px; color: hsla(215, 18%, 80%, 1); }
+    /* The year columns stand in the right half; the words keep the left. */
+    /* Two columns in the flow, words left and plot right, so they can never overlap. */
+    .t-news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: clamp(20px, 3vw, 48px); align-items: end; }
+    .t-news .copy { grid-column: 1; grid-row: 1; }
+    .t-news .art { position: relative; inset: auto; grid-column: 2; grid-row: 1; align-self: center; height: min(100%, 300px); margin-top: 40px; }
+    .t-news .dot { transform-box: fill-box; transform-origin: center; }
+    .t-news .art .view { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s var(--ease); }
+    .t-news .art .view.on { opacity: 1; }
+    .t-news .art #month-art.on path { pointer-events: auto; }
+    #month-art { overflow: visible; }
+    .t-news .q { margin-top: 14px; font: 800 clamp(17px, 1.5vw, 20px)/1.3 Raleway, sans-serif; color: hsla(28, 92%, 68%, 1); transition: opacity 0.4s; }
+    .t-news .q.fade { opacity: 0; }
+    #month-art .answer { opacity: 0; transition: opacity 0.5s var(--ease); }
+    #month-art.told .answer { opacity: 1; }
+    .t-news.play .dot { animation: pop 0.5s var(--ease) both; animation-delay: calc(var(--i) * 14ms + var(--r) * 90ms); }
+    @keyframes pop { from { opacity: 0; transform: scale(0.2); } }
+    @keyframes twinkle { to { opacity: 0.35; } }
+
+    /* 2. Place names: the name itself is the picture. */
+    .t-places { grid-column: span 4; grid-row: span 4; background: var(--places-wash); justify-content: space-between; }
+    .t-places .kicker { --k: var(--places); }
+    .name-show { position: relative; flex: 1; display: grid; align-content: center; margin: 18px 0; }
+    .name-show .word { display: flex; align-items: flex-start; }
+    .name-show .piece { display: flex; flex-direction: column-reverse; }
+    .name-show .piece b { font: 900 clamp(32px, 3.1vw, 48px)/1 Raleway, sans-serif; letter-spacing: -0.03em; color: var(--places); }
+    .name-show .piece + .plus + .piece b { color: var(--places-2); }
+    .name-show .piece small {
+      margin-bottom: 8px; font: 800 13px/1.2 Nunito, sans-serif; color: var(--muted); letter-spacing: 0.02em;
+      opacity: 0; transform: translateY(6px); transition: opacity 0.5s var(--ease) 0.25s, transform 0.5s var(--ease) 0.25s;
     }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+    .name-show .plus {
+      align-self: flex-end; width: 0; overflow: hidden; opacity: 0; text-align: center; font: 700 clamp(24px, 2.2vw, 34px)/1.35 Nunito, sans-serif; color: var(--faint);
+      transition: width 0.7s var(--ease), opacity 0.5s var(--ease);
     }
-
-    .page {
-      min-height: 100vh;
-      background: var(--page);
+    .name-show .split .plus { width: 0.9em; opacity: 1; }
+    .name-show .split .piece small { opacity: 1; transform: none; }
+    .name-show .means {
+      margin-top: 16px; font: 700 17px/1.35 Nunito, sans-serif; color: var(--ink); max-width: 18em;
+      opacity: 0; transition: opacity 0.5s var(--ease) 0.5s;
     }
+    .name-show .split + .means, .name-show .split ~ .means { opacity: 1; }
+        .name-show > div { transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .name-show > div.out { opacity: 0; transform: translateY(-8px); }
+    .name-show > div.in { opacity: 0; transform: translateY(10px); }
+    .t-places .count { font: 800 13px/1.4 Nunito, sans-serif; color: var(--muted); margin-top: 10px; }
 
-    .shell {
-      width: min(1120px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: clamp(24px, 4vw, 42px) 0 clamp(48px, 7vw, 82px);
+    /* 3. Births and deaths: the real lines. */
+    .t-birth { grid-column: span 7; grid-row: span 3; justify-content: space-between; }
+    .t-birth .kicker { --k: var(--birth); }
+    .t-birth .art { position: relative; flex: 1; margin: 14px 0 6px; min-height: 120px; }
+    /* Point along the chart (or watch it draw): a guide follows the year, a baby marks births and a bed marks deaths. */
+    .t-birth .art { pointer-events: auto; cursor: crosshair; }
+    .scrub { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+    .scrub.on { opacity: 1; }
+    .scrub .guide { position: absolute; top: 4px; bottom: 20px; width: 1px; background: var(--grid); }
+    .scrub .pip { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--tile); }
+    .scrub .b { --c: var(--birth); } .scrub .d { --c: var(--death); }
+    .scrub .read {
+      position: absolute; display: flex; align-items: center; gap: 6px; white-space: nowrap; font: 700 13px/1 Nunito, sans-serif; color: var(--muted);
+      text-shadow: 0 0 6px var(--tile), 0 0 3px var(--tile), 0 0 1px var(--tile);
+      transform: translate(12px, -50%);
     }
+    .scrub .read i { color: var(--c); font-size: 15px; }
+    .scrub .read b { color: var(--c); font: 900 17px/1 Raleway, sans-serif; }
+    .scrub .read.b { margin-top: -16px; } .scrub .read.d { margin-top: 16px; }
+    .scrub.left .read { transform: translate(calc(-100% - 12px), -50%); }
+    .scrub .yr { position: absolute; bottom: 0; transform: translateX(-50%); font: 800 12px/1 Nunito, sans-serif; color: var(--ink); }
+    #birth-art.scrubbing .end, #birth-art.scrubbing .start, #birth-art.scrubbing .years { opacity: 0; }
+    #birth-art .start, #birth-art .years { transition: opacity 0.3s; }
+    #birth-art .end { opacity: 0; transition: opacity 0.4s; }
+    #birth-art.drawn .end { opacity: 1; transition-delay: 1.3s; }
+    .t-birth .q { margin-top: 10px; font: 800 clamp(17px, 1.5vw, 19px)/1.3 Raleway, sans-serif; color: var(--birth); max-width: none; }
+    .t-birth .b { color: var(--birth); font-weight: 800; } .t-birth .d { color: var(--death); font-weight: 800; }
 
-    .topbar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 20px;
-      align-items: center;
-      margin-bottom: clamp(46px, 6vw, 82px);
-      padding-inline: var(--gutter);
+    /* 4. Tenders: one square per project, coloured by status. */
+    .t-tender { grid-column: span 5; grid-row: span 3; background: var(--tender-wash); justify-content: space-between; }
+    .t-tender .kicker { --k: var(--tender); }
+    .waffle { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 16px 0 4px; max-width: 280px; }
+    .waffle i { aspect-ratio: 1; border-radius: 5px; background: var(--c); opacity: 0.9; transition: transform 0.4s var(--ease); }
+    .t-tender:hover .waffle i { transform: scale(0.88); }
+    .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font: 800 13px/1.3 Nunito, sans-serif; }
+    .amount { font: 900 clamp(30px, 3vw, 40px)/1 Raleway, sans-serif; letter-spacing: -0.02em; margin-top: 4px; }
+    .amount small { font: 700 14px/1.3 Nunito, sans-serif; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
+
+    /* 6. Open data: a quiet strip. */
+    .t-data { grid-column: span 12; grid-row: span 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: calc(var(--pad-y) - 4px) var(--pad-x); }
+    .t-data h2 { margin: 0; font-size: 20px; }
+    .t-data p { margin: 4px 0 0; }
+    .t-data .go { position: static; }
+    .files { display: flex; gap: 18px; font: 800 13px/1 Nunito, sans-serif; color: var(--muted); margin-left: auto; }
+    .files i { margin-right: 6px; color: var(--faint); }
+
+    .footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; color: var(--faint); font-size: 13.5px; font-weight: 700; }
+    .footer a { color: var(--muted); } .footer a:hover { color: var(--ink); }
+
+    @media (max-width: 1040px) {
+      .t-news { grid-column: span 12; }
+      .t-places, .t-tender { grid-column: span 6; grid-row: span 3; }
+      .t-birth { grid-column: span 12; grid-row: span 3; }
     }
-
-    .brand {
-      display: inline-grid;
-      grid-template-columns: 34px minmax(0, auto);
-      gap: 12px;
-      align-items: center;
-      justify-self: start;
-      min-width: 0;
-      font-weight: 800;
-      line-height: 1.05;
+    @media (max-width: 680px) {
+      .mosaic { grid-auto-rows: auto; gap: 12px; }
+      .tile { grid-column: span 12 !important; grid-row: auto !important; --pad-y: 24px; --pad-x: 24px; }
+      .t-news { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
+      .t-news .art { grid-column: 1; grid-row: 1; height: 180px; margin-top: 36px; }
+      .t-news .copy { grid-column: 1; grid-row: 2; }
+      .t-places { min-height: 300px; }
+      .t-birth .art { min-height: 150px; }
+      .t-data { flex-direction: column; align-items: flex-start; }
+      .files { margin-left: 0; flex-wrap: wrap; }
+      .t-data .go { position: absolute; }
     }
-
-    .mark {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      color: var(--chart-a);
-      background: transparent;
-      font-size: 1.18rem;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .icon-link,
-    .theme-toggle {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--rule);
-      border-radius: 50%;
-      background: var(--paper);
-      color: var(--muted);
-    }
-
-    .theme-toggle {
-      cursor: pointer;
-    }
-
-    main {
-      display: grid;
-      gap: var(--section-gap);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      padding-inline: var(--gutter);
-    }
-
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--faded);
-      font-size: 0.98rem;
-      font-weight: 700;
-    }
-
-    h1,
-    h2,
-    h3 {
-      font-family: "Raleway", ui-sans-serif, system-ui, sans-serif;
-      letter-spacing: 0;
-      text-wrap: balance;
-    }
-
-    h1 {
-      margin: 0;
-      max-width: 740px;
-      font-size: clamp(2.7rem, 6vw, 5.8rem);
-      line-height: 0.94;
-      font-weight: 800;
-    }
-
-    .lede {
-      margin: 18px 0 0;
-      max-width: 700px;
-      color: var(--subtle);
-      font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-      text-wrap: balance;
-    }
-
-    .content-section {
-      display: grid;
-      padding-inline: var(--gutter);
-    }
-
-    .view-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.82fr);
-      gap: clamp(18px, 2.8vw, 30px);
-    }
-
-    .featured-view,
-    .view-row {
-      color: inherit;
-      border: 1px solid color-mix(in srgb, var(--rule) 72%, transparent);
-      border-radius: var(--radius);
-      background: color-mix(in srgb, var(--paper) 90%, var(--panel) 10%);
-      box-shadow: var(--surface-shadow);
-      transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-    }
-
-    .featured-view:hover,
-    .view-row:hover {
-      border-color: color-mix(in srgb, var(--chart-a) 32%, var(--rule));
-      box-shadow: 0 24px 56px hsla(var(--hue-primary), 32%, 18%, 0.095);
-      transform: translateY(-2px);
-    }
-
-    .featured-view {
-      position: relative;
-      min-height: 350px;
-      display: grid;
-      overflow: hidden;
-    }
-
-    .featured-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      padding: clamp(26px, 4.5vw, 48px);
-    }
-
-    .view-copy {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .view-type {
-      width: max-content;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-      color: var(--chart-a);
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .view-copy h3 {
-      margin: 0;
-      font-size: clamp(1.65rem, 2.8vw, 2.45rem);
-      line-height: 1.03;
-      font-weight: 800;
-    }
-
-    .view-copy p {
-      margin: 18px 0 0;
-      max-width: 560px;
-      color: var(--subtle);
-      font-size: 1.03rem;
-      text-wrap: balance;
-    }
-
-    .meta-list {
-      display: grid;
-      gap: 10px;
-      margin: 26px 0 0;
-      padding: 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .meta-list span {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .meta-list i {
-      width: 18px;
-      color: var(--chart-b);
-    }
-
-    .open-action {
-      width: max-content;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 34px;
-      min-height: 46px;
-      color: var(--ink);
-      font-weight: 800;
-    }
-
-    .featured-view .open-action {
-      min-height: 50px;
-      padding: 0 22px;
-      margin-top: 36px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--accent) 92%, var(--chart-a) 8%);
-      color: var(--accent-ink);
-    }
-
-    .view-list {
-      display: grid;
-      gap: 14px;
-    }
-
-    .view-row {
-      min-height: 196px;
-      display: grid;
-      overflow: hidden;
-    }
-
-    .view-row-main {
-      display: grid;
-      gap: 16px;
-      padding: 26px;
-    }
-
-    .row-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: color-mix(in srgb, var(--panel) 78%, var(--paper) 22%);
-      color: var(--row-color, var(--chart-a));
-    }
-
-    .view-row h3 {
-      margin: 0;
-      font-size: clamp(1.25rem, 1.8vw, 1.58rem);
-      line-height: 1.1;
-      font-weight: 800;
-    }
-
-    .view-row p {
-      margin: 8px 0 0;
-      color: var(--subtle);
-      text-wrap: balance;
-    }
-
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 14px;
-      margin-top: var(--section-gap);
-      padding: 24px var(--gutter) 0;
-      border-top: 1px solid var(--rule);
-      color: var(--faded);
-      font-size: 0.94rem;
-    }
-
-    .footer a {
-      color: var(--muted);
-      font-weight: 800;
-    }
-
-    @media (max-width: 980px) {
-      .shell {
-        width: min(100% - 28px, 1160px);
-      }
-
-      .hero,
-      .view-grid,
-      .featured-main {
-        grid-template-columns: 1fr;
-      }
-
-      .featured-view {
-        min-height: 0;
-      }
-    }
-
-    @media (max-width: 620px) {
-      :root {
-        --gutter: clamp(14px, 4vw, 20px);
-      }
-
-      .shell {
-        width: min(100% - 20px, 1160px);
-      }
-
-      .topbar {
-        margin-bottom: 40px;
-      }
-
-      .brand {
-        grid-template-columns: 32px minmax(0, auto);
-        font-size: 0.96rem;
-      }
-
-      .icon-link,
-      .theme-toggle {
-        width: 42px;
-        height: 42px;
-      }
-
-      h1 {
-        font-size: clamp(2.45rem, 13vw, 3.6rem);
-      }
-
-      .featured-main,
-      .view-row-main,
-      .open-action {
-        padding-inline: 18px;
-      }
-
-      .featured-view .open-action {
-        width: 100%;
-        justify-content: center;
-      }
-
-    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="shell">
-      <header class="topbar" aria-label="Site header">
-        <a class="brand" href="./" aria-label="Mangalore datasets home">
-          <span class="mark" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span>
-          <span>Mangalore<br>datasets</span>
-        </a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Mangalore datasets home"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Mangalore<br>datasets</span></a>
+      <div class="actions">
+        <a class="icon-btn" href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io" aria-label="Open GitHub repository"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Use dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+      </div>
+    </header>
 
-        <div class="nav-actions">
-          <a class="icon-link" href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io" aria-label="Open GitHub repository">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-          </a>
-          <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Use dark theme">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          </button>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Public civic data for Mangaluru</p>
+      <h1 id="page-title">Mangaluru,<br><em>in data.</em></h1>
+      <p class="lede">What happens in Mangaluru, shown simply. We collect facts anyone can look up, like news stories, births and deaths, and city building projects, and turn them into pictures you can explore. You can always see where each number came from.</p>
+    </section>
+
+    <main class="mosaic" aria-label="Data views">
+      <a class="tile t-news" href="visualization/mangalore-in-the-news/">
+        <div class="art" aria-hidden="true"><svg id="month-art" class="view on" preserveAspectRatio="xMidYMid meet"></svg><svg id="news-art" class="view" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="copy">
+          <span class="kicker"><i class="fa-solid fa-film" aria-hidden="true"></i> Scroll story</span>
+          <p class="big">21,615<small>news stories about Mangaluru</small></p>
+          <h2>Mangaluru in the news</h2>
+          <p>Fly over the city through 20 years of headlines.</p>
+          <p class="q" id="news-q">Which month has the most crash stories?</p>
         </div>
-      </header>
+      </a>
 
-      <main>
-        <section class="hero" aria-labelledby="page-title">
-          <div>
-            <p class="eyebrow">Public civic data for Mangaluru</p>
-            <h1 id="page-title">Mangalore datasets</h1>
-            <p class="lede">Charts and record explorers for Mangaluru, Dakshina Kannada, and nearby Karnataka areas.</p>
-          </div>
-        </section>
+      <a class="tile t-places" href="visualization/place-name-meanings/">
+        <span class="kicker"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> Place-name meanings</span>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="name-show" id="name-show" aria-hidden="true"></div>
+        <div class="copy">
+          <h2>What do our place names mean?</h2>
+          <p>Names come apart into old word pieces: island, village, stone, well. Meanings from a community list.</p>
+          <div class="count">2,335 coast names · 73 word pieces · 18 sources</div>
+        </div>
+      </a>
 
-        <section class="content-section" aria-label="Data views">
-          <div class="view-grid">
-            <a class="featured-view" href="visualization/birth-death-mangalore/" aria-labelledby="birth-chart-title">
-              <div class="featured-main">
-                <div class="view-copy">
-                  <span class="view-type"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Chart</span>
-                  <h3 id="birth-chart-title">Birth and death rates</h3>
-                  <p>Compare birth rates, death rates, and the gap by area.</p>
-                  <div class="meta-list" aria-label="Chart details">
-                    <span><i class="fa-regular fa-calendar" aria-hidden="true"></i>2001 to 2024</span>
-                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Mangaluru, Dakshina Kannada, nearby areas</span>
-                  </div>
-                  <span class="open-action">Open chart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                </div>
-              </div>
-            </a>
+      <a class="tile t-birth" href="visualization/birth-death-mangalore/">
+        <span class="kicker"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Chart</span>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="art" aria-hidden="true"><svg id="birth-art"></svg>
+          <div class="scrub" id="birth-scrub">
+            <i class="guide"></i><i class="pip b"></i><i class="pip d"></i>
+            <span class="read b"><i class="fa-solid fa-baby"></i><b></b> babies born</span>
+            <span class="read d"><i class="fa-solid fa-bed-pulse"></i><b></b> deaths</span>
+            <span class="yr"></span>
+          </div></div>
+        <div class="copy">
+          <h2>Birth and death rates</h2>
+          <p class="q">Are fewer babies being born here than before?</p>
+          <p>In Dakshina Kannada, yes: <span class="b">births</span> per 1,000 people roughly halved from 2001 to 2024, while <span class="d">deaths</span> rose a little. Is it the same in Udupi, Kodagu and the other places nearby?</p>
+        </div>
+      </a>
 
-            <div class="view-list" aria-label="Other data views">
-              <a class="view-row" href="visualization/mangalore-in-the-news/" style="--row-color: var(--news);">
-                <div class="view-row-main">
-                  <span class="row-icon" aria-hidden="true"><i class="fa-solid fa-newspaper"></i></span>
-                  <div>
-                    <h3>Mangaluru in the news</h3>
-                    <p>Browse news records by year, topic, source, and map point.</p>
-                  </div>
-                  <span class="open-action">Open story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                </div>
-              </a>
+      <a class="tile t-tender" href="visualization/smart-city-tenders/">
+        <span class="kicker"><i class="fa-solid fa-file-contract" aria-hidden="true"></i> Records</span>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div>
+          <div class="waffle" id="waffle" aria-hidden="true"></div>
+          <div class="legend" id="tender-legend"></div>
+        </div>
+        <div class="copy">
+          <h2>Smart City tenders</h2>
+          <div class="amount">₹332 crore<small>in work orders</small></div>
+          <p>34 projects with their documents, amounts and status. Search them all.</p>
+        </div>
+      </a>
 
-              <a class="view-row" href="visualization/smart-city-tenders/" style="--row-color: var(--tender);">
-                <div class="view-row-main">
-                  <span class="row-icon" aria-hidden="true"><i class="fa-solid fa-file-contract"></i></span>
-                  <div>
-                    <h3>Smart City tenders</h3>
-                    <p>Search projects, amounts, documents, status, and named parties.</p>
-                  </div>
-                  <span class="open-action">Open records <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                </div>
-              </a>
+      <a class="tile t-data" href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/tree/main/data">
+        <div class="copy">
+          <h2>All the data is open</h2>
+          <p>Clean CSV and JSON files, with their sources and known problems written down.</p>
+        </div>
+        <div class="files" aria-hidden="true"><span><i class="fa-solid fa-file-csv"></i>CSV</span><span><i class="fa-solid fa-code"></i>JSON</span><span><i class="fa-solid fa-link"></i>Sources</span><span><i class="fa-solid fa-flag"></i>Quality notes</span></div>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </main>
 
-              <a class="view-row" href="visualization/place-name-meanings/" style="--row-color: var(--places);">
-                <div class="view-row-main">
-                  <span class="row-icon" aria-hidden="true"><i class="fa-solid fa-signs-post"></i></span>
-                  <div>
-                    <h3>Place-name meanings</h3>
-                    <p>Browse what local place names are said to mean, with conflicting stories side by side.</p>
-                  </div>
-                  <span class="open-action">Open names <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="footer">
-        <span>Public data pages for Mangaluru and nearby Karnataka areas.</span>
-        <a href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io">GitHub repository</a>
-      </footer>
-    </div>
+    <footer class="footer">
+      <span>A community project built from public sources. Not an official government release.</span>
+      <a href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io">GitHub repository</a>
+    </footer>
   </div>
 
   <script src="js/site-ui-state.js"></script>
   <script>
-    window.MangaloreDataUI.bindThemeToggle(document.getElementById("theme-toggle"));
+    window.MangaloreDataUI.bindThemeToggle(document.getElementById('theme-toggle'));
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent?.append(n); return n; };
+
+    // ---- News: the crash data itself. Road-safety headlines that name each place, one dot per story
+    // (counted from the story's data: the towers in its road map scene).
+    {
+      const PLACES = [['Pumpwell', 36], ['Nanthoor', 34], ['Surathkal', 27], ['Padil', 15], ['Kulur', 13], ['Kallapu', 11]];
+      const svg = document.getElementById('news-art');
+      const labelW = 96, gap = 8.6, rowH = 30, top = 34, max = 36;
+      const W = labelW + max * gap + 34, H = top + PLACES.length * rowH;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const ink = 'hsla(215, 18%, 78%, 1)';
+      el('text', { x: 0, y: 12, fill: 'hsla(215, 18%, 70%, 0.85)', 'font-size': 11.5, 'font-weight': 800, 'font-family': 'Nunito', 'letter-spacing': '0.04em' }, svg).textContent = 'CRASH AND ROAD STORIES THAT NAME EACH PLACE';
+      PLACES.forEach(([name, count], r) => {
+        const y = top + r * rowH + rowH / 2;
+        el('text', { x: 0, y: y + 4.5, fill: r < 2 ? 'hsla(210, 40%, 96%, 1)' : ink, 'font-size': 14, 'font-weight': 800, 'font-family': 'Raleway' }, svg).textContent = name;
+        for (let d = 0; d < count; d++) {
+          const c = el('circle', { class: 'dot', cx: labelW + d * gap, cy: y, r: 3.1, fill: r < 2 ? 'hsla(6, 90%, 62%, 1)' : `hsla(${22 + r * 4}, 90%, ${60 - r * 2}%, ${0.95 - r * 0.08})` }, svg);
+          c.style.setProperty('--i', d);
+          c.style.setProperty('--r', r);
+        }
+        el('text', { x: labelW + count * gap + 6, y: y + 4.5, fill: r < 2 ? 'hsla(6, 90%, 66%, 1)' : ink, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = count;
+      });
+    }
+
+    // ---- News: crash stories by month as a flower of twelve petals. Each petal is one month; how far
+    // it reaches is normalized between the quietest month (shortest slice) and the busiest (full length), so the
+    // small differences between months can be seen. It asks first, then lights the answer.
+    // Counts are the story's crash stories by month, all years added together.
+    const monthBloom = (() => {
+      const MONTHS = [152, 142, 171, 172, 174, 166, 150, 149, 162, 157, 151, 193];
+      const NAMES = 'JFMAMJJASOND';
+      const FULL = 'January February March April May June July August September October November December'.split(' ');
+      const svg = document.getElementById('month-art');
+      const S = 300, c = 138, r0 = 28, Rmax = 112, Rmin = 62;
+      // Room above the flower for the name of the month you point at.
+      svg.setAttribute('viewBox', `0 -44 ${S} ${S + 44}`);
+      const lo = Math.min(...MONTHS), hi = Math.max(...MONTHS), top = MONTHS.indexOf(hi), low = MONTHS.indexOf(lo);
+      const total = MONTHS.reduce((a, b) => a + b, 0);
+      const radius = (n) => Rmin + ((n - lo) / (hi - lo)) * (Rmax - Rmin);
+      el('circle', { cx: c, cy: c, r: r0 - 6, fill: 'none', stroke: 'hsla(28, 92%, 60%, 0.35)', 'stroke-width': 1.2 }, svg);
+      const pt = (a, r) => `${(c + Math.cos(a) * r).toFixed(2)} ${(c + Math.sin(a) * r).toFixed(2)}`;
+      el('circle', { cx: c, cy: c, r: Rmax, fill: 'none', stroke: 'hsla(215, 20%, 70%, 0.12)', 'stroke-dasharray': '2 4' }, svg);
+      el('circle', { cx: c, cy: c, r: Rmin, fill: 'none', stroke: 'hsla(215, 20%, 70%, 0.08)' }, svg);
+      const slices = MONTHS.map((n, m) => {
+        // A petal: it leaves the centre narrow, swells to its widest at about 60% of its length, and closes in a
+        // round tip, so the twelve months open like a flower.
+        const mid = (m / 12) * Math.PI * 2 - Math.PI / 2, R = radius(n), w = Math.PI / 12 * 0.92;
+        const d = `M${pt(mid, r0)}`
+          + ` C${pt(mid - w * 0.9, r0 + (R - r0) * 0.35)} ${pt(mid - w * 0.85, r0 + (R - r0) * 0.85)} ${pt(mid, R)}`
+          + ` C${pt(mid + w * 0.85, r0 + (R - r0) * 0.85)} ${pt(mid + w * 0.9, r0 + (R - r0) * 0.35)} ${pt(mid, r0)}Z`;
+        const path = el('path', { d, fill: `hsla(28, 92%, ${48 + ((n - lo) / (hi - lo)) * 14}%, 0.9)` }, svg);
+        path.style.transformOrigin = `${c}px ${c}px`;
+        path.style.transformBox = 'view-box';
+        path.style.transition = 'transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), fill 0.5s';
+        const lr = R + 12;
+        el('text', { x: c + Math.cos(mid) * lr, y: c + Math.sin(mid) * lr + 4, fill: m === top ? 'hsla(6, 90%, 66%, 1)' : 'hsla(215, 18%, 70%, 0.8)', 'font-size': 11.5, 'font-weight': 800, 'font-family': 'Nunito', 'text-anchor': 'middle' }, svg).textContent = NAMES[m];
+        return path;
+      });
+      const q = el('text', { x: c, y: c + 9, fill: 'hsla(215, 18%, 80%, 0.9)', 'font-size': 24, 'font-weight': 900, 'font-family': 'Raleway', 'text-anchor': 'middle' }, svg);
+      q.textContent = '?';
+      const a1 = el('text', { class: 'answer', x: c, y: c + 1, fill: 'hsla(6, 90%, 66%, 1)', 'font-size': 16, 'font-weight': 900, 'font-family': 'Raleway', 'text-anchor': 'middle' }, svg);
+      a1.textContent = 'Dec';
+      const a2 = el('text', { class: 'answer', x: c, y: c + 15, fill: 'hsla(215, 18%, 80%, 0.9)', 'font-size': 11, 'font-weight': 800, 'font-family': 'Nunito', 'text-anchor': 'middle' }, svg);
+      a2.textContent = hi;
+      // Say how the slices are scaled, right under the pie.
+      el('text', { x: c, y: S - 4, fill: 'hsla(215, 18%, 70%, 0.75)', 'font-size': 10.5, 'font-weight': 700, 'font-family': 'Nunito', 'text-anchor': 'middle' }, svg)
+        .textContent = `Shortest petal: Feb, ${lo}. Longest: Dec, ${hi} (${Math.round((hi / total) * 100)}% of the year).`;
+      // Point at a petal to read its month and count in the centre.
+      let pointing = -1;
+      const fillOf = (m) => m === top && svg.classList.contains('told') ? 'hsla(6, 90%, 58%, 1)' : `hsla(28, 92%, ${48 + ((MONTHS[m] - lo) / (hi - lo)) * 14}%, 0.9)`;
+      // The month you point at is named in full above the flower, clear of the petals.
+      const label = el('text', { x: c, y: -22, 'font-size': 16, 'font-weight': 900, 'font-family': 'Raleway', 'text-anchor': 'middle', opacity: 0 }, svg);
+      label.style.transition = 'opacity 0.25s';
+      const tell = (m) => {
+        label.textContent = '';
+        const name = el('tspan', { fill: m === top ? 'hsla(6, 90%, 66%, 1)' : 'hsla(32, 96%, 68%, 1)' }, label);
+        name.textContent = FULL[m];
+        const count = el('tspan', { fill: 'hsla(215, 18%, 80%, 0.9)', 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito', dx: 8 }, label);
+        count.textContent = `${MONTHS[m]} stories`;
+        label.setAttribute('opacity', 1);
+        // The centre goes quiet while a month is named above, so nothing sits on top of anything.
+        q.style.opacity = 0; a1.style.opacity = a2.style.opacity = 0;
+      };
+      const untell = () => {
+        label.setAttribute('opacity', 0);
+        a1.style.opacity = a2.style.opacity = '';
+        q.style.opacity = svg.classList.contains('told') ? 0 : 1;
+      };
+      slices.forEach((path, m) => {
+        path.style.cursor = 'pointer';
+        path.addEventListener('pointerenter', () => {
+          pointing = m;
+          slices.forEach((o, k) => { o.style.opacity = k === m ? 1 : 0.35; });
+          path.setAttribute('fill', m === top ? 'hsla(6, 90%, 64%, 1)' : 'hsla(32, 96%, 66%, 1)');
+          tell(m);
+        });
+        path.addEventListener('pointerleave', () => {
+          pointing = -1;
+          slices.forEach((o, k) => { o.style.opacity = 1; o.setAttribute('fill', fillOf(k)); });
+          untell();
+        });
+      });
+      let timers = [];
+      return function play() {
+        if (pointing >= 0) return;
+        timers.forEach(clearTimeout); timers = [];
+        svg.classList.remove('told'); q.style.opacity = 1;
+        slices.forEach((p, m) => { p.style.transition = 'none'; p.style.transform = 'scale(0.25)'; p.style.opacity = 0; p.setAttribute('fill', `hsla(28, 92%, ${48 + ((MONTHS[m] - lo) / (hi - lo)) * 14}%, 0.9)`); });
+        void svg.getBoundingClientRect();
+        slices.forEach((p, m) => {
+          p.style.transition = 'transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s, fill 0.5s';
+          timers.push(setTimeout(() => { p.style.transform = 'scale(1)'; p.style.opacity = 1; }, 80 + m * 70));
+        });
+        // Then the answer: December's slice turns red and the question mark gives way.
+        timers.push(setTimeout(() => { svg.classList.add('told'); if (pointing >= 0) return; slices[top].setAttribute('fill', 'hsla(6, 90%, 58%, 1)'); q.style.opacity = 0; }, 1900));
+      };
+    })();
+
+    // ---- The news card asks a question, shows its plot, then moves to the next question.
+    {
+      const tile = document.querySelector('.t-news');
+      const qEl = document.getElementById('news-q');
+      const VIEWS = [
+        { svg: document.getElementById('month-art'), q: 'Which month has the most crash stories?', play: monthBloom },
+        { svg: document.getElementById('news-art'), q: 'Which junction comes up most in crash stories?', play: () => { tile.classList.remove('play'); void tile.offsetWidth; tile.classList.add('play'); } },
+      ];
+      let k = 0, started = false, cycle = 0;
+      const show = (n) => {
+        k = n;
+        VIEWS.forEach((v, j) => v.svg.classList.toggle('on', j === k));
+        qEl.classList.add('fade');
+        setTimeout(() => { qEl.textContent = VIEWS[k].q; qEl.classList.remove('fade'); }, 250);
+        VIEWS[k].play();
+      };
+      const start = () => { if (started) return; started = true; show(0); cycle = setInterval(() => { if (!document.hidden && !tile.matches(':hover')) show((k + 1) % VIEWS.length); }, 7000); };
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { start(); o.disconnect(); } }, { threshold: 0.4 }).observe(tile);
+      tile.addEventListener('mouseenter', () => VIEWS[k].play());
+    }
+
+    // ---- Place names: each splits into its word pieces. Pieces and their glosses are from the project's root
+    // lexicon; the line under them is the community list's own meaning for the name.
+    {
+      const NAMES = [
+        [[['Kudr', 'island'], ['oli', 'village']], 'Kuduru Oli - Village on an island'],
+        [[['Kal', 'stone'], ['bavi', 'well']], 'Kallu Baavi - Stone well'],
+        [[['Pili', 'tiger'], ['kula', 'pond']], "Tiger's Pond"],
+        [[['Pakshi', 'bird'], ['kere', 'lake']], 'Lake of Birds'],
+        [[['Manna', 'soil'], ['gudde', 'hill']], 'A hill having loose red soil'],
+        [[['Hoige', 'sand'], ['bail', 'open field']], 'Open ground full of sand'],
+        [[['Hale', 'old'], ['angady', 'shop']], 'Old Town Shop'],
+        [[['Hosa', 'new'], ['bettu', 'upland']], 'New Settlement'],
+      ];
+      const show = document.getElementById('name-show');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const build = ([pieces, means]) => {
+        const word = document.createElement('div');
+        word.className = 'word';
+        pieces.forEach(([text, gloss], k) => {
+          if (k) { const plus = document.createElement('span'); plus.className = 'plus'; plus.textContent = '+'; word.append(plus); }
+          const piece = document.createElement('span');
+          piece.className = 'piece';
+          piece.innerHTML = '<b></b><small></small>';
+          piece.firstChild.textContent = text;
+          piece.lastChild.textContent = gloss;
+          word.append(piece);
+        });
+        const m = document.createElement('div');
+        m.className = 'means';
+        m.textContent = `“${means}”`;
+        const wrap = document.createElement('div');
+        wrap.append(word, m);
+        return wrap;
+      };
+      let i = 0;
+      const next = () => {
+        const old = show.firstElementChild;
+        const show1 = () => {
+          const w = build(NAMES[i]);
+          w.className = 'in';
+          old ? old.replaceWith(w) : show.append(w);
+          requestAnimationFrame(() => requestAnimationFrame(() => w.classList.remove('in')));
+          // Whole first, then it comes apart.
+          setTimeout(() => w.firstChild.classList.add('split'), reduced ? 0 : 1100);
+          i = (i + 1) % NAMES.length;
+        };
+        if (old) { old.classList.add('out'); setTimeout(show1, 500); } else show1();
+      };
+      next();
+      if (!reduced) setInterval(() => { if (!document.hidden) next(); }, 4600);
+    }
+
+    // ---- Births and deaths per 1,000 people, Dakshina Kannada (all areas), 2001–2024, from the CRS reports.
+    {
+      const B = [21.51, 21.82, 22.24, 20.34, 20.15, 17.62, 15.85, 15.64, 14.63, 14.8, 16.42, 18.5, 15.84, 15.05, 15.29, 16.08, 15.33, 14.63, 13.7, 12.94, 11.68, 12.8, 11.87, 11.1];
+      const D = [7.32, 6.84, 7.13, 6.8, 6.9, 7.39, 6.9, 7.32, 6.96, 7.18, 7.46, 9.04, 7.32, 7.05, 6.06, 7.02, 7.35, 7.58, 7.64, 8.45, 9.95, 8.9, 8.77, 8.66];
+      const svg = document.getElementById('birth-art');
+      const draw = () => {
+        svg.innerHTML = '';
+        const W = svg.clientWidth || 400, H = svg.clientHeight || 140, L = 4, R = 44, T = 10, Bm = 22;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        const x = (i) => L + (i / 23) * (W - L - R), y = (v) => T + (1 - v / 24) * (H - T - Bm);
+        geo = { x, y, W, L, R };
+        for (const v of [0, 10, 20]) el('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--grid)', 'stroke-width': 1 }, svg);
+        const line = (vals, colour) => {
+          const p = el('path', { d: vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: colour, 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+          el('circle', { class: 'end', cx: x(23), cy: y(vals[23]), r: 4, fill: colour }, svg);
+          el('text', { class: 'end', x: x(23) + 9, y: y(vals[23]) + 4.5, fill: colour, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = vals[23].toFixed(1);
+          el('text', { class: 'start', x: x(0), y: y(vals[0]) - 9, fill: colour, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = vals[0].toFixed(1);
+          return p;
+        };
+        lines = [line(B, 'var(--birth)'), line(D, 'var(--death)')];
+        for (const [i, t] of [[0, '2001'], [23, '2024']]) el('text', { class: 'years', x: x(i), y: H - 4, fill: 'var(--faint)', 'font-size': 12, 'font-weight': 700, 'font-family': 'Nunito', 'text-anchor': i ? 'end' : 'start' }, svg).textContent = t;
+      };
+      let lines = [], geo = null;
+      new ResizeObserver(draw).observe(svg);
+      const tile = svg.closest('.tile');
+      const scrub = document.getElementById('birth-scrub');
+      const [guide, pipB, pipD] = scrub.querySelectorAll('.guide, .pip');
+      const readB = scrub.querySelector('.read.b'), readD = scrub.querySelector('.read.d'), yr = scrub.querySelector('.yr');
+      const at = (vals, f) => { const i = Math.floor(f), t = f - i; return i >= 23 ? vals[23] : vals[i] + (vals[i + 1] - vals[i]) * t; };
+      // Put the marker at a (fractional) year: dots ride the lines, the numbers show that year's rates.
+      const mark = (f) => {
+        if (!geo) return;
+        f = Math.max(0, Math.min(23, f));
+        const px = geo.x(f), k = Math.round(f);
+        guide.style.left = `${px}px`; yr.style.left = `${px}px`;
+        pipB.style.left = readB.style.left = `${px}px`; pipD.style.left = readD.style.left = `${px}px`;
+        pipB.style.top = readB.style.top = `${geo.y(at(B, f))}px`;
+        pipD.style.top = readD.style.top = `${geo.y(at(D, f))}px`;
+        readB.querySelector('b').textContent = B[k].toFixed(1);
+        readD.querySelector('b').textContent = D[k].toFixed(1);
+        yr.textContent = 2001 + k;
+        scrub.classList.toggle('left', px > geo.W * 0.62);
+      };
+      const showScrub = (on) => { scrub.classList.toggle('on', on); svg.classList.toggle('scrubbing', on); };
+      // The lines draw themselves from 2001 to 2024, with the baby and the bed riding the tips.
+      let sweep = 0, pointing = false;
+      const play = () => {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        svg.classList.remove('drawn');
+        for (const p of lines) {
+          const len = p.getTotalLength();
+          p.style.transition = 'none';
+          p.style.strokeDasharray = len;
+          p.style.strokeDashoffset = len;
+        }
+        void svg.getBoundingClientRect();
+        for (const p of lines) { p.style.transition = 'stroke-dashoffset 1.5s cubic-bezier(0.65, 0, 0.35, 1)'; p.style.strokeDashoffset = 0; }
+        requestAnimationFrame(() => svg.classList.add('drawn'));
+        cancelAnimationFrame(sweep);
+        const t0 = performance.now();
+        showScrub(true);
+        const step = (now) => {
+          if (pointing) return;
+          const u = Math.min(1, (now - t0) / 1500), e = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+          mark(e * 23);
+          if (u < 1) sweep = requestAnimationFrame(step);
+          else setTimeout(() => { if (!pointing) showScrub(false); }, 900);
+        };
+        sweep = requestAnimationFrame(step);
+      };
+      new IntersectionObserver(([e], o) => { if (e.isIntersecting) { play(); o.disconnect(); } }, { threshold: 0.5 }).observe(tile);
+      tile.addEventListener('mouseenter', play);
+      // Point along the chart to read any year.
+      const art = svg.parentElement;
+      art.addEventListener('pointermove', (e) => {
+        if (!geo) return;
+        pointing = true;
+        cancelAnimationFrame(sweep);
+        const r = svg.getBoundingClientRect();
+        mark(((e.clientX - r.left - geo.L) / (geo.W - geo.L - geo.R)) * 23);
+        showScrub(true);
+      });
+      art.addEventListener('pointerleave', () => { pointing = false; showScrub(false); });
+    }
+
+    // ---- Tenders: 34 projects by status (from the tender manifest).
+    {
+      const STATUS = [['completed', 25, 'hsla(152, 50%, 42%, 1)'], ['ongoing', 6, 'var(--tender)'], ['tendered', 1, 'hsla(210, 60%, 52%, 1)'], ['unknown', 2, 'var(--faint)']];
+      const waffle = document.getElementById('waffle');
+      waffle.innerHTML = STATUS.flatMap(([, n, c]) => Array.from({ length: n }, () => `<i style="--c: ${c}"></i>`)).join('');
+      document.getElementById('tender-legend').innerHTML = STATUS.map(([s, n, c]) => `<span style="color: ${c}">${n} ${s}</span>`).join('');
+    }
+
   </script>
 </body>
 </html>

@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data" / "place-name-meanings"
-NEWS_CTX = ROOT / "visualization" / "mangalore-in-the-news" / "data" / "osm_map_context.geojson"
+NEWS_CTX = ROOT / "visualization" / "mangalore-in-the-news-old" / "data" / "osm_map_context.geojson"
 
 # Meaning-text rules for the listed names: the list's own words, mapped to the most specific tag.
 MEANING_RULES = [

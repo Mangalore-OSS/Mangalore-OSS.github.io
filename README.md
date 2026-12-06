@@ -27,10 +27,11 @@ Interactive chart for birth rates, death rates, and the gap between them for Man
 
 ### Mangaluru in the news
 
-Story-style explorer for public news records about Mangaluru, Dakshina Kannada, and nearby coastal Karnataka.
+A scroll story that flies over a 3D map of the city: 21,615 news stories by year, topic and source, crash stories by month, weekday and place, and the monsoon.
 
 - View: [`visualization/mangalore-in-the-news/`](visualization/mangalore-in-the-news/)
-- Scope: 21,615 deduplicated public news records, with charts by time, topic, source, and checked map points.
+- Older chart version (its `data/` folder is the source for the story): [`visualization/mangalore-in-the-news-old/`](visualization/mangalore-in-the-news-old/)
+- Scope: 21,615 deduplicated public news records, with checked map points.
 - Note: These are news records, not police, hospital, traffic, or rainfall records.
 
 ### Smart City tenders
