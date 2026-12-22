@@ -1,7 +1,7 @@
 // The ground material and the water on it, the same for every place.
 // Rain wets the ground, collects in low spots, runs down slopes and along the kerbs, and leaves mud behind.
 // Everything follows numbers taken from the ground mesh itself, so water goes where the ground would really send it.
-import { settle } from './lean.js';
+import { settle, LEAN } from './lean.js';
 import * as THREE from 'three';
 import { AIR } from './reveal.js';
 
@@ -37,7 +37,7 @@ const TOP = `uniform float uRain,uFlood,uPool,uRun,uScrOn; uniform sampler2D tSc
     for(int i=0;i<22;i++){ t0=t; t+=dt*j; dt*=1.32; vec3 Q=P+R*t; if(Q.z>-.1) break; vec4 c=uProj*vec4(Q,1.); uv=c.xy/c.w*.5+.5; if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) break; float z=textureLod(tScr,uv,0.).a, d=-Q.z-z; if(d>0.&&(d<dt*1.5+.5||z>5.)&&z<5000.){ hit=true; break; } }
     if(!hit){ vec4 c=uProj*vec4(R,0.); if(c.w<=0.) return vec4(0.); uv=c.xy/c.w*.5+.5; vec2 e=smoothstep(vec2(0.),vec2(.12),uv)*smoothstep(vec2(0.),vec2(.12),1.-uv); return vec4(textureLod(tScr,uv,3.).rgb,e.x*e.y); } float a=t0,b=t; for(int i=0;i<5;i++){ float m=(a+b)*.5; vec3 Q=P+R*m; vec4 c=uProj*vec4(Q,1.); uv=c.xy/c.w*.5+.5; if(-Q.z>textureLod(tScr,uv,0.).a) b=m; else a=m; }
     float l=clamp(blur*log2(2.+b*2.),0.,5.), sm=blur*.03*min(b,8.)/8.; vec3 col=textureLod(tScr,uv,l).rgb*.3+(textureLod(tScr,uv+vec2(0.,sm),l+.6).rgb+textureLod(tScr,uv-vec2(0.,sm),l+.6).rgb)*.22+(textureLod(tScr,uv+vec2(0.,sm*2.2),l+1.2).rgb+textureLod(tScr,uv-vec2(0.,sm*2.2),l+1.2).rgb)*.13; vec2 e=smoothstep(vec2(0.),vec2(.09),uv)*smoothstep(vec2(0.),vec2(.09),1.-uv); return vec4(col,e.x*e.y); }
-  vec3 gN; vec3 two(sampler2D t,vec2 p){ return mix(texture2D(t,p).rgb,texture2D(t,mat2(.8,.6,-.6,.8)*p*.37+.31).rgb,.4); }`;
+  vec3 gN; vec3 two(sampler2D t,vec2 p){ ${LEAN.on ? 'return texture2D(t,p).rgb;' : ''} return mix(texture2D(t,p).rgb,texture2D(t,mat2(.8,.6,-.6,.8)*p*.37+.31).rgb,.4); }`;
 
 const DRY = `
   vec2 w=vec2(vRW.x,-vRW.z), wm=w; vec3 fn=normalize(cross(dFdx(vRW),dFdy(vRW))); if(abs(fn.y)<.62) w=vec2(vRW.x-vRW.z,vRW.y); vec2 wob=vec2(rvN(vRW*1.3)-.5,rvN(vRW.zyx*1.3+9.)-.5)*.5+vec2(rvN(vRW*5.)-.5,rvN(vRW.zyx*5.+3.)-.5)*.18;

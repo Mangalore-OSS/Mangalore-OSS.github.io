@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { COURT, COURT_JOINT, KRR, SOUTH_WALL, SOUTH_KERB, EDGE, RAMP, height, meshHeight, courtPoint, courtFrame, krrCentre, southBoundary, range } from './site.js';
 import { canvas, rr, rnd, setSeed } from './textures.js';
-import { LEAN } from './lean.js';
+import { LEAN, flatten } from './lean.js';
 import { place, AIR } from './reveal.js';
 import { groundMaterial, waterFieldSteps } from './water.js';
 import JUNCTION from './places/junction.data.js'; // marks and paved patches read off the photographs
@@ -109,10 +109,10 @@ export function* groundSteps(scene, S) {
   const pos = new Float32Array((W + 1) * (D + 1) * 3), idx = new Uint32Array(W * D * 6);
   let k = 0; for (let j = 0; j <= D; j++) { if (j % 30 === 29) yield null; for (let i = 0; i <= W; i++) { const e = AREA.e0 + i * st, n = AREA.n1 - j * st; pos[k++] = e; pos[k++] = meshHeight(e, n); pos[k++] = -n; } }
   k = 0; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const a = j * (W + 1) + i, b = a + 1, c = a + W + 1, d = c + 1; idx.set([a, c, b, b, c, d], k); k += 6; }
-  yield null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals();
+  yield null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals(); if (LEAN.on) g.setIndex(flatten(W + 1, D + 1, (i, j) => pos[(j * (W + 1) + i) * 3 + 1], () => true));
   yield null; // For the water: metres along and across the nearer road, the way that road points, and how far its edge is.
   yield* waterFieldSteps(g, W + 1, D + 1, st, (e, n) => { const c = courtFrame(e, n), on = n < -14, [, , h] = on ? courtPoint(c.s) : [0, 0, Math.PI / 2], r = on ? c.r : krrCentre(e) - n; return { s: on ? c.s : e, r, heading: h, edge: (on ? EDGE.kerbR : 7) - Math.abs(r), tone: 0.74 + 0.26 * ss(8, 17, -n), joint: 0, line: 0 }; });
-  yield null; const sp = splat(); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground'); scene.add(mesh);
+  yield null; const sp = splat(); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground', { cast: !LEAN.on }); scene.add(mesh);
 }
 /** All of it at once. groundSteps is the same with places to pause. */
 export function buildGround(scene, S) { for (const _ of groundSteps(scene, S)) void _; }

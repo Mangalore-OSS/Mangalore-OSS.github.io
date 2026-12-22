@@ -30,7 +30,7 @@ const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL,
 const mid = (P) => [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length);
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Everything that has to be drawn, sorted into squares. */
-function squares() {
+export function squares() {
   const M = new Map(), at = (e, n) => { const i = Math.floor(e / CELL), j = Math.floor(n / CELL), k = i + ',' + j; if (!M.has(k)) M.set(k, { i, j, e: (i + 0.5) * CELL, n: (j + 0.5) * CELL, todo: [] }); return M.get(k).todo; }, add = (p, t, o) => at(p[0], p[1]).push([t, o]);
   for (const p of PLACES) {
     for (const b of p.buildings || []) add(mid(b.p), 'building', b); for (const l of p.lamps || []) if (!l.drawn) add([l.e, l.n], 'lamp', l); for (const h of p.hoardings || []) add(h.a, 'hoarding', h); for (const g of p.gates || []) add(g.a, 'gate', g); for (const r of p.rails || []) add(r.pts[0], 'rail', r); for (const s of p.stands || []) add([s.e, s.n], 'shelter', s); for (const t of p.trees || []) add([t.e, t.n], 'tree', t);

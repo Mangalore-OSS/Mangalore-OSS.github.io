@@ -1,5 +1,6 @@
 // The ground along the routes, in 80 m tiles. Each tile is a 1 m height grid with two small painted pictures:
 // what the surface is made of, and the marks of use on it. Everything is painted from the road data, so a new road needs no new code here.
+import { LEAN, flatten } from '../lean.js';
 import * as THREE from 'three';
 import { canvas, rr, rnd, setSeed } from '../textures.js';
 import { place } from '../reveal.js';
@@ -88,7 +89,7 @@ export function* tileSteps(scene, S, T, sharp = 1) {
   yield null; const g = new THREE.BufferGeometry(), N = W * W, nor = new Float32Array(N * 3), H = (i, j) => pos[at(i, j)];
   for (const name of ['position', 'run', 'flo', 'way', 'edg']) { const a = big.attributes[name], z = a.itemSize, o = new Float32Array(N * z); for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) for (let q = 0; q < z; q++) o[(j * W + i) * z + q] = a.array[((j + m) * B + i + m) * z + q]; g.setAttribute(name, new THREE.BufferAttribute(o, z)); }
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const x = (H(i - 1, j) - H(i + 1, j)) / 2, z = (H(i, j - 1) - H(i, j + 1)) / 2, l = Math.hypot(x, 1, z); nor.set([x / l, 1 / l, z / l], (j * W + i) * 3); } g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  const idx = []; for (let j = 0; j < TILE; j++) for (let i = 0; i < TILE; i++) { if (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5)) continue; const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1))) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); } if (!idx.length) return null; g.setIndex(idx);
+  let idx = []; if (LEAN.on) idx = flatten(W, W, H, (i, j) => (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5) ? false : Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1)) ? 2 : true)); else for (let j = 0; j < TILE; j++) for (let i = 0; i < TILE; i++) { if (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5)) continue; const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1))) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); } if (!idx.length) return null; g.setIndex(idx);
   const z = []; for (const p of PLACES) for (const c of p.zebras || []) { const R = roads.find((q) => q.id === c.road), [e, n] = R.at(c.s, 0); if (e > T.e0 - 14 && e < T.e0 + TILE + 14 && n > T.n0 - 14 && n < T.n0 + TILE + 14) z.push([R.base + c.s - c.w / 2, R.base + c.s + c.w / 2, ...(c.r || [0.4 - R.left, R.right - 0.4])]); }
   yield null; const [sc, dc] = pictures(T, sharp); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE }, sc, dc, z)), 'ground', { cast: false }); mesh.name = 'groundtile'; scene.add(mesh); return mesh;
 }

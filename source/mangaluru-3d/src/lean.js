@@ -9,7 +9,16 @@ if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMe
 
 /** Hand finished pictures to the graphics chip and forget the drawing they came from. Only for pictures that are never drawn on or read again. */
 export function settle(...list) {
-  if (!LEAN.on || !LEAN.gl) return; for (const t of list) { const c = t?.image; if (!c?.getContext || c.width < 2 || c.waiting) continue; LEAN.gl.initTexture(t); c.width = c.height = 1; }
+  if (!LEAN.on || !LEAN.gl) return; for (const t of list) { const c = t?.image; if (!c?.getContext || c.width < 2 || c.waiting) continue; const s = fit(c); if (s !== c) { t.dispose(); t.image = s; t.needsUpdate = true; } LEAN.gl.initTexture(t); c.width = c.height = s.width = s.height = 1; }
+}
+const MOST = 5e5; // points in one picture. The game is drawn about 400 points wide on a phone, so bigger sheets only take room.
+function fit(c) { const k = Math.sqrt(MOST / (c.width * c.height)); if (k > 0.9) return c; const s = document.createElement('canvas'); s.width = Math.max(1, Math.round(c.width * k)); s.height = Math.max(1, Math.round(c.height * k)); const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); return s; }
+/** Corners for a grid of ground, W x D points: where four or two squares in a row are flat to about a centimetre, one bigger square does. h(i, j): height. quad(i, j): false where there is no ground, else true, or 2 to cut the square the other way. */
+export function flatten(W, D, h, quad, off = 0.012) {
+  const out = [], put = (i, j, z) => { const a = j * W + i, b = a + z, c = a + z * W, d = c + z; if (z === 1 && quad(i, j) === 2) out.push(a, c, d, a, d, b); else out.push(a, c, b, b, c, d); };
+  const flat = (i, j, z) => { if (i + z >= W || j + z >= D) return false; const a = h(i, j), b = h(i + z, j), c = h(i, j + z), d = h(i + z, j + z); for (let y = 0; y <= z; y++) for (let x = 0; x <= z; x++) { if (x < z && y < z && !quad(i + x, j + y)) return false; const u = x / z, v = y / z, p = u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v); if (Math.abs(h(i + x, j + y) - p) > off) return false; } return true; };
+  const go = (i, j, z) => { if (i >= W - 1 || j >= D - 1) return; if (z === 1) { if (quad(i, j)) put(i, j, 1); return; } if (flat(i, j, z)) { put(i, j, z); return; } const k = z / 2; go(i, j, k); go(i + k, j, k); go(i, j + k, k); go(i + k, j + k, k); };
+  for (let j = 0; j < D - 1; j += 8) for (let i = 0; i < W - 1; i += 8) go(i, j, 8); return out;
 }
 /** The same for every picture under `root`. Call it when that part of the street is finished. */
 export function settleAll(root) { if (!LEAN.on || !LEAN.gl) return; root.traverse((o) => { for (const m of [o.material].flat()) if (m) for (const k in m) if (m[k]?.isTexture) settle(m[k]); }); }

@@ -23,6 +23,12 @@ export class Obstacles {
   /** Everything solid under `root` that is not in yet, with pauses. Never a vehicle: it would leave an invisible wall where it stood. */
   *fill(root) { root.updateMatrixWorld(true); const L = [], look = (m) => { if (m.userData?.wheels || m.name === 'body' || m.name === 'race') return; if (m.isMesh && !m.isInstancedMesh && m.userData.solid && !this.done.has(m)) L.push(m); for (const c of m.children || []) look(c); }; look(root); for (const m of L) { yield* this.steps(m); yield null; } }
   add(mesh) { for (const _ of this.steps(mesh)) void _; }
+  /** All walls as text, for src/places/walls.data.js (scripts/bake-walls.mjs): tiles in order, one bit a cell, packed. */
+  async dump() { const L = [...this.tiles].map(([k, t]) => [...k.split(',').map(Number), t]).filter((q) => q[2].some(Boolean)).sort((a, b) => a[0] - b[0] || a[1] - b[1]), B = NT * NT / 8, o = new Uint8Array(L.length * (4 + B)), v = new DataView(o.buffer); L.forEach(([i, j, t], q) => { const p = q * (4 + B); v.setInt16(p, i); v.setInt16(p + 2, j); for (let c = 0; c < t.length; c++) if (t[c]) o[p + 4 + (c >> 3)] |= 1 << (c & 7); }); const z = new Uint8Array(await new Response(new Blob([o]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); let s = ''; for (const b of z) s += String.fromCharCode(b); return btoa(s); }
+  /** Take the walls from such a text. Whatever is under `scene` now counts as known. */
+  async load(text, scene) { const o = new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(text), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()), v = new DataView(o.buffer), B = NT * NT / 8; for (let p = 0; p < o.length; p += 4 + B) { const t = new Uint8Array(NT * NT); for (let c = 0; c < t.length; c++) t[c] = (o[p + 4 + (c >> 3)] >> (c & 7)) & 1; this.tiles.set(v.getInt16(p) + ',' + v.getInt16(p + 2), t); } this.know(scene); }
+  /** These meshes are in the saved walls already. */
+  know(root) { root.traverse((m) => { if (m.isMesh) this.done.add(m); }); }
   /** Keep every part of a mesh that stands between shin and head height. */
   *steps(mesh) {
     if (this.done.has(mesh)) return; this.done.add(mesh); const P = mesh.geometry.attributes.position, I = mesh.geometry.userData.whole ? { array: mesh.geometry.userData.whole } : mesh.geometry.index, n = I ? I.array.length : P.count, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), get = (v, i) => v.fromBufferAttribute(P, I ? I.array[i] : i).applyMatrix4(mesh.matrixWorld);
