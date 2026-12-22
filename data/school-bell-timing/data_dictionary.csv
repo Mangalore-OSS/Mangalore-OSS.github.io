@@ -1,0 +1,26 @@
+file,column,meaning
+schools.csv,name,Name of the school or college
+schools.csv,run_by,"private, aided, government, or not known"
+schools.csv,level,school or pre-university
+schools.csv,"latitude, longitude","Where it is, in degrees (WGS84)"
+schools.csv,osm_element,"OpenStreetMap element: n = node, w = way, r = relation"
+schools.csv,place_from,Where the position comes from
+schools.csv,"start, end","First and last bell, 24-hour clock. Empty when not found"
+schools.csv,hours_status,"Who says so: the school, a listing site, a reported rule, local knowledge, or not found"
+schools.csv,hours_url,Page the hours were read on
+schools.csv,pupils,Pupils used in the model
+schools.csv,pupils_status,published or assumed
+schools.csv,pupils_url,Page the number was read on
+bell_plans.csv,"plan, bells",Name of the plan and its bells
+bell_plans.csv,part_of_day,"morning is 6:30 to 11:15, evening is 13:00 to 20:45"
+bell_plans.csv,traffic_level,"normal, light (a fifth less traffic that is not school) or heavy (a fifth more)"
+all result files,change_percent,"Change in the time that all vehicles lose, against today’s estimated bells with the same group of drivers. The middle one of all groups. Below zero is better"
+all result files,"low_percent, high_percent",Eight of ten groups lie between these two
+bell_grid.csv,"first_bell, minutes_between_groups","Three groups of schools: when the first starts, and how long until the next"
+assumptions.csv,changed_assumption,The one thing that was changed. Today’s bells were run again with the same change
+street_changes.csv,"street, change","closed: to everybody who only drives through. only north, south, east, west: one direction left open"
+street_changes.csv,groups_of_drivers,"2 is a first look, 12 is more reliable"
+drivers.csv,share_who_look_for_another_way,Share of drivers who look every ten minutes for a quicker way. Compared with 0.50
+traffic_counts.csv,counted_vehicles_busiest_hour,"Vehicles in the busiest hour, both directions, as printed in the source"
+traffic_counts.csv,model_vehicles_busiest_hour,The same in the model
+source_manifest.csv,statement,What the source is used for

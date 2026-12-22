@@ -2,217 +2,178 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What if the school bell rang earlier? | Mangalore datasets</title>
-  <meta name="description" content="How a morning queue starts outside a school, and what another starting time might change. A simple model you can play with; every number in it is still a guess.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can a school bell clear the road? | Mangalore datasets</title>
+  <meta name="description" content="A scroll film with a live traffic simulation of Mangaluru: what happens to the jam if schools start at different times, in the morning and in the evening, and what happens if a street is closed.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Raleway:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Raleway:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{ "imports": { "three": "../mangalore-in-the-news/vendor/three/three.module.js" } }</script>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <a class="brand" href="../../" aria-label="Back to Mangalore datasets"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Mangalore<br>datasets</span></a>
-      <div class="actions">
-        <a class="icon-btn" href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io" aria-label="Open GitHub repository"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Use dark theme"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
-      </div>
-    </header>
+  <a class="skip" href="#details">Skip the film, go to the data</a>
+  <canvas id="city" aria-label="Paper model of Mangaluru. Orange walls are vehicles that wait."></canvas>
+  <div class="wash" aria-hidden="true"></div>
 
-    <main>
-      <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow">Schools and traffic, explained</p>
-        <h1 id="page-title">What if the school bell <em>rang earlier?</em></h1>
-        <p class="lede">The primary school at St Aloysius starts at 8:00. So do other schools near by. This page asks what might change on the road outside if one of them started at another time. It begins at the very beginning, and you can try it yourself.</p>
-        <p class="caveat"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i><span><b>Nothing here has been counted yet.</b> Every number that goes in is a guess, so what comes out is a rough idea and not a finding. Even “8:00” is what we were told. We found no official timetable.</span></p>
-      </section>
+  <header class="top">
+    <a href="../../" aria-label="Mangalore datasets, home"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>Mangalore<br>datasets</span></a>
+    <div class="clock" id="clock" aria-live="off"><b id="time">6:30</b><span id="film-name"></span></div>
+    <a href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+  </header>
 
-      <section class="step" aria-labelledby="s1">
-        <div class="words">
-          <p class="n">1</p>
-          <h2 id="s1">One bell, everyone at once</h2>
-          <p>Children do not reach school spread over the morning. They come just before the bell. When several schools ring at 8:00, their vehicles are on the same roads in the same few minutes.</p>
-          <p>Here is one side of KRR Road, near Gate 6. Each dot is one vehicle on its way to a school, dropped at the minute it arrives.</p>
-        </div>
-        <figure class="fig">
-          <div class="fig-top"><span class="clock" id="heap-clock" aria-hidden="true">8:00</span><button class="link" type="button" id="heap-again"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Play again</button></div>
-          <canvas id="heap" role="img" aria-label="Dots piling up minute by minute between 7:25 and 8:00. The pile is highest around ten to eight."></canvas>
-          <p class="key"><span class="c-school"><i class="fa-solid fa-circle" aria-hidden="true"></i>to this school</span><span class="c-other"><i class="fa-solid fa-circle" aria-hidden="true"></i>to other schools near by</span></p>
-          <figcaption id="heap-say"></figcaption>
-        </figure>
-      </section>
+  <div class="tag" id="tag" role="status" hidden></div>
+  <div class="bar"><button id="play" type="button" aria-label="Play"><i class="fa-solid fa-play" aria-hidden="true"></i></button><div id="chapters" role="navigation" aria-label="Chapters"></div></div>
 
-      <section class="step wide" aria-labelledby="s2">
-        <div class="words two">
-          <div><p class="n">2</p>
-          <h2 id="s2">How a queue starts</h2></div>
-          <div><p>A road is like a tap: only so many vehicles can pass in a minute. While fewer come, nobody waits. When more come, the rest stand in line, and the line grows until fewer come again.</p>
-          <p>A vehicle that stops to let a child out takes a place at the kerb. When those places are full, the next one stops in the road. That shuts a lane, just when the most vehicles want to pass.</p></div>
-        </div>
-        <figure class="fig road-fig">
-          <canvas id="road" role="img" aria-label="A road seen from above, with two lanes, a kerb with places to stop, and a school gate."></canvas>
-          <div class="road-bar">
-            <div class="pick" role="group" aria-label="Which minutes to show">
-              <button type="button" data-mode="calm" aria-pressed="false">A quiet few minutes</button>
-              <button type="button" data-mode="bell" aria-pressed="true">Just before the bell</button>
-            </div>
-            <dl class="counts">
-              <div class="c-school"><dt>at the kerb</dt><dd id="r-kerb">0</dd></div>
-              <div class="c-jam"><dt>stopped in the road</dt><dd id="r-road">0</dd></div>
-              <div><dt>stuck behind</dt><dd id="r-wait">0</dd></div>
-              <div><dt>lanes open</dt><dd id="r-lanes">2</dd></div>
-            </dl>
-          </div>
-          <div class="road-foot"><figcaption>A drawing of the idea, four times faster than life. It uses the same guesses as the model below, but it is not a picture of a real morning.</figcaption><button class="link" type="button" id="road-pause"><i class="fa-solid fa-pause" aria-hidden="true"></i><span>Pause</span></button></div>
-        </figure>
-      </section>
+  <main id="film">
+    <section data-beat="open" class="hero"><div class="say">
+      <h1>Can a school bell <em>clear the road?</em></h1>
+      <p>Mangaluru, its schools, and <b data-n="runs">thousands of</b> simulated mornings and evenings.</p>
+      <p class="hint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Scroll, or press play</p>
+    </div></section>
 
-      <section class="step wide" aria-labelledby="s3">
-        <div class="words two">
-          <div><p class="n">3</p>
-          <h2 id="s3">Now move the bell</h2></div>
-          <div><p>Drag the bell of this one school. The other schools stay at 8:00. The curve shows how many vehicles stand in line at each minute, in one direction of the road.</p></div>
-        </div>
-        <figure class="fig try">
-          <p class="readout" id="try-say" aria-live="polite"></p>
-          <div class="chart" id="chart"><svg id="curve" aria-hidden="true"></svg>
-            <input class="bell-range" id="bell" type="range" min="420" max="540" step="5" value="450" aria-label="Starting time of the primary school">
-          </div>
-          <div class="pick" id="presets" role="group" aria-label="Ready-made starting times">
-            <button type="button" data-bell="450">7:30</button><button type="button" data-bell="465">7:45</button><button type="button" data-bell="480">8:00</button><button type="button" data-bell="510">8:30</button><button type="button" data-halves="1">Two halves, 40 minutes apart</button>
-          </div>
-          <div class="lines" id="lines">
-            <p class="lines-head">The longest line, one mark for each vehicle</p>
-            <div class="line-row"><span id="l-base-name">Everyone at 8:00</span><canvas id="l-base" aria-hidden="true"></canvas></div>
-            <div class="line-row mine"><span id="l-mine-name"></span><canvas id="l-mine" aria-hidden="true"></canvas></div>
-          </div>
-          <div class="guesses">
-            <div class="guess">
-              <label for="g-school"><span>Vehicles that stop at the gate</span><output id="o-school" for="g-school"></output></label>
-              <input id="g-school" type="range" min="60" max="480" step="20" aria-describedby="d-school">
-              <p id="d-school">Cars, rickshaws, scooters and vans that bring children to this school, from both directions.</p>
-            </div>
-            <div class="guess">
-              <label for="g-traffic"><span>Other traffic, in an hour</span><output id="o-traffic" for="g-traffic"></output></label>
-              <input id="g-traffic" type="range" min="600" max="1600" step="50" aria-describedby="d-traffic">
-              <p id="d-traffic">Everyone else going this way at the busiest time, about 9:00. Earlier in the morning there is less.</p>
-            </div>
-            <div class="guess">
-              <label for="g-kerb"><span>Places at the kerb</span><output id="o-kerb" for="g-kerb"></output></label>
-              <input id="g-kerb" type="range" min="0" max="12" step="1" aria-describedby="d-kerb">
-              <p id="d-kerb">How many vehicles can stop at the gate without standing in a lane.</p>
-            </div>
-          </div>
-          <figcaption>Both lines always use the same guesses, so only the bell differs. “Longest line” is the longest of each morning, averaged over 60 made-up mornings. <button class="link" type="button" id="reset"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>Back to our guesses</button></figcaption>
-        </figure>
-      </section>
+    <section data-beat="wake" data-chapter="The question"><div class="say">
+      <h2>Before seven, <em>the roads are easy.</em></h2>
+      <p>Every small box is about ten vehicles, driving on the city’s real streets. <span class="b">Blue</span> ones are on their way to a school.</p>
+    </div></section>
+    <section data-beat="rise"><div class="say">
+      <h2>Then everybody <em>leaves home.</em></h2>
+      <p><span class="o">Orange</span> is waiting. The higher the wall, the more vehicles stand still in that street.</p>
+    </div></section>
+    <section data-beat="gate"><div class="say">
+      <h2>One gate, <em>twenty minutes.</em></h2>
+      <p>Hundreds of children arrive just before the same bell. The road in front was never built for that.</p>
+      <p class="q">So here is an old, simple idea: what if the bells did not all ring together?</p>
+    </div></section>
 
-      <section class="step" aria-labelledby="s4">
-        <div class="words">
-          <p class="n">4</p>
-          <h2 id="s4">What comes out, and how sure we are</h2>
-          <p id="find-1"></p>
-          <p id="find-2"></p>
-          <p id="find-3"></p>
-          <p id="find-4"></p>
-        </div>
-        <figure class="fig">
-          <p class="fig-title">How long is the line, compared with everyone at 8:00?</p>
-          <svg id="ranges" role="img"></svg>
-          <figcaption>The dot uses our guesses. The bar shows how far the answer moves when we change one guess at a time, in ten ways: fewer or more school vehicles, a quieter or busier road, fewer or more kerb places, a road that lets more through, shorter stops, and no other schools or twice as many. A long bar means: we do not really know.</figcaption>
-        </figure>
-      </section>
+    <section data-beat="kinds"><div class="say">
+      <h2>No two schools <em>are alike.</em></h2>
+      <p>A bigger house is a bigger school: from about 250 children to more than 2,000. In the model, <span class="b">private</span> schools bring more cars and run their own buses. In <span class="t">government and aided</span> schools more children walk. That difference comes from a survey in Hyderabad.</p>
+      <p class="small">Pale houses: we could not find who runs them. Point at a house, or tap it.</p>
+    </div></section>
 
-      <section class="step wide" aria-labelledby="s5">
-        <div class="words two">
-          <div><p class="n">5</p>
-          <h2 id="s5">The clock is not the only way</h2></div>
-          <div><p>The trouble is many vehicles stopping at one gate in the same minutes. A new time is one answer. Here are others, with the bell left at 8:00, in the same model.</p></div>
-        </div>
-        <figure class="fig">
-          <p class="fig-title">Longest line, in vehicles</p>
-          <div class="bars" id="levers"></div>
-          <figcaption>Guesses again, and the model is kind to some of them: vehicles that stop elsewhere leave this road, but they may fill another.</figcaption>
-        </figure>
-        <h3>What a new time costs</h3>
-        <div class="cols">
-          <div><i class="fa-solid fa-child" aria-hidden="true"></i><h4>Children</h4><p>An earlier bell can mean less sleep and a skipped breakfast. The state gave this as a reason against it in 2023.</p></div>
-          <div><i class="fa-solid fa-house-chimney" aria-hidden="true"></i><h4>Families</h4><p>Two children at two schools may now need two trips. Work does not start earlier just because school does.</p></div>
-          <div><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i><h4>Teachers and helpers</h4><p>They must be there before the children, and many have children of their own to bring somewhere first.</p></div>
-        </div>
-        <p class="who"><b>Who decides?</b> Not a model. The school, the parents and the teachers, with the traffic police, who know the road. If neighbouring schools want different times, they have to agree on them together. A page like this can only help them ask better questions.</p>
-      </section>
+    <section data-beat="holiday" data-chapter="How much is school?" class="act"><div class="say">
+      <h2>First: how much of the jam <em>is school?</em></h2>
+      <p>Try it. Send every school home and watch the same morning again.</p>
+      <div class="pick" data-pick="holiday" role="group" aria-label="School day or holiday"><button type="button" data-v="today" aria-pressed="true"><i class="fa-solid fa-bell" aria-hidden="true"></i> School day</button><button type="button" data-v="none" aria-pressed="false"><i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i> Holiday</button></div>
+      <p class="after" data-after="holiday"><b class="big" data-n="none"></b> time lost in traffic. A piece of the jam, not the jam. Seven of eight trips have nothing to do with school.</p>
+      <p class="after small" data-after="holiday">That is the middle of <span data-n="groups"></span> simulated mornings. Eight of ten lie between <span data-n="none-range"></span>.</p>
+    </div></section>
 
-      <section class="step wide" aria-labelledby="s6">
-        <div class="words two">
-          <div><p class="n">6</p>
-          <h2 id="s6">What happened elsewhere</h2></div>
-          <div><p>The idea is old. It has been talked about often and measured rarely.</p></div>
-        </div>
-        <ol class="cases">
-          <li><p class="when">2014<span>Al Ain, UAE</span></p><div><h3>Tried and measured, for two weeks</h3><p>About 36 schools stood along one 5 km street. Nineteen of them agreed to start at 8:00 instead of 7:30. Morning trips through the area took about 15% less time on average, and the worked-out delay at five roundabouts fell by 28 to 36%. The roundabouts still got the worst grade for traffic. It was short, and the transport department that ran it also judged it. Note that these schools moved <em>later</em>: what helped was spreading out, not being early.</p><a href="https://www.witpress.com/Secure/elibrary/papers/UT15/UT15004FU1.pdf"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Al Jassmi and Ochieng, 2015 (PDF)</a></div></li>
-          <li><p class="when">2019<span>Mangaluru</span></p><div><h3>Suggested</h3><p>When school opened again after the summer, the road at Sharada Vidyalaya in Kodialbail was jammed from about 7:45 to 8:30. Traffic police spoke of 15 minutes between neighbouring schools. We found no report that it was done.</p><a href="https://www.mangalorean.com/school-reopening-at-sharada-vidyalaya-creates-traffic-snarl-on-kodialbail-road/"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Mangalorean, 31 May 2019</a></div></li>
-          <li><p class="when">2023<span>Bengaluru</span></p><div><h3>Turned down</h3><p>The state told the High Court that school hours need not change. School traffic is only part of the problem, it said, and children’s sleep and meals could suffer. It named other steps: fixed drop-off points, wardens at school times, and buses for students.</p><a href="https://english.varthabharati.in/karnataka/no-need-to-change-school-timings-and-factory-working-hours-to-control-traffic-state-tells-ktaka-hc"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>Vartha Bharati, 19 December 2023</a></div></li>
-          <li><p class="when">2026<span>Bengaluru</span></p><div><h3>Being considered again</h3><p>The education minister, Madhu Bangarappa, said a change was being seriously considered. Reports spoke of about 30 minutes to an hour. Police, parents, schools and drivers were to be asked first, and no decision was reported.</p><a href="https://www.theweek.in/news/india/2026/09/13/will-bengaluru-schools-change-timings-to-ease-traffic-blocks-minister-bangarappa.html"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>The Week, 13 September 2026</a></div></li>
-        </ol>
-        <p class="who">We found no measured result from Bengaluru. Some older newspaper reports seem to describe an earlier change of school hours there. We could not open them to check, so we make nothing of them here.</p>
-      </section>
+    <section data-beat="history" data-chapter="An old idea"><div class="say">
+      <h2>New York, <em>1918.</em></h2>
+      <p>To thin out the crowds on the trains during the flu, the city gave its businesses different opening and closing times, often fifteen minutes apart.</p>
+    </div></section>
+    <section data-beat="history2"><div class="say">
+      <h2>London, <em>1946.</em></h2>
+      <p>A member of Parliament complains: offices have given up their staggered hours, and the crush at peak hour is getting worse. The minister agrees that it will, unless the hours stay spread.</p>
+      <p>So the idea is old. What is rare is somebody counting whether it worked.</p>
+    </div></section>
 
-      <section class="step wide" aria-labelledby="s7">
-        <div class="words two">
-          <div><p class="n">7</p>
-          <h2 id="s7">What we do not know</h2></div>
-          <div><p>Nearly everything. These are the guesses the model runs on. One school morning at Gate 6 with a notebook would replace most of them.</p></div>
-        </div>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">What</th><th scope="col">Our guess</th><th scope="col">How to find out</th></tr></thead>
-          <tbody id="guess-table"></tbody>
-        </table></div>
+    <section data-beat="guess" data-chapter="Same time?" class="act"><div class="say">
+      <h2>Take a guess. Every school <em>at 8:30.</em></h2>
+      <p>One bell for the entire city. Compared with today, is the morning…</p>
+      <div class="pick" data-pick="guess" role="group" aria-label="Your guess"><button type="button" data-v="better">Better</button><button type="button" data-v="same">About the same</button><button type="button" data-v="worse">Worse</button></div>
+      <p class="after" data-after="guess"><span id="verdict"></span> <b class="big o" data-n="same"></b> time lost. Today’s bells already ring at different times. That helps more than you would think.</p>
+    </div></section>
+    <section data-beat="late"><div class="say">
+      <h2>And everyone <em>at 9:45?</em></h2>
+      <p>That is the weekday start reported for schools here in 2026. If every school used it, the school rush would land on top of the office rush: <b class="o" data-n="late"></b>.</p>
+      <p class="small">We could not confirm which schools must follow it. See the sources below.</p>
+    </div></section>
 
-        <div class="cols help">
-          <div><h3>Count this first</h3>
-            <ul>
-              <li>Vehicles that stop at Gate 6, every five minutes from 7:00 to 8:45.</li>
-              <li>How many seconds each one stands.</li>
-              <li>How many can stop before a lane is shut.</li>
-              <li>Vehicles that pass without stopping, every five minutes.</li>
-              <li>From the school: how many children, and when each part starts.</li>
-            </ul>
-          </div>
-          <div><h3>What the model leaves out</h3>
-            <ul>
-              <li>It is one road in one direction. No signals, no junctions, no people crossing.</li>
-              <li>Nobody takes another road or leaves home earlier because of the line.</li>
-              <li>It assumes the other schools ring at 8:00. We did not check.</li>
-              <li>A vehicle takes its place at the gate as soon as it comes, even when the line is long.</li>
-              <li>A scooter counts as much as a bus.</li>
-              <li>It is only the morning. The way home is another story.</li>
-            </ul>
-          </div>
-          <div><h3>Help us</h3>
-            <p>If you pass Gate 6 in the morning, or work at the school, your count is worth more than this whole model. Count vehicles only: no number plates, no names, no photos of children.</p>
-            <p><a class="link" href="https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/issues"><i class="fa-brands fa-github" aria-hidden="true"></i>Send a count or a correction</a></p>
-          </div>
-        </div>
-      </section>
+    <section data-beat="plans" data-chapter="Ways to spread" class="act wide"><div class="say">
+      <h2>So spread them out. <em>But how?</em></h2>
+      <p>Choose a way. The city plays it, and the bar shows the time lost against today.</p>
+      <div class="bars" id="bars" role="radiogroup" aria-label="Ways to set the bells"></div>
+    </div></section>
+    <section data-beat="twist"><div class="say">
+      <h2>The trick is not spreading. <em>It is finishing first.</em></h2>
+      <p>Three groups at 7:45, 8:15 and 8:45: <b data-n="waves"></b>, no real difference. The same three groups at 7:00, 7:20 and 7:40: <b class="t" data-n="dawn"></b>. By the time the offices fill the roads, the last school bus is gone.</p>
+      <p>That is about what a holiday saves. No bell can do much more, because the rest of the jam is not school.</p>
+    </div></section>
 
-      <section class="step wide sources" aria-labelledby="s8">
-        <h2 id="s8">Where this comes from</h2>
-        <p>The model is the plain waiting-line model that traffic engineers start with. We first tried a fuller simulation of the street, with every vehicle driving, and set it aside: its traffic could lock up by itself at one junction, so it could not tell two mornings apart.</p>
-        <p>How much a road can carry: the Indian Roads Congress guideline <a href="https://law.resource.org/pub/in/bis/irc/irc.gov.in.106.1990.pdf">IRC:106-1990</a> gives 2,900 car units an hour for both directions of a divided four-lane city road with shops and bus stops but nobody standing. That is 1,450 each way. It is a comfortable figure, about 70% of the most the road can take, and a scooter counts as less than one car. Our guess of <span id="src-cap"></span> vehicles an hour each way is close to it, but it was not measured on KRR Road.</p>
-        <p>The worries of parents and teachers: <a href="https://thefederal.com/category/states/south/karnataka/bengaluru-should-school-children-pay-the-price-for-citys-traffic-woes-97883">The Federal on Bengaluru</a>, and the Vartha Bharati report above. The code: <a href="bell.js">bell.js</a>, one small file.</p>
-      </section>
-    </main>
+    <section data-beat="own" data-chapter="Your bells" class="act wide"><div class="say">
+      <h2>Now you <em>ring the bells.</em></h2>
+      <p>Three groups of schools. Choose the first bell and the minutes between groups.</p>
+      <p class="small">A square is the middle of 20 mornings. Trust rows more than one square.</p>
+      <div class="grid" id="grid"></div>
+      <div class="pick tight" data-pick="city" role="group" aria-label="The city it runs in"><button type="button" data-v="" aria-pressed="true">As estimated</button><button type="button" data-v="busy" aria-pressed="false">Busier roads</button><button type="button" data-v="car" aria-pressed="false">More cars</button><button type="button" data-v="more" aria-pressed="false">More pupils</button></div>
+      <div class="run"><button type="button" id="run"><i class="fa-solid fa-play" aria-hidden="true"></i> Simulate this morning on my device</button><span id="run-say"></span></div>
+    </div></section>
 
-    <footer class="footer">
-      <span>First version, December 2026. It will change as counts come in.</span>
-      <a href="../../">All data views</a>
-    </footer>
-  </div>
+    <section data-beat="evening" data-chapter="And evenings?" class="act"><div class="say">
+      <h2>In the evening <em>the bell is the wrong tool.</em></h2>
+      <p>Schools end between two and five. The evening jam comes around six, from offices and shops.</p>
+      <div class="pick" data-pick="evening" role="group" aria-label="Evening"><button type="button" data-v="today-evening" aria-pressed="true">Today</button><button type="button" data-v="dawn-evening" aria-pressed="false">Early groups</button><button type="button" data-v="none-evening" aria-pressed="false">No school</button></div>
+      <p class="after open">With no school trips at all: <b data-n="none-evening"></b> time lost, from one o’clock on. But early bells do not remove those trips, they only move them: <b data-n="dawn-evening"></b>. The one plan that leans the right way sends half of each school home later: <b data-n="split-evening"></b>, and even that is not certain.</p>
+    </div></section>
 
-  <script src="../../js/site-ui-state.js"></script>
-  <script type="module" src="app.js"></script>
+    <section data-beat="streets" data-chapter="Close a street?" class="act wide"><div class="say">
+      <h2>What if we closed <em>a street instead?</em></h2>
+      <p>It sounds wrong, but it can work. Every driver picks the best way for themselves, and together they can end up slower. <span class="long">In 1968 Dietrich Braess showed that a new road can make everyone late.</span> So we closed streets, one at a time, to through traffic.</p>
+      <div class="bars" id="streets" role="radiogroup" aria-label="Streets"></div>
+      <p class="after open" id="streets-say"></p>
+    </div></section>
+    <section data-beat="drivers" class="act wide"><div class="say">
+      <h2>It depends on <em>the drivers.</em></h2>
+      <p>In the model, half of the drivers always take their usual way, the others look every ten minutes which way is quicker. Press one and watch.</p>
+      <div class="bars" id="drivers" role="radiogroup" aria-label="How many drivers look for another way"></div>
+      <p class="after open">If hardly anybody looks, one street drowns while the next is empty. If everybody looks, they all turn into the same quiet street. We do not know the real share here, and it can matter more than the bells.</p>
+    </div></section>
+
+    <section data-beat="elsewhere" data-chapter="Who tried it"><div class="say">
+      <h2>Al Ain, 2012. <em>“This is not working.”</em></h2>
+      <p>Nineteen schools along one street moved their bells from 7:45 to 7:30, 8:00 or 8:15. After three weeks the head of the traffic police said it had not eased the jam. The news report gives no count. In our model, a small spread inside the rush does little as well.</p>
+    </div></section>
+    <section data-beat="elsewhere2"><div class="say">
+      <h2>Bengaluru, 2023. <em>No, thank you.</em></h2>
+      <p>The High Court asked the state to consider other hours for schools. Schools, parents and officials met, and turned it down. In September 2026 the state was thinking about it again.</p>
+    </div></section>
+    <section data-beat="elsewhere3"><div class="say">
+      <h2>Hyderabad, 2023. <em>Fifteen minutes.</em></h2>
+      <p>The police asked neighbouring schools to start fifteen minutes apart, and said almost all agreed. We found no count from before and after. Not there, and not anywhere else in India.</p>
+    </div></section>
+    <section data-beat="elsewhere4"><div class="say">
+      <h2>Boston, 2017. <em>Called off.</em></h2>
+      <p>A computer planned new times for 85 % of the schools, and 120 buses could go. Some bells moved by almost two hours. Parents protested, and the mayor called it off.</p>
+      <p class="q">The sums were the easy part.</p>
+    </div></section>
+    <section data-beat="cost" data-chapter="The price"><div class="say">
+      <h2>An early bell <em>costs sleep.</em></h2>
+      <p>When Seattle’s high schools started almost an hour later, teenagers slept 34 minutes longer. An early bell pushes the other way. And a family with two children in two groups makes two trips.</p>
+      <p class="q">Less waiting for the city, or more sleep for the children: no simulation can choose that.</p>
+    </div></section>
+
+    <section data-beat="doubt" data-chapter="How sure?" class="act wide"><div class="say">
+      <h2>How sure <em>can we be?</em></h2>
+      <p>The streets are real, much of the rest is assumed. On seven roads where the city counted vehicles, only two come out within a third of the count. <span class="long">So we changed the assumptions and ran everything again.</span> Change one yourself.</p>
+      <div class="pick tight" id="what-if" role="group" aria-label="Change an assumption"></div>
+      <div class="bars plain" id="doubt" aria-live="polite"></div>
+      <p class="small" id="doubt-say"></p>
+    </div></section>
+    <section data-beat="count"><div class="say">
+      <h2>Next: <em>count real cars.</em></h2>
+      <p>Pick four busy school roads. Count for two ordinary weeks. Move the bells at two of them by twenty minutes, for a month. Keep counting at all four. Then swap.</p>
+      <p>A few cameras or volunteers could settle what this model can only estimate.</p>
+    </div></section>
+    <section data-beat="end" data-chapter="The answer" class="hero"><div class="say">
+      <h2>Can a school bell clear the road? <em>A little. If it rings early.</em></h2>
+      <p>One bell for all makes it worse. Spreading inside the rush does little. Three early groups would save about <b data-n="share"></b> of the time lost in the morning, and nothing in the evening.</p>
+      <p>This is a theoretical model, and only counting on the street can prove it. But it says where to try first.</p>
+      <p class="hint"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Everything below is the data</p>
+    </div></section>
+  </main>
+
+  <article id="details">
+    <h2>All the details</h2>
+    <p>Everything the film uses: how the simulation works, every school, every result, and where each fact comes from.</p>
+    <section id="how"></section>
+    <section id="results"></section>
+    <section id="schools"></section>
+    <section id="sources"></section>
+  </article>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

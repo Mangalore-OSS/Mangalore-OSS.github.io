@@ -34,6 +34,15 @@ A scroll story that flies over a 3D map of the city: 21,615 news stories by year
 - Scope: 21,615 deduplicated public news records, with checked map points.
 - Note: These are news records, not police, hospital, traffic, or rainfall records.
 
+### Can a school bell clear the road?
+
+A scroll film in 3D with a live traffic simulation: what happens to the jam if schools start at other times, in the morning and in the evening, what happens if a street is closed, and which cities tried it. Ring the bells yourself and simulate a morning on your own device.
+
+- View: [`visualization/school-bell-timing/`](visualization/school-bell-timing/)
+- Data: [`data/school-bell-timing/`](data/school-bell-timing/) · scripts: [`scripts/school-bell-timing/`](scripts/school-bell-timing/)
+- Scope: 61 schools, 1,637 km of road lanes, 172 street changes, about 17,000 simulated mornings and evenings.
+- Note: a theoretical model. Most school hours and pupil numbers are assumed, and it matches the counted traffic on only 2 of 7 roads.
+
 ### Smart City tenders
 
 Searchable public-safe extract of Mangaluru Smart City tender, project, work-order, document, and source-reference records.

@@ -3,6 +3,7 @@
 //   hand     - a forearm or hand passes through hanging cloth
 //   pulled   - an edge stretched to more than 2.6 times its length (3 times on the coarser figures) and by more than 5 cm, looked at by eye: cloth over a seat or a raised arm stays below that: the long thin splinters one sees as broken polygons
 //   inside   - hanging cloth lying inside the body
+// First of all it packs people as the crowd does and adds up the bone weights: 1/255 too much and a strand of hair hangs a metre away.
 // node scripts/check-clothes.mjs            200 people, all postures, in parallel
 // node scripts/check-clothes.mjs churidar   one outfit only; add a number for how many people
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -13,6 +14,7 @@ import { outlineOf } from '../src/people/outline.js';
 import { Drape } from '../src/people/sari.js';
 import { skeleton, solve, bone, NB } from '../src/people/pose.js';
 import { postureOf, bend, SEATED } from '../src/people/index.js';
+import { pack } from '../src/people/crowd.js';
 const POSES = [...[0, 0.13, 0.25, 0.38, 0.5, 0.63, 0.75, 0.88].map((phase) => ({ pose: 'walk', phase, speed: 1.25 })), { pose: 'stand' }, { pose: 'phone' }, { pose: 'talk' }, { pose: 'busseat' }, { pose: 'sitphone' }, { pose: 'sidesaddle' }, { pose: 'rail' }];
 const CELLSIZE = 0.05, key = (x, y, z) => (Math.floor(x / CELLSIZE) + 100) * 1e6 + (Math.floor(y / CELLSIZE) + 100) * 1e3 + Math.floor(z / CELLSIZE) + 100;
 function grid(P, I, tris) { const g = new Map(); for (const t of tris) { const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, lo = [0, 1, 2].map((d) => Math.floor(Math.min(P[a + d], P[b + d], P[c + d]) / CELLSIZE)), hi = [0, 1, 2].map((d) => Math.floor(Math.max(P[a + d], P[b + d], P[c + d]) / CELLSIZE)); if (hi[0] - lo[0] > 12 || hi[1] - lo[1] > 12 || hi[2] - lo[2] > 12) continue; for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) { const k = (x + 100) * 1e6 + (y + 100) * 1e3 + z + 100; let l = g.get(k); if (!l) g.set(k, (l = [])); l.push(t); } } return g; }
@@ -34,6 +36,7 @@ if (!isMainThread) { const { from, to, only, step } = workerData, R = []; let lo
 else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2), only = a.find((x) => isNaN(x)), n = +(a.find((x) => !isNaN(x)) || (only ? 40 : 90)), K = 7, all = (await Promise.all(Array.from({ length: K }, (_, k) => new Promise((ok, no) => { const w = new Worker(fileURLToPath(import.meta.url), { workerData: { from: k, to: n, step: K, only } }); w.on('message', ok); w.on('error', no); })))), R = all.flatMap((x) => x.R), looks = all.reduce((s, x) => s + x.looks, 0);
   const sum = {}; for (const f of R) { const k = `${f.what.padEnd(8)}${f.level.padEnd(5)}${f.of}`, e = (sum[k] ||= { n: 0, worst: null, by: {}, po: {} }); e.po[f.pose.replace(/[0-9.]+$/, '')] = (e.po[f.pose.replace(/[0-9.]+$/, '')] || 0) + 1; e.n++; e.by[f.outfit + (f.way ? '/' + f.way : '')] = (e.by[f.outfit + (f.way ? '/' + f.way : '')] || 0) + 1; if (!e.worst || f.deep * f.n > e.worst.deep * e.worst.n) e.worst = f; }
+  let torn = 0; for (let i = 0; i < 120; i++) { const rec = person(i * 17 + 1003); for (const level of ['near', 'mid', 'far']) { const w = pack([{ q: buildBody(rec, level, {}), id: 0 }]).g.attributes.weights.array; for (let k = 0; k < w.length; k += 4) if (w[k] + w[k + 1] + w[k + 2] + w[k + 3] !== 255) torn++; } } console.log(`${torn} points torn off their body`);
   console.log(`${n} people, ${looks} looks, ${R.length} findings`); for (const [k, e] of Object.entries(sum).sort((x, y) => y[1].n - x[1].n)) { const w = e.worst; console.log(`  ${String(e.n).padStart(4)}  ${k} | ${Object.entries(e.by).sort((x, y) => y[1] - x[1]).slice(0, 3).map((x) => x.join(' ')).join(', ')} | ${Object.entries(e.po).sort((x, y) => y[1] - x[1]).slice(0, 3).map((x) => x.join(' ')).join(', ')} | worst: person ${w.seed} ${w.outfit} ${w.pose}, ${w.what === 'pulled' ? w.deep.toFixed(1) + ' times' : (w.deep * 1000).toFixed(0) + ' mm'} at ${w.n} places, ${w.where.map((v) => v.toFixed(2))}`); }
-  const bad = R.length / looks; console.log(`${(bad * 100).toFixed(1)} findings in 100 looks`); process.exit(bad > 0.05 ? 1 : 0);
+  const bad = R.length / looks; console.log(`${(bad * 100).toFixed(1)} findings in 100 looks`); process.exit(bad > 0.05 || torn ? 1 : 0);
 }
