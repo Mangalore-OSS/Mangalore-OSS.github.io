@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 
 const asked = () => { try { const d = new URLSearchParams(location.search).get('detail'); if (d) return d === 'phone'; const s = JSON.parse(localStorage.getItem('m3d-detail')); return s?.own && s.preset === 'phone'; } catch { return false; } };
-/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. gl: the renderer, once there is one. */
-export const LEAN = { on: false, part: 1, gl: null };
-if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5 });
+/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. */
+export const LEAN = { on: false, part: 1, paint: 1, gl: null };
+if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, paint: 0.36 });
 
 /** Hand finished pictures to the graphics chip and forget the drawing they came from. Only for pictures that are never drawn on or read again. */
 export function settle(...list) {
@@ -47,4 +47,8 @@ export function trim(root) {
     if (C?.array instanceof Float32Array && C.itemSize === 3 && C.array.every((v) => v >= 0 && v <= 1)) { const n = C.count, a = new Uint16Array(n * 4).fill(65535); for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) a[i * 4 + j] = Math.round(C.array[i * 3 + j] * 65535); const I = new THREE.InterleavedBuffer(a, 4); I.onUpload(gone); g.setAttribute('color', new THREE.InterleavedBufferAttribute(I, 3, 0, true)); }
     for (const k in g.attributes) if (k !== 'position' && !g.attributes[k].isInterleavedBufferAttribute) g.attributes[k].onUpload(gone);
   });
+}
+/** Take a finished part of the street away again, with everything only it uses. Pictures marked own belong to one part; all others are shared and stay. */
+export function release(root) {
+  root.removeFromParent(); const gone = new Set(); root.traverse((o) => { if (!o.isMesh) return; o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); for (const m of [o.material].flat()) if (m) { gone.add(m); for (const k in m) { const t = m[k]; if (t?.isTexture && t.userData.own) { if (t.image?.getContext) drop(t.image); t.dispose(); } } } }); return gone;
 }

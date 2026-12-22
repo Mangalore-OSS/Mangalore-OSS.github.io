@@ -32,7 +32,7 @@ import { buildPlay } from './play.js';
 import { joinSteps } from './people/join.js';
 import { Watch } from './watch.js';
 import { Background } from './background.js';
-import { LEAN, settleAll, trim } from './lean.js';
+import { LEAN, settleAll, trim, release } from './lean.js';
 import { Fine } from './fine.js';
 import { LampMap } from './lampmap.js';
 import { createSound } from './sound/index.js';
@@ -147,8 +147,8 @@ addEventListener('keydown', (ev) => { if (ev.repeat || ev.metaKey || ev.ctrlKey 
 let lost = false; setTimeout(() => sessionStorage.removeItem('m3d-lost'), 18e4); renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; hint('The picture is being restored');
   const again = +sessionStorage.getItem('m3d-lost') || 0, u = new URL(location), h = play3?.me; sessionStorage.setItem('m3d-lost', again + 1); if (again) save({ ...Q, preset: 'phone', ...PRESETS.phone }); if (env) { u.searchParams.set('hour', env.st.hour.toFixed(2)); u.searchParams.set('sky', env.st.sky); }
   u.searchParams.set('at', (h ? [h.e, h.n, h.h, play3.kind] : [camera.position.x, -camera.position.z, Math.atan2(camera.getWorldDirection(tmp).x, -tmp.z), 'look']).map((v) => (v.toFixed ? v.toFixed(2) : v)).join('_')); setTimeout(() => location.replace(u), again > 3 ? 1e9 : 800); });
-const steady = pace(Q);
-function loop(ms) { const now = ms / 1000, dt = Math.min(0.05, now - last); if (bg.busy) bg.tick(now - last, race?.asking ? 45 : race?.state === 'ready' ? 26 : 0); const lower = steady(now - last, held || lost || bg.busy); if (lower) setDetail({ preset: lower, ...PRESETS[lower] }); acc += now - last; last = now; if (++frames === 30) { stats.fps = Math.round(30 / acc); frames = 0; acc = 0; } if (!lost && !held) step(dt, now); requestAnimationFrame(loop); }
+const steady = pace(Q); let keepNear = null, tidy = 0;
+function loop(ms) { const now = ms / 1000, dt = Math.min(0.05, now - last); if (bg.busy) bg.tick(now - last, race?.asking ? 45 : race?.state === 'ready' ? 26 : 0); const lower = steady(now - last, held || lost || bg.busy); if (lower) setDetail({ preset: lower, ...PRESETS[lower] }); acc += now - last; last = now; if (++frames === 30) { stats.fps = Math.round(30 / acc); frames = 0; acc = 0; } if (keepNear && (tidy += dt) > 0.5) { tidy = 0; keepNear(); } if (!lost && !held) step(dt, now); requestAnimationFrame(loop); }
 
 /** What shiny paint and glass reflect: the street itself, seen from one spot, without the vehicles. */
 /** One side of the street for the reflections. It goes through the same filter as the picture on screen: the blur that follows would spread a single broken pixel over all of it, and every vehicle would turn black. */
@@ -189,7 +189,12 @@ const early = params.has('race') && !params.has('now') && !params.has('at') && !
   function* corners() { corner = false; const G = new THREE.Group(); for (const [, f] of junction) { yield* f(G); yield null; } yield* apart(G); renderer.compile(G, camera, scene); for (const t = performance.now(); performance.now() - t < 400;) yield null; for (const c of [...G.children]) { scene.add(c); yield null; yield* settleIn(c); } }
   function* before(q) { if (corner && off({ e: -20, n: -20 }) <= off(q) + 40) yield* corners(); for (const t of [...bare]) { const c = tileAt(t); if (bare.has(t) && Math.abs(c.e - q.e) < 110 && Math.abs(c.n - q.n) < 110) yield* lay(t); } }
   function* cars() { const at = (k) => () => (play3?.me || { e: DRIVE_OFF[0], n: DRIVE_OFF[1] })[k]; for (const r of fleet.later(at('e'), at('n'))) { if (r) settleAll(r); yield null; } stats.cars = Math.round(performance.now() - t0); }
-  function* streets() { for (const q of buildRoute(scene, M, { off, before })) { if (!q) { yield null; continue; } yield* apart(q.root); squaresDone.push(q); yield* settleIn(q.root); yield q; if (fleet.missing && q.off > reach) yield* cars(); } if (corner) yield* corners(); for (const t of [...bare]) yield* lay(t); }
+  // A phone cannot hold the whole route. There every square is built once, so that its walls are known to people and vehicles, but only the squares around the camera stay. The others come back when you get near.
+  const shelf = LEAN.on ? new Set() : null, strings = LEAN.on ? new Set() : null, away = (q) => Math.hypot(q.e - camera.position.x, q.n + camera.position.z), here = (q) => (play3 ? away(q) : off(q)) < 230;
+  const shelve = (q) => { fine?.drop(q.root); const gone = release(q.root); for (let i = BOARDS.length; i--;) if (gone.has(BOARDS[i].m)) BOARDS.splice(i, 1); const i = squaresDone.indexOf(q); if (i >= 0) squaresDone.splice(i, 1); shelf.add(q.square); };
+  function* refill() { for (const q of buildRoute(scene, M, { off: away, left: shelf, within: here, strings })) { if (!q) { yield null; continue; } yield* apart(q.root); if (q.square) squaresDone.push(q); yield* settleIn(q.root); } }
+  if (shelf) keepNear = () => { for (const q of [...squaresDone]) if (away(q) > 330) shelve(q); if (!bg.busy) for (const q of shelf) if (here(q)) { bg.add('squares', refill()); break; } };
+  function* streets() { for (const q of buildRoute(scene, M, { off, before, strings })) { if (!q) { yield null; continue; } if (shelf && play3 && q.square && !here(q)) { yield* play3.grid.fill(q.root); shelve(q); yield q; continue; } if (q.strings) { yield* settleIn(q.root); continue; } yield* apart(q.root); squaresDone.push(q); yield* settleIn(q.root); yield q; if (fleet.missing && q.off > reach) yield* cars(); } if (corner) yield* corners(); for (const t of [...bare]) yield* lay(t); }
   bg.add('streets', streets(), { each: (q) => { next = q.off; } });
   { const t = performance.now(); let k = -1; await bg.run(() => next > reach, async () => { if (squaresDone.length !== k) { k = squaresDone.length; if (k % 2 === 0) await say('Building along the road'); } }); stats.route = Math.round(performance.now() - t); stats.first = squaresDone.length; }
   crash = buildCrash({ scene, height, fleet, few: Q.base === 'phone', sound, people: () => people });

@@ -1,4 +1,4 @@
-// What you see when you sit inside: a hand-built auto-rickshaw cabin and a small-car cabin.
+// What you see when you sit inside: a hand-built auto-rickshaw cabin and a small-car cabin (the city bus is in buscabin.js).
 // Same metres as the vehicle shells (z = distance from the nose, +x = driver's side of the vehicle).
 // Moving parts (handlebar, steering wheel, needles, fare meter, arms) follow the live vehicle state.
 import * as THREE from 'three';
@@ -6,8 +6,6 @@ import { Kit } from '../kit.js';
 import { Parts, softBox, Q, hull } from './hull.js';
 import { autoRickshaw } from './three.js';
 import { car } from './cars.js';
-import { bus } from './bus.js';
-import { crewed, inBus } from '../people/riders.js';
 import { assemble } from './index.js';
 import { person, steered } from '../people/index.js';
 import { AIR, clock } from '../reveal.js';
@@ -203,25 +201,7 @@ export function heroCar() {
     update({ v: sv, steer }) { const a = Math.max(-0.6, Math.min(0.6, steer)); wheel.rotation.z = -a * 3.2; const h = Math.max(-1, Math.min(1, a * 3.2 / 0.7)); steerTo(me, h); steerTo(all, h); glass.update(); const k2 = Math.abs(sv) * 3.6; sp.set(k2, NIGHT.value); rp.set(0.85 + (k2 % 24) / 24 * 1.7 * Math.min(1, k2 / 6), NIGHT.value); screen.material.emissiveIntensity = 0.7 - NIGHT.value * 0.35; } }; return G;
 }
 
-// ------------------------------------------------------------------ city bus, right-hand drive, with its passengers. Layout as in the buses of the town (src/vehicle/bus.js); details of the dash are generic, not from a picture.
-export function heroBus() {
-  Q.k = 1; const m = bus('sea', true), v = crewed(m, inBus(41, m.cabin).filter((x) => !(x.pose?.pose === 'car' && x.pose.hip[2] < 1.6)), { below: 1.42 }), G = assemble(v, { color: '#fff' }), body = G.userData.body, L = v.L, C = new THREE.Group(); C.position.z = -L / 2; body.add(C); const DX = 0.62, k = new Cab(C), dark = '#2a2c30', mid = '#4a4d52';
-  // the lining: cream sheet on the ceiling, the walls and over the windscreen, cut out for the windows and the two doors
-  k.soft('paint', 0, 2.64, 0.315, 2.12, 0.42, 0.012, '#cfc8b4', 0.005, [0.17, 0, 0]); k.soft('paint', 0, 2.905, 5.2, 2.0, 0.012, 9.7, '#d6d0be', 0.005); for (let z = 1.2; z < 10; z += 1.22) k.soft('steel', 0, 2.895, z, 2.0, 0.012, 0.035, '#a9a492', 0.004);
-  for (const s of [-1, 1]) { k.soft('paint', s * 1.13, 2.66, 5.2, 0.012, 0.42, 9.7, '#cfc8b4', 0.005, [0, 0, s * 0.06]); for (const [a, b] of s > 0 ? [[0.42, 10.1]] : [[0.42, 2.62], [3.53, 8.27], [9.13, 10.1]]) { k.soft('paint', s * 1.175, 1.22, (a + b) / 2, 0.012, 0.62, b - a, '#bdb7a4', 0.005); k.soft('steel', s * 1.165, 1.535, (a + b) / 2, 0.02, 0.03, b - a, '#8f9391', 0.006); } k.soft('paint', s * 1.16, 2.0, 0.62, 0.012, 0.96, 0.6, '#c9c2ae', 0.005, [0, 0, s * 0.03]); }
-  // dash across the whole front, a hood over the dials, switches, a fan, the engine cover beside the seat with a cloth on it
-  k.soft('plastic', 0, 1.2, 0.56, 2.1, 0.36, 0.44, mid, 0.05); k.soft('plastic', 0, 1.4, 0.44, 2.12, 0.05, 0.34, dark, 0.02); k.soft('plastic', DX, 1.54, 0.68, 0.62, 0.05, 0.2, dark, 0.02, [0.12, 0, 0]); k.soft('plastic', DX, 1.45, 0.755, 0.56, 0.17, 0.03, '#0f1011', 0.012, [-0.25, 0, 0]);
-  for (let i = 0; i < 7; i++) { k.soft('plastic', DX - 0.52 + (i % 4) * 0.055, 1.41 - (i > 3 ? 0.06 : 0), 0.785, 0.034, 0.042, 0.014, '#131416', 0.004); k.soft('paint', DX - 0.52 + (i % 4) * 0.055, 1.42 - (i > 3 ? 0.06 : 0), 0.794, 0.012, 0.008, 0.004, ['#c7251d', '#2fae4a', '#d9b01f'][i % 3], 0.001); }
-  k.cushion('vinyl', -0.05, 1.14, 1.15, 0.72, 0.5, 0.86, '#5b4632', [0, 0, 0], 0.05); k.cushion('fabric', -0.05, 1.42, 1.18, 0.62, 0.03, 0.6, '#8c2f3a', [0, 0, 0], 0.012);
-  k.tube('chrome', [[0.24, 1.0, 1.5], [0.27, 1.3, 1.38], [0.3, 1.52, 1.3]], 0.011, '#c9cccd', 10); k.ball('plastic', 0.3, 1.55, 1.29, 0.032, 0.036, 0.032, '#151617'); k.tube('steel', [[DX, 0.95, 0.72], [DX, 1.58, 0.955]], 0.03, '#26282b', 12);
-  for (const [x, w] of [[DX + 0.16, 0.07], [DX + 0.02, 0.09], [DX - 0.16, 0.08]]) { k.tube('steel', [[x, 1.1, 0.72], [x, 0.98, 0.86]], 0.01, '#5d6062', 8); k.soft('rubber', x, 0.96, 0.88, w, 0.1, 0.016, '#151617', 0.005, [-0.7, 0, 0]); }
-  k.ring('steel', -0.62, 1.58, 0.5, 0.1, 0.004, '#c9cccd'); k.ring('steel', -0.62, 1.58, 0.52, 0.06, 0.003, '#c9cccd'); k.cyl('plastic', -0.62, 1.47, 0.5, 0.03, 0.08, '#1b1c1e'); k.ball('plastic', -0.62, 1.58, 0.49, 0.03, 0.03, 0.045, '#1b1c1e'); // little fan
-  { const P = []; for (let i = 0; i <= 26; i++) { const t = i / 26; P.push([-0.95 + 1.9 * t, 2.62 - 0.2 * Math.sin(Math.PI * t) * (1 + 0.1 * Math.sin(t * 20)), 0.36]); } for (let i = 0; i < P.length; i++) for (let j = 0; j < 3; j++) k.ball('petal', P[i][0] + (j - 1) * 0.022, P[i][1] + (j % 2) * 0.016, P[i][2], 0.024, 0.02, 0.022, ['#f39a1c', '#f7c52e', '#f39a1c', '#f2efe6'][(i + j) % 4]); } // a string of marigolds
-  k.soft('vinyl', DX, 2.62, 0.42, 0.7, 0.014, 0.2, '#b9b3a5', 0.007, [0.5, 0, 0]); k.soft('plastic', 0.1, 2.5, 0.36, 0.42, 0.13, 0.022, '#141517', 0.02, [0.15, 0, 0]); k.done(); { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.39, 0.105), new THREE.MeshStandardMaterial({ color: '#dfe4e6', metalness: 1, roughness: 0.03 })); q.position.set(0.1, 2.5, 0.374); q.rotation.x = 0.15; C.add(q); q.name = 'mirror'; }
-  const glass = windscreen(C, { bottom: [1.3, 0.055], top: [2.42, 0.193], arms: [[-0.98, 0.03, 0.94], [0.1, 0.03, 0.94]], amp: 0.66, mid: 0.76 }), sp = dial(C, 0.075, 120, 'km/h', DX + 0.1, 1.455, 0.775, [-0.25, 0, 0]), rp = dial(C, 0.075, 3, 'x1000 rpm', DX - 0.1, 1.455, 0.775, [-0.25, 0, 0], 1);
-  const wheel = new THREE.Group(), tilt = new THREE.Group(), WC = [DX, 1.62, 0.99], R0 = 0.24, lean = -0.92; tilt.position.set(...WC); tilt.rotation.x = lean; tilt.add(wheel); C.add(tilt); { const b = new Cab(wheel); b.ring('vinyl', 0, 0, 0, R0, 0.0165, '#141517'); b.cyl('plastic', 0, 0, -0.005, 0.055, 0.04, '#1c1d20', [Math.PI / 2, 0, 0]); for (let i = 0; i < 3; i++) { const a = Math.PI / 2 + i * 2.094; b.tube('steel', [[Math.cos(a) * 0.04, Math.sin(a) * 0.04, -0.01], [Math.cos(a) * R0, Math.sin(a) * R0, 0]], 0.0095, '#1f2124', 8); } b.done(wheel); }
-  const at = (a) => [-1, 1].map((s) => { const p = new THREE.Vector3(s * R0 * 0.97, 0.05, 0.02).applyAxisAngle(new THREE.Vector3(0, 0, 1), -a).applyAxisAngle(new THREE.Vector3(1, 0, 0), lean); return [p.x + DX, p.y + WC[1] + 0.012, p.z + WC[2]]; });
-  const [all, me] = driver(C, person(57, { role: 'conductor', sex: 'm', group: 'man', bag: null, pouch: false, cap: null }), { pose: 'car', hip: [DX, 1.46, 1.5], lean: 0.02, pelvis: -0.05, footPitch: [0, 0], feet: [[DX - 0.13, 0.93, 0.97], [DX + 0.13, 0.93, 0.95]], head: { turn: 0, pitch: 0 } }, at, 0.7); me.visible = false;
-  G.userData.cabin = { seats: { front: { eye: [DX, 2.1, 1.44], pitch: -0.12, yaw: 0 }, back: { eye: [0.7, 2.1, 4.4], yaw: 0 } }, whole: all, self: me, group: C, update({ v: sv, steer, revs }) { const a = Math.max(-0.6, Math.min(0.6, steer)); wheel.rotation.z = -a * 4; const h = Math.max(-1, Math.min(1, a * 2)); steerTo(me, h); steerTo(all, h); glass.update(); sp.set(Math.abs(sv) * 3.6, NIGHT.value); rp.set(0.6 + 1.9 * (revs ?? Math.min(1, Math.abs(sv) / 12)), NIGHT.value); } }; return G;
-}
+// ------------------------------------------------------------------ city bus: see buscabin.js, which uses the helpers of this file
+export { heroBus } from './buscabin.js';
+export { Cab, M4, T, cv, tex, mats, dial, lined, driver, steerTo, windscreen };
 void hull;
