@@ -60,6 +60,15 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 - Scope: 239 routes (228 drawn), 214 stop names (166 placed), 2,317 searchable places.
 - Note: the route lists are old: the operators' association list (archived 2015–2017) and a Wikipedia table flagged out of date since 2023. Route lines are approximate, and bus times are simulated from listed frequencies, not a timetable.
 
+### Mangaluru in 3D
+
+A true-scale 3D copy of one stretch of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road, City Centre. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.13 % of the city's streets so far.
+
+- View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
+- Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
+- Scope: 1.6 km of road, 124 buildings, 66 lamp poles, 286 trees, each with its source and date.
+- Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
+
 ## Repository layout
 
 ```text
@@ -67,12 +76,13 @@ index.html                         Main landing page
 visualization/                     Published chart and explorer pages
 data/                              Public CSV, JSON, manifests, and notes
 assets/                            Shared CSS and UI state helpers
+source/mangaluru-3d/               Code that Mangaluru in 3D is built from
 scripts/dev-server.mjs             Small local static server
 ```
 
 ## Run locally
 
-No build step is required.
+No build step is required. Only Mangaluru in 3D is built, from `source/mangaluru-3d/`; the finished page is already here.
 
 ```bash
 node scripts/dev-server.mjs

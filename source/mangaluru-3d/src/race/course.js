@@ -1,0 +1,43 @@
+// The optional race: Bunts Hostel to City Centre. Only numbers and rules here, no drawing, so it can be tested: scripts/check-race.mjs.
+// The course follows the traffic's own way up Court Road ("climb"), so start, checkpoints and finish are places on that line.
+
+import { road } from '../route/roads.js';
+
+/** [name, a point near it]. The first is the start, the last the finish line. */
+export const MARKS = [['Bunts Hostel', [303, 78]], ['Court Road junction', [14, -6]], ['Hilltop', [-268, -84]], ["Bishop's House", [-333, -268]], ['City Centre', [-320.5, -536]]];
+
+export function course(P) {
+  const marks = MARKS.map(([name, at]) => { const s = P.nearest(...at).s, [e, n] = P.at(s); return { name, s, e, n, h: P.heading(s) }; });
+  return { P, marks, start: marks[0], finish: marks[marks.length - 1], length: marks[marks.length - 1].s - marks[0].s };
+}
+/** Where a racer could take the wrong road: [road, metres along it, 1 if the closed side is further along it or -1 if it is back, what the sign says]. */
+export const WRONG = [['krr-1', 121, -1, 'Court Road'], ['courts-lane', 14, 1, "Bishop's House"], ['ksr-1', 52, -1, 'City Centre']];
+/** Barricades across each of them from edge to edge: {name, side: 1 if the right way is to the right of the barricades for whoever comes along, -1 left, e, n, yaw, bars: [{e, n, yaw, w}]}. Vehicles of the ordinary traffic that would drive through them stay away during a race: see closed(). */
+export function wrongWays(C) {
+  return WRONG.map(([id, s, out, name]) => { const R = road(id), bars = [], w = 1.6, L = R.left + (id === 'krr-1' ? 3.6 : 1.9), W = L + R.right + (id === 'krr-1' ? 3.6 : 1.9), N = Math.ceil(W / (w + 0.22)), gap = W / N; for (let i = 0; i < N; i++) { const j = Math.sin((i + s) * 12.9) * 0.22, [e, n, , h] = R.at(s + j, -L + gap * (i + 0.5)); if (C.P.nearest(e, n).d < 4.4) continue; bars.push({ e, n, yaw: h + (out > 0 ? 0 : Math.PI) + Math.sin((i + s) * 7.7) * 0.09, w }); }
+    const [e, n, , h] = R.at(s), q = C.P.nearest(e, n), a = C.P.at(q.s - 22), b = C.P.at(q.s + 16), to = (p) => Math.atan2(p[0] - a[0], p[1] - a[1]), d = to(b) - to([e, n]); return { id, name, e, n, yaw: h + (out > 0 ? 0 : Math.PI), side: Math.sin(d) > 0 ? 1 : -1, bars }; });
+}
+/** Names of the traffic's paths that run through the barricades. */
+export const closed = (ways, paths, own) => Object.keys(paths).filter((k) => paths[k] !== own && ways.some((g) => g.bars.some((b) => paths[k].p.some(([e, n]) => (e - b.e) ** 2 + (n - b.n) ** 2 < 2.6))));
+export const clockText = (t) => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s < 10 ? '0' : ''}${s.toFixed(1)}`; };
+
+export class Race {
+  /** best: {time, splits, trail: [[e, n, h], ...] every 0.25 s} or null */
+  constructor(C, best = null) { this.C = C; this.best = best; this.reset(); }
+  reset() { this.state = 'ready'; this.left = 3.6; this.t = 0; this.s = this.C.start.s; this.next = 1; this.splits = []; this.trail = []; this.kept = 0; this.off = 0; this.record = false; }
+  /** Move on by dt with the vehicle at e, n, h. Returns what just happened: 'count', 'go', 'mark', 'finish' or ''. */
+  update(dt, { e, n, h }) {
+    if (this.state === 'ready') { const a = Math.ceil(this.left); this.left -= dt; if (this.left <= 0) { this.state = 'run'; return 'go'; } return Math.ceil(this.left) !== a && this.left < 3 ? 'count' : ''; }
+    if (this.state !== 'run') return '';
+    this.t += dt; const P = this.C.P; let best = 1e9, s = this.s; for (let x = Math.max(this.C.start.s - 20, this.s - 30); x < this.s + 45; x += 1) { const [a, b] = P.at(x), d = (a - e) ** 2 + (b - n) ** 2; if (d < best) { best = d; s = x; } }
+    this.off = Math.sqrt(best); if (this.off < 16) this.s = s; if (this.t >= this.kept * 0.25) { this.kept++; this.trail.push([+e.toFixed(2), +n.toFixed(2), +h.toFixed(3)]); }
+    const M = this.C.marks[this.next]; if (this.off < 16 && this.s >= M.s) { this.splits.push(this.t); this.next++; if (this.next >= this.C.marks.length) { this.state = 'done'; this.record = !this.best || this.t < this.best.time; if (this.record) this.best = { time: this.t, splits: this.splits, trail: this.trail }; return 'finish'; } return 'mark'; }
+    return '';
+  }
+  /** Seconds ahead (below 0) or behind the best run at the last checkpoint passed. */
+  get gap() { const i = this.splits.length - 1, b = this.best?.splits?.[i]; return i < 0 || b === undefined || this.record ? null : this.splits[i] - b; }
+  get todo() { return this.C.marks[Math.min(this.next, this.C.marks.length - 1)]; }
+  get far() { return Math.max(0, this.todo.s - this.s); }
+  /** Where the best run was at this moment. */
+  ghost() { const T = this.best?.trail; if (!T || this.state !== 'run' || this.record) return null; const f = this.t / 0.25, i = Math.floor(f), a = T[i], b = T[i + 1]; if (!a || !b) return null; const k = f - i; let d = b[2] - a[2]; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return { e: a[0] + (b[0] - a[0]) * k, n: a[1] + (b[1] - a[1]) * k, h: a[2] + d * k }; }
+}

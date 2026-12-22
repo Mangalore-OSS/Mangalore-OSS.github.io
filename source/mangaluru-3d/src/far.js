@@ -1,0 +1,92 @@
+// The distance. Real building footprints and roads, drawn coarser the further away they are:
+// near the site they get ledges, tanks and stair rooms; beyond that, plain blocks with painted windows;
+// trees become single cards that turn to face the camera; the rest is a hazy skyline.
+import * as THREE from 'three';
+import DATA from './data/around.json';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { canvas, rr, rnd, pick, setSeed, leafCard } from './textures.js';
+import { place, clock, AIR } from './reveal.js';
+import { terrainHeight } from './terrain.js';
+import { covered } from './route/ground.js';
+import { around } from './route/roads.js';
+import { BUILDINGS, PLACES, REPLACES } from './places/index.js';
+
+const SPAN = 800; export const farHeight = terrainHeight;
+const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+/** Is this spot free of roads and modelled buildings, with some room around it? */
+const APRONS = PLACES.flatMap((p) => (p.areas || []).map((a) => a.p)), edge = (p, e, n) => { let d = 1e9; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (x * x + y * y || 1))); d = Math.min(d, Math.hypot(a[0] + x * t - e, a[1] + y * t - n)); } return d; };
+const CLEAR = PLACES.flatMap((p) => p.clear || []); // [e, n, r]: ground surveyed tree by tree, so no guessed trees here
+const open = (e, n, m) => { const q = around(e, n)[0]; return !(q && q.gap < m + 1.5) && !APRONS.some((p) => inPoly(p, e, n)) && !BUILDINGS.some((b) => Math.hypot(b.p[0][0] - e, b.p[0][1] - n) < 120 && (inPoly(b.p, e, n) || edge(b.p, e, n) < m)); };
+
+function groundMap() { // one painted picture of the town: soil, green, roads
+  const N = 2048, c = canvas(N), x = c.getContext('2d'), k = N / (SPAN * 2), X = (e) => (e + SPAN) * k, Y = (n) => (SPAN - n) * k; x.fillStyle = '#5d6340'; x.fillRect(0, 0, N, N);
+  for (let i = 0; i < 5200; i++) { x.fillStyle = `hsla(${rr(28, 98)},${rr(18, 36)}%,${rr(18, 40)}%,.28)`; x.beginPath(); x.arc(rnd() * N, rnd() * N, rr(3, 26), 0, 7); x.fill(); }
+  for (const b of DATA.buildings) { x.strokeStyle = 'hsla(26,26%,46%,.75)'; x.fillStyle = '#8f8069'; x.lineWidth = 7 * k; x.beginPath(); for (let i = 0; i < b.p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(b.p[i]), Y(b.p[i + 1])); x.closePath(); x.stroke(); x.fill(); }
+  x.lineCap = x.lineJoin = 'round'; for (const [g, col] of [[4, '#8d7a62'], [0, '#8b857b']]) for (const r of DATA.roads) { x.strokeStyle = col; x.lineWidth = (r.w + g) * k; x.beginPath(); for (let i = 0; i < r.p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(r.p[i]), Y(r.p[i + 1])); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+const WALLS = ['#d9cfbb', '#e3dccd', '#cdbfa3', '#d8c1a8', '#c9d0cf', '#dcc9bf', '#d6b48f', '#e6e1d6', '#bcc4c4', '#cfa88c'];
+/** Prism from a footprint. uv.x runs along the wall in metres, uv.y up; wall = 1 on facades, 0 on roofs. */
+function block(b, near, bins) {
+  let P = []; for (let i = 0; i < b.p.length; i += 2) P.push([b.p[i], b.p[i + 1]]); let A = 0; P.forEach((a, i) => { const q = P[(i + 1) % P.length]; A += a[0] * q[1] - q[0] * a[1]; }); if (A < 0) P.reverse(); A = Math.abs(A) / 2;
+  const c = [0, 1].map((k) => P.reduce((s, p) => s + p[k], 0) / P.length), g0 = Math.min(...P.map(([e, n]) => farHeight(e, n))) - 0.6, H = Math.max(...P.map(([e, n]) => farHeight(e, n))) + b.l * 3.15 + 0.4, tiled = b.l <= 2 && P.length <= 5 && rnd() < 0.72, col = new THREE.Color(pick(WALLS)).multiplyScalar(rr(0.82, 1)), roof = new THREE.Color(tiled ? pick(['#9a5a40', '#7e4a37', '#a56548']) : pick(['#8f897d', '#a39c8e', '#777268'])), seed = rnd();
+  const pos = [], nor = [], uv = [], cl = [], tag = [], push = (q, n, U, C, w) => { for (const i of [0, 1, 2, 0, 2, 3]) { pos.push(q[i][0], q[i][1], -q[i][2]); nor.push(n[0], n[1], -n[2]); uv.push(U[i][0], U[i][1]); cl.push(C.r, C.g, C.b); tag.push(w, seed); } };
+  const ring = (y0, y1, off, C, w) => { const O = P.map((p) => { const d = Math.hypot(p[0] - c[0], p[1] - c[1]) || 1; return [p[0] + (p[0] - c[0]) / d * off, p[1] + (p[1] - c[1]) / d * off]; }); let s = 0; O.forEach((a, i) => { const q = O[(i + 1) % O.length], L = Math.hypot(q[0] - a[0], q[1] - a[1]) || 1, n = [(q[1] - a[1]) / L, 0, -(q[0] - a[0]) / L]; push([[a[0], y0, a[1]], [q[0], y0, q[1]], [q[0], y1, q[1]], [a[0], y1, a[1]]], n, [[s, y0 - g0], [s + L, y0 - g0], [s + L, y1 - g0], [s, y1 - g0]], C, w); s += L; }); return O; };
+  const lid = (O, y, C) => { const S = THREE.ShapeUtils.triangulateShape(O.map((p) => new THREE.Vector2(...p)), []); for (const t of S) { for (const i of t) { pos.push(O[i][0], y, -O[i][1]); nor.push(0, 1, 0); uv.push(O[i][0], O[i][1]); cl.push(C.r, C.g, C.b); tag.push(0, seed); } } };
+  ring(g0, H, 0, col, 1);
+  if (tiled) { const O = ring(H - 0.05, H, 0.7, roof, 0), top = H + Math.min(3.4, Math.sqrt(A) * 0.26); O.forEach((a, i) => { const q = O[(i + 1) % O.length], u = [q[0] - a[0], 0, q[1] - a[1]], v = [c[0] - a[0], top - H, c[1] - a[1]], n = new THREE.Vector3(u[0], u[1], -u[2]).cross(new THREE.Vector3(v[0], v[1], -v[2])).normalize(); pos.push(a[0], H, -a[1], q[0], H, -q[1], c[0], top, -c[1]); for (let k = 0; k < 3; k++) { nor.push(n.x, n.y, n.z); uv.push(0, 0); cl.push(roof.r, roof.g, roof.b); tag.push(0, seed); } }); }
+  else {
+    lid(P, H, roof); ring(H, H + 0.9, 0.06, col.clone().multiplyScalar(0.94), 0); if (near) for (let f = 1; f <= b.l; f++) ring(f * 3.15 + H - b.l * 3.15 - 0.34, f * 3.15 + H - b.l * 3.15 - 0.2, 0.55, col.clone().multiplyScalar(0.8), 0);
+    const box = (e, n, y, w, h, d, C) => { const q = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, z]) => [e + a / 2, n + z / 2]); q.forEach((a, i) => { const z = q[(i + 1) % 4], L = Math.hypot(z[0] - a[0], z[1] - a[1]), m = [(z[1] - a[1]) / L, 0, -(z[0] - a[0]) / L]; push([[a[0], y, a[1]], [z[0], y, z[1]], [z[0], y + h, z[1]], [a[0], y + h, a[1]]], m, [[0, 0], [0, 0], [0, 0], [0, 0]], C, 0); }); push(q.map((a) => [a[0], y + h, a[1]]), [0, 1, 0], [[0, 0], [0, 0], [0, 0], [0, 0]], C, 0); };
+    if (A > 60) { const j = Math.sqrt(A) * 0.12; box(c[0] + rr(-j, j), c[1] + rr(-j, j), H, 3.4, 2.6, 4.2, col); for (let i = 0, m = near ? 3 : 1; i < m; i++) box(c[0] + rr(-j, j) * 2, c[1] + rr(-j, j) * 2, H + 0.7, 1.3, 1.5, 1.3, new THREE.Color(pick(['#17181a', '#e6e3da', '#1d1f22']))); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); g.setAttribute('tag', new THREE.Float32BufferAttribute(tag, 2)); bins.push(g);
+}
+/** Windows drawn by the shader from wall metres, so no texture is needed. night = 0..1 lights some of them. */
+export const NIGHT = AIR.night;
+function facades() {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86 }); m.userData = { key: 'facade', macro: 0.35, patch(sh) {
+    sh.vertexShader = 'attribute vec2 tag; varying vec2 vTag; varying vec2 vWall;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTag=tag; vWall=uv;');
+    sh.fragmentShader = 'varying vec2 vTag; varying vec2 vWall; float fH(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }\n' + sh.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      float lit=0.; if(vTag.x>.5){ vec2 g=vec2(vWall.x/(2.7+vTag.y*1.1),(vWall.y-.9)/3.15), id=floor(g), f=fract(g), w=fwidth(g)+.0001; float soft=1.-smoothstep(.25,.9,max(w.x,w.y));
+        vec2 q=smoothstep(vec2(.24,.26)-w,vec2(.24,.26)+w,f)*(1.-smoothstep(vec2(.76,.74)-w,vec2(.76,.74)+w,f)); float win=q.x*q.y*soft*step(0.,g.y); float mull=1.-smoothstep(.0,.02+w.x,abs(f.x-.5));
+        float r=fH(id+vTag.y*91.); diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05,.07,.085),vec3(.2,.22,.22),r*r),win*(.92-.5*mull)); roughnessFactor=mix(roughnessFactor,.16,win); diffuseColor.rgb*=1.-.22*smoothstep(.74,.8,f.y)*(1.-smoothstep(.84,.9,f.y))*soft; lit=win*step(.62,fH(id+vTag.y*17.+3.)); 
+        diffuseColor.rgb*=.86+.14*smoothstep(0.,3.,vWall.y); }`).replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        totalEmissiveRadiance+=lit*uNight*mix(vec3(1.,.62,.28),vec3(.75,.9,1.),step(.6,fH(vec2(vTag.y,floor(vWall.x))))) *.9;`); } }; return m;
+}
+/** A tree seen from far away, painted once from the same leaf cards as the close trees. */
+function treeCard(kind) {
+  const N = 512, c = canvas(N), x = c.getContext('2d'); x.lineCap = 'round';
+  if (kind === 'palm') { x.strokeStyle = '#6f6455'; x.lineWidth = 11; x.beginPath(); x.moveTo(250, 512); x.quadraticCurveTo(238, 300, 262, 128); x.stroke(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283 + rr(-0.1, 0.1), r = rr(105, 138), ex = 262 + Math.cos(a) * r, ey = 120 + Math.sin(a) * r * 0.62 + 34; for (let k = 0; k < 26; k++) { const t = k / 26, px = 262 + (ex - 262) * t, py = 120 + (ey - 120) * t - Math.sin(t * 2.6) * 34, l = 30 * Math.sin(Math.PI * Math.min(1, 0.25 + t * 0.8)); x.strokeStyle = `hsl(${rr(74, 96)} 34% ${rr(15, 34)}%)`; x.lineWidth = 4; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * 8, py + l); x.stroke(); } } }
+  else { const L = leafCard(kind).image; x.strokeStyle = '#4b4036'; x.lineWidth = 20; x.beginPath(); x.moveTo(256, 512); x.lineTo(256, 250); x.stroke(); for (let i = 0; i < 9; i++) { x.lineWidth = 8; x.beginPath(); x.moveTo(256, 360); x.lineTo(rr(90, 420), rr(120, 300)); x.stroke(); } const lobes = Array.from({ length: 13 }, () => [rr(120, 392), rr(120, 300), rr(62, 104)]); for (let i = 0; i < 420; i++) { const t = i / 420, l = lobes[i % 13], a = rr(0, 6.28), d = Math.sqrt(rnd()) * l[2], s = rr(46, 84), px = l[0] + Math.cos(a) * d, py = l[1] + Math.sin(a) * d * 0.8; x.save(); x.translate(px, py); x.rotate(rr(0, 6.28)); x.filter = `brightness(${(0.42 + 0.62 * t - (py - 200) * 0.0016).toFixed(2)})`; x.drawImage(L, -s / 2, -s / 2, s, s); x.restore(); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function cardTrees(scene, kind, list, ratio) {
+  const g = new THREE.PlaneGeometry(ratio, 1); g.translate(0, 0.5, 0); const N = g.attributes.normal; for (let i = 0; i < N.count; i++) N.setXYZ(i, 0, 1, 0);
+  const m = new THREE.MeshLambertMaterial({ map: treeCard(kind), alphaTest: 0.4, side: THREE.DoubleSide }); m.userData = { key: 'cardtree', patch(sh) { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 ic=instanceMatrix[3].xyz; vec2 to=normalize(cameraPosition.xz-ic.xz+vec2(1e-4)); vec3 transformed=vec3(position.x*to.y,position.y,-position.x*to.x);`); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz);'); } };
+  const I = new THREE.InstancedMesh(g, m, list.length), M = new THREE.Matrix4(), c = new THREE.Color(); list.forEach((t, i) => { M.makeScale(t.s, t.s, t.s).setPosition(t.e, t.h, -t.n); I.setMatrixAt(i, M); I.setColorAt(i, c.setRGB(t.c * rr(0.85, 1.1), t.c, t.c * rr(0.75, 1))); }); I.frustumCulled = false; scene.add(place(I, 'far', { cast: false, receive: false })); return I;
+}
+
+export function buildFar(scene) {
+  setSeed(303); const root = new THREE.Group(); root.name = 'far'; scene.add(root);
+  // ---- ground: 10 m squares, left out where the detailed ground lies
+  { const st = 10, e0 = -SPAN, W = 160, pos = [], uv = [], idx = []; for (let j = 0; j <= W; j++) for (let i = 0; i <= W; i++) { const e = e0 + i * st, n = -SPAN + j * st; pos.push(e, terrainHeight(e, n), -n); uv.push(i / W, j / W); }
+    for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { if (covered(e0 + (i + 0.5) * st, -SPAN + (j + 0.5) * st)) continue; const a = j * (W + 1) + i, b = a + 1, c = a + W + 1; idx.push(a, b, c, b, c + 1, c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.MeshStandardMaterial({ map: groundMap(), roughness: 0.96, side: THREE.DoubleSide }); m.userData = { macro: 0.7 }; root.add(place(new THREE.Mesh(g, m), 'far', { cast: false })); }
+  // ---- buildings
+  { const near = [], far = []; for (const b of DATA.buildings) { const N = b.p.length / 2; let e = 0, n = 0; for (let i = 0; i < b.p.length; i += 2) { e += b.p[i] / N; n += b.p[i + 1] / N; }
+    if (REPLACES.some(([x, y]) => Math.hypot(x - e, y - n) < 7)) continue; // modelled by hand
+    const o = { ...b, p: b.p.map((v, i) => v + (i % 2 ? 7 : 4.5)) }; e += 4.5; n += 7; if (BUILDINGS.some((q) => inPoly(q.p, e, n) || o.p.some((_, i) => i % 2 === 0 && inPoly(q.p, o.p[i], o.p[i + 1])))) continue; let clash = false; for (let i = 0; i < o.p.length && !clash; i += 2) { const q = around(o.p[i], o.p[i + 1])[0]; clash = q && q.gap < 1; } if (clash) continue;
+    const g = around(e, n)[0], d = g ? Math.max(0, g.gap) : 999; block(o, d < 60, d < 60 ? near : far); } const m = facades(); for (const [l, cast] of [[near, true], [far, false]]) root.add(place(new THREE.Mesh(mergeGeometries(l), m), 'far', { cast, receive: cast })); }
+  // ---- trees: thick on the college hill, scattered between houses, none on roads or roofs
+  const cell = new Set(), key = (e, n) => `${Math.round(e / 5)},${Math.round(n / 5)}`, mark = (e, n, r) => { for (let a = -r; a <= r; a += 4) for (let b = -r; b <= r; b += 4) cell.add(key(e + a, n + b)); };
+  for (const r of DATA.roads) for (let i = 2; i < r.p.length; i += 2) { const L = Math.hypot(r.p[i] - r.p[i - 2], r.p[i + 1] - r.p[i - 1]); for (let t = 0; t <= L; t += 4) mark(r.p[i - 2] + (r.p[i] - r.p[i - 2]) * t / L, r.p[i - 1] + (r.p[i + 1] - r.p[i - 1]) * t / L, r.w / 2 + 2); }
+  for (const b of DATA.buildings) for (let i = 0; i < b.p.length; i += 2) { const j = (i + 2) % b.p.length, L = Math.hypot(b.p[j] - b.p[i], b.p[j + 1] - b.p[i + 1]); for (let t = 0; t <= L; t += 4) mark(b.p[i] + (b.p[j] - b.p[i]) * t / (L || 1), b.p[i + 1] + (b.p[j + 1] - b.p[i + 1]) * t / (L || 1), 2); }
+  const T = { broad: [], fine: [], banyan: [], palm: [] }; for (let t = 0; t < 60000 && T.broad.length + T.fine.length + T.banyan.length + T.palm.length < 5200; t++) { const a = rr(0, 6.283), d = 60 + Math.pow(rnd(), 0.72) * 730, e = Math.cos(a) * d, n = Math.sin(a) * d; if ((e > -152 && e < 112 && n > -98 && n < 74) || CLEAR.some((c) => Math.hypot(c[0] - e, c[1] - n) < c[2]) || !open(e, n, 4) || Math.abs(e) > 790 || Math.abs(n) > 790) continue; const hill = e > -260 && e < 130 && n < -60 && n > -330; if (!hill && rnd() < 0.45) continue; if (cell.has(key(e, n))) continue; mark(e, n, hill ? 2 : 4); const palm = rnd() < 0.3, k = palm ? 'palm' : pick(['broad', 'fine', 'banyan']), s = palm ? rr(12, 19) : rr(9, 17); T[k].push({ e, n, h: farHeight(e, n) - 0.4, s, c: rr(0.7, 1.15) }); }
+  for (const k in T) { const I = cardTrees(root, k, T[k], k === 'palm' ? 0.95 : 1.02); I.name = 'fartrees'; }
+  // ---- skyline: a soft band of treetops and towers all the way round
+  { const N = 4096, H = 256, c = canvas(N, H), x = c.getContext('2d'); x.clearRect(0, 0, N, H); for (const [y, col, n, r] of [[128, '#93a09a', 900, 16], [160, '#74866f', 1300, 18], [190, '#566a4c', 1500, 20]]) { x.fillStyle = col; x.fillRect(0, y + 14, N, H); if (n < 1400) for (let i = 0; i < 90; i++) { const w = rr(10, 34), h = rr(14, 74); x.globalAlpha = 0.8; x.fillStyle = pick(['#a9aca8', '#b7b3a8', '#9da5a6']); x.fillRect(rnd() * N, y + 20 - h, w, h + 20); x.globalAlpha = 1; } x.fillStyle = col; for (let i = 0; i < n; i++) { x.beginPath(); x.arc(rnd() * N, y + rr(0, 22), rr(4, r), 0, 7); x.fill(); } } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
+    const g = new THREE.CylinderGeometry(840, 840, 74, 96, 1, true); g.translate(0, 26, 0); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const d = Math.hypot(p.getX(i) + 338, p.getZ(i) - 610); p.setY(i, p.getY(i) * Math.min(1, Math.max(0.12, d / 840))); } } /* lower where the finish line comes near it: open sky there in Street View */ const m = new THREE.MeshLambertMaterial({ map: t, side: THREE.BackSide, alphaTest: 0.3, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.35 }); m.userData = { key: 'ring', patch(sh) { sh.uniforms.uDay = AIR.day; sh.fragmentShader = 'uniform float uDay;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance*=uDay;'); } }; const M = place(new THREE.Mesh(g, m), 'far', { cast: false, receive: false }); M.name = 'skyline'; root.add(M); }
+  void clock; return root;
+}

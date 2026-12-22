@@ -29,6 +29,9 @@
       --death: hsla(8, 70%, 52%, 1);
       --tender: hsla(42, 80%, 40%, 1);
       --tender-wash: hsla(42, 80%, 96%, 1);
+      --bell: hsla(168, 62%, 28%, 1);
+      --bell-wash: hsla(168, 44%, 95%, 1);
+      --jam: hsla(14, 74%, 44%, 1);
       --grid: hsla(var(--hue-primary), 20%, 50%, 0.14);
       --radius: 28px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,6 +52,9 @@
       --death: hsla(8, 80%, 68%, 1);
       --tender: hsla(42, 80%, 64%, 1);
       --tender-wash: hsla(42, 24%, 11%, 1);
+      --bell: hsla(168, 48%, 60%, 1);
+      --bell-wash: hsla(168, 28%, 10%, 1);
+      --jam: hsla(16, 88%, 68%, 1);
     }
 
     * { box-sizing: border-box; }
@@ -78,8 +84,9 @@
     h1 em { font-style: normal; color: var(--news); }
     .lede { margin: 20px 0 0; max-width: 560px; font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); }
 
+    /* Rows are at least 132 px and grow with the words in them, so no text is ever cut. Pictures are laid over their space and never push it. */
     /* ---- The mosaic. Every tile is one filled surface; what sits on it is drawn or coloured type, never another box. */
-    .mosaic { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 132px; gap: 16px; }
+    .mosaic { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(132px, auto); gap: 16px; }
     .tile {
       position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tile);
       outline: 1px solid var(--tile-line); outline-offset: -1px; transition: outline-color 0.3s;
@@ -101,9 +108,44 @@
     .tile:hover .go { transform: rotate(0deg) translateX(3px); color: var(--ink); }
     .art { position: absolute; inset: 0; pointer-events: none; }
     .art svg { display: block; width: 100%; height: 100%; }
+    .t-birth .art svg, .t-bell .art svg { position: absolute; inset: 0; }
 
-    /* 1. News: the film's own look, always night. */
-    .t-news { grid-column: span 8; grid-row: span 4; background: hsla(222, 44%, 7%, 1); color: hsla(210, 40%, 96%, 1); outline-color: hsla(210, 40%, 90%, 0.08); }
+    /* 1. The 3D city: the street itself, moving slowly, with the words and the map of the city laid over it. The picture under the canvas is its exact first moment. */
+    .t-city { grid-column: span 8; grid-row: span 4; background: hsla(212, 26%, 22%, 1); color: hsla(210, 40%, 98%, 1); outline: 0; isolation: isolate;
+      flex-direction: row; align-items: flex-end; justify-content: space-between; gap: clamp(20px, 3vw, 44px); --amber: hsla(40, 98%, 66%, 1); }
+    .t-city .scene, .t-city .scene img, .t-city .scene canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+    .t-city .scene { z-index: -1; }
+    .t-city .scene img { object-fit: cover; }
+    .t-city .scene canvas { opacity: 0; transition: opacity 1.6s ease; }
+    .t-city .scene canvas.on { opacity: 1; }
+    /* Evening falls towards the lower edge, where the words are; the edge line is drawn here too, over the picture. */
+    .t-city .scene::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(to top, hsla(222, 44%, 6%, 0.92) 0%, hsla(222, 42%, 7%, 0.82) 18%, hsla(222, 40%, 8%, 0.56) 32%, hsla(222, 38%, 9%, 0.18) 46%, hsla(222, 38%, 9%, 0) 56%), radial-gradient(60% 34% at 100% 0%, hsla(222, 44%, 8%, 0.42), hsla(222, 44%, 8%, 0)); }
+    .t-city::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px hsla(210, 40%, 90%, 0.1); transition: box-shadow 0.3s; }
+    .t-city:hover::after { box-shadow: inset 0 0 0 1px hsla(40, 90%, 74%, 0.5); }
+    .t-city:focus-visible::after { box-shadow: inset 0 0 0 3px var(--amber); }
+    .t-city .kicker { --k: var(--amber); }
+    .t-city .go, .t-city:hover .go { color: hsla(210, 40%, 98%, 1); text-shadow: 0 1px 10px hsla(222, 50%, 8%, 0.7); }
+    .t-city h2 { margin: 11px 0 0; font-size: clamp(30px, 3.5vw, 46px); font-weight: 900; line-height: 1; letter-spacing: -0.03em; }
+    .t-city p { color: hsla(212, 26%, 87%, 1); }
+    .t-city .copy { flex: 0 1 44ch; }
+    .t-city .copy p { margin-top: 12px; }
+    .t-city .credit { margin-top: 10px; font-size: 11.5px; color: hsla(213, 18%, 70%, 1); }
+    /* How much of the city stands: the number leans on the map it speaks of. */
+    .gauge { position: relative; display: flex; align-items: flex-end; gap: 14px; flex: none; text-align: right; }
+    .gauge p { margin: 0; }
+    .gauge b { display: block; font: 900 clamp(34px, 3.2vw, 44px)/0.95 Raleway, sans-serif; letter-spacing: -0.03em; font-feature-settings: "lnum"; color: var(--amber); }
+    .gauge small { display: block; margin-top: 7px; font: 700 13px/1.35 Nunito, sans-serif; color: hsla(212, 26%, 87%, 1); }
+    .gauge canvas { display: block; width: 134px; height: 188px; margin: 0 -6px -4px 0; }
+
+    /* School bell: the waiting line outside one school, worked out live from the page's own model. */
+    .t-bell { grid-column: span 7; grid-row: span 3; background: var(--bell-wash); justify-content: space-between; }
+    .t-bell .kicker { --k: var(--bell); }
+    .t-bell .art { position: relative; flex: 1; min-height: 110px; margin: 14px 0 4px; }
+    .t-bell .say { margin: 0 0 2px; font: 800 14px/1.3 Nunito, sans-serif; color: var(--jam); }
+
+    /* News: the film's own look, always night. */
+    .t-news { grid-column: span 7; grid-row: span 4; background: hsla(222, 44%, 7%, 1); color: hsla(210, 40%, 96%, 1); outline-color: hsla(210, 40%, 90%, 0.08); }
     .t-news:hover { outline-color: hsla(28, 92%, 70%, 0.4); }
     .t-news p { color: hsla(215, 18%, 76%, 1); }
     .t-news .go, .t-news:hover .go { color: hsla(28, 92%, 66%, 1); }
@@ -128,7 +170,7 @@
     @keyframes pop { from { opacity: 0; transform: scale(0.2); } }
     @keyframes twinkle { to { opacity: 0.35; } }
 
-    /* 2. Place names: the name itself is the picture. */
+    /* Place names: the name itself is the picture. */
     .t-places { grid-column: span 4; grid-row: span 4; background: var(--places-wash); justify-content: space-between; }
     .t-places .kicker { --k: var(--places); }
     .name-show { position: relative; flex: 1; display: grid; align-content: center; margin: 18px 0; }
@@ -156,8 +198,8 @@
     .name-show > div.in { opacity: 0; transform: translateY(10px); }
     .t-places .count { font: 800 13px/1.4 Nunito, sans-serif; color: var(--muted); margin-top: 10px; }
 
-    /* 3. Births and deaths: the real lines. */
-    .t-birth { grid-column: span 7; grid-row: span 3; justify-content: space-between; }
+    /* Births and deaths: the real lines. */
+    .t-birth { grid-column: span 5; grid-row: span 4; justify-content: space-between; }
     .t-birth .kicker { --k: var(--birth); }
     .t-birth .art { position: relative; flex: 1; margin: 14px 0 6px; min-height: 120px; }
     /* Point along the chart (or watch it draw): a guide follows the year, a baby marks births and a bed marks deaths. */
@@ -184,7 +226,7 @@
     .t-birth .q { margin-top: 10px; font: 800 clamp(17px, 1.5vw, 19px)/1.3 Raleway, sans-serif; color: var(--birth); max-width: none; }
     .t-birth .b { color: var(--birth); font-weight: 800; } .t-birth .d { color: var(--death); font-weight: 800; }
 
-    /* 4. Tenders: one square per project, coloured by status. */
+    /* Tenders: one square per project, coloured by status. */
     .t-tender { grid-column: span 5; grid-row: span 3; background: var(--tender-wash); justify-content: space-between; }
     .t-tender .kicker { --k: var(--tender); }
     .waffle { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin: 16px 0 4px; max-width: 280px; }
@@ -194,7 +236,7 @@
     .amount { font: 900 clamp(30px, 3vw, 40px)/1 Raleway, sans-serif; letter-spacing: -0.02em; margin-top: 4px; }
     .amount small { font: 700 14px/1.3 Nunito, sans-serif; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
 
-    /* 5. City buses: the real route network at night, with buses moving through a sped-up day. */
+    /* City buses: the real route network at night, with buses moving through a sped-up day. */
     .t-bus { grid-column: span 12; grid-row: span 3; background: hsla(200, 30%, 7%, 1); color: hsla(45, 40%, 95%, 1); outline-color: hsla(40, 60%, 90%, 0.08);
       display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: clamp(20px, 3vw, 48px); align-items: end; }
     .t-bus:hover { outline-color: hsla(40, 95%, 64%, 0.4); }
@@ -206,11 +248,11 @@
     .t-bus .big small { font: 800 clamp(16px, 1.5vw, 20px)/1.2 Raleway, sans-serif; letter-spacing: 0; margin-left: 10px; color: hsla(200, 14%, 78%, 1); }
     .t-bus .warn { display: flex; gap: 8px; align-items: baseline; margin-top: 12px; font: 700 13.5px/1.4 Nunito, sans-serif; color: hsla(40, 95%, 66%, 1); max-width: 46ch; }
     .t-bus .art { position: relative; inset: auto; grid-column: 2; grid-row: 1; align-self: stretch; margin: -8px -12px -12px 0; }
-    .t-bus canvas { display: block; width: 100%; height: 100%; }
+    .t-bus canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
     .t-bus .clock { position: absolute; right: 8px; bottom: 4px; font: 800 13px/1 Nunito, sans-serif; color: hsla(200, 14%, 72%, 1); font-variant-numeric: tabular-nums; }
     .t-bus .clock b { color: hsla(40, 95%, 66%, 1); font: 900 18px/1 Raleway, sans-serif; margin-right: 8px; }
 
-    /* 6. Open data: a quiet strip. */
+    /* Open data: a quiet strip. */
     .t-data { grid-column: span 12; grid-row: span 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: calc(var(--pad-y) - 4px) var(--pad-x); }
     .t-data h2 { margin: 0; font-size: 20px; }
     .t-data p { margin: 4px 0 0; }
@@ -222,18 +264,25 @@
     .footer a { color: var(--muted); } .footer a:hover { color: var(--ink); }
 
     @media (max-width: 1040px) {
-      .t-news { grid-column: span 12; }
-      .t-places, .t-tender { grid-column: span 6; grid-row: span 3; }
-      .t-birth { grid-column: span 12; grid-row: span 3; }
+      .t-city, .t-news { grid-column: span 12; }
+      .t-places, .t-birth { grid-column: span 6; grid-row: span 4; }
+      .t-bell, .t-tender { grid-column: span 6; grid-row: span 3; }
     }
     @media (max-width: 680px) {
       .mosaic { grid-auto-rows: auto; gap: 12px; }
       .tile { grid-column: span 12 !important; grid-row: auto !important; --pad-y: 24px; --pad-x: 24px; }
+      /* Always clearly taller than wide: the upright picture and the upright way of looking go together. */
+      .t-city { min-height: clamp(620px, 112vw, 760px); flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 16px; }
+      .t-city .copy { flex: none; }
+      .t-city .scene::after { background: linear-gradient(to top, hsla(222, 44%, 6%, 0.94) 0%, hsla(222, 42%, 7%, 0.86) 30%, hsla(222, 40%, 8%, 0.52) 46%, hsla(222, 38%, 9%, 0) 62%), radial-gradient(90% 24% at 100% 0%, hsla(222, 44%, 8%, 0.42), hsla(222, 44%, 8%, 0)); }
+      .gauge { justify-content: space-between; text-align: left; }
+      .gauge canvas { width: 94px; height: 132px; margin: -30px -4px -4px 0; }
+      .t-bell .art { flex: none; height: 150px; }
       .t-news { grid-template-columns: minmax(0, 1fr); row-gap: 18px; }
       .t-news .art { grid-column: 1; grid-row: 1; height: 180px; margin-top: 36px; }
       .t-news .copy { grid-column: 1; grid-row: 2; }
       .t-places { min-height: 300px; }
-      .t-birth .art { min-height: 150px; }
+      .t-birth .art { min-height: 210px; }
       .t-bus { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
       .t-bus .art { grid-column: 1; grid-row: 1; height: 240px; margin: 28px 0 0; }
       .t-bus .copy { grid-column: 1; grid-row: 2; }
@@ -257,19 +306,28 @@
     <section class="hero" aria-labelledby="page-title">
       <p class="eyebrow">Public civic data for Mangaluru</p>
       <h1 id="page-title">Mangaluru,<br><em>in data.</em></h1>
-      <p class="lede">What happens in Mangaluru, shown simply. We collect facts anyone can look up, like news stories, births and deaths, and city building projects, and turn them into pictures you can explore. You can always see where each number came from.</p>
+      <p class="lede">What happens in Mangaluru, shown simply. We collect facts anyone can look up, like place names, births and deaths, news stories and city building projects, and turn them into pictures you can explore. You can always see where each number came from.</p>
     </section>
 
     <main class="mosaic" aria-label="Data views">
-      <a class="tile t-news" href="visualization/mangalore-in-the-news/">
-        <div class="art" aria-hidden="true"><svg id="month-art" class="view on" preserveAspectRatio="xMidYMid meet"></svg><svg id="news-art" class="view" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <a class="tile t-city" href="visualization/mangaluru-3d/" aria-labelledby="city-title" aria-describedby="city-about">
+        <div class="scene" id="city-scene">
+          <picture>
+            <source media="(max-width: 680px)" srcset="assets/mangaluru-3d/city-centre-tall.webp" width="900" height="1125">
+            <img src="assets/mangaluru-3d/city-centre.webp" width="1500" height="940" alt="KS Rao Road at City Centre in the 3D city: the mall on the left, Hotel Sai Palace on the right, and traffic on both sides of the striped divider.">
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </div>
         <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
         <div class="copy">
-          <span class="kicker"><i class="fa-solid fa-film" aria-hidden="true"></i> Scroll story</span>
-          <p class="big">21,615<small>news stories about Mangaluru</small></p>
-          <h2>Mangaluru in the news</h2>
-          <p>Fly over the city through 20 years of headlines.</p>
-          <p class="q" id="news-q">Which month has the most crash stories?</p>
+          <span class="kicker"><i class="fa-solid fa-person-digging" aria-hidden="true"></i> Work in progress</span>
+          <h2 id="city-title">Mangaluru in 3D</h2>
+          <p id="city-about">A digital twin: a copy of the real city, built street by street. Bunts Hostel to City Centre stands so far: 124 buildings, 286 trees and 66 street lights.</p>
+          <p class="credit">In the picture: KS Rao Road at City Centre<br>Map © OpenStreetMap contributors</p>
+        </div>
+        <div class="gauge">
+          <p><b>0.13%</b><small>of the city’s streets<br>1.6 of 1,256 km</small></p>
+          <canvas id="city-map" role="img" aria-label="Map of all streets of Mangaluru. Only a short stretch in the middle, from Bunts Hostel to City Centre, is lit: the part built so far."></canvas>
         </div>
       </a>
 
@@ -298,6 +356,29 @@
           <h2>Birth and death rates</h2>
           <p class="q">Are fewer babies being born here than before?</p>
           <p>In Dakshina Kannada, yes: <span class="b">births</span> per 1,000 people roughly halved from 2001 to 2024, while <span class="d">deaths</span> rose a little. Is it the same in Udupi, Kodagu and the other places nearby?</p>
+        </div>
+      </a>
+
+      <a class="tile t-news" href="visualization/mangalore-in-the-news/">
+        <div class="art" aria-hidden="true"><svg id="month-art" class="view on" preserveAspectRatio="xMidYMid meet"></svg><svg id="news-art" class="view" preserveAspectRatio="xMidYMid meet"></svg></div>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="copy">
+          <span class="kicker"><i class="fa-solid fa-film" aria-hidden="true"></i> Scroll story</span>
+          <p class="big">21,615<small>news stories about Mangaluru</small></p>
+          <h2>Mangaluru in the news</h2>
+          <p>Fly over the city through 20 years of headlines.</p>
+          <p class="q" id="news-q">Which month has the most crash stories?</p>
+        </div>
+      </a>
+
+      <a class="tile t-bell" href="visualization/school-bell-timing/">
+        <span class="kicker"><i class="fa-solid fa-bell" aria-hidden="true"></i> Explainer · first guess</span>
+        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
+        <div class="art" aria-hidden="true"><svg id="bell-art"></svg></div>
+        <div class="copy">
+          <p class="say" id="bell-say" aria-hidden="true"></p>
+          <h2>What if the school bell rang earlier?</h2>
+          <p>Follow the morning queue outside one school, then move the bell yourself. A simple model: nothing in it has been counted yet.</p>
         </div>
       </a>
 
@@ -348,6 +429,88 @@
     window.MangaloreDataUI.bindThemeToggle(document.getElementById('theme-toggle'));
     const NS = 'http://www.w3.org/2000/svg';
     const el = (tag, attrs, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent?.append(n); return n; };
+
+    // ---- 3D city: first a picture, then the street itself in the same place, and the map of what stands so far.
+    {
+      const tile = document.querySelector('.t-city'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+      // The street (assets/mangaluru-3d/street.js and city-centre.glb, 2.4 MB together) is only fetched when the card comes near and the page has nothing else to do.
+      // Without it the picture simply stays: less motion asked for, saving data, a very slow line, no WebGL, a machine too slow for it, or anything going wrong.
+      const net = navigator.connection, frugal = () => still.matches || net?.saveData || /2g/.test(net?.effectiveType || '');
+      const canvas3 = tile.querySelector('.scene canvas'); let street = null, asked = false, seen = false;
+      const run = () => { const on = !!street && seen && !document.hidden && !still.matches; street?.run(on); canvas3.classList.toggle('on', !!street && !still.matches); };
+      const fetchStreet = async () => {
+        if (asked || frugal()) return; asked = true;
+        try {
+          const made = await (await import('./assets/mangaluru-3d/street.js')).street(canvas3, { url: 'assets/mangaluru-3d/city-centre.glb', dpr: 2, area: 1.9e6, fail: () => { street?.dispose(); street = null; run(); } });
+          street = made; run();
+        } catch { street = null; }
+      };
+      const idle = (f) => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 400)), loaded = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+      new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); loaded.then(() => idle(fetchStreet)); }, { rootMargin: '300px' }).observe(tile);
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(tile);
+      document.addEventListener('visibilitychange', run); still.addEventListener('change', run);
+      tile.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || !street) return; const r = tile.getBoundingClientRect(); street.point((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+      tile.addEventListener('pointerleave', () => street?.point(0, 0));
+
+      // All streets of the city as fine lines, with the built stretch lit (assets/mangaluru-3d/streets.json, thinned from OpenStreetMap).
+      const canvas = document.getElementById('city-map'), ctx = canvas.getContext('2d'), base = document.createElement('canvas');
+      let map = null, view = null, visible = false;
+      const trace = (c, L, step) => { let x = L[0], y = L[1]; c.moveTo(view.x(x), view.y(y)); for (let i = 2; i < L.length; i += 2) { if (step) { x += L[i]; y += L[i + 1]; } else { x = L[i]; y = L[i + 1]; } c.lineTo(view.x(x), view.y(y)); } };
+      const layout = () => {
+        const W = canvas.clientWidth, H = canvas.clientHeight; if (!map || !W || !H) return;
+        const dpr = Math.min(devicePixelRatio || 1, 3), [x0, y0, x1, y1] = map.box, k = Math.min(W / (x1 - x0), H / (y1 - y0)) * 0.985;
+        canvas.width = base.width = Math.round(W * dpr); canvas.height = base.height = Math.round(H * dpr);
+        view = { dpr, x: (e) => (W / 2 + (e - (x0 + x1) / 2) * k) * dpr, y: (n) => (H / 2 - (n - (y0 + y1) / 2) * k) * dpr };
+        const c = base.getContext('2d'); c.lineCap = c.lineJoin = 'round';
+        [[0.9, 0.8], [0.6, 0.5], [0.4, 0.3]].forEach(([w, a], g) => { c.beginPath(); for (const p of map.roads[g]) trace(c, p, true); c.strokeStyle = `hsla(208, 44%, 88%, ${a})`; c.lineWidth = w * dpr; c.stroke(); });
+        draw(0);
+      };
+      const draw = (t) => {
+        const d = view.dpr, x = view.x(-16), y = view.y(-18), f = (t / 3600) % 1, glow = ctx.createRadialGradient(x, y, 0, x, y, 17 * d);
+        ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(base, 0, 0); ctx.lineCap = ctx.lineJoin = 'round';
+        glow.addColorStop(0, 'hsla(38, 100%, 60%, 0.75)'); glow.addColorStop(0.35, 'hsla(34, 100%, 56%, 0.28)'); glow.addColorStop(1, 'hsla(30, 100%, 55%, 0)'); ctx.fillStyle = glow; ctx.fillRect(x - 17 * d, y - 17 * d, 34 * d, 34 * d);
+        for (const [w, c] of [[4, 'hsla(32, 100%, 56%, 0.6)'], [1.8, 'hsla(46, 100%, 80%, 1)']]) { ctx.beginPath(); for (const p of map.built) trace(ctx, p, false); ctx.strokeStyle = c; ctx.lineWidth = w * d; ctx.stroke(); }
+        if (t) { ctx.beginPath(); ctx.arc(x, y, (5 + 17 * f) * d, 0, 7); ctx.strokeStyle = `hsla(40, 100%, 70%, ${0.75 * (1 - f) ** 1.5})`; ctx.lineWidth = d; ctx.stroke(); }
+      };
+      const loop = (t) => { if (!visible) return; draw(t); requestAnimationFrame(loop); };
+      fetch('assets/mangaluru-3d/streets.json').then((r) => r.json()).then((j) => {
+        map = j; layout(); new ResizeObserver(layout).observe(canvas);
+        if (!still.matches) new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(loop); }).observe(tile);
+      }).catch(() => {});
+    }
+
+    // ---- School bell: the waiting line through the morning for three bells, from the explainer's own model.
+    {
+      const tile = document.querySelector('.t-bell'), svg = document.getElementById('bell-art'), say = document.getElementById('bell-say');
+      const T0 = 435, T1 = 545, clock = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+      new IntersectionObserver(async ([e], o) => {
+        if (!e.isIntersecting) return; o.disconnect();
+        const { mornings, FROM } = await import('./visualization/school-bell-timing/bell.js');
+        const RUNS = [480, 450, 510].map((bell) => { const r = mornings([[bell, 1]], {}, 60); return { bell, line: r.line, w: r.waiting.slice(T0 - FROM, T1 - FROM) }; });
+        const top = Math.max(...RUNS.flatMap((r) => r.w)) * 1.08; let now = { ...RUNS[0] }, k = 0, raf = 0;
+        const draw = () => {
+          const W = svg.clientWidth || 300, H = svg.clientHeight || 120, B = H - 20, x = (m) => ((m - T0) / (T1 - T0)) * W, y = (v) => B - (v / top) * (B - 20);
+          const path = (w) => w.map((v, i) => `${i ? 'L' : 'M'}${x(T0 + i + 0.5).toFixed(1)} ${y(v).toFixed(1)}`).join('');
+          svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+          const text = (m, t, fill) => { el('text', { x: x(m), y: H - 3, fill, 'font-size': 12, 'font-weight': 800, 'font-family': 'Nunito', 'text-anchor': 'middle' }, svg).textContent = t; };
+          for (const m of [450, 480, 510, 540]) text(m, clock(m), 'var(--muted)');
+          el('path', { d: `${path(RUNS[0].w)}L${x(T1 - 0.5)} ${B}L${x(T0 + 0.5)} ${B}Z`, fill: 'var(--jam)', opacity: 0.1 }, svg);
+          el('path', { d: path(RUNS[0].w), fill: 'none', stroke: 'var(--jam)', 'stroke-width': 1.4, 'stroke-dasharray': '3 4', opacity: 0.7 }, svg);
+          el('line', { x1: x(now.bell), x2: x(now.bell), y1: 14, y2: B, stroke: 'var(--bell)', 'stroke-width': 1.4 }, svg);
+          el('circle', { cx: x(now.bell), cy: 9, r: 5, fill: 'var(--bell)' }, svg);
+          el('path', { d: path(now.w), fill: 'none', stroke: 'var(--jam)', 'stroke-width': 2.8, 'stroke-linejoin': 'round' }, svg);
+        };
+        const tell = (r) => { say.textContent = `Bell at ${clock(r.bell)}: a line of about ${Math.round(r.line / 5) * 5}, we guess`; };
+        const go = () => {
+          k = (k + 1) % RUNS.length; const a = now, b = RUNS[k], t0 = performance.now(); tell(b); cancelAnimationFrame(raf);
+          const step = (t) => { const u = Math.min(1, Math.max(0, (t - t0) / 1400)), f = u * u * (3 - 2 * u); now = { bell: a.bell + (b.bell - a.bell) * f, w: a.w.map((v, i) => v + (b.w[i] - v) * f) }; draw(); if (u < 1) raf = requestAnimationFrame(step); };
+          raf = requestAnimationFrame(step);
+        };
+        draw(); tell(RUNS[0]); new ResizeObserver(draw).observe(svg);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) go(); }, 4200);
+      }, { threshold: 0.2 }).observe(tile);
+    }
 
     // ---- News: the crash data itself. Road-safety headlines that name each place, one dot per story
     // (counted from the story's data: the towers in its road map scene).
@@ -545,7 +708,7 @@
       const svg = document.getElementById('birth-art');
       const draw = () => {
         svg.innerHTML = '';
-        const W = svg.clientWidth || 400, H = svg.clientHeight || 140, L = 4, R = 44, T = 10, Bm = 22;
+        const W = svg.clientWidth || 400, H = svg.clientHeight || 140, L = 4, R = 44, T = W < 460 ? 48 : 10, Bm = 22; // on a narrow card the readouts get their own room above the lines
         svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
         const x = (i) => L + (i / 23) * (W - L - R), y = (v) => T + (1 - v / 24) * (H - T - Bm);
         geo = { x, y, W, L, R };
@@ -554,7 +717,7 @@
           const p = el('path', { d: vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(''), fill: 'none', stroke: colour, 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
           el('circle', { class: 'end', cx: x(23), cy: y(vals[23]), r: 4, fill: colour }, svg);
           el('text', { class: 'end', x: x(23) + 9, y: y(vals[23]) + 4.5, fill: colour, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = vals[23].toFixed(1);
-          el('text', { class: 'start', x: x(0), y: y(vals[0]) - 9, fill: colour, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = vals[0].toFixed(1);
+          el('text', { class: 'start', x: x(0), y: y(Math.max(...vals.slice(0, 4))) - 9, fill: colour, 'font-size': 13, 'font-weight': 800, 'font-family': 'Nunito' }, svg).textContent = vals[0].toFixed(1);
           return p;
         };
         lines = [line(B, 'var(--birth)'), line(D, 'var(--death)')];

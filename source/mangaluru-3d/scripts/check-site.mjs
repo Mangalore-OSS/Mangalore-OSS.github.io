@@ -1,0 +1,20 @@
+// Runs every check that needs no picture, side by side: node scripts/check-site.mjs  (or: pnpm check)
+// 1 every source file parses  2 places: ids used once, walls and lamps that stand where they can, every place names its sources  3 fence, race and traffic.
+import { spawn } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('..', import.meta.url)), bad = [], warn = [];
+const run = (args) => new Promise((ok) => { const p = spawn(process.execPath, args, { cwd: root }); let t = ''; p.stdout.on('data', (d) => (t += d)); p.stderr.on('data', (d) => (t += d)); p.on('close', (code) => ok({ code, t })); });
+const files = (d) => readdirSync(root + d, { withFileTypes: true }).flatMap((f) => (f.name.startsWith('._') ? [] : f.isDirectory() ? files(`${d}/${f.name}`) : /\.m?js$/.test(f.name) ? [`${d}/${f.name}`] : [])), all = files('src');
+const parse = async () => { const Q = all.slice(); await Promise.all(Array.from({ length: 4 }, async () => { while (Q.length) { const f = Q.pop(), r = await run(['--check', f]); if (r.code) bad.push(`${f} does not parse`); } })); for (const f of all) if (/^(<<<<<<<|>>>>>>>)/m.test(readFileSync(root + f, 'utf8'))) bad.push(`${f} has an unfinished merge`); };
+const places = async () => {
+  const { PLACES, BUILDINGS, LAMPS_ALL } = await import('../src/places/index.js'), { roads, around } = await import('../src/route/roads.js'), { SOURCES } = await import('../src/data/sources.js').then((m) => ({ SOURCES: m.SOURCES || m.default || m }));
+  const twice = (L, what) => { const s = new Set(); for (const x of L) { if (s.has(x)) bad.push(`${what} "${x}" is there twice`); s.add(x); } }; twice(BUILDINGS.map((b) => b.id), 'building'); twice(roads.map((r) => r.id), 'road');
+  for (const p of PLACES) if (!SOURCES[p.id] && !Object.keys(SOURCES).some((k) => p.id.startsWith(k) || k.startsWith(p.id))) warn.push(`place "${p.id}" names no Street View or video source`);
+  for (const l of LAMPS_ALL) { const q = around(l.e, l.n)[0]; if (q && !l.wash && !l.double && q.gap < -0.6 && q.over < 0.5 && !q.R.median && l.H > 0) warn.push(`lamp at ${l.e},${l.n} stands ${(-q.gap).toFixed(1)} m inside ${q.R.id}`); }
+  for (const R of roads) for (const [n, l, r] of R.widths || []) if (!(l > 2 && r > 2 && l < 14 && r < 14)) bad.push(`${R.id} has an impossible width at ${n}`);
+  return `${PLACES.length} places, ${BUILDINGS.length} buildings, ${roads.length} roads, ${LAMPS_ALL.length} lamp entries`;
+};
+const t0 = Date.now(), [, count, fence, race, traffic] = await Promise.all([parse(), places().catch((e) => (bad.push('places: ' + e.message), '')), run(['scripts/check-fence.mjs']), run(['scripts/check-race.mjs']), run(['scripts/check-traffic.mjs'])]);
+for (const [n, r] of [['fence', fence], ['race', race], ['traffic', traffic]]) { console.log(r.t.trim()); if (r.code) bad.push(n + ' check failed'); }
+console.log(`${all.length} files, ${count}, ${((Date.now() - t0) / 1000).toFixed(0)} s`); for (const w of warn) console.log('look at: ' + w); console.log(bad.length ? 'WRONG:\n  ' + bad.join('\n  ') : 'all checks passed'); process.exit(bad.length ? 1 : 0);

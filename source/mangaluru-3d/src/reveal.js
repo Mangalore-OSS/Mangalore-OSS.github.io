@@ -1,0 +1,91 @@
+// Slow reveal. Every built-in material (and the shadow pass) gets the same small patch:
+// a fragment stays hidden until the reveal clock passes its own start time.
+import * as THREE from 'three';
+
+export const clock = { uT: { value: 0 }, uTime: { value: 0 } };
+// Weather and light shared by every shader: all 0..1, except flood = water level in metres above the road crown.
+export const AIR = { night: { value: 0 }, day: { value: 1 }, dim: { value: 0 }, wet: { value: 0 }, rain: { value: 0 }, flood: { value: -0.2 }, flash: { value: 0 },
+  // pool = how full the puddles are, run = water running down the slope, screen = rain curtains down, scr = last frame (colour, distance) for road reflections
+  pool: { value: 0 }, run: { value: 0 }, screen: { value: 0 }, scr: { value: null }, scrOn: { value: 0 }, proj: { value: new THREE.Matrix4() } };
+/** The map of street light (src/lampmap.js): map = light and ground height in one half, where the light comes from in the other, box = its corner and 1 / size, on = how far the lamps are up. */
+export const LAMPLIGHT = { map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, on: { value: 0 } };
+// layer: [start second, seconds per metre from the junction, seconds per metre of height]
+export const LAYERS = {
+  ground: [0, 0.05, 0.1], walls: [9, 0.09, 1.1], buildings: [13, 0.08, 0.55], trees: [18, 0.09, 0.32],
+  street: [26, 0.07, 0.28], traffic: [31, 0.05, 0.5], far: [20, 0.026, 0.15], always: [-99, 0, 0],
+};
+export const REVEAL_END = 44;
+/** For the film (src/film/xray.js): wave = a ripple through the ground and all on it (centre x, z, radius, height); cut = inside this circle (centre x, z, radius) the finished picture gives way to the bare model. */
+export const XRAY = { wave: { value: new THREE.Vector4(0, 0, 0, 0) }, cut: { value: new THREE.Vector3(0, 0, 0) } };
+
+const NOISE = `
+float rvH(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float rvN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+return mix(mix(mix(rvH(i),rvH(i+vec3(1,0,0)),f.x),mix(rvH(i+vec3(0,1,0)),rvH(i+vec3(1,1,0)),f.x),f.y),
+mix(mix(rvH(i+vec3(0,0,1)),rvH(i+vec3(1,0,1)),f.x),mix(rvH(i+vec3(0,1,1)),rvH(i+vec3(1,1,1)),f.x),f.y),f.z);}
+`;
+
+THREE.Material.prototype.onBeforeCompile = function (sh) {
+  if (!sh.vertexShader.includes('#include <clipping_planes_vertex>')) return;
+  const u = this.userData, L = LAYERS[u.layer || 'always'];
+  sh.uniforms.uT = clock.uT; sh.uniforms.uTime = clock.uTime; sh.uniforms.uL = { value: new THREE.Vector3(...L) };
+  sh.vertexShader = 'varying vec3 vRW; uniform float uTime;\n' + sh.vertexShader.replace('#include <clipping_planes_vertex>', `#include <clipping_planes_vertex>
+    vec4 rw=vec4(transformed,1.);
+    #ifdef USE_INSTANCING
+      rw=instanceMatrix*rw;
+    #endif
+    vRW=(modelMatrix*rw).xyz;
+    if(uWave.w>0.){ float wd=distance(vRW.xz,uWave.xy)-uWave.z; vRW.y+=uWave.w*exp(-wd*wd/(uWave.z*1.4+26.)); gl_Position=projectionMatrix*viewMatrix*vec4(vRW,1.); }`);
+  sh.uniforms.uWave = XRAY.wave; sh.uniforms.uCut = XRAY.cut; sh.vertexShader = 'uniform vec4 uWave;\n' + sh.vertexShader;
+  if (u.sway) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    #ifdef USE_INSTANCING
+      vec3 sp=instanceMatrix[3].xyz; float sw=sin(uTime*1.1+sp.x*.35+sp.z*.27)+.5*sin(uTime*2.7+sp.x*1.3+sp.y);
+      transformed.xy+=vec2(.018,.012)*sw*(position.y+.5);
+    #endif`);
+  sh.fragmentShader = `varying vec3 vRW; uniform float uT; uniform float uTime; uniform vec3 uL;\n${NOISE}` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+    if(uT<${REVEAL_END.toFixed(1)}+20.){ float st=uL.x+length(vRW.xz-vec2(-6.,8.))*uL.y+max(vRW.y,0.)*uL.z+rvN(vRW*1.7)*1.1; if(uT<st) discard; }
+    ${u.xray ? 'if(distance(vRW.xz,uCut.xy)>uCut.z) discard;' : 'if(uCut.z>0.&&distance(vRW.xz,uCut.xy)<uCut.z) discard;'}`);
+  sh.fragmentShader = 'uniform vec3 uCut;\n' + sh.fragmentShader;
+  if (u.macro) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    { float m=rvN(vRW*vec3(.35,.5,.35))*.6+rvN(vRW*vec3(1.6,.9,1.6)+7.)*.4;
+      float streak=rvN(vec3(vRW.x*3.1,vRW.y*.22,vRW.z*3.1));
+      diffuseColor.rgb*=mix(1.,.62+.62*m,${u.macro.toFixed(2)}); diffuseColor.rgb*=1.-${(u.streak || 0).toFixed(2)}*smoothstep(.45,.85,streak); }`);
+  if (u.foliage) {
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal); nonPerturbedNormal=normal;')
+      .replace('#include <opaque_fragment>', `
+      #if NUM_DIR_LIGHTS>0
+        float back=pow(max(dot(-normalize(vViewPosition),directionalLights[0].direction),0.),2.5);
+        outgoingLight+=diffuseColor.rgb*vec3(1.25,1.2,.45)*directionalLights[0].color*back*.10*rvN(vRW*.9);
+      #endif
+      #include <opaque_fragment>`);
+  }
+  // Rain darkens and polishes everything out of doors, most of all what faces the sky.
+  sh.uniforms.uWet = AIR.wet; sh.uniforms.uNight = AIR.night; sh.fragmentShader = 'uniform float uWet; uniform float uNight;\n' + sh.fragmentShader;
+  if (u.key !== 'ground' && (u.layer || 'always') !== 'always') sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+    if(uWet>.01){ vec3 wN=normalize(cross(dFdx(vRW),dFdy(vRW))); float wu=uWet*(.4+.6*smoothstep(.1,.8,abs(wN.y))); diffuseColor.rgb*=1.-${u.foliage ? '.22' : '.42'}*wu; roughnessFactor=mix(roughnessFactor,roughnessFactor*${u.foliage ? '.62' : '.4'}+.04,wu); }`);
+  if (sh.fragmentShader.includes('RE_Direct') || sh.fragmentShader.includes('#include <lights_physical_pars_fragment>')) { sh.uniforms.uLm = LAMPLIGHT.map; sh.uniforms.uLmB = LAMPLIGHT.box; sh.uniforms.uLmOn = LAMPLIGHT.on;
+    sh.fragmentShader = 'uniform sampler2D uLm; uniform vec4 uLmB; uniform float uLmOn;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+    if(uLmOn>.01){ vec3 wn=transformDirectionByInverseViewMatrix(normal,viewMatrix); vec2 lp=(vRW.xz+wn.xz*.9-uLmB.xy)*uLmB.zw; if(lp.x>0.&&lp.y>.002&&lp.x<1.&&lp.y<.998){ lp.y*=.5; vec4 le=texture2D(uLm,lp); vec3 ld=texture2D(uLm,lp+vec2(0.,.5)).xyz; float up=vRW.y-le.a;
+      ${u.foliage ? 'float ls=.26;' : 'float ls=max(dot(wn,ld),0.)+.3*(1.-length(ld))+.05;'} ${u.indoor === 'back' ? 'if(!gl_FrontFacing) ls*=.16;' : u.indoor ? 'ls*=.16;' : ''} reflectedLight.directDiffuse+=le.rgb*uLmOn*ls*(1.-.93*smoothstep(6.,12.,up))*BRDF_Lambert(material.diffuseContribution); } }`); }
+  if (u.litglass) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    if(uNight>.02){ vec3 gn=transformDirectionByInverseViewMatrix(normal,viewMatrix); float ga=floor(atan(gn.z,gn.x)/.2618+.5)*.2618; vec2 gp=vec2(dot(vRW.xz,vec2(-sin(ga),cos(ga))),dot(vRW.xz,vec2(cos(ga),sin(ga)))); /* rooms are counted along the wall, so a lit one ends at an upright line */ vec3 c0=vec3(floor(gp.x/2.3),floor(vRW.y/3.1),floor(gp.y/9.)); float hs=rvH(c0+3.7), on=vRW.y<4.3?1.:step(.62,hs)*(.35+.65*rvH(c0+1.3))*(.55+.45*fract(vRW.y/3.1)); totalEmissiveRadiance+=uNight*on*mix(vec3(1.,.66,.34),vec3(.72,.88,1.),step(.6,rvH(c0+9.1)))*(vRW.y<4.3?.95:.5)*(.7+.3*rvN(vRW*1.7)); }`);
+  if (u.patch) u.patch(sh);
+};
+THREE.Material.prototype.customProgramCacheKey = function () {
+  const u = this.userData || {};
+  return [u.macro || 0, u.streak || 0, !!u.foliage, !!u.sway, !!u.litglass, u.indoor || '', !!u.xray, u.mesh || 0, (u.layer || 'always') === 'always', u.key || ''].join();
+};
+
+const depth = {};
+export function shadowMaterial(layer, alpha, sway) {
+  const k = layer + !!alpha + !!sway;
+  if (!depth[k]) { depth[k] = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }); depth[k].userData = { layer, sway }; }
+  return depth[k];
+}
+/** Put a mesh in a reveal layer and turn shadows on. */
+export function place(mesh, layer, { cast = true, receive = true, alpha = false } = {}) {
+  for (const m of [mesh.material].flat()) m.userData.layer = layer;
+  mesh.castShadow = cast; mesh.receiveShadow = receive;
+  mesh.customDepthMaterial = shadowMaterial(layer, alpha, [mesh.material].flat()[0].userData.sway);
+  return mesh;
+}

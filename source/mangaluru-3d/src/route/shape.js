@@ -1,0 +1,55 @@
+// Shapes that boxes cannot make: slabs with any outline, walls with arched openings, stairs, handrails, paving laid between two lines, bushes.
+// All work in the kit's current frame: x along the front, y up, z toward the viewer.
+import * as THREE from 'three';
+import { rr, rnd, pick } from '../textures.js';
+import { terrainHeight } from '../terrain.js';
+
+/** Upright slab: outline pts [[x, z], ...] seen from above, between heights y0 and y1. */
+export function prism(k, mat, pts, y0, y1, color) { const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))), { depth: y1 - y0, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); k.add(mat, g, color); }
+/** Flat plate: outline pts [[x, y], ...] seen from the front, holes the same, from z0 to z1. */
+export function plate(k, mat, pts, z0, z1, color, holes = []) { const V2 = (p) => p.map(([x, y]) => new THREE.Vector2(x, y)), s = new THREE.Shape(V2(pts)); s.holes = holes.map((h) => new THREE.Path(V2(h))); const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false }); g.translate(0, 0, z0); k.add(mat, g, color); }
+/** Outline of an opening with a round top. */
+export const arch = (x, y, w, h, n = 14) => { const r = w / 2, o = [[x, y], [x + w, y]]; for (let i = 0; i <= n; i++) { const a = Math.PI * i / n; o.push([x + r + Math.cos(a) * r, y + h - r + Math.sin(a) * r]); } return o; };
+/** A moulding that follows an opening. */
+export function trim(k, mat, x, y, w, h, z, r, color) { const o = arch(x, y, w, h).slice(1); k.tube(mat, [...o.map(([a, b]) => [a, b, z]), [x, y, z]], r, color, 6); }
+/** Six-sided block from its two ends: a and b are four corners each, in the same order round. */
+export function hexa(k, mat, a, b, color) {
+  const pos = [], uv = [], q = (A, B, C, D) => { const u = Math.hypot(...B.map((v, i) => v - A[i])), v = Math.hypot(...D.map((w, i) => w - A[i])); for (const [p, t] of [[A, [0, 0]], [B, [u, 0]], [C, [u, v]], [A, [0, 0]], [C, [u, v]], [D, [0, v]]]) { pos.push(...p); uv.push(...t); } };
+  q(a[3], a[2], a[1], a[0]); q(b[0], b[1], b[2], b[3]); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; q(a[i], a[j], b[j], b[i]); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); k.add(mat, g, color);
+}
+/** Stairs from (z0, y0) up to (z1, y1): z0 is the foot, nearest the viewer. */
+export function steps(k, mat, x, w, z0, y0, z1, y1, color, nose) { const n = Math.max(1, Math.round((y1 - y0) / 0.16)), d = (z0 - z1) / n, r = (y1 - y0) / n; for (let i = 0; i < n; i++) { k.box(mat, x, y0 - 0.5, z0 - d * (i + 1), w, r * (i + 1) + 0.5, d, color); if (nose) k.box('panel', x, y0 + r * (i + 1) - 0.035, z0 - d * i - 0.004, w, 0.04, 0.02, nose); } }
+/** Steel handrail along points [x, y, z] on the floor. */
+export function handrail(k, pts, h = 0.92, o = {}) { const c = o.color || '#c9cdce', r = o.r || 0.026, up = (y) => pts.map(([a, b, d]) => [a, b + y, d]); for (const f of o.bars || [1, 0.55]) for (let i = 1; i < pts.length; i++) k.tube('metal', [up(h * f)[i - 1], up(h * f)[i]], f === 1 ? r : r * 0.7, c, 7); for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(L / (o.gap || 1.6))); for (let q = i === 1 ? 0 : 1; q <= n; q++) { const p = a.map((v, j) => v + (b[j] - v) * q / n); k.tube('metal', [[p[0], p[1] - 0.05, p[2]], [p[0], p[1] + h, p[2]]], r * 0.85, c, 6); } } }
+/** Paving between an outer and an inner line of [e, n] points, following the ground, texture squared to compass angle deg. */
+export function paving(k, mat, A, B, lift, color, deg = 0, cell = 1.6) {
+  const walk = (P) => { const c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return [c[c.length - 1], (t) => { const s = t * c[c.length - 1]; let i = 1; while (i < P.length - 1 && c[i] < s) i++; const u = (s - c[i - 1]) / (c[i] - c[i - 1] || 1); return [0, 1].map((j) => P[i - 1][j] + (P[i][j] - P[i - 1][j]) * u); }]; };
+  const [La, a] = walk(A), [, b] = walk(B), n = Math.ceil(La / cell); let wide = 0; for (let i = 0; i <= 10; i++) wide = Math.max(wide, Math.hypot(a(i / 10)[0] - b(i / 10)[0], a(i / 10)[1] - b(i / 10)[1])); const m = Math.max(2, Math.ceil(wide / cell)), pos = [], uv = [], id = [], cs = Math.cos(deg * Math.PI / 180), sn = Math.sin(deg * Math.PI / 180);
+  for (let i = 0; i <= n; i++) { const p = a(i / n), q = b(i / n); for (let j = 0; j <= m; j++) { const e = p[0] + (q[0] - p[0]) * j / m, w = p[1] + (q[1] - p[1]) * j / m; pos.push(e, terrainHeight(e, w) + lift, -w); uv.push(e * cs - w * sn, e * sn + w * cs); } }
+  for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const o = i * (m + 1) + j, z = o + m + 1; id.push(o, o + 1, z, o + 1, z + 1, z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals(); const N = g.attributes.normal; if (N.getY(0) < 0) { for (let i = 0; i < id.length; i += 3) [id[i], id[i + 1]] = [id[i + 1], id[i]]; g.setIndex(id); g.computeVertexNormals(); } k.frame(); k.add(mat, g, color);
+}
+/** Where along a line of [e, n] points? Returns [length, at(s) -> [e, n, ux, uy]]. */
+const along = (P) => { const c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return [c[c.length - 1], (s) => { let i = 1; while (i < P.length - 1 && c[i] < s) i++; const L = c[i] - c[i - 1] || 1, u = (s - c[i - 1]) / L, d = [(P[i][0] - P[i - 1][0]) / L, (P[i][1] - P[i - 1][1]) / L]; return [P[i - 1][0] + d[0] * u * L, P[i - 1][1] + d[1] * u * L, ...d]; }]; };
+/** Footpath of single 0.3 m cement tiles between the kerb line A and the shop line B (both run the same way, walkway on the left of A).
+    bands: every so many metres a dull red course. holes: [e, n, r] left open (plates, posts). weak: [e, n, r, depth] where the bed has sunk: tiles tip, crack and go missing. */
+export function tiles(k, A, B, { lift = 0.17, bands = 3.3, holes = [], weak = [], tone = ['#7a7672', '#827e78', '#75726e', '#87827a'], red = ['#664a47', '#6d4e4a', '#5f4542'], T = 0.3 } = {}) {
+  const [L, a] = along(A), [Lb, b] = along(B), pos = [], uv = [], col = [], id = [], c = new THREE.Color(), pt = (s, d) => { const p = a(Math.min(L, s)), q = b(Math.min(1, s / L) * Lb), w = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * d / w, p[1] + (q[1] - p[1]) * d / w, w]; };
+  for (let i = 0; i * T < L; i++) { const s0 = i * T, w = pt(s0 + T / 2, 0)[2], isRed = bands && (s0 + 1.1) % bands < T * 2; for (let j = 0; j * T < w; j++) {
+    const d0 = j * T, d1 = Math.min(w, d0 + T), off = (i % 2) * 0, P = [pt(s0 + off, d0), pt(s0 + T, d0), pt(s0 + T, d1), pt(s0, d1)], e = (P[0][0] + P[2][0]) / 2, n = (P[0][1] + P[2][1]) / 2; if (holes.some((o) => Math.hypot(o[0] - e, o[1] - n) < o[2])) continue;
+    let bad = 0, sink = 0; for (const o of weak) { const t = 1 - Math.hypot(o[0] - e, o[1] - n) / o[2]; if (t > 0) { bad = Math.max(bad, t); sink = Math.max(sink, t * t * (3 - 2 * t) * (o[3] ?? 0.06)); } } const edge = j === 0 || d1 >= w - 0.02 ? 0.05 : 0; if (rnd() < bad * 0.42 + edge * 0.5 + 0.006) continue;
+    const tip = 0.0025 + bad * 0.02, tint = isRed ? pick(red) : pick(tone), v = 1 - bad * 0.2 - (d0 < 0.3 ? 0.1 : 0) - (w - d1 < 0.3 ? 0.14 : 0) + rr(-0.05, 0.05), u0 = Math.floor(rr(0, 4)) * T, v0 = Math.floor(rr(0, 4)) * T, o = pos.length / 3; c.set(tint).multiplyScalar(v);
+    P.forEach(([x, y], q) => { pos.push(x, terrainHeight(x, y) + lift - sink + rr(-tip, tip), -y); uv.push(u0 + (q === 1 || q === 2 ? T : 0), v0 + (q > 1 ? d1 - d0 : 0)); col.push(c.r, c.g, c.b); }); id.push(o, o + 1, o + 2, o, o + 2, o + 3); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(id); g.computeVertexNormals(); if (g.attributes.normal.getY(0) < 0) { for (let i = 0; i < id.length; i += 3) [id[i], id[i + 1]] = [id[i + 1], id[i]]; g.setIndex(id); g.computeVertexNormals(); } k.frame(); k.add('flag', g); paving(k, 'conc', A, B, lift - 0.045, '#6b5c4d', 0, 1.2); // the bed of dirt and sand under it
+}
+/** Kerb of cement stones with a sloping face, each a little out of line, some sunk, chipped or gone. gaps: [e, n, r] = drain mouths and driveways. */
+export function stones(k, pts, { h = 0.2, len = 0.56, w = 0.24, gaps = [], tone = ['#6f6c67', '#7a766f', '#65625d', '#827d74'], lost = 0.03 } = {}) {
+  const [L, a] = along(pts); for (let s = 0; s < L - len * 0.5;) { const l = len * rr(0.92, 1.06), p = a(s + l / 2); s += l; if (gaps.some((o) => Math.hypot(o[0] - p[0], o[1] - p[1]) < o[2]) || rnd() < lost) continue; const y = h - (rnd() < 0.12 ? rr(0.02, 0.07) : rr(0, 0.012)), t = l - 0.018, z = rr(-0.012, 0.012) + (rnd() < 0.06 ? rr(-0.05, 0.05) : 0), f = (x) => [[x, y, z - w], [x, y, z - 0.04], [x, y * 0.35, z + 0.05], [x, -0.25, z + 0.06]]; k.frame(p[0], terrainHeight(p[0], p[1]), p[1], Math.atan2(p[3], p[2]) + rr(-0.02, 0.02)); hexa(k, 'conc', f(-t / 2), f(t / 2), pick(tone)); k.box('conc', -t / 2, -0.25, z - w, t, y + 0.245, w - 0.05, pick(tone)); }
+}
+/** Kerb of short painted blocks along [e, n] points. */
+export function kerb(k, pts, { h = 0.17, w = 0.2, len = 0.8, colors = ['#24241f', '#d2a62c'] } = {}) { let c = 0; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / len)), yaw = Math.atan2(b[1] - a[1], b[0] - a[0]); for (let q = 0; q < n; q++) { const t = (q + 0.5) / n, e = a[0] + (b[0] - a[0]) * t, m = a[1] + (b[1] - a[1]) * t; k.frame(e, terrainHeight(e, m), m, yaw + rr(-0.012, 0.012)); k.box('paint', -L / n / 2, -0.25, -w / 2, L / n - 0.012, h + 0.25 + rr(-0.012, 0.012), w, colors[c++ % colors.length]); } } }
+/** Bush of leaf cards at any height (planters, hedges, pots). e, n in metres, y absolute. */
+export function bush(P, e, y, n, r, { h = r, kind = 'broad', N = 26, size = 0.5, tone = 1 } = {}) { const l = []; for (let i = 0; i < N; i++) { const v = new THREE.Vector3(rr(-1, 1), rr(-0.35, 1), rr(-1, 1)).normalize(), q = Math.pow(rnd(), 0.4); l.push({ x: e + v.x * r * q, y: y + h * 0.5 + v.y * h * 0.6 * q, z: -n + v.z * r * q, n: v.clone().add(new THREE.Vector3(0, 0.4, 0)).normalize(), s: size * rr(0.75, 1.25), c: rr(0.72, 1.12) * tone }); } P.cards(kind, l); }
+/** World position [e, n] of a point in the kit's frame. */
+export const worldOf = (k, x, z) => { const v = new THREE.Vector3(x, 0, z).applyMatrix4(k.m); return [v.x, -v.z]; };

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bunts Hostel to City Centre, Mangaluru</title>
+<meta name="description" content="Drive, ride or walk through a true-scale 3D copy of central Mangaluru, from Bunts Hostel to City Centre. Work in progress.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Malayalam:wght@700&family=Poppins:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="/src/ui/ui.css">
+<style>
+:root{--veil:hsla(28,24%,7%,1)}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--veil)}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fade{position:fixed;inset:0;background:var(--veil);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="3D scene of Mangaluru, from Bunts Hostel to City Centre"></canvas>
+<div id="fade"></div>
+<div class="u-load"><h1>Bunts Hostel to City Centre, Mangaluru</h1><div class="u-line" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><p role="status">Starting</p></div>
+<!-- With nothing asked for in the address, the page opens at the start of the race. ?view=krrwest and the like open the city. -->
+<script>if (!location.search) history.replaceState(null, '', '?race');</script>
+<script type="module">
+// Signs are painted once, so their letters must be there before the city is built. After four seconds it goes on with what the computer has.
+const ask = [400, 500, 600, 700, 800, 900].map((w) => [`${w} 40px Poppins`, 'A']).concat([400, 700].map((w) => [`${w} 40px "Noto Sans Kannada"`, 'ಮಂಗಳೂರು']), [['700 40px "Noto Sans Malayalam"', 'മ'], ['700 40px "Dancing Script"', 'A']]);
+await Promise.race([Promise.allSettled(ask.map(([f, t]) => document.fonts.load(f, t))), new Promise((r) => setTimeout(r, 4000))]);
+import('/src/main.js');
+</script>
+</body>
+</html>

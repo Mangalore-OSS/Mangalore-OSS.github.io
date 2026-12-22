@@ -1,0 +1,143 @@
+layer,field,type,unit,required,allowed_values,meaning
+*,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
+*,code_id,text,,no,,The id the app code uses for the same thing; only roads and buildings have one.
+*,name,text,,no,,Name on the sign or a plain description. No names of private persons.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre.
+*,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
+*,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
+*,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
+roads,kind,text,,yes,road|lane|drive|apron,What sort of thing it is.
+roads,road,text,,yes,,"Name of the road this piece belongs to. Lights, footpaths and so on point to it by this name."
+roads,part,integer,,yes,1 to 99,Order of the pieces of one road from one end to the other.
+roads,surface,text,,yes,concrete|asphalt|worn|cobble,What one drives on; worn = old broken asphalt with soil.
+roads,width_m,number,m,yes,1 to 40,"Width from kerb to kerb or road edge to road edge, with the divider in it."
+roads,width_left_m,number,m,yes,0.5 to 25,"From the line to the left edge, seen in the direction of the line."
+roads,width_right_m,number,m,yes,0.5 to 25,"From the line to the right edge, seen in the direction of the line."
+roads,length_m,number,m,yes,1 to 5000,Length along the line.
+roads,line_heights_m,list of numbers,m,yes,,Height of the road at each point of the line. 0 is the junction of Court Road and KRR Road. Good to about 1 m.
+roads,basis_line,text,,yes,measured|mapped|estimated,How the place of the line is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+roads,basis_width,text,,yes,measured|mapped|estimated,How the width is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+roads,basis_heights,text,,yes,measured|mapped|estimated,How the heights is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+road-widths,kind,text,,yes,width-reading,What sort of thing it is.
+road-widths,road,text,,yes,,Road on which the width was read.
+road-widths,part,integer,,yes,1 to 99,"Piece of that road, as in the layer roads."
+road-widths,width_m,number,m,yes,1 to 40,Width from kerb to kerb at this place.
+road-widths,width_left_m,number,m,yes,0.5 to 25,"From the line to the left edge, seen in the direction of the road line."
+road-widths,width_right_m,number,m,yes,0.5 to 25,From the line to the right edge.
+road-widths,basis_width,text,,yes,measured|mapped|estimated,How the width is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+footpaths,kind,text,,yes,footpath|raised-walk,What sort of thing it is.
+footpaths,road,text,,yes,,Road beside which it runs.
+footpaths,side,text,,yes,left|right,"Side of the road, seen in the direction of the road line."
+footpaths,width_m,number,m,yes,0.3 to 12,Middling width of the walk.
+footpaths,length_m,number,m,yes,0.5 to 3000,Length along the line.
+footpaths,material,text,,no,concrete|slab|paver|tiles,What it is laid with.
+footpaths,basis_line,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+footpaths,basis_width,text,,yes,measured|mapped|estimated,How the width is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+crossings-and-dividers,kind,text,,yes,zebra-crossing|divider-kerb|divider-planted|divider-steel|circle-island,What sort of thing it is.
+crossings-and-dividers,road,text,,yes,,Road it lies on.
+crossings-and-dividers,length_m,number,m,yes,0.5 to 3000,"Length of the line: across the road for a crossing, along it for a divider."
+crossings-and-dividers,width_m,number,m,no,0.05 to 12,Width of the crossing or divider.
+crossings-and-dividers,height_m,number,m,no,0.05 to 3,Height of the divider.
+crossings-and-dividers,paint,text,,no,black and yellow|plain,Colours of the divider.
+crossings-and-dividers,put_up,date,,no,,"When it was put up, as far as known."
+crossings-and-dividers,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+street-lights,kind,text,,yes,street-light|floodlight|building-light|other-light,What sort of thing it is.
+street-lights,road,text,,yes,,Nearest road.
+street-lights,side,text,,no,left|right|divider,"Where it stands, seen in the direction of the road line."
+street-lights,height_m,number,m,no,1 to 40,Height of the lamp above the ground.
+street-lights,heads,integer,,no,1 to 12,Lamps on this one pole. One line in this file is one pole.
+street-lights,arm_deg,number,degrees,no,0 to 360,"Compass direction in which the arm points; 0 is north, 90 is east."
+street-lights,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+street-lights,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+poles,kind,text,,yes,line-pole|transformer|traffic-signal|blinker|camera-post,What sort of thing it is.
+poles,height_m,number,m,no,1 to 40,Height of the pole.
+poles,material,text,,no,concrete|steel,What it is made of.
+poles,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+poles,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+buildings,kind,text,,yes,building,What sort of thing it is.
+buildings,storeys,integer,,no,1 to 60,Floors with the ground floor. Empty where the code does not say it clearly.
+buildings,height_m,number,m,no,1 to 200,"Height of the main roof above the ground, without masts and signs."
+buildings,footprint_m2,number,m2,yes,2 to 100000,Ground area of the outline.
+buildings,front_length_m,number,m,yes,0.5 to 500,Length of the front. The front is the first edge of the outline.
+buildings,basis_front,text,,yes,measured|mapped|estimated,How the place and length of the front is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+buildings,basis_depth,text,,yes,measured|mapped|estimated,How the depth and the back of the outline is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+buildings,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+trees,kind,text,,yes,palm|broad|fine|banyan|rain|banana|flower,What sort of thing it is.
+trees,height_m,number,m,no,0.5 to 60,Height of the tree.
+trees,crown_radius_m,number,m,no,0.3 to 30,From the trunk to the edge of the leaves.
+trees,drawn_size,number,,no,0.1 to 6,Size factor in the app. It is not a length.
+trees,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+trees,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+woods,kind,text,,yes,wooded-patch,What sort of thing it is.
+woods,road,text,,yes,,Road beside which it lies.
+woods,side,text,,yes,left|right,Side of the road.
+woods,tree_spacing_m,number,m,no,1 to 50,Least distance between trees when the app fills the patch.
+woods,footprint_m2,number,m2,yes,2 to 1000000,Ground area.
+woods,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+walls,kind,text,,yes,wall|fence|rail|gate,What sort of thing it is.
+walls,height_m,number,m,no,0.1 to 20,Height.
+walls,thickness_m,number,m,no,0.02 to 3,Thickness.
+walls,material,text,,no,laterite|rubble|coursed stone|plaster|steel|brick|concrete,What it is made of.
+walls,length_m,number,m,yes,0.3 to 3000,Length along the line.
+walls,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+walls,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+signs-and-hoardings,kind,text,,yes,hoarding|roof-hoarding|no-parking|direction-board|street-name-board|warning-sign|bus-stop-sign,What sort of thing it is.
+signs-and-hoardings,width_m,number,m,no,0.1 to 60,Width of the board.
+signs-and-hoardings,height_m,number,m,no,0.1 to 40,Height of the board itself.
+signs-and-hoardings,bottom_m,number,m,no,0 to 100,From the ground to the lower edge.
+signs-and-hoardings,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+signs-and-hoardings,basis_size,text,,no,measured|mapped|estimated,How the size is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+parking,kind,text,,yes,cars|bikes|autorickshaws|mixed,What sort of thing it is.
+parking,road,text,,yes,,Road beside which it lies.
+parking,side,text,,yes,left|right,Side of the road.
+parking,length_m,number,m,yes,1 to 3000,Length of the row.
+parking,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+stops-and-stands,kind,text,,yes,bus-shelter|auto-stand|police-kiosk|bus-stop,What sort of thing it is.
+stops-and-stands,road,text,,yes,,Nearest road.
+stops-and-stands,side,text,,no,left|right,Side of the road.
+stops-and-stands,length_m,number,m,no,0.5 to 200,Length of the roof or of the row of autorickshaws.
+stops-and-stands,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+*,sources,list of source ids,,yes,,Ids from source_manifest.csv. For things from the code: the nearest pictures that were looked at.
+*,checked,date,,yes,,Day on which someone last compared this with a source.
+*,note,text,,no,,Anything else in plain words.
+source_manifest,id,text,,yes,,Short id used in the field sources.
+source_manifest,type,text,,yes,street-view|video|map|photo|news|survey|other,What sort of source. survey = somebody went there and looked or measured.
+source_manifest,title,text,,yes,,What it shows.
+source_manifest,author,text,,no,,Who published it. For your own visit: a nickname is enough.
+source_manifest,url,text,,no,,Link. Empty for a visit.
+source_manifest,date_of_image,date,,no,,"When the picture was taken, as far as known."
+source_manifest,date_looked,date,,yes,,When it was looked at.
+source_manifest,licence_note,text,,yes,,What is known about the rights.
+source_manifest,may_publish_openly,text,,yes,yes|no|check,May facts read from it be published openly? check = nobody has settled it yet.
+corrections,date,date,,yes,,Day of the correction.
+corrections,id,text,,no,,Id of the thing. Empty for a new thing.
+corrections,layer,text,,yes,,"Name of the layer, for example street-lights."
+corrections,field,text,,yes,,"Field to change; or position, geometry, status, new."
+corrections,was,text,,no,,The value that is in the file now.
+corrections,should_be,text,,no,,The right value. For a new thing: field=value; field=value.
+corrections,lon,number,degrees,no,74.78 to 74.93,"Longitude, for a new or moved thing."
+corrections,lat,number,degrees,no,12.8 to 12.96,"Latitude, for a new or moved thing."
+corrections,source_url,text,,no,,Link to a picture or page that shows it.
+corrections,by,text,,yes,,Who says so. A nickname is enough.
+corrections,state,text,,yes,open|applied|declined,"open = waiting; applied = in the layers; declined = not taken, with the reason in note."
+corrections,note,text,,no,,Anything else.
+traffic-counts,date,date,,yes,,Day of the count.
+traffic-counts,time_start,text,,yes,,Time of day like 17:30.
+traffic-counts,time_end,text,,yes,,Time of day like 17:30.
+traffic-counts,place,text,,yes,,"Where the counter stood, in words."
+traffic-counts,road,text,,yes,,Name as in the layer roads.
+traffic-counts,direction,text,,yes,,"Towards which place the vehicles went, or both."
+traffic-counts,lon,number,degrees,yes,74.78 to 74.93,Longitude of the counter.
+traffic-counts,lat,number,degrees,yes,12.8 to 12.96,Latitude of the counter.
+traffic-counts,motorcycles,integer,,no,0 to 100000,Number of motorcycles that passed. Empty = not counted; 0 = none passed.
+traffic-counts,autorickshaws,integer,,no,0 to 100000,Number of autorickshaws that passed. Empty = not counted; 0 = none passed.
+traffic-counts,cars,integer,,no,0 to 100000,Number of cars that passed. Empty = not counted; 0 = none passed.
+traffic-counts,buses,integer,,no,0 to 100000,Number of buses that passed. Empty = not counted; 0 = none passed.
+traffic-counts,goods_vehicles,integer,,no,0 to 100000,Number of goods vehicles that passed. Empty = not counted; 0 = none passed.
+traffic-counts,cycles,integer,,no,0 to 100000,Number of cycles that passed. Empty = not counted; 0 = none passed.
+traffic-counts,pedestrians,integer,,no,0 to 100000,Number of pedestrians that passed. Empty = not counted; 0 = none passed.
+traffic-counts,other,integer,,no,0 to 100000,Number of other that passed. Empty = not counted; 0 = none passed.
+traffic-counts,how_counted,text,,yes,by eye|from video|by machine,How the count was made.
+traffic-counts,source,text,,no,,Id from source_manifest.csv.
+traffic-counts,by,text,,yes,,Who counted. A nickname is enough.
+traffic-counts,note,text,,no,,"Weather, event, road works and so on."

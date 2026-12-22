@@ -1,0 +1,267 @@
+{
+ "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
+ "street_lights": {
+  "poles": 66,
+  "lamp_heads": 100,
+  "poles_with_two_heads": 34,
+  "poles_whose_existence_is_a_guess": 1,
+  "other_lights": {
+   "floodlight": 4,
+   "building-light": 2,
+   "other-light": 2
+  },
+  "by_road": {
+   "Court Road": {
+    "poles": 19,
+    "heads": 19,
+    "lights_per_100_m": 3.71,
+    "spacing_median_m": 15.9,
+    "longest_dark_gap_m": 62.9,
+    "longest_dark_gap_between": [
+     "mlr-light-0039",
+     "mlr-light-0048"
+    ],
+    "road_start_to_first_light_m": 9.1,
+    "last_light_to_road_end_m": 78.6
+   },
+   "KRR Road": {
+    "poles": 14,
+    "heads": 15,
+    "lights_per_100_m": 2.86,
+    "spacing_median_m": 15.8,
+    "longest_dark_gap_m": 33.7,
+    "longest_dark_gap_between": [
+     "mlr-light-0032",
+     "mlr-light-0024"
+    ],
+    "road_start_to_first_light_m": 147.3,
+    "last_light_to_road_end_m": 75.5
+   },
+   "Kadri Road": {
+    "poles": 3,
+    "heads": 6,
+    "lights_per_100_m": 1.08,
+    "spacing_median_m": 24.9,
+    "longest_dark_gap_m": 28.2,
+    "longest_dark_gap_between": [
+     "mlr-light-0021",
+     "mlr-light-0031"
+    ],
+    "road_start_to_first_light_m": 27.1,
+    "last_light_to_road_end_m": 201.8
+   },
+   "Balmatta Road": {
+    "poles": 6,
+    "heads": 12,
+    "lights_per_100_m": 2.71,
+    "spacing_median_m": 17.8,
+    "longest_dark_gap_m": 22.1,
+    "longest_dark_gap_between": [
+     "mlr-light-0022",
+     "mlr-light-0026"
+    ],
+    "road_start_to_first_light_m": 36.4,
+    "last_light_to_road_end_m": 93
+   },
+   "KS Rao Road": {
+    "poles": 24,
+    "heads": 48,
+    "lights_per_100_m": 3.89,
+    "spacing_median_m": 26.1,
+    "longest_dark_gap_m": 49.8,
+    "longest_dark_gap_between": [
+     "mlr-light-0055",
+     "mlr-light-0056"
+    ],
+    "road_start_to_first_light_m": 5,
+    "last_light_to_road_end_m": 7
+   }
+  },
+  "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
+ },
+ "roads": {
+  "named_roads_km": 2.118,
+  "lanes_and_drives_km": 0.171,
+  "by_road": {
+   "Court Road": {
+    "length_m": 512.7,
+    "width_min_m": 6,
+    "width_median_m": 9.1,
+    "width_max_m": 10.6,
+    "width_measured_share": 0.34,
+    "footpath_recorded_m": 419.2,
+    "no_footpath_recorded_m": 606.1
+   },
+   "KRR Road": {
+    "length_m": 488.7,
+    "width_min_m": 13.3,
+    "width_median_m": 14,
+    "width_max_m": 14.9,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 148.1,
+    "no_footpath_recorded_m": 829.2
+   },
+   "Kadri Road": {
+    "length_m": 278.6,
+    "width_min_m": 16.6,
+    "width_median_m": 16.6,
+    "width_max_m": 16.6,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 439.6,
+    "no_footpath_recorded_m": 117.5
+   },
+   "Balmatta Road": {
+    "length_m": 221.3,
+    "width_min_m": 15.4,
+    "width_median_m": 15.4,
+    "width_max_m": 15.4,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 442.6
+   },
+   "KS Rao Road": {
+    "length_m": 617,
+    "width_min_m": 12.3,
+    "width_median_m": 14.5,
+    "width_max_m": 17.2,
+    "width_measured_share": 0.48,
+    "footpath_recorded_m": 486.9,
+    "no_footpath_recorded_m": 747.1
+   }
+  },
+  "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
+ },
+ "footpaths": {
+  "stretches": 25,
+  "recorded_m": 1493.8
+ },
+ "crossings_and_dividers": {
+  "zebra_crossings": 7,
+  "divider_m": 1057.7
+ },
+ "buildings": {
+  "count": 124,
+  "height_median_m": 13.1,
+  "height_max_m": 42.8,
+  "footprint_m2": 45941
+ },
+ "trees": {
+  "counted_one_by_one": 286,
+  "by_kind": {
+   "broad": 156,
+   "palm": 63,
+   "fine": 34,
+   "banyan": 18,
+   "rain": 7,
+   "banana": 4,
+   "flower": 4
+  },
+  "wooded_patches": 8
+ },
+ "poles": {
+  "line-pole": 66,
+  "transformer": 9,
+  "traffic-signal": 5,
+  "blinker": 1,
+  "camera-post": 1
+ },
+ "walls_and_fences": {
+  "count": 27,
+  "length_m": 982.8
+ },
+ "signs_and_hoardings": {
+  "hoarding": 21,
+  "no-parking": 5,
+  "roof-hoarding": 5,
+  "bus-stop-sign": 2,
+  "direction-board": 2,
+  "street-name-board": 2,
+  "warning-sign": 2
+ },
+ "parking_rows": 7,
+ "stops_and_stands": {
+  "auto-stand": 3,
+  "bus-shelter": 2,
+  "police-kiosk": 2
+ },
+ "basis": {
+  "share_measured": 0.243,
+  "share_mapped": 0.009,
+  "share_estimated": 0.748,
+  "values": {
+   "measured": 311,
+   "mapped": 12,
+   "estimated": 959
+  },
+  "by_layer": {
+   "roads": {
+    "measured": 35,
+    "mapped": 0,
+    "estimated": 16
+   },
+   "road-widths": {
+    "measured": 17,
+    "mapped": 0,
+    "estimated": 0
+   },
+   "footpaths": {
+    "measured": 16,
+    "mapped": 0,
+    "estimated": 34
+   },
+   "crossings-and-dividers": {
+    "measured": 10,
+    "mapped": 0,
+    "estimated": 9
+   },
+   "street-lights": {
+    "measured": 88,
+    "mapped": 0,
+    "estimated": 60
+   },
+   "poles": {
+    "measured": 8,
+    "mapped": 0,
+    "estimated": 112
+   },
+   "buildings": {
+    "measured": 85,
+    "mapped": 12,
+    "estimated": 275
+   },
+   "trees": {
+    "measured": 12,
+    "mapped": 0,
+    "estimated": 358
+   },
+   "woods": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 8
+   },
+   "walls": {
+    "measured": 2,
+    "mapped": 0,
+    "estimated": 46
+   },
+   "signs-and-hoardings": {
+    "measured": 38,
+    "mapped": 0,
+    "estimated": 27
+   },
+   "parking": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 7
+   },
+   "stops-and-stands": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 7
+   }
+  }
+ },
+ "traffic_counts": {
+  "rows": 0
+ }
+}
