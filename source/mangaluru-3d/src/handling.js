@@ -51,6 +51,6 @@ function step(me, i, dt, S, w) {
   const from = w.box(me.e, me.n, me.h), free = (p) => !w.hit(from, w.box(p.e, p.n, p.h), Math.sign(ds) || 1) && !w.steep(me.e, me.n, p.e, p.n), take = (p) => { me.e = p.e; me.n = p.n; me.h = p.h; me.roll = (me.roll || 0) + ds; };
   if (!ds) { me.v = v; return 0; } const p0 = put(h); if (free(p0)) { take(p0); me.v = v; return 0; }
   // ---- it touches something: rub along it instead of stopping dead. The smallest nudge that gets it past wins; the bigger the nudge, the more speed it costs
-  const first = me.turn > 0.05 ? -1 : 1; for (const k of [1, 2, 3, 4]) for (const s of [first, -first]) { const p = put(me.h + s * 0.014 * k * Math.sign(ds), s * 0.018 * k, 0.85); if (free(p)) { take(p); const cost = (0.5 + k * 0.9) * dt * (1 + Math.abs(v) * 0.25); me.v = v * Math.max(0, 1 - cost); return Math.abs(v) > 3 && !me.rub ? ((me.rub = 1), 0.4 * k * Math.abs(v)) : 0; } }
-  const was = Math.abs(v); me.v = was > 2 ? -v * 0.1 : 0; me.gas *= 0.3; return was;
+  const first = me.turn > 0.05 ? -1 : 1; for (const k of [1, 2, 3, 4]) for (const s of [first, -first]) { const p = put(me.h + s * 0.014 * k * Math.sign(ds), s * 0.018 * k, 0.85); if (free(p)) { take(p); const cost = (0.5 + k * 0.9) * dt * (1 + Math.abs(v) * 0.25); me.v = v * Math.max(0, 1 - cost); me.touch ||= { rub: true, v }; return Math.abs(v) > 3 && !me.rub ? ((me.rub = 1), 0.4 * k * Math.abs(v)) : 0; } }
+  const was = Math.abs(v); me.touch = { v }; me.v = was > 2 ? -v * 0.1 : 0; me.gas *= 0.3; return was;
 }

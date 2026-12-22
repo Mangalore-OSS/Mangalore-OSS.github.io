@@ -14,14 +14,15 @@ export const LIMITS = {
 const shrink = (b) => ({ ...b, l: b.l - 0.06, w: b.w - 0.04 });
 const turnTo = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
-const NAMES = { place: 'thrown sideways or ahead', height: 'jumps up or down', turn: 'snaps round', speed: 'stops or starts dead' };
+const NAMES = { place: 'thrown sideways or ahead', height: 'jumps up or down', turn: 'snaps round', speed: 'stops or starts dead', air: 'not on the ground, but on a wall or in the air' };
 export class Watch {
   constructor(limits = LIMITS) { this.limits = limits; this.was = new Map(); this.found = []; this.t = 0; this.time = { person: 0, vehicle: 0 }; }
   gone(kind, id) { this.was.delete(kind + id); }
   note(what, kind, id, p, much, name) { const last = this.found.find((f) => f.what === what && f.kind === kind && f.id === id && this.t - f.last < 2); if (last) { last.last = this.t; last.much = Math.max(last.much, much); return; } this.found.push({ what, kind, id, name, e: +p.e.toFixed(1), n: +p.n.toFixed(1), t: +this.t.toFixed(1), last: this.t, much }); }
-  /** p: e, n, y (height), h (heading, radians), v (speed). name: anything that helps to find it. */
+  /** p: e, n, y (height), h (heading, radians), v (speed), ground (the true height there, if known). name: anything that helps to find it. */
   see(kind, id, p, dt, name = '') {
     if (!(dt > 0)) return; const k = kind + id, L = this.limits[kind], o = this.was.get(k); this.time[kind] += dt; if (!o) { this.was.set(k, { ...p, trail: [[this.t, p.y, 0, p.v || 0]], far: 0 }); return; }
+    const lift = p.ground === undefined ? 0 : Math.abs(p.y - p.ground); o.lift = lift > 0.35 ? (o.lift || 0) + dt : 0; if (o.lift > 0.3) this.note('air', kind, id, p, lift, name);
     const d = Math.hypot(p.e - o.e, p.n - o.n), fast = d / dt - Math.max(p.v || 0, o.v || 0); if (fast > L.place + 0.2 * (p.v || 0) && fast * dt > 0.08 /* less than a hand's width in one picture is not seen */) this.note('place', kind, id, p, d, name);
     const w = Math.abs(turnTo(o.h, p.h)) / dt; if (w > L.turn) this.note('turn', kind, id, p, w, name);
     o.far += d; const T = o.trail; T.push([this.t, p.y, o.far, p.v || 0]); for (let i = T.length - 2; i >= 0 && this.t - T[i][0] < 0.16; i--) { const a = Math.abs((p.v || 0) - T[i][3]); if (a > L.push) { this.note('speed', kind, id, p, a, name); break; } } while (T.length > 2 && this.t - T[0][0] > 0.5) T.shift(); const up = Math.abs(p.y - T[0][1]) - L.slope * (o.far - T[0][2]); if (up > L.rise) this.note('height', kind, id, p, Math.abs(p.y - T[0][1]), name);

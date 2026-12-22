@@ -31,6 +31,9 @@ function ground(height, fleet, grid) {
   return { look, line, step, height };
 }
 
+/** The ground under a pair of feet, remembered per 10 cm. Never per half metre (grid.height): beside a wall that one number can be the top of the wall, and whoever passes below is set on it. */
+export function footing(height) { const M = new Map(); return (e, n) => { const k = Math.round(e * 10) * 100003 + Math.round(n * 10); let h = M.get(k); if (h === undefined) { if (M.size > 250000) M.clear(); M.set(k, (h = height(Math.round(e * 10) / 10, Math.round(n * 10) / 10))); } return h; }; }
+
 /** The best line along one side of a road, in pieces where something blocks the way. o = metres out from the edge of the road. */
 function sideLines(R, a, b, side, G) {
   const f = side > 0 ? R.foot.r : R.foot.l, edge = side > 0 ? R.right : R.left, offs = []; for (let o = -1.6; o <= 3.4; o += 0.2) offs.push(o); const pt = (s, o) => R.at(s, side * (edge + o)), has = (s) => f && s >= (f.from || 0) && s <= (f.to ?? 1e9) && !(f.gaps || []).some(([p, q]) => s > p && s < q);
@@ -104,11 +107,13 @@ export function* joinSteps(scene, { height, fleet, night = 0.5, detail = 'balanc
   const made = yield* planSteps(scene, { height, fleet, grid }); yield null;
   const phone = detail === 'phone', T = fleet.T, { G, lines, over, walks, spots, t0, t1 } = made, t2 = performance.now();
   const live = () => { const p = player(); return p ? [p] : []; }, near = (b, e, n, m) => { const x = e - b.e, y = n - b.n; return Math.abs(x) < 8 && Math.abs(y) < 8 && Math.abs(x * b.c + y * b.s) < b.l + m && Math.abs(x * b.s - y * b.c) < b.w + m; };
-  const crowd = yield* crowdSteps(scene, { height: (e, n) => grid.height(e, n), spots, walks, blocked: (e, n) => G.look(e, n) > 0, night, seed: 5, near: phone ? 2 : 5, nearAt: phone ? 5 : 7, midAt: phone ? 16 : 26, far: phone ? 80 : 130, busy: (e, n) => { for (const c of T.cars) if (!c.out && near(c.box, e, n, 0.3)) return true; for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.6)) return true; return false; }, others: live });
-  const share = phone ? 0.45 : detail === 'balanced' ? 0.85 : 1; let on = true, amount = 1; crowd.setAmount(share);
+  const crowd = yield* crowdSteps(scene, { height: footing(height), spots, walks, blocked: (e, n) => G.look(e, n) > 0, night, seed: 5, near: phone ? 2 : 5, nearAt: phone ? 5 : 7, midAt: phone ? 16 : 26, far: phone ? 80 : 130, busy: (e, n) => { for (const c of T.cars) if (!c.out && near(c.box, e, n, 0.3)) return true; for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.6)) return true; return false; }, others: live, hard: (e, n) => G.look(e, n) === 2, taken: (e, n, flying) => { for (const c of T.cars) if (!c.out && !c.hero && near(c.box, e, n, 0.22)) return true; for (const g of T.guests) if (!flying && !g.person && g.l > 0.6 && near(g, e, n, 0.4)) return true; return false; }, out: (e, n) => { for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.42)) { const x = e - g.e, y = n - g.n, a = x * g.c + y * g.s, b = x * g.s - y * g.c; if (g.l - Math.abs(a) < g.w - Math.abs(b)) { const k = Math.sign(a) || 1; return [g.c * k, g.s * k]; } const k = Math.sign(b) || 1; return [g.s * k, -g.c * k]; } return null; } });
+  const share = phone ? 0.45 : detail === 'balanced' ? 0.85 : 1; const seats = new Map(); let on = true, amount = 1; crowd.setAmount(share);
   const show = () => { const v = on && amount > 0; crowd.root.visible = v; if (v) crowd.rethink(); else for (const x of crowd.people) x.cross?.on.leave(x.cross); };
   const api = {
-    update(dt, camera) { if (on && amount) crowd.update(dt, camera); },
+    update(dt, camera) { if (on && amount) crowd.update(dt, camera); if (seats.size || crowd.fallen.length) { for (const [x, b] of seats) if (!x.fall || !on || !amount) { const i = T.guests.indexOf(b); if (i >= 0) T.guests.splice(i, 1); seats.delete(x); } if (on && amount) for (const x of crowd.fallen) { let b = seats.get(x); if (!b) { seats.set(x, (b = { person: true, c: 0, s: 1, l: 0.35, w: 0.35, v: 0 })); T.guests.push(b); } b.e = x.e; b.n = x.n; } } }, // the traffic waits for whoever sits on the road
+    /** Whoever drives or runs through the street: see crowd.js. */
+    bump: (b, v, soft) => (on && amount ? crowd.bump(b, v, soft) : []), dizzy: () => (on && amount ? crowd.dizzy() : []), /** Whoever was bumped into is back in their place at once. */ settle() { for (const x of crowd.fallen) { const h = x.fall.way[0]; Object.assign(x, { e: h.e, n: h.n, y: h.y, h: h.h, v: 0, fall: null }); } },
     /** Everybody on foot. People inside vehicles belong to the vehicles and stay. */
     setOn(v) { on = !!v; show(); },
     /** 0 nobody .. 1 as many as this device should draw. */

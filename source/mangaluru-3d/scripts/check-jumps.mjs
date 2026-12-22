@@ -3,7 +3,7 @@
 // The drawn walls are not known here, only buildings, lanes and parked vehicles. In the running scene: await __drive.jumps(60)
 import { spawn } from 'node:child_process';
 import * as THREE from 'three';
-import { plan } from '../src/people/join.js';
+import { plan, footing } from '../src/people/join.js';
 import { buildCrowd } from '../src/people/crowd.js';
 import { Obstacles } from '../src/play.js';
 import { Traffic, FLEET, crowdFleet, busy, parking, boxOf } from '../src/traffic.js';
@@ -16,10 +16,10 @@ globalThis.document = { createElement: () => ({ style: {}, getContext: () => new
 const [min = 3, level] = process.argv.slice(2);
 if (!level) { const codes = await Promise.all(['light', 'normal', 'heavy'].map((l) => new Promise((ok) => spawn(process.execPath, [process.argv[1], String(min), l], { stdio: 'inherit' }).on('exit', ok)))); process.exit(codes.some(Boolean) ? 1 : 0); }
 const { k, jam } = busy(level), T = new Traffic(crowdFleet(Math.round(FLEET.length * k)), [...parking(EDGE, LAMPS_ALL).map((p) => boxOf(p.e, p.n, p.h, p.L, p.W)), SHELTER], { jam }), grid = new Obstacles(groundHeight), root = new THREE.Group(); T.eye = { get e() { return NaN; }, n: 0 };
-const G = plan({ updateMatrixWorld() {}, traverse() {} }, { height: groundHeight, fleet: { T }, grid }), crowd = buildCrowd(root, { height: (e, n) => grid.height(e, n), spots: [], walks: G.walks, blocked: (e, n) => G.G.look(e, n) > 0, seed: 5 }), eye = new THREE.PerspectiveCamera(), W = new Watch(), dt = 1 / 60;
+const G = plan({ updateMatrixWorld() {}, traverse() {} }, { height: groundHeight, fleet: { T }, grid }), crowd = buildCrowd(root, { height: footing(groundHeight), spots: [], walks: G.walks, blocked: (e, n) => G.G.look(e, n) > 0, seed: 5 }), eye = new THREE.PerspectiveCamera(), W = new Watch(), dt = 1 / 60;
 for (let i = 0; i < min * 60 / dt; i++) {
   T.step(dt); for (const x of crowd.people) x.d = 50; eye.position.set(0, 3000, 0); eye.updateMatrixWorld(); crowd.update(dt, eye); W.tick(dt); if (i < 30) continue;
-  for (const x of crowd.people) if (x.out && !x.still) W.see('person', x.id, { e: x.e, n: x.n, y: x.y, h: x.h, v: x.v }, dt); else W.gone('person', x.id);
+  for (const x of crowd.people) if (x.out && !x.still) W.see('person', x.id, { e: x.e, n: x.n, y: x.y, h: x.h, v: x.v, ground: groundHeight(x.e, x.n) }, dt); else W.gone('person', x.id);
   for (const c of T.cars) if (c.out) W.gone('vehicle', c.id); else W.see('vehicle', c.id, { e: c.e, n: c.n, y: groundHeight(c.e, c.n), h: c.h, v: c.v }, dt, `${c.kind} on ${c.path}`);
   if (i % 3 === 0) { const out = crowd.people.filter((x) => x.out && !x.still); for (const c of T.cars) W.drive(T, c, dt * 3, out); }
 }

@@ -24,6 +24,8 @@ pnpm build     # writes visualization/mangaluru-3d
 
 Keys: W A S D or arrows, C for inside and outside, R to be put back on the road.
 
+Vehicles dent and people bounce only while you play. That is part of the game, not of the record of the street: when you leave the game everything is whole again, and none of it is in the dataset.
+
 ## What is real and what is not
 
 Roads, buildings, trees, lamps and walls follow pictures and videos of the place. Sources with links and dates are in `src/data/sources.js`, and for people in `src/people/SOURCES.js`. Many sizes are estimates. People, traffic, advertisements and bus names are invented. Trams and cycle lanes are ideas and are off unless you turn them on.
@@ -36,6 +38,8 @@ Roads, buildings, trees, lamps and walls follow pictures and videos of the place
 node scripts/check-site.mjs       # roads, buildings, poles stand where they should
 node scripts/check-race.mjs       # the race can be driven from start to finish
 node scripts/check-traffic.mjs    # vehicles keep apart
+node scripts/check-feet.mjs       # everybody stands on the ground, not on a wall
+node scripts/check-crash.mjs      # dents are where the knock was, and whoever is bumped into gets up again
 node scripts/check-jumps.mjs      # sudden jumps, and things no driver would do
 node scripts/check-people.mjs     # people cross the road safely
 node scripts/check-clothes.mjs    # hands or legs through cloth

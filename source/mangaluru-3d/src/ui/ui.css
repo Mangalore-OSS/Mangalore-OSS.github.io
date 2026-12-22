@@ -22,7 +22,7 @@
 /* DETAIL: the one icon with its word, kept outside the button. It is there while the place still loads. */
 .u-word{margin-left:-3px;padding:14px 8px 14px 0;font-size:11.5px;font-weight:600;letter-spacing:.09em;line-height:1;cursor:pointer;text-shadow:0 0 2px var(--u-dark),0 1px 7px var(--u-dark);transition:color .2s}.u-b.dt[aria-expanded=true]~.u-word{color:var(--u-on)}@media(hover:hover){.u-word:hover{color:var(--u-on)}}
 .u.loading{z-index:6}.u.loading :is(.tr,.br,.u-map,.u-busy,.u-hint,.u-layer,.u-shade,.bl>.cycle){display:none}
-.u-b.race-b[aria-pressed=true]{color:var(--u-on)}.u.racing .u-hint{opacity:0}
+.u-b.race-b[aria-pressed=true]{color:var(--u-on)}@media(max-width:560px){.u-c>.back-b{position:absolute;left:0;bottom:100%}}.u.racing .u-hint{opacity:0}
 /* the small arrow that shows for a moment under the weather */
 .u-c>.u-more{position:absolute;top:calc(100% + 16px);left:0;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s var(--u-ease),visibility 0s .25s}.u-more.on,.u-more:focus-visible{opacity:1!important;visibility:visible!important;transform:none!important;transition-delay:0s!important}.u-more svg.ic{width:20px;height:20px}
 .u-tip{position:fixed;left:0;top:0;max-width:min(260px,calc(100vw - 20px));white-space:nowrap;font-size:12.5px;padding:2px 4px;text-shadow:0 0 2px var(--u-dark),0 1px 7px var(--u-dark),0 0 12px var(--u-glow);opacity:0;transition:opacity .18s}.u-tip.on{opacity:1}

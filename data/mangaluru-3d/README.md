@@ -2,9 +2,9 @@
 
 This folder lists what stands along one route in Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road and City Centre. It holds 732 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
 
-**Where it comes from today.** The app code is the source, and this folder is written out from it by a script. The plan is to turn this round: the app will read this folder, and the numbers will be kept only here. That has not been done yet. Until then, corrections made here are kept (see `overrides.json`), but the 3D app does not show them by itself.
+**How it fits with the 3D city.** This folder and the [3D city](https://mangalore-oss.github.io/visualization/mangaluru-3d/) describe the same streets. A correction you send is kept here first. It does not appear in the 3D city by itself yet; we add it there by hand.
 
-**How good it is.** Nobody has measured this on the street. It was read from Street View pictures, mostly of May 2025, and from videos up to December 2026, on 22 December 2026. About a quarter of the values are marked measured and three quarters estimated. "Measured" here means read from two or more camera positions, or named as measured in the code. Near the junction that is good to about 5 percent, and it gets worse beyond 40 m. Street View and OpenStreetMap lie about 7 m apart here, and we do not know which one is right.
+**How good it is.** Nobody has measured this on the street. It was read from Street View pictures, mostly of May 2025, and from videos up to December 2026, on 22 December 2026. About a quarter of the values are marked measured and three quarters estimated. "Measured" here means read from two or more camera positions, or noted as measured when the place was built. Near the junction that is good to about 5 percent, and it gets worse beyond 40 m. Street View and OpenStreetMap lie about 7 m apart here, and we do not know which one is right.
 
 ## Real, estimated or made up
 
@@ -80,8 +80,8 @@ The rules are the same everywhere:
 
 - **An id is never changed and never used again.** When a lamp is taken away its line stays, with `"status":"removed"`.
 - **basis** says how a value is known: `measured`, `mapped` (taken from a map) or `estimated` (judged by eye).
-- **seen** `no` means that the thing was filled in and may not exist. `unknown` means that the code does not say.
-- **sources** of things from the app are the nearest pictures that were looked at. The app did not write down which picture was used for which thing.
+- **seen** `no` means that the thing was filled in and may not exist. `unknown` means that nobody wrote it down.
+- **sources** of things from the app are the nearest pictures that were looked at. We did not note which picture was used for which thing.
 - An empty field is left out. It means "not known", not "none".
 
 ## How to correct something (no programming)
@@ -139,20 +139,24 @@ A row that was taken gets the state `applied`. If a row is not wanted, write `de
 - **Street lights:** 66 poles with 100 lamps. One of them (`mlr-light-0031`) was filled in and may not exist. KRR Road west of Court Road was not looked at for lights, and the far ends of the roads were not looked at closely. Six more lamps and two lights on the mall are listed as other kinds.
 - **Dark gaps** in `summary.json` are distances between lights along a road. Nobody has measured how dark it is, or whether every lamp works.
 - **Footpaths:** where none is listed, there may still be one. "No footpath recorded" is not "no footpath".
-- **Storeys** are given for 31 of 124 buildings. For the others the code uses its floor number in two different ways.
+- **Storeys** are given for 31 of 124 buildings. For the others we are not sure of the number, so it is left out.
 - **Building heights** were read from the finished 3D models, in steps of about half a metre. The depth and back of most buildings are guesses.
 - **Trees:** 286 placed one by one, mostly by eye. The eight wooded patches hold many more that nobody has counted.
 - **Shop boards:** only place and size. The pictures on them in the app are invented.
 - **Not in here:** gutters, drain covers, cracks, and paved areas beside the roads.
 
-## Not settled yet
+## Using this data
 
-- **No licence has been chosen yet.** Without one, others may look but do not know what they may use.
-- **OpenStreetMap:** six buildings started from its outlines (`basis_front` is `mapped`), and some others may have too. Its licence (ODbL) asks to name "OpenStreetMap contributors" and to share a changed database under the same licence.
-- **Google Street View and Maps:** no picture is stored here, but most places and sizes were read from its pictures. Google's terms may not allow this kind of use. This is not settled. In `source_manifest.csv` these rows say `check`.
-- **Videos and photos** belong to their makers. Only what can be seen was noted.
-- **The clean way forward** is to go there. A lamp counted and measured on the street by a person needs nobody's permission, and it is better data.
-- One video used for City Centre is left out of the source list, because its address holds the name of a private person. One building goes by a plain description for the same reason.
+You are welcome to look around, check it and correct it. Please read these four points before you use it in work of your own.
+
+- **There is no licence yet.** We have not decided the terms for reuse. If you want to use the data in a project, open an issue and ask first.
+- **Please credit OpenStreetMap.** Some building outlines come from OpenStreetMap. Write "© OpenStreetMap contributors" next to anything you make with them. If you change those outlines and share the result, its [Open Database Licence](https://www.openstreetmap.org/copyright) asks you to share it under the same terms.
+- **Most sizes were read from Google Street View.** No Google picture is in this folder, only the numbers we read from them. We have not yet confirmed that Google's terms allow this, so take care before you build on it, above all for paid work.
+- **Photos and videos belong to the people who made them.** `source_manifest.csv` links to them, so you can see what we looked at.
+
+### The best way to help
+
+Go and look. A street light that you counted yourself, or a footpath you measured with a tape, is better than anything read from a picture, and it is yours to share. [How to correct something](#how-to-correct-something-no-programming) shows how to send it in. No programming is needed.
 
 ## For programmers
 

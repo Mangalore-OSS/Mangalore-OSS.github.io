@@ -67,7 +67,26 @@ export function thunder(seed, sr = RATE) { const n = Math.round(5.5 * sr), r = r
 export function chime(kind, sr = RATE) { const L = { count: [[523, 0]], go: [[784, 0], [1047, 0.02]], mark: [[784, 0], [988, 0.09]], done: [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.38]] }[kind], n = Math.round((L[L.length - 1][1] + 0.9) * sr), y = new Float32Array(n); for (const [f, o] of L) for (let i = Math.round(o * sr); i < n; i++) { const t = i / sr - o; y[i] += (Math.sin(TAU * f * t) * Math.exp(-t / 0.2) + 0.3 * Math.sin(TAU * f * 2.76 * t) * Math.exp(-t / 0.05)) * Math.min(1, t / 0.003); } for (let i = 0; i < 0.05 * sr; i++) y[n - 1 - i] *= i / (0.05 * sr); let m = 0; for (const v of y) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) y[i] *= 0.45 / m; return y; }
 
 /** Everything the player needs, by name. */
+const fadeOut = (y, sec, peak, sr) => { const n = y.length, k = Math.round(sec * sr); for (let i = 0; i < k; i++) y[n - 1 - i] *= i / k; let m = 0; for (const v of y) m = Math.max(m, Math.abs(v)); for (let i = 0; i < n; i++) y[i] *= peak / (m || 1); return y; };
+/** Sheet metal giving way: a dull blow, a crunch of many small buckles, and panels that ring for a moment. */
+export function crash(seed, sr = RATE) {
+  const n = Math.round(1.15 * sr), r = rng(seed * 131 + 17), N = hiss(n, seed + 900), x = new Float32Array(n), y = new Float32Array(n), B = Array.from({ length: 26 }, () => [0.24 * r() ** 1.6, 0.3 + 0.7 * r(), 0.004 + 0.02 * r()]), M = Array.from({ length: 11 }, () => [170 + 2100 * r() ** 1.7, 0.05 + 0.24 * r(), 0.3 + 0.7 * r(), 0.02 * r()]);
+  for (let i = 0; i < n; i++) { const t = i / sr; let e = 1.3 * Math.exp(-t / 0.018); for (const [o, g, T] of B) if (t > o) e += g * Math.exp(-(t - o) / T); x[i] = N[i] * e; let m = 0; for (const [f, T, g, o] of M) if (t > o) m += g * Math.sin(TAU * f * (t - o) * (1 - 0.02 * t)) * Math.exp(-(t - o) / T); y[i] = 0.16 * m + 1.1 * Math.sin(TAU * (74 - 40 * t) * t) * Math.exp(-t / 0.075); }
+  return fadeOut(mix([ring(x, 'band', 1500, 0.5, sr), 0.95], [ring(x, 'low', 420, 0.7, sr), 0.9], [y, 0.75]), 0.1, 0.92, sr);
+}
+/** Glass breaking: a sharp crack and a shower of small high notes. */
+export function glass(sr = RATE) { const n = Math.round(1.1 * sr), r = rng(77), N = ring(hiss(n, 61), 'high', 3200, 0.7, sr), y = new Float32Array(n); for (let i = 0; i < n; i++) y[i] = N[i] * Math.exp(-i / (0.03 * sr)); for (let k = 0; k < 60; k++) { const o = Math.floor((0.02 + 0.7 * r() ** 1.7) * sr), f = 2300 + 5200 * r(), g = 0.1 + 0.22 * r(), T = 0.01 + 0.05 * r(); for (let i = 0; i < T * 6 * sr && o + i < n; i++) y[o + i] += g * Math.sin((TAU * f * i) / sr) * Math.exp(-i / (T * sr)); } return fadeOut(y, 0.1, 0.7, sr); }
+/** Metal along a wall. */
+export function scrape(sr = RATE) { const n = Math.round(0.5 * sr), r = rng(5), N = hiss(n, 12); let e = 0; const x = N.map((v, i) => { if (i % 90 === 0) e = 0.35 + 0.65 * r(); return v * e * Math.sin(Math.PI * Math.min(1, i / n)) ** 0.5; }); return fadeOut(mix([ring(x, 'band', 1900, 1.6, sr), 1], [ring(x, 'band', 3300, 3, sr), 0.6], [ring(x, 'low', 500, 0.7, sr), 0.4]), 0.06, 0.7, sr); }
+/** For people who are bumped into, as in an old cartoon: 'boing' a spring, 'thud' a soft landing, 'whoop' a leap aside. */
+export function funny(kind, sr = RATE) {
+  const len = { boing: 0.85, thud: 0.3, whoop: 0.34 }[kind], n = Math.round(len * sr), y = new Float32Array(n), N = hiss(n, 8); let p = 0; for (let i = 0; i < n; i++) { const t = i / sr, u = t / len;
+    if (kind === 'boing') { const f = (170 + 210 * u) * (1 + 0.24 * Math.exp(-t * 2.5) * Math.sin(TAU * 13 * t)); p += f / sr; y[i] = (Math.sin(TAU * p) + 0.45 * Math.sin(TAU * p * 2.01) + 0.22 * Math.sin(TAU * p * 3.98)) * Math.exp(-t / 0.27) * Math.min(1, t / 0.004); }
+    else if (kind === 'thud') y[i] = Math.sin(TAU * (105 - 150 * t) * t) * Math.exp(-t / 0.05) + 0.3 * N[i] * Math.exp(-t / 0.02);
+    else { p += (320 + 620 * u * u) / sr; y[i] = Math.sin(TAU * p) * Math.sin(Math.PI * u) ** 0.8; } }
+  return fadeOut(kind === 'thud' ? ring(y, 'low', 700, 0.7, sr) : y, 0.03, 0.75, sr);
+}
 export function* all(few) {
   for (const k in ENGINES) yield ['engine-' + k, engine(k), true]; for (const k in HORNS) yield ['horn-' + k, horn(k)]; for (const g of ['hard', 'soil', 'wet']) for (let i = 0; i < 5; i++) yield [`step-${g}-${i}`, step(g, i + 1)];
-  yield ['rain-fall', rain('fall'), true]; yield ['rain-roof', rain('roof'), true]; yield ['road-dry', road(false), true]; yield ['road-wet', road(true), true]; yield ['town', town(), true]; yield ['crickets', crickets(), true]; for (const b of ['crow', 'koel', 'chirp']) for (let i = 0; i < (few ? 1 : 3); i++) yield [`bird-${b}-${i}`, bird(b, i + 1)]; for (let i = 0; i < (few ? 1 : 2); i++) yield ['thunder-' + i, thunder(i + 1)]; for (const c of ['count', 'go', 'mark', 'done']) yield ['chime-' + c, chime(c)];
+  yield ['rain-fall', rain('fall'), true]; yield ['rain-roof', rain('roof'), true]; yield ['road-dry', road(false), true]; yield ['road-wet', road(true), true]; yield ['town', town(), true]; yield ['crickets', crickets(), true]; for (const b of ['crow', 'koel', 'chirp']) for (let i = 0; i < (few ? 1 : 3); i++) yield [`bird-${b}-${i}`, bird(b, i + 1)]; for (let i = 0; i < (few ? 1 : 2); i++) yield ['thunder-' + i, thunder(i + 1)]; for (const c of ['count', 'go', 'mark', 'done']) yield ['chime-' + c, chime(c)]; for (let i = 0; i < 3; i++) yield ['crash-' + i, crash(i)]; yield ['glass', glass()]; yield ['scrape', scrape()]; for (const k of ['boing', 'thud', 'whoop']) yield [k, funny(k)];
 }

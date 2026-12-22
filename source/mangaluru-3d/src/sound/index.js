@@ -53,6 +53,6 @@ export function createSound({ few = false, prefs = { on: true, music: true } } =
     prefs, get ctx() { return ctx; }, get ready() { return ready; }, start, get voices() { return { hero: hero && { k: hero.k, turns: Math.round(hero.r) }, traffic: V.map((q) => [q.k, Math.round(q.d), Math.round(q.r)]), music: playing?.name || null, tunes: Object.keys(tunes), state: ctx?.state }; }, get out() { return out; },
     update(s, dt) { t += dt; if (!ready || !prefs.on || ctx.state !== 'running') return; traffic(s, dt); own(s, dt); steps(s); air(s, dt); music(s); },
     set(p) { Object.assign(prefs, p); if (!ctx) { if (prefs.on) start(); return; } out.gain.setTargetAtTime(prefs.on ? 0.9 : 0, ctx.currentTime, 0.12); song.gain.setTargetAtTime(prefs.music ? 1 : 0, ctx.currentTime, 0.3); if (prefs.on) ctx.resume(); else setTimeout(() => !prefs.on && ctx.suspend(), 700); },
-    horn(kind) { once('horn-' + (kind === 'car' || kind === 'bus' ? kind : 'auto'), { v: 0.6 }); }, chime(n) { once('chime-' + n, { v: 0.6 }); },
+    horn(kind) { once('horn-' + (kind === 'car' || kind === 'bus' ? kind : 'auto'), { v: 0.6 }); }, chime(n) { once('chime-' + n, { v: 0.6 }); }, /** One short sound by name (make.js). */ play(name, q) { if (ready && prefs.on) once(name, q); },
   };
 }
