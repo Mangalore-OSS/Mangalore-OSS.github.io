@@ -51,7 +51,7 @@ const $ = (s) => document.querySelector(s), params = new URLSearchParams(locatio
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), powerPreference: 'high-performance' });
 const Q = load(renderer, params.get('detail')); renderer.setPixelRatio(Math.min(devicePixelRatio, Q.sharp)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
-setAniso(renderer.capabilities.getMaxAnisotropy()); LEAN.gl = renderer;
+setAniso(LEAN.on ? 2 : renderer.capabilities.getMaxAnisotropy()); LEAN.still = LEAN.on && params.has('race'); LEAN.gl = renderer;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
 
 // Default clock time matches Street View, where lamp shadows on the slope point east in late May.

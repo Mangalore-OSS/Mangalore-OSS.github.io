@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 const asked = () => { try { const d = new URLSearchParams(location.search).get('detail'); if (d) return d === 'phone'; const s = JSON.parse(localStorage.getItem('m3d-detail')); return s?.own && s.preset === 'phone'; } catch { return false; } };
-/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. */
+/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. still: opened for the race, so nothing appears slowly and no surface needs to be ready for it. */
 export const LEAN = { on: false, part: 1, paint: 1, gl: null };
 if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, paint: 0.36 });
 

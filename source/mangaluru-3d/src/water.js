@@ -5,7 +5,7 @@ import { settle, LEAN } from './lean.js';
 import * as THREE from 'three';
 import { AIR } from './reveal.js';
 
-const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = LEAN.on ? 2 : 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /**
  * Adds what the water needs to a grid mesh of W x D points, `st` metres apart (rows run from north to south).
@@ -27,7 +27,7 @@ export function waterField(...a) { let r; for (const c = waterFieldSteps(...a); 
 
 const TOP = `uniform float uRain,uFlood,uPool,uRun,uScrOn; uniform sampler2D tScr; uniform mat4 uProj; uniform vec4 uArea; uniform vec4 uZeb[4]; varying vec2 vRun; varying vec3 vFlo; varying vec4 vTan; varying vec2 vEdg; float gWater=0.,gFilm=0.;
   float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
-  float n2(vec2 x){ vec2 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+  float n2(vec2 x){ vec2 i=floor(x),f=fract(x); f=f*f*(3.-2.*f); ${LEAN.on ? 'return textureLod(uDice,(i+f+.5)/128.,0.).r;' : ''} return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
   // Drops landing in water. Each throws out two or three rings that travel, fade and cross those of its neighbours.
   vec2 drops(vec2 p,float t,float rate){ vec2 b=floor(p-.5), o=vec2(0.); for(int k=0;k<4;k++){ vec2 i=b+vec2(k&1,k>>1); float h=h2(i),T=t*(.85+.6*h)+h*19.,n=floor(T),a=T-n; if(h2(i+n*3.7+.5)>rate) continue; vec2 c=i+.18+.64*vec2(h2(i+n*1.3+4.1),h2(i+n*2.1+8.7)),d=p-c; float r=length(d),x=(r-a*.95)/.05,g=exp(-x*x*.11)*(1.-a)*(1.-a)*smoothstep(0.,.05,r)*(.5+.8*h2(i+n)); o+=d/(r+1e-3)*sin(x*1.55)*g; } return o; }
   // Air bubbles that ride on puddles in heavy rain, then burst. xy = slope of the dome, z = bright rim.
@@ -55,7 +55,7 @@ const DRY = `
     float ln=smoothstep(.07+fw.y,.055,abs(vEdg.x-.32+wv*.4))*step(.3,n2(q*vec2(1.4,9.))*.6+n2(q*7.)*.55); alb=mix(alb,vec3(.74,.73,.69),ln*vEdg.y*.85*pave*step(max(fw.x,fw.y),.8)); }
   { vec2 q=vRun, fw=fwidth(q)+1e-4; if(max(fw.x,fw.y)<.8) for(int i=0;i<4;i++){ vec4 z=uZeb[i]; if(z.y<z.x||q.x<z.x||q.x>z.y||q.y<z.z||q.y>z.w) continue; float x=fract((q.y-z.z)/1.05), b=smoothstep(0.,fw.y+.02,x)*smoothstep(.54+fw.y+.02,.54,x), worn=smoothstep(.18,.5,n2(q*vec2(2.3,5.))*.55+n2(q*17.)*.5); alb=mix(alb,vec3(.8,.78,.72),b*worn*.88*pave); } }
   alb=mix(alb,dc.rgb,dc.a*pave); diffuseColor.rgb*=alb;
-  vec3 nx=(texture2D(cN,w/4.).rgb*wt.x+texture2D(aN,w/3.).rgb*wt.y+texture2D(sN,w/3.).rgb*(wt.z+wt.w))*2.-1.; nx=mix(nx,texture2D(kN,w/2.).rgb*2.-1.,cob); gN=vec3(nx.x,0.,-nx.y);`;
+  ${LEAN.on ? 'vec3 nx=mix(texture2D(cN,w/4.).rgb,texture2D(sN,w/3.).rgb,wt.z+wt.w)*2.-1.;' : 'vec3 nx=(texture2D(cN,w/4.).rgb*wt.x+texture2D(aN,w/3.).rgb*wt.y+texture2D(sN,w/3.).rgb*(wt.z+wt.w))*2.-1.; nx=mix(nx,texture2D(kN,w/2.).rgb*2.-1.,cob);'} gN=vec3(nx.x,0.,-nx.y);`;
 
 const WET = `
   if(uWet>.01){

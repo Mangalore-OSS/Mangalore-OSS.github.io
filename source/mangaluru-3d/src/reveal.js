@@ -1,6 +1,7 @@
 // Slow reveal. Every built-in material (and the shadow pass) gets the same small patch:
 // a fragment stays hidden until the reveal clock passes its own start time.
 import * as THREE from 'three';
+import { LEAN } from './lean.js';
 
 export const clock = { uT: { value: 0 }, uTime: { value: 0 } };
 // Weather and light shared by every shader: all 0..1, except flood = water level in metres above the road crown.
@@ -18,7 +19,13 @@ export const REVEAL_END = 44;
 /** For the film (src/film/xray.js): wave = a ripple through the ground and all on it (centre x, z, radius, height); cut = inside this circle (centre x, z, radius) the finished picture gives way to the bare model. */
 export const XRAY = { wave: { value: new THREE.Vector4(0, 0, 0, 0) }, cut: { value: new THREE.Vector3(0, 0, 0) } };
 
-const NOISE = `
+/** Phones look the same soft pattern up in a small picture instead of working it out from eight corners each time. Green holds the corner one step further along the third axis. */
+const DICE = LEAN.on ? (() => { const N = 128, r = new Uint8Array(N * N), d = new Uint8Array(N * N * 4); let q = 20261222; for (let i = 0; i < N * N; i++) { q = (Math.imul(q, 1664525) + 1013904223) >>> 0; r[i] = q >>> 24; } for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; d[i * 4] = r[i]; d[i * 4 + 1] = r[((y + 71) % N) * N + (x + 37) % N]; d[i * 4 + 3] = 255; } const t = new THREE.DataTexture(d, N, N); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return { value: t }; })() : null;
+const NOISE = LEAN.on ? `
+uniform sampler2D uDice;
+float rvH(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float rvN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f); vec2 d=textureLod(uDice,(i.xy+vec2(37.,71.)*i.z+f.xy+.5)/128.,0.).rg; return mix(d.x,d.y,f.z);}
+` : `
 float rvH(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float rvN(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 return mix(mix(mix(rvH(i),rvH(i+vec3(1,0,0)),f.x),mix(rvH(i+vec3(0,1,0)),rvH(i+vec3(1,1,0)),f.x),f.y),
@@ -28,7 +35,7 @@ mix(mix(rvH(i+vec3(0,0,1)),rvH(i+vec3(1,0,1)),f.x),mix(rvH(i+vec3(0,1,1)),rvH(i+
 THREE.Material.prototype.onBeforeCompile = function (sh) {
   if (!sh.vertexShader.includes('#include <clipping_planes_vertex>')) return;
   const u = this.userData, L = LAYERS[u.layer || 'always'];
-  sh.uniforms.uT = clock.uT; sh.uniforms.uTime = clock.uTime; sh.uniforms.uL = { value: new THREE.Vector3(...L) };
+  if (DICE) sh.uniforms.uDice = DICE; sh.uniforms.uT = clock.uT; sh.uniforms.uTime = clock.uTime; sh.uniforms.uL = { value: new THREE.Vector3(...L) };
   sh.vertexShader = 'varying vec3 vRW; uniform float uTime;\n' + sh.vertexShader.replace('#include <clipping_planes_vertex>', `#include <clipping_planes_vertex>
     vec4 rw=vec4(transformed,1.);
     #ifdef USE_INSTANCING
@@ -42,7 +49,7 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
       vec3 sp=instanceMatrix[3].xyz; float sw=sin(uTime*1.1+sp.x*.35+sp.z*.27)+.5*sin(uTime*2.7+sp.x*1.3+sp.y);
       transformed.xy+=vec2(.018,.012)*sw*(position.y+.5);
     #endif`);
-  sh.fragmentShader = `varying vec3 vRW; uniform float uT; uniform float uTime; uniform vec3 uL;\n${NOISE}` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+  sh.fragmentShader = `varying vec3 vRW; uniform float uT; uniform float uTime; uniform vec3 uL;\n${NOISE}` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', LEAN.still ? '#include <clipping_planes_fragment>' : `#include <clipping_planes_fragment>
     if(uT<${REVEAL_END.toFixed(1)}+20.){ float st=uL.x+length(vRW.xz-vec2(-6.,8.))*uL.y+max(vRW.y,0.)*uL.z+rvN(vRW*1.7)*1.1; if(uT<st) discard; }
     ${u.xray ? 'if(distance(vRW.xz,uCut.xy)>uCut.z) discard;' : 'if(uCut.z>0.&&distance(vRW.xz,uCut.xy)<uCut.z) discard;'}`);
   sh.fragmentShader = 'uniform vec3 uCut;\n' + sh.fragmentShader;
