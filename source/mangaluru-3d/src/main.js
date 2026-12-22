@@ -14,13 +14,13 @@ import { groundHeight } from './terrain.js';
 /** Ground under wheels and feet: the street as it is, or the new one laid over it (src/improve). */
 let improved = null; const height = (e, n) => groundHeight(e, n) + (improved ? improved.lift(e, n) : 0);
 import { PLACES, LAMPS_ALL, BUILDINGS } from './places/index.js';
-import { TILES, groundTile } from './route/ground.js';
+import { TILES, TILE, groundTile, tileSteps } from './route/ground.js';
 import { buildRoute } from './route/build.js';
-import { buildGround } from './ground.js';
-import { buildWalls } from './walls.js';
-import { buildBuildings, BOARDS } from './buildings.js';
-import { buildPlants } from './plants.js';
-import { buildStreet } from './street.js';
+import { groundSteps } from './ground.js';
+import { wallSteps } from './walls.js';
+import { buildingSteps, BOARDS } from './buildings.js';
+import { plantSteps } from './plants.js';
+import { streetSteps } from './street.js';
 import { buildFar } from './far.js';
 import { buildLitter } from './litter.js';
 import { makeSky, buildEnv, skyOf } from './env.js';
@@ -32,6 +32,7 @@ import { buildPlay } from './play.js';
 import { joinSteps } from './people/join.js';
 import { Watch } from './watch.js';
 import { Background } from './background.js';
+import { LEAN, settleAll, trim } from './lean.js';
 import { Fine } from './fine.js';
 import { LampMap } from './lampmap.js';
 import { createSound } from './sound/index.js';
@@ -50,7 +51,7 @@ const $ = (s) => document.querySelector(s), params = new URLSearchParams(locatio
 const renderer = new THREE.WebGLRenderer({ canvas: $('#view'), powerPreference: 'high-performance' });
 const Q = load(renderer, params.get('detail')); renderer.setPixelRatio(Math.min(devicePixelRatio, Q.sharp)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
-setAniso(renderer.capabilities.getMaxAnisotropy());
+setAniso(renderer.capabilities.getMaxAnisotropy()); LEAN.gl = renderer;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
 
 // Default clock time matches Street View, where lamp shadows on the slope point east in late May.
@@ -147,7 +148,7 @@ let lost = false; setTimeout(() => sessionStorage.removeItem('m3d-lost'), 18e4);
   const again = +sessionStorage.getItem('m3d-lost') || 0, u = new URL(location), h = play3?.me; sessionStorage.setItem('m3d-lost', again + 1); if (again) save({ ...Q, preset: 'phone', ...PRESETS.phone }); if (env) { u.searchParams.set('hour', env.st.hour.toFixed(2)); u.searchParams.set('sky', env.st.sky); }
   u.searchParams.set('at', (h ? [h.e, h.n, h.h, play3.kind] : [camera.position.x, -camera.position.z, Math.atan2(camera.getWorldDirection(tmp).x, -tmp.z), 'look']).map((v) => (v.toFixed ? v.toFixed(2) : v)).join('_')); setTimeout(() => location.replace(u), again > 3 ? 1e9 : 800); });
 const steady = pace(Q);
-function loop(ms) { const now = ms / 1000, dt = Math.min(0.05, now - last); if (bg.busy) bg.tick(now - last); const lower = steady(now - last, held || lost || bg.busy); if (lower) setDetail({ preset: lower, ...PRESETS[lower] }); acc += now - last; last = now; if (++frames === 30) { stats.fps = Math.round(30 / acc); frames = 0; acc = 0; } if (!lost && !held) step(dt, now); requestAnimationFrame(loop); }
+function loop(ms) { const now = ms / 1000, dt = Math.min(0.05, now - last); if (bg.busy) bg.tick(now - last, race?.asking ? 45 : race?.state === 'ready' ? 26 : 0); const lower = steady(now - last, held || lost || bg.busy); if (lower) setDetail({ preset: lower, ...PRESETS[lower] }); acc += now - last; last = now; if (++frames === 30) { stats.fps = Math.round(30 / acc); frames = 0; acc = 0; } if (!lost && !held) step(dt, now); requestAnimationFrame(loop); }
 
 /** What shiny paint and glass reflect: the street itself, seen from one spot, without the vehicles. */
 /** One side of the street for the reflections. It goes through the same filter as the picture on screen: the blur that follows would spread a single broken pixel over all of it, and every vehicle would turn black. */
@@ -160,31 +161,46 @@ function* newReflections(e, n) { const rt = new THREE.WebGLCubeRenderTarget(256,
 let reflT = null, i0 = 0; const squaresDone = [];
 const heroMover = () => (play3?.me && play3.kind !== 'walk' ? [{ c: play3.me, g: play3.mover.g, own: true }] : []), allMovers = () => [...fleet.movers.filter((m) => !m.hidden), ...heroMover()];
 const wait = () => new Promise((r) => setTimeout(r, 0));
+/** The race starts at Bunts Hostel, so there the page opens as soon as that end stands. Everything else is built while you are already there, always what comes next on the way first. Any other opening starts at the Court Road junction. */
+const early = params.has('race') && !params.has('now') && !params.has('at') && !params.has('view');
 (async () => {
-  const t0 = performance.now(), mixed = mixAll(), S = mixed.S, say = async (t) => { screen1.set(++done / 27, t); (stats.steps ||= []).push([t, Math.round(performance.now() - t0)]); await wait(); await new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 120); }); }; let done = 0; // a tab in the background gets no frames, so do not wait for one for ever
+  const t0 = performance.now(), mixed = mixAll(), S = mixed.S, say = async (t) => { screen1.set(Math.min(1, ++done / (early ? 13 : 27)), t); (stats.steps ||= []).push([t, Math.round(performance.now() - t0)]); await wait(); await new Promise((r) => { requestAnimationFrame(r); setTimeout(r, 120); }); }; let done = 0; // a tab in the background gets no frames, so do not wait for one for ever
   await document.fonts.ready;
   const std = (s, o = {}, u = {}) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, ...(s ? { map: s.map, normalMap: s.normalMap, roughnessMap: s.roughnessMap, roughness: 1 } : {}), ...o }); m.userData = u; if (s) for (const k of ['map', 'normalMap', 'roughnessMap']) { m[k] = s[k].clone(); m[k].repeat.set(1 / s.metres, s === S.laterite ? 1 / 2 : 1 / s.metres); m[k].needsUpdate = true; } return m; };
   const M = { laterite: std(S.laterite, {}, { macro: 0.85, streak: 0.42 }), rubble: std(S.rubble, {}, { macro: 0.7 }), coursed: std(S.coursed, {}, { macro: 0.6, streak: 0.2 }), algae: std(S.algae, {}, { macro: 0.6, streak: 0.35 }), plaster: std(S.plaster, {}, { macro: 0.34, streak: 0.07 }), conc: std(S.plaster, {}, { macro: 0.8 }), paver: std(S.paver, {}, { macro: 0.6 }), chequer: std(S.chequer, {}, { macro: 0.55 }), flag: std(S.flag, {}, { macro: 0.55 }), cobble: std(S.cobble, {}, { macro: 0.5 }), tile: std(S.tile, {}, { macro: 0.7 }), sheet: std(S.sheet, {}, { macro: 0.7, streak: 0.12 }), bark: std(S.bark, {}, { macro: 0.5 }), wood: std(S.bark, {}, { macro: 0.4 }),
     clad: std(S.plaster, { roughness: 0.55, metalness: 0.35 }, { macro: 0.35 }), paint: std(null, { roughness: 0.62 }, { macro: 0.3 }), metal: std(null, { roughness: 0.55, metalness: 0.45 }, { macro: 0.5 }), dark: std(null, { roughness: 0.85 }), acp: std(null, { roughness: 0.46, metalness: 0.12 }, { macro: 0.16 }), panel: std(null, { roughness: 0.14, metalness: 0.08, envMapIntensity: 1.05 }, { macro: 0.22 }), glass: std(null, { roughness: 0.07, metalness: 0.25, envMapIntensity: 1.35 }, { litglass: true }) };
   M.tile.map.repeat.set(0.5, 0.5); mats = M;
-  for (const [t, f] of [['Laying the ground', () => buildGround(scene, S)], ['Filling in the town', () => buildFar(scene)], ['Stacking laterite', () => buildWalls(scene, M)], ['Raising the buildings', () => buildBuildings(scene, M)], ['Growing the banyan', () => { buildPlants(scene, M); stats.leaves = gatherLeaves(scene); }], ['Stringing the wires', () => buildStreet(scene, M)], ['Letting the traffic in', () => { fleet = buildFleet(scene, { height, EDGE, LAMPS: LAMPS_ALL }); }], ['Scattering leaves', () => { litter = buildLitter({ scene, height, edges: litterEdges(), trees: SHADE_TREES, movers: allMovers }); }]]) { await say(t); f(); }
-  await say('Separating touching surfaces'); { const t = performance.now(), a = coplanar(solids(scene)); coplanar(solids(scene)); stats.zfound = a.pairs; stats.zmoved = a.moved; stats.zms = Math.round(performance.now() - t); }
+  /** The Court Road junction, the part that was made first and by hand. */
+  const junction = [['Laying the ground', (G) => groundSteps(G, S)], ['Stacking laterite', (G) => wallSteps(G, M)], ['Raising the buildings', (G) => buildingSteps(G, M)], ['Growing the banyan', function* (G) { yield* plantSteps(G, M); stats.leaves = gatherLeaves(G); }], ['Stringing the wires', (G) => streetSteps(G, M)]];
+  if (!early) for (const [t, f] of junction) { await say(t); for (const _ of f(scene)) void _; }
+  for (const [t, f] of [['Filling in the town', () => buildFar(scene)], ['Letting the traffic in', () => { fleet = buildFleet(scene, { height, EDGE, LAMPS: LAMPS_ALL, near: early ? [...DRIVE_OFF, 110] : null }); settleAll(fleet.root); }], ['Scattering leaves', () => { litter = buildLitter({ scene, height, edges: litterEdges(), trees: SHADE_TREES, movers: allMovers }); }]]) { await say(t); f(); }
+  if (!early) { await say('Separating touching surfaces'); const t = performance.now(), a = coplanar(solids(scene)); coplanar(solids(scene)); stats.zfound = a.pairs; stats.zmoved = a.moved; stats.zms = Math.round(performance.now() - t); }
   // ---- the routes: ground tiles and squares of buildings, nearest first
-  { const t = performance.now(), T = TILES.slice().sort((a, b) => Math.hypot(a.e0 + 40, a.n0 + 40) - Math.hypot(b.e0 + 40, b.n0 + 40)); let i = 0; for (const q of T) { if (i++ % 8 === 0) await say('Laying the roads'); groundTile(scene, S, q); } stats.tiles = Math.round(performance.now() - t); }
+  const at = params.get('at')?.split('_'), begin = [[0, 0], STAND, ...(at ? [[+at[0], +at[1]]] : [])], way = fleet.T.paths.climb, line = []; for (let s = way.nearest(...DRIVE_OFF).s - 40; s < way.nearest(FINISH[0], FINISH[1]).s + 40; s += 30) line.push([...way.at(s).slice(0, 2), s]);
+  /** How far away a place still is. In the race: along the way ahead of you, so what you reach first is built first; what lies behind counts as far. */
+  const off = (q) => { if (!early) return Math.min(...begin.map(([e, n]) => Math.hypot(q.e - e, q.n - n))); const me = play3?.me, [e0, n0] = me ? [me.e, me.n] : DRIVE_OFF, s0 = way.nearest(e0, n0).s; let d = Math.hypot(q.e - e0, q.n - n0); for (const [e, n, s] of line) d = Math.min(d, Math.hypot(q.e - e, q.n - n) + (s < s0 ? 200 : (s - s0) * 0.7)); return d; };
+  const bare = new Set(TILES), tileAt = (t) => ({ e: t.e0 + TILE / 2, n: t.n0 + TILE / 2 }), lay = function* (t) { bare.delete(t); yield* tileSteps(scene, S, t, LEAN.part); trim(scene.children[scene.children.length - 1]); yield null; };
+  { const t = performance.now(), T = TILES.map((q) => [Math.min(...(early ? [DRIVE_OFF] : [[-40, -40]]).map(([e, n]) => Math.hypot(q.e0 + TILE / 2 - e, q.n0 + TILE / 2 - n))), q]).filter(([d]) => !early || d < 200).sort((a, b) => a[0] - b[0]); let i = 0; for (const [, q] of T) { if (i++ % 8 === 0) await say('Laying the roads'); for (const _ of lay(q)) void _; } stats.tiles = Math.round(performance.now() - t); }
   // Squares near the start are finished before the curtain goes up. The rest, and then the people, follow while you are already looking. ?now builds all of it first.
-  const reach = params.has('now') ? 1e9 : 190, at = params.get('at')?.split('_'), begin = [[0, 0], STAND, ...(at ? [[+at[0], +at[1]]] : [])]; let next = 0;
-  function* streets() { for (const q of buildRoute(scene, M, { from: begin })) { if (!q) { yield null; continue; } const L = solids(q.root); for (let k = 0; k < 3; k++) { let r; for (const c = coplanarSteps(L); !(r = c.next()).done;) yield null; if (!r.value.moved) break; } /* a lifted board may land on the next one, so look again */ yield q; } }
-  bg.add('streets', streets(), { each: (q) => { squaresDone.push(q); next = q.off; if (!env) return; q.root.traverse((m) => { if (m.userData.leaves) m.count = Math.round(m.userData.leaves * Q.leaves); }); fine.add(q.root); } });
-  { const t = performance.now(); let k = -1; await bg.run(() => next > reach, async () => { if (squaresDone.length !== k) { k = squaresDone.length; if (k % 2 === 0) await say('Building along the road'); } }); stats.route = Math.round(performance.now() - t); }
+  const reach = params.has('now') ? 1e9 : early ? 125 : 190; let next = 0, corner = early;
+  /** New things in a scene that is already on screen: as many leaves and thin parts as the level of detail allows, walls that stop you, and no drawings kept that the graphics card has. */
+  const settleIn = function* (root) { settleAll(root); trim(root); if (env) { root.traverse((m) => { if (m.userData.leaves) m.count = Math.round(m.userData.leaves * Q.leaves); }); yield null; fine.add(root); yield null; } if (play3) yield* play3.grid.fill(root); };
+  const apart = function* (root) { const L = solids(root); for (let k = 0; k < 3; k++) { let r; for (const c = coplanarSteps(L); !(r = c.next()).done;) yield null; if (!r.value.moved) break; } }; // a lifted board may land on the next one, so look again
+  function* corners() { corner = false; const G = new THREE.Group(); for (const [, f] of junction) { yield* f(G); yield null; } yield* apart(G); renderer.compile(G, camera, scene); for (const t = performance.now(); performance.now() - t < 400;) yield null; for (const c of [...G.children]) { scene.add(c); yield null; yield* settleIn(c); } }
+  function* before(q) { if (corner && off({ e: -20, n: -20 }) <= off(q) + 40) yield* corners(); for (const t of [...bare]) { const c = tileAt(t); if (bare.has(t) && Math.abs(c.e - q.e) < 110 && Math.abs(c.n - q.n) < 110) yield* lay(t); } }
+  function* cars() { const at = (k) => () => (play3?.me || { e: DRIVE_OFF[0], n: DRIVE_OFF[1] })[k]; for (const r of fleet.later(at('e'), at('n'))) { if (r) settleAll(r); yield null; } stats.cars = Math.round(performance.now() - t0); }
+  function* streets() { for (const q of buildRoute(scene, M, { off, before })) { if (!q) { yield null; continue; } yield* apart(q.root); squaresDone.push(q); yield* settleIn(q.root); yield q; if (fleet.missing && q.off > reach) yield* cars(); } if (corner) yield* corners(); for (const t of [...bare]) yield* lay(t); }
+  bg.add('streets', streets(), { each: (q) => { next = q.off; } });
+  { const t = performance.now(); let k = -1; await bg.run(() => next > reach, async () => { if (squaresDone.length !== k) { k = squaresDone.length; if (k % 2 === 0) await say('Building along the road'); } }); stats.route = Math.round(performance.now() - t); stats.first = squaresDone.length; }
   crash = buildCrash({ scene, height, fleet, few: Q.base === 'phone', sound, people: () => people });
   let told = -99; play3 = buildPlay({ crash, onBack: backToRoad, onStuck: () => { if (!race?.on) hint(ui.el.dataset.input === 'touch' ? 'Stuck? The round arrow puts you back on the road' : 'Stuck? Press R to get back on the road'); }, room, onFence: () => { const t = clock.uTime.value; if (t - told > 12) { told = t; hint('This road is not built yet. Turn back to stay on the route'); } }, scene, camera, input: ui.controls, height, fleet, now: () => clock.uTime.value, heroes: { auto: heroAuto, car: heroCar, bus: heroBus }, starts: { walk: { e: STAND[0], n: STAND[1], h: 3.75 }, car: { path: 'climb', at: DRIVE_OFF }, auto: { path: 'climb', at: DRIVE_OFF }, bus: { path: 'west', at: DRIVE_OFF } }, onHero: (g) => fleet.setEnv(fleet.env), onLeave: free, onNote: hint });
-  bg.add('people', (function* () { const q = yield* joinSteps(scene, { height, fleet, detail: Q.base, grid: play3.grid, player: () => (play3.kind === 'walk' ? play3.me : null) }); q.setAmount(Q.people ? 1 : 0); people = q; fine?.add(scene); })(), { end: () => { stats.whole = Math.round(performance.now() - t0); } });
+  bg.add('people', (function* () { stats.streets = Math.round(performance.now() - t0); const q = yield* joinSteps(scene, { height, fleet, detail: Q.base, grid: play3.grid, player: () => (play3.kind === 'walk' ? play3.me : null) }); q.setAmount(Q.people ? 1 : 0); people = q; fine?.add(scene); })(), { end: () => { stats.whole = Math.round(performance.now() - t0); } });
   if (params.has('now')) { await say('Letting people out'); await bg.run(); }
   race = buildRace({ enter: go, playing: () => mode === 'play', touch: () => ui.el.dataset.input === 'touch', onSignal: (n) => sound.chime(n), onFresh: () => crash.repair(), scene, play: play3, fleet, height, icon, onEnd: () => { ui.controls.cancel(); fleet.setTraffic(Q.flow); } });
   env = buildEnv({ scene, camera, renderer, sun, sky, height, lamps: LAMPS_ALL, fleet, boards: () => BOARDS, extra: heroMover, inside: () => play3?.view === 'in', blocked: (e, n, ce, cn) => play3.grid.between(e, n, ce, cn), capture: () => { taking = null; fleet.setEnv(reflections(camera.position.x, 1.5, -camera.position.z)); } }); rain = buildRain({ scene, camera, renderer, height, movers: allMovers, hero: () => heroMover()[0], inside: () => play3?.kind !== 'walk' && play3?.view === 'in', roofs: () => [...fleet.movers.filter((m) => !m.hidden && !m.c.out && !m.c.two).map((m) => m.g), ...fleet.lodded, ...heroMover().map((m) => m.g)] });
   fine = new Fine(camera).add(scene); const lampMap = new LampMap({ box: [-470, 420, -680, 210], ground: height, walls: BUILDINGS, cell: Q.base === 'phone' ? 2 : 1 }); for (const _ of lampMap.add(env.heads)) void _;
   bg.add('lamplight', (function* () { yield* lampMap.add(env.heads); })());
-  resize(); air({ hour: +(params.get('hour') || 15.4), sky: params.has('sky') ? +params.get('sky') : skyOf(+(params.get('rain') || 0)) }, true); setDetail({}); await say('Mixing the last textures'); await mixed.ready; env.update(0.016, focus); fleet.setEnv(reflections(0, 1.5, 0)); await say('Compiling light'); clock.uT.value = 1e3; await renderer.compileAsync(scene, camera); stats.load = Math.round(performance.now() - t0);
+  resize(); air({ hour: +(params.get('hour') || 15.4), sky: params.has('sky') ? +params.get('sky') : skyOf(+(params.get('rain') || 0)) }, true); setDetail({}); await say('Mixing the last textures'); await mixed.ready; settleAll(scene); env.update(0.016, focus); fleet.setEnv(early ? reflections(DRIVE_OFF[0], 1.5, DRIVE_OFF[1]) : reflections(0, 1.5, 0)); await say('Compiling light'); clock.uT.value = 1e3; await renderer.compileAsync(scene, camera); stats.load = Math.round(performance.now() - t0);
   ui.loading(false); screen1.done();
   /** Watches everybody on foot within 160 m and every vehicle within 100 m of a place for so many seconds, in the real scene with its walls: await __drive.jumps(60, -80, -20). Nothing is drawn meanwhile. */
   const jumps = async (sec = 30, e = camera.position.x, n = -camera.position.z) => {

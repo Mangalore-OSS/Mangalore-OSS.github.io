@@ -35,10 +35,10 @@ function ground(height, fleet, grid) {
 export function footing(height) { const M = new Map(); return (e, n) => { const k = Math.round(e * 10) * 100003 + Math.round(n * 10); let h = M.get(k); if (h === undefined) { if (M.size > 250000) M.clear(); M.set(k, (h = height(Math.round(e * 10) / 10, Math.round(n * 10) / 10))); } return h; }; }
 
 /** The best line along one side of a road, in pieces where something blocks the way. o = metres out from the edge of the road. */
-function sideLines(R, a, b, side, G) {
+function* sideLines(R, a, b, side, G) {
   const f = side > 0 ? R.foot.r : R.foot.l, edge = side > 0 ? R.right : R.left, offs = []; for (let o = -1.6; o <= 3.4; o += 0.2) offs.push(o); const pt = (s, o) => R.at(s, side * (edge + o)), has = (s) => f && s >= (f.from || 0) && s <= (f.to ?? 1e9) && !(f.gaps || []).some(([p, q]) => s > p && s < q);
   const out = []; let prev = null, rows = []; const finish = () => { if (rows.length > 9) { const p = []; let j = rows[rows.length - 1].cost.reduce((m, v, i, A) => (v < A[m] ? i : m), 0); for (let i = rows.length - 1; i >= 0; i--) { p.push([rows[i].s, offs[j]]); j = rows[i].from[j]; } p.reverse(); const q = p.map(([s, o], i) => [s, (p[Math.max(0, i - 1)][1] + 2 * o + p[Math.min(p.length - 1, i + 1)][1]) / 4]), keep = []; q.forEach(([s, o], i) => { let e = pt(s, o); { const w = pt(s, p[i][1]); if (G.look(e[0], e[1]) || Math.abs(G.height(e[0], e[1]) - G.height(w[0], w[1])) > 0.15) e = w; } if (i % 2 === 0 || i === q.length - 1) keep.push([e[0], e[1], s]); }); out.push({ R, side, pts: keep, foot: !!has(p[p.length >> 1][0]) }); } rows = []; prev = null; };
-  for (let s = a + 1; s <= b - 1; s += 1) { const ideal = has(s) ? f.w * 0.5 : 0.7, cost = offs.map(() => 1e9), from = offs.map(() => 0); let any = false;
+  for (let s = a + 1; s <= b - 1; s += 1) { if (Math.round(s - a) % 12 === 0) yield null; const ideal = has(s) ? f.w * 0.5 : 0.7, cost = offs.map(() => 1e9), from = offs.map(() => 0); let any = false;
     offs.forEach((o, j) => { const p = pt(s, o); if (G.look(p[0], p[1])) return; const own = Math.abs(o - ideal) * (o < 0 ? 1.6 : 0.7); if (!prev) { cost[j] = own; any = true; return; } for (let k = Math.max(0, j - 3); k <= Math.min(offs.length - 1, j + 3); k++) { if (prev.cost[k] > 1e8) continue; const c = prev.cost[k] + own + Math.abs(k - j) * 0.5; if (c < cost[j] && G.step(pt(prev.s, offs[k]), p)) { cost[j] = c; from[j] = k; any = true; } } });
     if (!any) { finish(); continue; } prev = { s, cost, from }; rows.push(prev); } finish(); return out;
 }
@@ -94,7 +94,7 @@ function standing(G, height) {
 /** In steps, for the background: everything that is worked out before anybody is drawn: lines to walk on, crossings, places to stand. */
 export function* planSteps(scene, { height, fleet, grid }) {
   const t0 = performance.now(); yield* grid.fill(scene); const T = fleet.T, G = ground(height, fleet, grid), t1 = performance.now(), raw = []; yield null;
-  for (const o of OPEN) { const R = road(o.id), a = (o.from ?? 0) + (o.shut?.includes('from') ? 1.5 : 0), b = (o.to ?? R.length) - (o.shut?.includes('to') ? 1.5 : 0); for (const s of [-1, 1]) { raw.push(...sideLines(R, a, b, s, G)); yield null; } }
+  for (const o of OPEN) { const R = road(o.id), a = (o.from ?? 0) + (o.shut?.includes('from') ? 1.5 : 0), b = (o.to ?? R.length) - (o.shut?.includes('to') ? 1.5 : 0); for (const s of [-1, 1]) { raw.push(...(yield* sideLines(R, a, b, s, G))); yield null; } }
   const lines = chain(raw, G); yield null; const over = crossings(raw, G, T); yield null;
   const busier = (e, n) => BUSY.reduce((m, [x, y, r, k]) => Math.max(m, 1 + k * Math.exp(-((x - e) ** 2 + (y - n) ** 2) / (2 * r * r))), 1), r = stream(977), walks = []; for (const l of lines) { let c = 0; for (let i = 1; i < l.pts.length; i++) { const [p, q] = [l.pts[i - 1], l.pts[i]]; c += Math.hypot(q[0] - p[0], q[1] - p[1]) * 0.024 * busier(p[0], p[1]) * (l.foot ? 1.25 : 1); } const pts = l.pts.map((p) => [p[0], p[1]]); const w = { pts, side: beside(pts, G), count: Math.floor(c + r()), width: l.foot ? 1.4 : 1.1 }; if (w.count > 0) walks.push(w); yield null; }
   for (const c of over) if (c.X) walks.push({ pts: c.pts, count: c.count, width: 0.9, cross: c.X, blocked: (e, n) => G.look(e, n) === 2, speed: 1.3 });

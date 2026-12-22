@@ -1,8 +1,9 @@
 // The one material everybody shares: skin, cloth, hair and eyes from one sheet, dyed by two colours per vertex.
+import { LEAN } from '../lean.js';
 import * as THREE from 'three';
 import { sheet } from './paint.js';
 import { AIR } from '../reveal.js';
-let SIZE = 2048; const made = {};
+let SIZE = 2048 * LEAN.part; const made = {};
 /** Call before the first person is made. 1024 for phones, 2048 otherwise. */
 export const setSheet = (n) => { SIZE = n; };
 const DYE_V = (skin) => `attribute vec4 ca; attribute vec4 cb; varying vec4 vCa; varying vec3 vCb; ${skin ? BONES : ''}\n`;

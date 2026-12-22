@@ -25,7 +25,9 @@ function worley(u, v, f, k = 0) { // [nearest, second, cell id]
 }
 
 /** fn(u,v) -> [r,g,b (0-255), height 0-1, roughness 0-1]; metres = size of one tile */
+let part = 1; /** Share of the full width: 0.5 for phones. */ export const setPart = (k) => { part = k; };
 function surface(N, metres, depth, fn, M = N) {
+  N *= part; M *= part;
   const px = () => ({ data: new Uint8ClampedArray(N * M * 4) }), a = px(), b = px(), c = px(), h = new Float32Array(N * M);
   for (let y = 0; y < M; y++) for (let x = 0; x < N; x++) {
     const o = fn(x / N, 1 - y / M), i = y * N + x, j = i * 4; h[i] = o[3];

@@ -43,24 +43,25 @@ function squares() {
   for (const b of barriers(makePaths())) add([b.e, b.n], 'barrier', b);
   return [...M.values()];
 }
-/** A generator: builds square after square and yields each as {root, e, n}. In between it yields null, a place to pause and draw a frame. from = a list of places [e, n]: what is near any of them is built first. */
-export function* buildRoute(scene, M, { from = [[0, 0]], detail = 1 } = {}) {
-  const off = (q) => Math.min(...from.map(([e, n]) => Math.hypot(q.e - e, q.n - n))), Q = squares().sort((a, b) => off(a) - off(b)), done = new Set(), lamps = PLACES.flatMap((p) => p.lamps || []), trees = PLACES.flatMap((p) => p.trees || []);
+/** A generator: builds square after square and yields each as {root, e, n}. In between it yields null, a place to pause and draw a frame. off(square) says how far away a square still is; it is asked again before each one, so what lies ahead of a moving player is always built next. before(square): steps to take first (the ground there). Each result carries off: how far the nearest one still missing is. */
+export function* buildRoute(scene, M, { off = (q) => Math.hypot(q.e, q.n), before = null, detail = 1 } = {}) {
+  const left = new Set(squares()), nearest = () => { let b = null, d = Infinity; for (const q of left) { const x = off(q); if (x < d) { d = x; b = q; } } return [b, d]; }, done = new Set(), lamps = PLACES.flatMap((p) => p.lamps || []), trees = PLACES.flatMap((p) => p.trees || []);
   // Poles are strung in runs: neighbours less than 62 m apart that follow each other along a road.
   const strung = new Map(); for (const p of PLACES) { let run = []; for (const [i, q] of (p.poles || []).entries()) { const l = run[run.length - 1]; if (l && Math.hypot(l[0] - q[0], l[1] - q[1]) > 62) run = []; run.push(q); if (run.length === 1) strung.set(p.id + i, run); } }
-  for (const q of Q) {
+  while (left.size) {
+    const [q] = nearest(); left.delete(q); if (before) yield* before(q);
     setSeed(20011 + q.i * 577 + q.j * 131); const root = new THREE.Group(); root.name = 'route'; const kb = new Kit(M), kw = new Kit(M), ks = new Kit(M), S = new Signs(), P = plantKit(root, M, groundHeight, true), of = (t) => q.todo.filter((o) => o[0] === t).map((o) => o[1]);
     kb.signs = ks.signs = S; for (const b of of('building')) { const h = floorOf(b); (CUSTOM[b.id] || raise)(kb, S, b, h, P); if (b.id === 'fourwings') KSR_NORTH.scaffold(kb, S); if (b.id === 'redframe') { BUNTS.circlebits(kb, S, P); circle(kb, S, P); BUNTS.circledivider(kb, S, { line: [[283.5, 67.8], [297.4, 74.6], [309.0, 81.2]] }, h, P); } if (b.id === 'jplight') KRR.krrbits(kb, S, b, h, P); if (b.id === 'miniw') yard(kb, S, P); if (b.id === 'orra') WEST.westbits(kb, S, P); if (b.id === 'brickshed') northside(kb, S, P); if (b.id === 'redshed') southside(kb, S, P); if (!b.custom) { let lo = 1e9; for (const p of b.p) lo = Math.min(lo, groundHeight(...p)); if (h - lo > 1.2) b.p.forEach((a, i) => { const c = b.p[(i + 1) % b.p.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); kb.frame(a[0], h, a[1], Math.atan2(c[1] - a[1], c[0] - a[0])); kb.box('rubble', -0.02, lo - h - 0.8, -0.36, L + 0.04, h - lo + 0.72, 0.42, '#d6c8b4'); }); } yield null; }
-    for (const b of of('building')) clutter(ks, S, b, 0, (e, n, r) => { const a = around(e, n)[0]; return !(a && a.gap < 0.3 && a.over < 1) && !BUILDINGS.some((o) => o !== b && inPoly(o.p, e, n)) && !lamps.some((l) => Math.hypot(l.e - e, l.n - n) < r + 0.3) && !trees.some((t) => Math.hypot(t.e - e, t.n - n) < r + 0.6); });
+    for (const b of of('building')) { clutter(ks, S, b, 0, (e, n, r) => { const a = around(e, n)[0]; return !(a && a.gap < 0.3 && a.over < 1) && !BUILDINGS.some((o) => o !== b && inPoly(o.p, e, n)) && !lamps.some((l) => Math.hypot(l.e - e, l.n - n) < r + 0.3) && !trees.some((t) => Math.hypot(t.e - e, t.n - n) < r + 0.6); }); yield null; }
     yield null;
-    for (const [R, a, b] of of('edge')) edges(kw, R, a, b); for (const o of of('wall')) plotWall(kw, P, o); for (const o of of('gate')) gate(kw, S, o); for (const o of of('hoarding')) hoarding(ks, S, o); for (const o of of('barrier')) barrier(ks, S, o); for (const o of of('rail')) rail(ks, o); for (const o of of('shelter')) shelter(ks, o);
+    for (const [R, a, b] of of('edge')) { edges(kw, R, a, b); yield null; } for (const o of of('wall')) plotWall(kw, P, o); for (const o of of('gate')) gate(kw, S, o); for (const o of of('hoarding')) hoarding(ks, S, o); for (const o of of('barrier')) barrier(ks, S, o); for (const o of of('rail')) rail(ks, o); for (const o of of('shelter')) shelter(ks, o);
     yield null;
     for (const l of of('lamp')) { const a = around(l.e, l.n)[0]; lamp(ks, l, a?.R.median && a.d < 0.6 ? a.R.median.h : 0); }
     for (const { place: p, i } of of('pole')) { const run = strung.get(p.id + i); if (run && !done.has(run)) { done.add(run); line(ks, run, p.buildings || []); } }
     for (const t of of('tree')) { P.grow(t.kind, t.e, t.n, t.s, detail > 0.5 && !t.wild); if (t.ring) { const g = new THREE.CylinderGeometry(1.7 * t.s, 1.8 * t.s, 0.9, 20, 1, true), h = groundHeight(t.e, t.n); g.translate(t.e, h + 0.35, -t.n); ks.frame(); ks.add('plaster', g, t.ring); const c = new THREE.CircleGeometry(1.7 * t.s, 20); c.rotateX(-Math.PI / 2); c.translate(t.e, h + 0.78, -t.n); ks.add('conc', c, '#7a5a42'); } }
     // rough green at wall feet and on bare ground beside Court Road
     for (const [R, a, b] of of('edge')) if (/^court/.test(R.id)) for (let s = a; s < b; s += rr(0.5, 1.4)) { const sd = rr(0, 1) < 0.5 ? -1 : 1, w = sd < 0 ? R.left : R.right, d = w + rr(1.7, 9) , [e, n] = R.at(s, sd * d); if (around(e, n)[0].gap < 1.5 || BUILDINGS.some((o) => inPoly(o.p, e, n))) continue; if (rr(0, 1) < 0.34) P.shrub(e, n, rr(0.5, 1.5), ['broad', 'vine', 'banyan', 'flower'][Math.floor(rr(0, 3.3))], 22, rr(0.8, 1.2)); else P.tuft(e, n, rr(0.18, 0.5)); }
-    yield null; yield* kw.steps(root, 'walls'); yield* kb.steps(root, 'buildings'); yield* ks.steps(root, 'street'); S.build(root); yield null; P.flush(); yield null; if (!root.children.length) continue; scene.add(root); yield { root, e: q.e, n: q.n, off: off(q) };
+    yield null; yield* kw.steps(root, 'walls'); yield* kb.steps(root, 'buildings'); yield* ks.steps(root, 'street'); S.build(root); yield null; P.flush(); yield null; if (!root.children.length) continue; scene.add(root); yield { root, e: q.e, n: q.n, off: nearest()[1] };
   }
 }
 void SITE;

@@ -6,25 +6,25 @@ import { place } from './reveal.js';
 import { height, courtPoint, courtHeight, southBoundary, leftTop, COURT_LEFT_WALL, EDGE, zone, courtFrame, krrCentre, rampInfo } from './site.js';
 
 const up = new THREE.Vector3(0, 1, 0);
-export function buildPlants(scene, M) {
+export function* plantSteps(scene, M) {
   setSeed(77);
   const { cards, tree, palm, shrub, wood, turf: gr, tuft: grass } = plantKit(scene, M, height);
-  // ---- The banyan. Crown size and place come from the aerial view (about 35 x 22 m).
+  yield null; // ---- The banyan. Crown size and place come from the aerial view (about 35 x 22 m).
   { const B = tree(-19.5, -11.2, { r: 1.15, fork: 5.2, bark: '#b9ab98', leaf: 'banyan', size: 1.45, density: 4.3, twigs: 11, lean: [0.4, 0.3], crown: [[0, 15.5, 1, 7.5, 5.6], [6.8, 12.4, 2.8, 5.8, 4], [9.6, 9.6, -1.6, 3.8, 2.6], [4.5, 11.4, 7, 4.6, 3.3], [-7.2, 12.6, 1.4, 6, 4.2], [-13, 11.2, -1.5, 5, 3.4], [-3, 11, 7.2, 5, 3.4], [2.5, 12, -6, 5, 3.5], [-6, 11.6, -5.4, 4.8, 3.3], [0.6, 20.5, 0, 5.6, 4.2], [-4.5, 17.5, 3, 3.6, 2.8], [5.2, 17, -2, 3.4, 2.7], [11.5, 7.4, 1.6, 2.2, 1.8], [8.6, 7.6, 6, 2.4, 1.9]] });
     for (let i = 0; i < 120; i++) { const a = rr(0, 6.28), d = rr(0.7, 2.5), x = -19.5 + Math.cos(a) * d, z = 11.2 - Math.sin(a) * d, y0 = height(x, -z) - 0.2, y1 = rr(4.5, 9.5), t = rr(0.025, 0.17); wood.tube('bark', [[x, y0, z], [x + rr(-0.25, 0.25), y1 * 0.5, z + rr(-0.25, 0.25)], [-19.3 + (x + 19.5) * 0.7, y1, 11 + (z - 11.2) * 0.7]], t * 1.2, pick(['#a99b88', '#bdb09c', '#8f8373']), 7, t * 0.7); }
     const hang = []; for (let i = 0; i < 85; i++) { const b = pick(B.lobes), a = rr(0, 6.28), d = Math.sqrt(rnd()) * b[3] * 0.62, s = rr(1.6, 3.6); hang.push({ x: b[0] + Math.cos(a) * d, y: Math.max(b[1] - b[4] * 0.6 - s * 0.2, height(b[0], -b[2]) + 4.6 + s * 0.5), z: b[2] + Math.sin(a) * d, ry: rr(0, 6.28), s, w: rr(0.25, 0.6), c: rr(0.6, 1) }); } cards('root', hang); }
-  // ---- Big shade tree on the north side of KRR Road
+  yield null; // ---- Big shade tree on the north side of KRR Road
   // measured from (0, 0) and (-20.4, -1): middle of the crown (-35.4, 5.9), 9.9 m to each side, about 18 m high, leaves hanging to 2.5 m above the parked cars
-  tree(-35.6, 6.4, { r: 0.62, fork: 3.4, leaf: 'banyan', size: 1.45, density: 4.4, twigs: 9, tone: 0.95, bark: '#a99a86', crown: [[0, 12, 0, 6.4, 4.6], [5.6, 9.6, 1.6, 4.6, 3.6], [-5.6, 9.4, -0.6, 4.6, 3.6], [0.5, 8.4, 5.4, 4.8, 3.2], [0, 8.6, -5.4, 4.8, 3.4], [2.6, 15.4, 0.4, 3.8, 3], [-3, 14.4, 0, 3.6, 2.8], [6.4, 5.6, -1.6, 3.2, 2.5], [-6.6, 5.4, 2.4, 3.2, 2.4], [3.4, 5.4, 6, 3, 2.2], [-2.6, 5.2, 6.4, 3, 2.2]] });
+  yield null; tree(-35.6, 6.4, { r: 0.62, fork: 3.4, leaf: 'banyan', size: 1.45, density: 4.4, twigs: 9, tone: 0.95, bark: '#a99a86', crown: [[0, 12, 0, 6.4, 4.6], [5.6, 9.6, 1.6, 4.6, 3.6], [-5.6, 9.4, -0.6, 4.6, 3.6], [0.5, 8.4, 5.4, 4.8, 3.2], [0, 8.6, -5.4, 4.8, 3.4], [2.6, 15.4, 0.4, 3.8, 3], [-3, 14.4, 0, 3.6, 2.8], [6.4, 5.6, -1.6, 3.2, 2.5], [-6.6, 5.4, 2.4, 3.2, 2.4], [3.4, 5.4, 6, 3, 2.2], [-2.6, 5.2, 6.4, 3, 2.2]] });
   { const h = height(-37.6, 5.2); wood.frame(); wood.tube('bark', [V(-37.6, h - 0.3, 5.2), V(-37.9, h + 3, 5.3), V(-38.4, h + 6.4, 5.6)], 0.42, '#a99a86', 10, 0.26); } // its second stem
-  tree(-51, 9.4, { r: 0.4, fork: 4, leaf: 'broad', size: 1.4, density: 3.8, twigs: 7, crown: [[0, 9, 0, 4.6, 3.4], [4, 7.4, -1, 3.4, 2.6], [-4, 7.6, 0, 3.6, 2.8]] }); // smaller one behind it, seen only between its leaves
-  tree(-66, 10, { r: 0.5, fork: 4, leaf: 'broad', size: 1.5, density: 3.6, crown: [[0, 9.5, 0, 5.5, 4], [5, 7.8, -2, 4], [-6, 8, 0, 5]] });
-  // ---- Rain tree and its neighbours behind the south wall
-  tree(26.2, -13, { r: 0.46, fork: 6, leaf: 'fine', size: 1.4, density: 6.4, twigs: 10, tone: 0.92, bark: '#e0c8a8', crown: [[0, 13, 1, 5.6, 3.8], [6, 11.5, 1.6, 5, 3.2], [-6, 11, 0.5, 4.6, 3], [2, 10, 4.5, 4, 2.4], [11, 10.5, 0, 4.4, 3], [1, 15.4, -1, 4]] });
-  tree(8.4, -17.6, { r: 0.24, fork: 3.4, leaf: 'fine', size: 1.05, density: 5, twigs: 10, tone: 1.05, crown: [[0, 6.6, 0, 2.7, 2.5], [2.3, 7.8, 0.4, 2.5, 2.2], [-1.6, 8.6, 0, 2.2, 2]] });
-  tree(12.9, -15.8, { r: 0.24, fork: 3.4, leaf: 'fine', size: 1.05, density: 4.6, twigs: 9, tone: 1.05, crown: [[0, 6.4, 0, 2.8, 2.6], [-1.8, 8.4, 0.5, 2.3, 2], [2, 8, 0, 2.4, 2.1]] });
+  yield null; tree(-51, 9.4, { r: 0.4, fork: 4, leaf: 'broad', size: 1.4, density: 3.8, twigs: 7, crown: [[0, 9, 0, 4.6, 3.4], [4, 7.4, -1, 3.4, 2.6], [-4, 7.6, 0, 3.6, 2.8]] }); // smaller one behind it, seen only between its leaves
+  yield null; tree(-66, 10, { r: 0.5, fork: 4, leaf: 'broad', size: 1.5, density: 3.6, crown: [[0, 9.5, 0, 5.5, 4], [5, 7.8, -2, 4], [-6, 8, 0, 5]] });
+  yield null; // ---- Rain tree and its neighbours behind the south wall
+  yield null; tree(26.2, -13, { r: 0.46, fork: 6, leaf: 'fine', size: 1.4, density: 6.4, twigs: 10, tone: 0.92, bark: '#e0c8a8', crown: [[0, 13, 1, 5.6, 3.8], [6, 11.5, 1.6, 5, 3.2], [-6, 11, 0.5, 4.6, 3], [2, 10, 4.5, 4, 2.4], [11, 10.5, 0, 4.4, 3], [1, 15.4, -1, 4]] });
+  yield null; tree(8.4, -17.6, { r: 0.24, fork: 3.4, leaf: 'fine', size: 1.05, density: 5, twigs: 10, tone: 1.05, crown: [[0, 6.6, 0, 2.7, 2.5], [2.3, 7.8, 0.4, 2.5, 2.2], [-1.6, 8.6, 0, 2.2, 2]] });
+  yield null; tree(12.9, -15.8, { r: 0.24, fork: 3.4, leaf: 'fine', size: 1.05, density: 4.6, twigs: 9, tone: 1.05, crown: [[0, 6.4, 0, 2.8, 2.6], [-1.8, 8.4, 0.5, 2.3, 2], [2, 8, 0, 2.4, 2.1]] });
   // from e 34 eastwards the trees stand one by one in src/places/junction.data.js (GROVE)
-  // ---- Along Court Road, right side: sky is open here as far as the classroom block, only a few small trees stand on the verge
+  yield null; // ---- Along Court Road, right side: sky is open here as far as the classroom block, only a few small trees stand on the verge
   const small = (e, n, H, r, o = {}) => tree(e, n, { r: o.r || 0.08, fork: H * (o.fork || 0.45), leaf: o.leaf || 'broad', size: o.size || 0.8, density: o.density || 2.2, twigs: o.twigs ?? 9, tone: o.tone || 1.25, bark: o.bark, lean: o.lean, crown: o.crown || [[0, H * 0.82, 0, r, r * 0.8], [r * 0.6, H * 0.62, r * 0.2, r * 0.7]] });
   small(-32.8, -23, 1.7, 0.5, { r: 0.03, size: 0.55, density: 5 }); small(-45.2, -28.6, 5.6, 2.6, { r: 0.09, fork: 0.36, leaf: 'broad', size: 0.75, density: 4.8, tone: 1.3, crown: [[0, 4.6, 0, 3, 1.5], [2.6, 3.7, 0.4, 2.7, 1.1], [-2.4, 3.8, -0.3, 2.6, 1.2], [0.8, 2.9, 0.2, 2.8, 0.8]] }); small(-51.8, -30.1, 8, 2.8, { r: 0.09, fork: 0.5, size: 0.85, density: 2.8, tone: 1.35, crown: [[0.2, 5, 0, 2.7, 0.8], [-1.2, 4.1, 0.3, 1.6, 0.6], [1.6, 4.2, -0.3, 1.7, 0.6], [0, 3.2, 0, 1.5, 0.5], [0, 7.5, 0, 0.7, 0.8]] }); // two flat storeys and a tuft on top
   small(-75.3, -43.2, 8.2, 1.3, { r: 0.11, fork: 0.5, size: 0.95, density: 1.5, tone: 1.45, bark: '#cfc3b0', crown: [[0, 7.6, 0, 1.2, 1], [0.7, 6, 0.3, 1.3, 1], [-0.7, 5, -0.2, 1, 0.8], [0.2, 4, 0, 0.8, 0.7]] }); // teak, yellowing leaves
@@ -35,39 +35,41 @@ export function buildPlants(scene, M) {
   // Bushes at the foot of the ITI wall, climbers on its fence
   for (const [e, n, r] of [[-67.3, -40.1, 0.95], [-66.7, -39.8, 0.8], [-69.9, -41.6, 0.55], [-73.2, -42.9, 0.5], [-54, -32.4, 0.5]]) shrub(e, n, r, 'broad', 46, 1.35);
   { const l = []; for (let i = 0; i < 420; i++) { const t = rnd(), s = t < 0.55 ? rr(80.5, 86) : rr(88.5, 101), [e, n] = courtPoint(s, 6.15 + rr(-0.35, 0.35)), y = courtHeight(s) + (t < 0.55 ? 1.5 : 1.7) + rr(-0.5, 1.1) * (0.5 + 0.5 * Math.sin(s * 2.1)); l.push({ x: e, y, z: -n, n: new THREE.Vector3(rr(-0.3, 0.3), 0.5, 0.8).normalize(), s: rr(0.3, 0.62), c: rr(0.85, 1.35) }); } cards('vine', l); }
-  // ---- Wooded hill: tall thin stems right behind the wall, their crowns shut together and lean over the parked side of the road; dark ground cover between them
+  yield null; // ---- Wooded hill: tall thin stems right behind the wall, their crowns shut together and lean over the parked side of the road; dark ground cover between them
   setSeed(501);
-  for (let i = 0; i < 44; i++) { const s = 17 + i * 3.05 + rr(-1, 1), d = rr(1.4, 5.6), [e, n] = courtPoint(s, EDGE.wallL - 0.8 - d), H = rr(9, 15) - (s < 30 ? 2 : 0), lean = [rr(-0.6, 0.6), rr(0.2, 1.5)]; if (s > 49 && s < 60 && d < 4.4) continue;
+  for (let i = 0; i < 44; i++) { if (i % 8 === 7) yield null; const s = 17 + i * 3.05 + rr(-1, 1), d = rr(1.4, 5.6), [e, n] = courtPoint(s, EDGE.wallL - 0.8 - d), H = rr(9, 15) - (s < 30 ? 2 : 0), lean = [rr(-0.6, 0.6), rr(0.2, 1.5)]; if (s > 49 && s < 60 && d < 4.4) continue;
     tree(e, n, { r: rr(0.1, 0.24), fork: H * rr(0.5, 0.66), leaf: pick(['broad', 'banyan', 'fine', 'broad']), size: rr(1.1, 1.5), density: 2.7, twigs: 5, tone: rr(0.95, 1.5), bark: pick(['#cdbca6', '#b7a48d', '#d9cab4']), lean, crown: [[lean[0], H, lean[1], rr(2.6, 3.4), rr(2.2, 3)], [lean[0] + rr(0.8, 2.2), H * 0.8, lean[1] + rr(0.5, 2.1), rr(2, 2.7)], [lean[0] - rr(0.8, 2.2), H * 0.76, lean[1] + rr(-1, 1.2), rr(2, 2.7)], [rr(-0.8, 0.8), H * 0.55, rr(-0.5, 1), rr(1.3, 2)]] }); }
-  for (let i = 0, t = 0; i < 74 && t < 900; t++) { const e = rr(-128, 6), n = southBoundary(e) - rr(6.5, 44); if (e > -14 && n > -46) continue; const d = southBoundary(e) - n, s = rr(0.85, 1.35), far = d > 20;
+  for (let i = 0, t = 0; i < 74 && t < 900; t++) { if (t % 8 === 7) yield null; const e = rr(-128, 6), n = southBoundary(e) - rr(6.5, 44); if (e > -14 && n > -46) continue; const d = southBoundary(e) - n, s = rr(0.85, 1.35), far = d > 20;
     tree(e, n, { r: 0.26 * s, fork: rr(4, 7.5), leaf: pick(['broad', 'banyan', 'broad', 'fine']), size: far ? 2.3 : 1.7, density: far ? 1.6 : 2.6, twigs: 3, tone: rr(0.75, 1.2), crown: [[0, 12 * s, 0, 4.3 * s, 3.7 * s], [rr(1.5, 3.4), 7.8 * s, rr(-2, 2), 3.6 * s], [-rr(1.5, 3.4), 8.2 * s, rr(-2, 2), 3.6 * s], [rr(-2, 2), 4.6 * s, rr(-1, 3), 3 * s]] }); i++; }
-  for (let i = 0; i < 190; i++) { const s = rr(17, 140), d = 0.9 + Math.abs(rr(-1, 1)) * 5.5, p = courtPoint(s, EDGE.wallL - 0.5 - d); if (s > 48.5 && s < 60 && d < 4) continue; shrub(p[0], p[1], rr(0.6, 1.7), pick(['broad', 'vine', 'banyan', 'vine', 'fine']), 30, rr(0.95, 1.6)); }
+  for (let i = 0; i < 190; i++) { if (i % 40 === 39) yield null; const s = rr(17, 140), d = 0.9 + Math.abs(rr(-1, 1)) * 5.5, p = courtPoint(s, EDGE.wallL - 0.5 - d); if (s > 48.5 && s < 60 && d < 4) continue; shrub(p[0], p[1], rr(0.6, 1.7), pick(['broad', 'vine', 'banyan', 'vine', 'fine']), 30, rr(0.95, 1.6)); }
   for (let s = 76; s < 134; s += rr(0.5, 0.8)) { const p = courtPoint(s, EDGE.wallL - rr(0.45, 1)); shrub(p[0], p[1], rr(0.55, 0.95), pick(['vine', 'vine', 'broad', 'fine']), 24, rr(0.8, 1.3)); } // the earth right behind the wall is grown over all along
   // The great climber-hung tree above the canteen bend: its crown closes over half the road and comes down almost to the roofs of the cars
+  yield null;
   { const [e, n] = courtPoint(93, -10), h = [courtPoint(93, -5.5), courtPoint(90, -4), courtPoint(97, -4.5), courtPoint(94, -1.8), courtPoint(101, -7), courtPoint(86, -8)]; tree(e, n, { r: 0.42, fork: 5, leaf: 'banyan', size: 1.5, density: 3.4, twigs: 7, tone: 0.95, bark: '#b7a48d', crown: [[0, 15, 0, 4.6, 4.4], ...h.map(([x, y], i) => [x - e, [5.4, 6.2, 4.6, 7.6, 6.4, 6.4][i], y - n, [3.6, 3, 3.2, 2.8, 3.8, 3.8][i], [3.4, 3.6, 2.8, 3, 3.6, 3.8][i]])] }); const fl2 = []; for (let i = 0; i < 90; i++) { const a = rr(0, 6.28), d = rr(1, 4.6); fl2.push({ x: e + Math.cos(a) * d, y: height(e, n) + rr(15.5, 19.2) - d * 0.35, z: -n + Math.sin(a) * d, n: new THREE.Vector3(Math.cos(a) * 0.5, 0.8, Math.sin(a) * 0.5).normalize(), s: rr(0.8, 1.3), c: rr(0.9, 1.3) }); } cards('flower', fl2); }
+  yield null;
   for (const [e, n, s] of [[-75, 30, 1.7], [-63, 32, 2.1], [-50, 31, 1.85], [-36, 25, 2.1], [27, 44, 1.2]]) tree(e, n, { r: 0.35 * s, fork: 4, leaf: 'broad', size: 1.9, density: 1.9, twigs: 3, crown: [[0, 9 * s, 0, 5 * s, 3.8 * s], [4, 7 * s, 0, 3.6 * s], [-4, 7.4 * s, 1, 3.8 * s]] });
-  // ---- Palms
-  palm(...courtPoint(63.5, -9).slice(0, 2), 11.5, [2.6, 2.2]); palm(...courtPoint(88, -10).slice(0, 2), 12, [2.4, 2.8]); palm(-78, 30, 11, [0.6, 0]); palm(-116.2, -58.4, 3.2, [0.2, 0], 2.6); palm(-17, -44, 17, [1.2, 0]); palm(-24, -47, 18, [-1, 0.5]); palm(-36, -52, 16, [1, 1]); palm(-9, -52, 17, [0.5, 1]); palm(21.5, -13.6, 5.2, [0.3, 0.3], 3.8); palm(-58, -60, 17, [2, 0]); palm(-6, -47, 15, [1, 0]);
-  // ---- Bananas and papaya on the terraces
+  yield null; // ---- Palms
+  yield null; palm(...courtPoint(63.5, -9).slice(0, 2), 11.5, [2.6, 2.2]); palm(...courtPoint(88, -10).slice(0, 2), 12, [2.4, 2.8]); palm(-78, 30, 11, [0.6, 0]); palm(-116.2, -58.4, 3.2, [0.2, 0], 2.6); palm(-17, -44, 17, [1.2, 0]); palm(-24, -47, 18, [-1, 0.5]); palm(-36, -52, 16, [1, 1]); palm(-9, -52, 17, [0.5, 1]); palm(21.5, -13.6, 5.2, [0.3, 0.3], 3.8); palm(-58, -60, 17, [2, 0]); palm(-6, -47, 15, [1, 0]);
+  yield null; // ---- Bananas and papaya on the terraces
   // young papayas on the terraces, bare stem and a loose crown of big leaves (January 2023, seen from (3.9, -5.8))
   for (const [e, n, H] of [[3.4, -27.9, 2.6], [1.9, -28.4, 1.9], [-0.4, -28.3, 3.1], [-3.4, -28.6, 3], [-3.9, -28.4, 2.6]]) { const l = [], h = height(e, n) + 0.2; wood.frame(); wood.tube('bark', [V(e, h - 1, n), V(e + 0.08, h + H * 0.5, n), V(e, h + H, n)], 0.055, '#a39a78', 7, 0.035); for (let i = 0; i < 34; i++) { const a = i * 2.4, d = rr(0.15, 0.95), up = rr(-0.35, 0.45); l.push({ x: e + Math.sin(a) * d, y: h + H + up - d * 0.25, z: -n + Math.cos(a) * d, n: new THREE.Vector3(Math.sin(a) * 0.5, 0.8, Math.cos(a) * 0.5).normalize(), s: rr(0.4, 0.75), c: rr(1.05, 1.5) }); } cards('broad', l); }
-  // ---- Creepers, dry vines, flowering shrubs over the left wall
+  yield null; // ---- Creepers, dry vines, flowering shrubs over the left wall
   const vines = [], dry = [], fl = [], L = COURT_LEFT_WALL;
   for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len, sg = ny < 0 ? -1 : 1, first = a[0] > -13;
     const sa = courtFrame(...a).s; for (let k = 0; k < len * (first ? 9 : sa < 33 ? 12 : sa < 54 ? 6 : sa < 63 ? 3 : sa < 103 ? 16 : 12); k++) { const t = rnd(), e = a[0] + (b[0] - a[0]) * t, n = a[1] + (b[1] - a[1]) * t, s = courtFrame(e, n).s, hw = first ? 2.3 + Math.min(1.6, Math.hypot(e - 0.6, n + 21) * 0.075) : courtHeight(s) + leftTop(s) + 0.08, out = first ? rr(-1.4, 0.75) : rr(-2.2, 0.35), y = first ? rr(0.4, hw + 1.5) : hw + (s > 54 && s < 63.6 ? rr(-0.5, 0.35) : s > 63 && s < 100 ? rr(-1.05, 1.1) : rr(-0.35, 1.3));
       const fx = nx * sg * -1, fy = ny * sg * -1; const p = { x: e - fx * out * -1, y, z: -(n - fy * out * -1), n: new THREE.Vector3(fx * -1 * 0 + 0.1, 0.75, -0.6).normalize(), s: first ? rr(0.55, 1.15) : rr(0.4, 0.95), c: rr(0.95, 1.5) }; if (Math.abs(e + 10.4) < 2.4 && y > 4.3) continue; (!first && s < 34 && rnd() < 0.3 ? fl : vines).push(p); }
     if (!first) for (let k = 0; k < len * (sa < 34 ? 1.6 : sa < 62 ? 0.45 : sa < 84 ? 0.3 : 0.15); k++) { const t = rnd(), e = a[0] + (b[0] - a[0]) * t, n = a[1] + (b[1] - a[1]) * t, hw = courtHeight(courtFrame(e, n).s) + leftTop(courtFrame(e, n).s) + 0.05, s = rr(0.35, 1.25), yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]); const w = 0.36 + rnd() * 0.08; dry.push({ x: e + Math.abs(b[1] - a[1]) / len * -w, y: hw - s * 0.36, z: -(n + Math.abs(b[0] - a[0]) / len * w), ry: -yaw + Math.PI * 0 + rr(-0.15, 0.15), s, w: rr(0.4, 0.9), c: rr(0.9, 1.7) }); } }
-  cards('vine', vines); cards('flower', fl); cards('dry', dry);
-  // ---- Shrubs: terraces, north verge, wall tops
+  yield null; cards('vine', vines); cards('flower', fl); cards('dry', dry);
+  yield null; // ---- Shrubs: terraces, north verge, wall tops
   for (const [e, n, r] of [[7.6, 10.6, 1.25], [6.2, 11.2, 1], [-4.6, 9.6, 0.8], [-1.8, 10.4, 0.6], [10.8, 10.9, 0.7]]) shrub(e, n, r, 'broad', 40, 1.05);
   for (let x = 12.6; x < 25; x += 1.1) shrub(x, 11.9 - (x - 12) * 0.06, 0.62, 'broad', 20, 1.35);
   for (let i = 0; i < 46; i++) { const e = rr(-12, 44), n = southBoundary(e) - rr(1.4, 13); if (rampInfo(e, n).d < 4.6) continue; shrub(e, n, rr(0.6, 1.5), pick(['broad', 'vine', 'fine']), 26, rr(0.9, 1.25)); }
   for (let i = 0; i < 110; i++) { const s = rr(16, 135), p = courtPoint(s, -rr(13, 24)); shrub(p[0], p[1], rr(1.2, 3), pick(['broad', 'vine', 'banyan', 'vine']), 34, rr(0.6, 1)); }
-  // ---- Grass
+  yield null; // ---- Grass
   const tuft = (e, n, s) => { if (gr.length <= 12000) grass(e, n, s); };
   const straw = []; // The verge below the ITI wall is a low bank of soft, half-dry grass; thick by the lamp, thin toward the banyan
   for (let i = 0; i < 260; i++) { const s = rr(29, 58), q = 4.95 + 1.1 * Math.sqrt(rnd()), thin = s < 36 ? 0.35 : s > 52 ? 0.6 : 1; if (rnd() > thin * (0.45 + 0.75 * noise(s * 0.9, q * 1.3, 97, 97, 7))) continue; const [e, n] = courtPoint(s, q), h = rr(0.12, 0.3) * (0.7 + 0.5 * (q - 4.9)); gr.push({ x: e, y: height(e, n) + h * 0.38, z: -n, ry: rr(0, 3.14), rx: rr(-0.5, 0.5), s: h, w: rr(1.8, 3), c: rr(1.1, 2) }); if (rnd() < 0.4) straw.push({ x: e, y: height(e, n) + h * 0.4, z: -n, ry: rr(0, 3.14), rx: rr(-0.5, 0.5), rz: Math.PI, s: h * 1.1, w: rr(1.2, 2.2), c: rr(1.5, 2.6) }); }
-  cards('dry', straw);
+  yield null; cards('dry', straw);
   for (let i = 0; i < 260; i++) { const s = rnd() < 0.5 ? rr(70, 84) : rr(100, 110), p = courtPoint(s, rr(4.9, 5.9)); tuft(p[0], p[1], rr(0.07, 0.18)); }
   // Weeds in the cracks where stone meets road and path
   for (const [s, r, w] of [[41.6, 3.45, 0.7], [43.9, 3.44, 1.1], [47.4, 3.44, 0.8], [50.6, 3.46, 0.6], [69.9, 3.44, 0.7], [72.2, 3.46, 1.3], [76.4, 3.45, 0.7], [78.6, 3.46, 0.9], [80.4, 3.45, 1.1], [82.6, 3.46, 0.6], [36.4, -5.5, 0.8], [41, -5.5, 0.9], [45.6, -5.48, 1.2], [50.4, -5.5, 1], [54.8, -5.5, 0.7], [60, -5.5, 0.5]]) for (let i = 0; i < w * 26; i++) { const p = courtPoint(s + rr(-w, w) * 0.5, r + rr(-0.09, 0.09)); tuft(p[0], p[1], rr(0.05, 0.13)); }
@@ -83,11 +85,13 @@ export function buildPlants(scene, M) {
   // Bushes and saplings crowd the foot of the banyan
   for (let i = 0; i < 26; i++) { const a = rr(0, 6.28), d = rr(2, 4.6), e = -20.5 + Math.cos(a) * d * 1.25, n = -12 + Math.sin(a) * d * 0.75; if (courtFrame(e, n).r < 7.4 || n > -9.6 || Math.hypot(e + 14.9, n + 10.7) < 1.9 || Math.hypot(e + 22.9, n + 15.6) < 1.7) continue; shrub(e, n, rr(0.6, 1.35), pick(['broad', 'vine', 'banyan']), 34, rr(0.75, 1.05)); }
   for (const [e, n, s] of [[-24.6, -13.2, 1], [-22.4, -10.6, 0.85]]) tree(e, n, { r: 0.09, fork: 1.8, leaf: 'broad', size: 0.95, density: 2.6, crown: [[0, 3.6 * s, 0, 1.6, 1.3], [0.9, 2.8 * s, 0.3, 1.2]] });
-  cards('grass', gr);
-  // ---- Fallen leaves, one by one: big dry ones packed against the right kerb below the gate and past the canteen, along the left path above the gate, and over the grass
+  yield null; cards('grass', gr);
+  yield null; // ---- Fallen leaves, one by one: big dry ones packed against the right kerb below the gate and past the canteen, along the left path above the gate, and over the grass
   { const g = new THREE.BufferGeometry(), v = [], id = []; for (let i = 0; i <= 4; i++) { const t = i / 4, w = 0.34 * Math.sin(Math.PI * Math.min(1, t * 0.92 + 0.06)), y = 0.22 * (t - 0.4) ** 2 * 2; v.push(-w, y + 0.13 * w * 3, t - 0.5, 0, y, t - 0.5, w, y + 0.1 * w * 3, t - 0.5); if (i) { const a = (i - 1) * 3; for (const q of [0, 1]) id.push(a + q, a + q + 3, a + q + 1, a + q + 1, a + q + 3, a + q + 4); } } g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setIndex(id); g.computeVertexNormals();
     const spots = []; const bed = (a, b, r0, r1, n, z = 1) => { for (let i = 0; i < n; i++) { const s = rr(a, b); if (noise(s * 0.8, 3, 97, 97, 9) < 0.34 && rnd() < 0.8) continue; const p = courtPoint(s, r0 + (r1 - r0) * rnd() ** 1.7); spots.push([p[0], p[1], rr(0.06, 0.15) * z, s, Math.abs(r0) < 5.7 ? 1 : 0]); } };
     bed(27, 59, 3.42, 2.9, 2100, 1.15); bed(70, 116, 3.42, 2.85, 2300, 1.15); bed(70, 107, 5, 4.6, 700); bed(116, 150, 3.42, 3, 260); bed(60, 104, -5.5, -4.8, 900); bed(28, 60, -5.5, -5.1, 160); bed(28, 58, 6, 4.4, 2600, 1.1); bed(70, 108, 6, 3.7, 1000); bed(60, 104, -6.9, -5.8, 500); bed(28, 150, -5, 3.2, 260); bed(19, 27.5, 8.4, 3.9, 1300, 1.1);
     const I = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, envMapIntensity: 0.5 }), spots.length), o = new THREE.Object3D(), c = new THREE.Color(); spots.forEach(([e, n, z], i) => { const { s, r } = courtFrame(e, n), path = (r > EDGE.kerbR && r < EDGE.pathR && (s < 59.5 || s > 69.5)) || r < EDGE.kerbL; o.position.set(e, (path ? courtHeight(s) + 0.16 : height(e, n)) + rr(0.004, 0.035), -n); o.rotation.set(rr(-0.35, 0.35), rr(0, 6.28), rr(-0.35, 0.35), 'YXZ'); o.scale.set(z, z, z); o.updateMatrix(); I.setMatrixAt(i, o.matrix); I.setColorAt(i, c.set(pick(['#8a5a33', '#a8703f', '#6b4a30', '#bb8d58', '#7a4a2a', '#94683f', '#5d4430', '#c49a62'])).multiplyScalar(rr(0.75, 1.1))); }); I.frustumCulled = false; scene.add(place(I, 'street', { cast: false })); }
-  wood.build(scene, 'trees');
+  yield* wood.steps(scene, 'trees');
 }
+/** All of it at once. plantSteps is the same with places to pause. */
+export function buildPlants(scene, M) { for (const _ of plantSteps(scene, M)) void _; }

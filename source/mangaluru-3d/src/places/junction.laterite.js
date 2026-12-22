@@ -12,14 +12,14 @@ const WEEP = [[8.7, 1.8], [9.9, 1.8], [11.1, 1.8], [12.2, 1.8], [13.8, 1.9], [7.
 for (let s = 1.1; s < 23; s += 1.4) if (s < 7 || s > 14.6) for (const y of [0.5, 1.2, 1.8]) WEEP.push([s + (y === 1.2 ? 0.6 : 0), y]);
 
 /** face 'low' = the main face, 'high' = the set-back upper part. foot = height of the picture's lower edge above the road. */
-export function lateriteSkin(M, { L, H, foot, face, top }) {
+export function* lateriteSteps(M, { L, H, foot, face, top }) {
   const W = 8192, h = Math.round(H * 96), X = W / L, Y = h / H, A = canvas(W, h), a = A.getContext('2d'), B = canvas(W / 2, h / 2 | 0), b = B.getContext('2d'); b.scale(0.5, 0.5);
   const flush = (s) => (face === 'low' ? 1 - st(23, 24.2, s) : 0), py = (s, y) => h - (y - (typeof foot === 'function' ? foot(s) : foot)) * Y;
   a.fillStyle = '#4c3d31'; a.fillRect(0, 0, W, h); b.fillStyle = '#5a5a5a'; b.fillRect(0, 0, W, h);
   // stones, course by course; the courses sag and swell, no two stones have the same corners
   const f0 = typeof foot === 'function' ? 0 : foot;
   for (let y = f0, r = 0; y < f0 + H; r++) { const ch = rr(0.165, 0.225), sag = (s) => (fb(s * 0.22, r * 0.45, 7) - 0.5) * 0.2 + (N(s * 1.3, r, 9) - 0.5) * 0.035;
-    for (let s = -rnd() * 0.3; s < L;) { const F = flush(s), len = rr(0.26, 0.47) * (F ? 0.86 : 1) * (rnd() < 0.08 ? 0.55 : 1), g = F ? rr(0.002, 0.008) : rr(0.004, 0.015), j = () => rr(-1, 1) * (F ? 0.008 : 0.017), Q = (u, v) => [u * X, h - (v - f0 + sag(u)) * Y];
+    yield null; for (let s = -rnd() * 0.3; s < L;) { const F = flush(s), len = rr(0.26, 0.47) * (F ? 0.86 : 1) * (rnd() < 0.08 ? 0.55 : 1), g = F ? rr(0.002, 0.008) : rr(0.004, 0.015), j = () => rr(-1, 1) * (F ? 0.008 : 0.017), Q = (u, v) => [u * X, h - (v - f0 + sag(u)) * Y];
       const p = [Q(s + g + j(), y + g + j()), Q(s + len * 0.5, y + g + j()), Q(s + len - g + j(), y + g + j()), Q(s + len - g + j() * 1.4, y + ch * 0.5), Q(s + len - g + j(), y + ch - g + j()), Q(s + len * rr(0.35, 0.65), y + ch - g + j()), Q(s + g + j(), y + ch - g + j()), Q(s + g + j() * 1.4, y + ch * 0.5)];
       const path = (x) => { x.beginPath(); p.forEach(([u, v], i) => (i ? x.lineTo(u, v) : x.moveTo(u, v))); x.closePath(); }, tone = pick(['#7a6350', '#806854', '#725c4a', '#866e59', '#6b5747', '#8b735d', '#786453', '#7f6b59', '#80604c']);
       path(a); a.fillStyle = tone; a.fill(); const d = rnd(); path(b); b.fillStyle = `rgb(${[0, 0, 0].map(() => 135 + (d * 85 | 0)).join()})`; b.fill();
@@ -38,18 +38,18 @@ export function lateriteSkin(M, { L, H, foot, face, top }) {
   } else for (let i = 0; i < 14; i++) gone(rr(1, L - 1), 0, rr(0.08, 0.14), rr(0.08, 0.12));
   // weather, laid over the stones: black algae running down from the top, pale lichen, moss under the coping and at the foot, brown earth above the road
   const w = Math.round(L * 22), v = Math.round(H * 34), C = canvas(w, v), c = C.getContext('2d'), I = c.createImageData(w, v), lay = (o, q, r, g, l) => { const t = 1 - q; o[0] = o[0] * t + r * q; o[1] = o[1] * t + g * q; o[2] = o[2] * t + l * q; o[3] = o[3] * t + q; };
-  for (let j = 0; j < v; j++) for (let i = 0; i < w; i++) { const s = i / w * L, y = (1 - j / v) * H + f0, T = top(s), F = flush(s), run = N(s * 5.5, y * 0.5, 40) * 0.6 + N(s * 15, y * 0.9, 41) * 0.4, big = fb(s * 0.4, y * 0.75, 42), mid = fb(s * 1.7, y * 2.2, 50), o = [0, 0, 0, 0];
+  for (let j = 0; j < v; j++) { if (j % 8 === 7) yield null; for (let i = 0; i < w; i++) { const s = i / w * L, y = (1 - j / v) * H + f0, T = top(s), F = flush(s), run = N(s * 5.5, y * 0.5, 40) * 0.6 + N(s * 15, y * 0.9, 41) * 0.4, big = fb(s * 0.4, y * 0.75, 42), mid = fb(s * 1.7, y * 2.2, 50), o = [0, 0, 0, 0];
     lay(o, st(0.55, 0.8, mid) * 0.34, 152, 136, 112); lay(o, st(0.6, 0.85, fb(s * 3.3, y * 4, 55)) * 0.3, 112, 76, 56);
     lay(o, st(0.44, 0.66, big * 0.62 + run * 0.38) * (F ? 0.4 : 0.56), 46, 39, 33); lay(o, st(T - 1.1, T - 0.05, y + (run - 0.5) * 1.3) * st(0.35, 0.6, run) * 0.6, 38, 33, 28);
     if (face === 'low') { const k = Math.hypot((s - 62.4) / 2.6, (y - 1.35) / 0.95); lay(o, (1 - st(0.55, 1.15, k + (mid - 0.5) * 0.9)) * 0.62, 24, 22, 22); }
     lay(o, st(0.62, 0.84, run) * st(0.4, 0.62, fb(s * 0.7, y * 0.4, 61)) * 0.42, 172, 166, 148); // lime bled out of the joints
     lay(o, st(T - 0.3, T - 0.02, y + (mid - 0.5) * 0.4) * st(0.4, 0.62, fb(s * 0.9, 5, 62)) * 0.45, 62, 62, 38); lay(o, (1 - st(0.05, 0.42, y + (mid - 0.5) * 0.5)) * st(0.35, 0.6, fb(s * 0.6, 9, 64)) * (face === 'low' ? 0.55 : 0), 62, 66, 38);
     if (face === 'low') lay(o, (1 - st(0, 0.32, y + (mid - 0.5) * 0.3)) * 0.55, 84, 66, 50);
-    const q = (j * w + i) * 4, z = o[3] || 1; I.data[q] = o[0] / z; I.data[q + 1] = o[1] / z; I.data[q + 2] = o[2] / z; I.data[q + 3] = o[3] * 255; }
-  c.putImageData(I, 0, 0); a.drawImage(C, 0, 0, W, h);
+    const q = (j * w + i) * 4, z = o[3] || 1; I.data[q] = o[0] / z; I.data[q + 1] = o[1] / z; I.data[q + 2] = o[2] / z; I.data[q + 3] = o[3] * 255; } }
+  yield null; c.putImageData(I, 0, 0); a.drawImage(C, 0, 0, W, h);
   { // grain of the stone itself, so that a face up close is rough and not painted
     const G = canvas(512, 512), g = G.getContext('2d'), D = g.createImageData(512, 512); for (let j = 0; j < 512; j++) for (let i = 0; i < 512; i++) { const v = noise(i / 512 * 256, j / 512 * 256, 256, 256, 91) * 0.65 + noise(i / 512 * 110, j / 512 * 110, 110, 110, 92) * 0.35, q = (j * 512 + i) * 4, d = v < 0.42 ? (0.42 - v) * 2.6 : v > 0.62 ? (v - 0.62) * 1.3 : 0; D.data[q] = v < 0.42 ? 28 : 196; D.data[q + 1] = v < 0.42 ? 21 : 172; D.data[q + 2] = v < 0.42 ? 17 : 146; D.data[q + 3] = Math.min(105, d * 230); } g.putImageData(D, 0, 0); a.fillStyle = a.createPattern(G, 'repeat'); a.fillRect(0, 0, W, h); b.globalAlpha = 0.45; b.fillStyle = b.createPattern(G, 'repeat'); b.fillRect(0, 0, W, h); b.globalAlpha = 1; }
-  for (let i = 0; i < L * 60; i++) { a.fillStyle = pick(['rgba(20,16,13,.5)', 'rgba(24,20,16,.4)', 'rgba(188,170,146,.3)', 'rgba(150,104,76,.35)', 'rgba(96,98,58,.3)']); a.beginPath(); a.ellipse(rnd() * W, rnd() * h, rr(0.6, 3), rr(0.6, 2.6), 0, 0, 7); a.fill(); }
+  yield null; for (let i = 0; i < L * 60; i++) { a.fillStyle = pick(['rgba(20,16,13,.5)', 'rgba(24,20,16,.4)', 'rgba(188,170,146,.3)', 'rgba(150,104,76,.35)', 'rgba(96,98,58,.3)']); a.beginPath(); a.ellipse(rnd() * W, rnd() * h, rr(0.6, 3), rr(0.6, 2.6), 0, 0, 7); a.fill(); }
   const tex = (cv, srgb) => { const t = new THREE.CanvasTexture(cv); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(1 / L, 1 / H); return t; };
   const m = M.algae.clone(); m.map = tex(A, true); m.normalMap = null; m.roughnessMap = null; m.roughness = 0.95; m.bumpMap = tex(B); m.bumpScale = 1.3; m.userData = { ...M.algae.userData, macro: 0.12, streak: 0 }; return m;
 }

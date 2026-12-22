@@ -32,9 +32,9 @@ export class Fine {
   add(root) {
     root.updateMatrixWorld(true); root.traverse((m) => {
       const g = m.geometry, S = g?.userData.pieces; if (!m.isMesh || m.isInstancedMesh || !S || S.length < 12 || m.userData.fine) return;
-      const all = g.index.array, P = g.attributes.position.array, N = S.length, from = new Uint32Array(N + 1), D = new Float32Array(N * 5); for (let i = 0; i < N; i++) from[i] = S[i]; from[N] = all.length;
+      const old = g.index.array, all = old instanceof Uint32Array && g.attributes.position.count < 65535 ? Uint16Array.from(old) : old, P = g.attributes.position.array, N = S.length, from = new Uint32Array(N + 1), D = new Float32Array(N * 5); for (let i = 0; i < N; i++) from[i] = S[i]; from[N] = all.length;
       for (let i = 0; i < N; i++) { const q = widthOf(P, all, from[i], from[i + 1]); D.set([q.x, q.y, q.z, q.r, q.w], i * 5); }
-      g.computeBoundingSphere(); const a = new THREE.BufferAttribute(new Uint32Array(all), 1); a.setUsage(THREE.DynamicDrawUsage); g.userData.whole = all; g.setIndex(a); m.userData.fine = true; this.list.push({ m, g, all, from, D, a, n: all.length, inv: m.matrixWorld.clone().invert() });
+      g.computeBoundingSphere(); const a = new THREE.BufferAttribute(all.slice(), 1); a.setUsage(THREE.DynamicDrawUsage); g.userData.whole = all; g.setIndex(a); m.userData.fine = true; this.list.push({ m, g, all, from, D, a, n: all.length, inv: m.matrixWorld.clone().invert() });
     }); for (const q of this.list) if (this.gone && !q.off) for (const _ of this.sift(q)) void _; this.left = this.list.length; return this;
   }
   /** Leave out every piece for which test(corners in world metres) says yes; null brings all of them back. maybe(e, n, r) is a quick look first. A generator: one mesh a step. */

@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { lampShader } from './lights.js';
 import { coplanar } from '../zfix.js';
+import { LEAN } from '../lean.js';
 
 /** Mesh density: 1 near, lower for distant copies. */
 export const Q = { k: 1 };
@@ -31,7 +32,7 @@ export const PSW = ['#87604a', '#5e4132', '#b0856a', '#14110f', '#1c1d22', '#333
 /** Atlas: colour (alpha 1 solid, ~0.5 glass, 0 hole) and mask (R paint, G roughness, B metalness). */
 export class Atlas {
   constructor({ L, W, H, ppm = 340, twoSides = false, swatch = {} }) {
-    Object.assign(this, { L, W, H, ppm, twoSides }); const g = 6, s = (v) => Math.ceil(v * ppm), l = s(L), h = s(H + 0.04), w = s(W);
+    ppm *= LEAN.part; Object.assign(this, { L, W, H, ppm, twoSides }); const g = 6, s = (v) => Math.ceil(v * ppm), l = s(L), h = s(H + 0.04), w = s(W);
     const rows = twoSides ? [['side', 0, 0, l, h], ['sideR', 0, h + g, l, h], ['front', 0, 2 * (h + g), w, h], ['rear', w + g, 2 * (h + g), w, h], ['top', 0, 3 * (h + g), l, w]] : [['side', 0, 0, l, h], ['front', l + g, 0, w, h], ['top', 0, h + g, l, w], ['rear', l + g, h + g, w, h]];
     this.w = Math.max(SW.length * 32, PSW.length * 32, ...rows.map((r) => r[1] + r[3])) + 2; const below = Math.max(...rows.map((r) => r[2] + r[4])) + g; this.h = below + 68; this.R = Object.fromEntries(rows.map(([n, x, y, a, b]) => [n, { x, y, w: a, h: b }])); this.sy = below;
     this.c = document.createElement('canvas'); this.m = document.createElement('canvas'); for (const c of [this.c, this.m]) { c.width = this.w; c.height = this.h; }
@@ -142,7 +143,7 @@ export function wheel(atlas, r, w, style = 'alloy', rimR = r * 0.66) {
 }
 
 /** The triangles of a shell that touch painted glass. */
-export function glassOnly(g, atlas) { const c = document.createElement('canvas'), k = 4; c.width = Math.ceil(atlas.w / k); c.height = Math.ceil(atlas.h / k); const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(atlas.c, 0, 0, c.width, c.height); const D = x.getImageData(0, 0, c.width, c.height).data, U = g.attributes.uv, P = g.attributes.position, N = g.attributes.normal, keep = [], hit = (u, v) => { const a = D[(Math.min(c.height - 1, Math.floor((1 - v) * c.height)) * c.width + Math.min(c.width - 1, Math.floor(u * c.width))) * 4 + 3]; return a > 40 && a < 200; };
+export function glassOnly(g, atlas) { const c = document.createElement('canvas'), k = 4 * LEAN.part; c.width = Math.ceil(atlas.w / k); c.height = Math.ceil(atlas.h / k); const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(atlas.c, 0, 0, c.width, c.height); const D = x.getImageData(0, 0, c.width, c.height).data, U = g.attributes.uv, P = g.attributes.position, N = g.attributes.normal, keep = [], hit = (u, v) => { const a = D[(Math.min(c.height - 1, Math.floor((1 - v) * c.height)) * c.width + Math.min(c.width - 1, Math.floor(u * c.width))) * 4 + 3]; return a > 40 && a < 200; };
   for (let i = 0; i < U.count; i += 3) { let ok = false; for (const [a, b, q] of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0.33, 0.33, 0.34], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]]) if (hit(U.getX(i) * a + U.getX(i + 1) * b + U.getX(i + 2) * q, U.getY(i) * a + U.getY(i + 1) * b + U.getY(i + 2) * q)) { ok = true; break; } if (ok) keep.push(i, i + 1, i + 2); }
   const o = new THREE.BufferGeometry(); for (const [n, A, s] of [['position', P, 3], ['normal', N, 3], ['uv', U, 2]]) { const a = new Float32Array(keep.length * s); keep.forEach((j, i) => { for (let q = 0; q < s; q++) a[i * s + q] = A.array[j * s + q]; }); o.setAttribute(n, new THREE.BufferAttribute(a, s)); } return o; }
 

@@ -8,6 +8,7 @@ import { canvas, rr, rnd, pick, setSeed, leafCard } from './textures.js';
 import { place, clock, AIR } from './reveal.js';
 import { terrainHeight } from './terrain.js';
 import { covered } from './route/ground.js';
+import { LEAN } from './lean.js';
 import { around } from './route/roads.js';
 import { BUILDINGS, PLACES, REPLACES } from './places/index.js';
 
@@ -19,7 +20,7 @@ const CLEAR = PLACES.flatMap((p) => p.clear || []); // [e, n, r]: ground surveye
 const open = (e, n, m) => { const q = around(e, n)[0]; return !(q && q.gap < m + 1.5) && !APRONS.some((p) => inPoly(p, e, n)) && !BUILDINGS.some((b) => Math.hypot(b.p[0][0] - e, b.p[0][1] - n) < 120 && (inPoly(b.p, e, n) || edge(b.p, e, n) < m)); };
 
 function groundMap() { // one painted picture of the town: soil, green, roads
-  const N = 2048, c = canvas(N), x = c.getContext('2d'), k = N / (SPAN * 2), X = (e) => (e + SPAN) * k, Y = (n) => (SPAN - n) * k; x.fillStyle = '#5d6340'; x.fillRect(0, 0, N, N);
+  const N = 2048 * LEAN.part, c = canvas(N), x = c.getContext('2d'), k = N / (SPAN * 2), X = (e) => (e + SPAN) * k, Y = (n) => (SPAN - n) * k; x.fillStyle = '#5d6340'; x.fillRect(0, 0, N, N);
   for (let i = 0; i < 5200; i++) { x.fillStyle = `hsla(${rr(28, 98)},${rr(18, 36)}%,${rr(18, 40)}%,.28)`; x.beginPath(); x.arc(rnd() * N, rnd() * N, rr(3, 26), 0, 7); x.fill(); }
   for (const b of DATA.buildings) { x.strokeStyle = 'hsla(26,26%,46%,.75)'; x.fillStyle = '#8f8069'; x.lineWidth = 7 * k; x.beginPath(); for (let i = 0; i < b.p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(b.p[i]), Y(b.p[i + 1])); x.closePath(); x.stroke(); x.fill(); }
   x.lineCap = x.lineJoin = 'round'; for (const [g, col] of [[4, '#8d7a62'], [0, '#8b857b']]) for (const r of DATA.roads) { x.strokeStyle = col; x.lineWidth = (r.w + g) * k; x.beginPath(); for (let i = 0; i < r.p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](X(r.p[i]), Y(r.p[i + 1])); x.stroke(); }

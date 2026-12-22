@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { canvas, rr, rnd, setSeed } from '../textures.js';
 import { place } from '../reveal.js';
-import { groundMaterial, waterField } from '../water.js';
+import { groundMaterial, waterFieldSteps } from '../water.js';
 import { terrainHeight } from '../terrain.js';
 import { AREA } from '../ground.js';
 import { roads, around } from './roads.js';
@@ -77,18 +77,20 @@ function pictures(T, sharp) {
 }
 
 /** One tile. sharp = size of its pictures (1 full, .5 for a phone). */
-export function groundTile(scene, S, T, sharp = 1) {
+export function* tileSteps(scene, S, T, sharp = 1) {
   if (!scattered) scatter(); const W = TILE + 1, m = 5, B = W + m * 2, pos = new Float32Array(B * B * 3); let k = 0;
   for (let j = 0; j < B; j++) for (let i = 0; i < B; i++) { const e = T.e0 - m + i, n = T.n0 + TILE + m - j; pos[k++] = e; pos[k++] = terrainHeight(e, n); pos[k++] = -n; }
   // Where the distant ground (10 m squares) begins, follow its straight edges so no gap opens.
   const at = (i, j) => ((j + m) * B + i + m) * 3 + 1, side = (free, ix) => { if (!free) return; for (let a = 0; a < TILE; a += 10) { const p = pos[ix(a)], q = pos[ix(a + 10)]; for (let u = 1; u < 10; u++) pos[ix(a + u)] = p + (q - p) * u / 10; } };
   const out = (di, dj) => !tiles.has(key(T.i + di, T.j + dj)); side(out(-1, 0), (a) => at(0, a)); side(out(1, 0), (a) => at(TILE, a)); side(out(0, 1), (a) => at(a, 0)); side(out(0, -1), (a) => at(a, TILE));
   const big = new THREE.BufferGeometry(); big.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  waterField(big, B, B, 1, (e, n) => { const q = around(e, n)[0]; if (!q) return { s: e, r: n, heading: 0, edge: -20, tone: 1, joint: 0, line: 0 }; const R = q.R, h = R.at(q.s, 0)[3]; return { s: R.base + q.s, r: q.r, heading: h, edge: q.over > 0.5 ? -q.over : -q.gap, tone: R.grey && q.gap < 16 ? 0.5 - 0.5 * R.grey : 0.86, joint: q.over > 0.5 ? 0 : R.slab ? 2 : R.surface === 'concrete' ? 1 : 0, line: R.edge ? 1 : 0 }; });
-  const g = new THREE.BufferGeometry(), N = W * W, nor = new Float32Array(N * 3), H = (i, j) => pos[at(i, j)];
+  yield* waterFieldSteps(big, B, B, 1, (e, n) => { const q = around(e, n)[0]; if (!q) return { s: e, r: n, heading: 0, edge: -20, tone: 1, joint: 0, line: 0 }; const R = q.R, h = R.at(q.s, 0)[3]; return { s: R.base + q.s, r: q.r, heading: h, edge: q.over > 0.5 ? -q.over : -q.gap, tone: R.grey && q.gap < 16 ? 0.5 - 0.5 * R.grey : 0.86, joint: q.over > 0.5 ? 0 : R.slab ? 2 : R.surface === 'concrete' ? 1 : 0, line: R.edge ? 1 : 0 }; });
+  yield null; const g = new THREE.BufferGeometry(), N = W * W, nor = new Float32Array(N * 3), H = (i, j) => pos[at(i, j)];
   for (const name of ['position', 'run', 'flo', 'way', 'edg']) { const a = big.attributes[name], z = a.itemSize, o = new Float32Array(N * z); for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) for (let q = 0; q < z; q++) o[(j * W + i) * z + q] = a.array[((j + m) * B + i + m) * z + q]; g.setAttribute(name, new THREE.BufferAttribute(o, z)); }
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const x = (H(i - 1, j) - H(i + 1, j)) / 2, z = (H(i, j - 1) - H(i, j + 1)) / 2, l = Math.hypot(x, 1, z); nor.set([x / l, 1 / l, z / l], (j * W + i) * 3); } g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   const idx = []; for (let j = 0; j < TILE; j++) for (let i = 0; i < TILE; i++) { if (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5)) continue; const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1))) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); } if (!idx.length) return null; g.setIndex(idx);
   const z = []; for (const p of PLACES) for (const c of p.zebras || []) { const R = roads.find((q) => q.id === c.road), [e, n] = R.at(c.s, 0); if (e > T.e0 - 14 && e < T.e0 + TILE + 14 && n > T.n0 - 14 && n < T.n0 + TILE + 14) z.push([R.base + c.s - c.w / 2, R.base + c.s + c.w / 2, ...(c.r || [0.4 - R.left, R.right - 0.4])]); }
-  const [sc, dc] = pictures(T, sharp), mesh = place(new THREE.Mesh(g, groundMaterial(S, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE }, sc, dc, z)), 'ground', { cast: false }); mesh.name = 'groundtile'; scene.add(mesh); return mesh;
+  yield null; const [sc, dc] = pictures(T, sharp); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE }, sc, dc, z)), 'ground', { cast: false }); mesh.name = 'groundtile'; scene.add(mesh); return mesh;
 }
+/** One whole tile at once. tileSteps is the same with places to pause. */
+export function groundTile(scene, S, T, sharp = 1) { for (const _ of tileSteps(scene, S, T, sharp)) void _; }

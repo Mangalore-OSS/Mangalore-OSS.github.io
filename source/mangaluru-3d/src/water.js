@@ -1,6 +1,7 @@
 // The ground material and the water on it, the same for every place.
 // Rain wets the ground, collects in low spots, runs down slopes and along the kerbs, and leaves mud behind.
 // Everything follows numbers taken from the ground mesh itself, so water goes where the ground would really send it.
+import { settle } from './lean.js';
 import * as THREE from 'three';
 import { AIR } from './reveal.js';
 
@@ -11,16 +12,18 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
  * about(e, n) -> {s, r, heading, edge, tone, joint, line}: metres along and right of the nearest road, its compass heading,
  * metres left to its edge (negative outside), concrete tone 0..1, slab joints 0..1, painted edge line 0..1.
  */
-export function waterField(g, W, D, st, about) {
+export function* waterFieldSteps(g, W, D, st, about) {
   const P = g.attributes.position.array, N = W * D, run = new Float32Array(N * 2), flo = new Float32Array(N * 3), tan = new Float32Array(N * 4), edg = new Float32Array(N * 2), H = (i, j) => P[(clamp(j, 0, D - 1) * W + clamp(i, 0, W - 1)) * 3 + 1];
   const a = Math.max(1, Math.round(1.5 / st)), b = Math.max(2, Math.round(5 / st)), ring = Array.from({ length: 12 }, (_, k) => [Math.round(Math.cos(k * 0.5236) * b), Math.round(Math.sin(k * 0.5236) * b)]);
-  for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) {
+  for (let j = 0; j < D; j++) { if (j % 30 === 29) yield null; for (let i = 0; i < W; i++) {
     const v = j * W + i, h = P[v * 3 + 1], q = about(P[v * 3], -P[v * 3 + 2]), x = Math.sin(q.heading), y = Math.cos(q.heading); let de = (H(i + a, j) - H(i - a, j)) / (2 * a * st), dn = (H(i, j - a) - H(i, j + a)) / (2 * a * st); const m = Math.hypot(de, dn); if (m > 0.35) de = dn = 0; else if (m > 0.13) { de *= 0.13 / m; dn *= 0.13 / m; }
     let lo = 0, c = 0; for (const [u, w] of ring) { const d = H(i + u, j + w) - h; if (Math.abs(d) < 0.7) { lo += d; c++; } } // hollow if the ground around it is higher
     run.set([q.s, q.r], v * 2); flo.set([-(de * x + dn * y), -(de * y - dn * x), c > 5 ? clamp(lo / c, -0.12, 0.12) : 0], v * 3); tan.set([x, y, q.tone, q.joint], v * 4); edg.set([clamp(q.edge, -20, 20), q.line], v * 2);
-  }
+  } }
   g.setAttribute('run', new THREE.BufferAttribute(run, 2)); g.setAttribute('flo', new THREE.BufferAttribute(flo, 3)); g.setAttribute('way', new THREE.BufferAttribute(tan, 4)); g.setAttribute('edg', new THREE.BufferAttribute(edg, 2)); return g;
 }
+/** All of it at once. */
+export function waterField(...a) { let r; for (const c = waterFieldSteps(...a); !(r = c.next()).done;) ; return r.value; }
 
 const TOP = `uniform float uRain,uFlood,uPool,uRun,uScrOn; uniform sampler2D tScr; uniform mat4 uProj; uniform vec4 uArea; uniform vec4 uZeb[4]; varying vec2 vRun; varying vec3 vFlo; varying vec4 vTan; varying vec2 vEdg; float gWater=0.,gFilm=0.;
   float h2(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
@@ -91,7 +94,7 @@ const WET = `
 /** zebras: up to four [from, to, left, right] in the road's running metres.
     S: painted surfaces. area: {e0, e1, n0, n1} covered by the two pictures. splat: red concrete, green asphalt, blue soil, red + blue cobble, black verge. */
 export function groundMaterial(S, area, splat, decal, zebras = []) {
-  const m = new THREE.MeshStandardMaterial({ roughness: 0.92 }), own = { tSplat: tex(splat), tDecal: tex(decal, true) }; m.userData.key = 'ground'; m.addEventListener('dispose', () => { own.tSplat.dispose(); own.tDecal.dispose(); });
+  const m = new THREE.MeshStandardMaterial({ roughness: 0.92 }), own = { tSplat: tex(splat), tDecal: tex(decal, true) }; settle(own.tSplat, own.tDecal); m.userData.key = 'ground'; m.addEventListener('dispose', () => { own.tSplat.dispose(); own.tDecal.dispose(); });
   m.userData.patch = (sh) => {
     const U = { ...own, cA: S.concrete.map, cN: S.concrete.normalMap, aA: S.asphalt.map, aN: S.asphalt.normalMap, sA: S.soil.map, sN: S.soil.normalMap, vA: S.verge.map, kA: S.cobble.map, kN: S.cobble.normalMap }; for (const n in U) sh.uniforms[n] = { value: U[n] };
     Object.assign(sh.uniforms, { uArea: { value: new THREE.Vector4(area.e0, area.n0, area.e1 - area.e0, area.n1 - area.n0) }, uRain: AIR.rain, uFlood: AIR.flood, uPool: AIR.pool, uRun: AIR.run, tScr: AIR.scr, uScrOn: AIR.scrOn, uProj: AIR.proj, uZeb: { value: Array.from({ length: 4 }, (_, i) => new THREE.Vector4(...(zebras[i] || [1, 0, 0, 0]))) } });

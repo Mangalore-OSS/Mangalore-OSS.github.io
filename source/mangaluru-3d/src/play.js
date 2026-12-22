@@ -26,7 +26,7 @@ export class Obstacles {
   /** Keep every part of a mesh that stands between shin and head height. */
   *steps(mesh) {
     if (this.done.has(mesh)) return; this.done.add(mesh); const P = mesh.geometry.attributes.position, I = mesh.geometry.userData.whole ? { array: mesh.geometry.userData.whole } : mesh.geometry.index, n = I ? I.array.length : P.count, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), get = (v, i) => v.fromBufferAttribute(P, I ? I.array[i] : i).applyMatrix4(mesh.matrixWorld);
-    for (let i = 0; i < n; i += 3) { if (i % 6000 === 5997) yield null;
+    for (let i = 0; i < n; i += 3) { if (i % 1800 === 1797) yield null;
       get(a, i); get(b, i + 1); get(c, i + 2); const lo = Math.min(a.y, b.y, c.y), hi = Math.max(a.y, b.y, c.y), g0 = this.height((a.x + b.x + c.x) / 3, -(a.z + b.z + c.z) / 3); const size = Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)); if (lo > g0 + 1.8 + size * 0.3 || hi < g0 + 0.35 - size * 0.3 || size > 120) continue;
       const m = Math.max(1, Math.ceil(size / 0.17)); for (let u = 0; u <= m; u++) for (let v = 0; v <= m - u; v++) { const s = u / m, t = v / m, x = a.x + (b.x - a.x) * s + (c.x - a.x) * t, y = a.y + (b.y - a.y) * s + (c.y - a.y) * t, z = a.z + (b.z - a.z) * s + (c.z - a.z) * t; const d = y - (m < 4 ? g0 : this.height(x, -z)); if (d > 0.35 && d < 1.8) this.mark(x, -z); }
     }
