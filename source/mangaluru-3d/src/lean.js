@@ -3,15 +3,15 @@
 import * as THREE from 'three';
 
 const asked = () => { try { const d = new URLSearchParams(location.search).get('detail'); if (d) return d === 'phone'; const s = JSON.parse(localStorage.getItem('m3d-detail')); return s?.own && s.preset === 'phone'; } catch { return false; } };
-/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. still: opened for the race, so nothing appears slowly and no surface needs to be ready for it. */
-export const LEAN = { on: false, part: 1, paint: 1, gl: null };
-if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, paint: 0.36 });
+/** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. mix: the same for plaster, tar, brick and the like, which repeat every few metres. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. still: opened for the race, so nothing appears slowly and no surface needs to be ready for it. */
+export const LEAN = { on: false, part: 1, mix: 1, paint: 1, gl: null };
+if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, mix: 0.375, paint: 0.36 });
 
 /** Hand finished pictures to the graphics chip and forget the drawing they came from. Only for pictures that are never drawn on or read again. */
 export function settle(...list) {
   if (!LEAN.on || !LEAN.gl) return; for (const t of list) { const c = t?.image; if (!c?.getContext || c.width < 2 || c.waiting) continue; const s = fit(c); if (s !== c) { t.dispose(); t.image = s; t.needsUpdate = true; } LEAN.gl.initTexture(t); c.width = c.height = s.width = s.height = 1; }
 }
-const MOST = 5e5; // points in one picture. The game is drawn about 400 points wide on a phone, so bigger sheets only take room.
+const MOST = 2.6e5; // points in one picture. The game is drawn about 400 points wide on a phone, so bigger sheets only take room.
 function fit(c) { const k = Math.sqrt(MOST / (c.width * c.height)); if (k > 0.9) return c; const s = document.createElement('canvas'); s.width = Math.max(1, Math.round(c.width * k)); s.height = Math.max(1, Math.round(c.height * k)); const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); return s; }
 /** Corners for a grid of ground, W x D points: where four or two squares in a row are flat to about a centimetre, one bigger square does. h(i, j): height. quad(i, j): false where there is no ground, else true, or 2 to cut the square the other way. */
 export function flatten(W, D, h, quad, off = 0.012) {

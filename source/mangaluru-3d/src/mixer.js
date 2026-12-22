@@ -4,7 +4,7 @@ import { surfaces, SIZES as FULL, setPart } from './surfaces.js';
 import { LEAN, settle } from './lean.js';
 import { canvas, hollow } from './textures.js';
 
-setPart(LEAN.part); const SIZES = Object.fromEntries(Object.entries(FULL).map(([k, [N, m, M = N]]) => [k, [N * LEAN.part, m, M * LEAN.part]])); // half as wide on phones
+setPart(LEAN.mix); const SIZES = Object.fromEntries(Object.entries(FULL).map(([k, [N, m, M = N]]) => [k, [N * LEAN.mix, m, M * LEAN.mix]])); // smaller on phones
 const KINDS = ['map', 'normalMap', 'roughnessMap'];
 const blank = (name) => { const [N, metres, M = N] = SIZES[name]; return Object.fromEntries([...KINDS.map((k) => [k, hollow(Object.assign(canvas(N, M), { waiting: true }), k === 'map')]), ['metres', metres]]); };
 const fill = (T, name, q) => { const [N, , M = N] = SIZES[name]; for (const k of KINDS) T[k].image.getContext('2d').putImageData(new ImageData(q[k], N, M), 0, 0); for (const k of KINDS) T[k].image.waiting = false; };
@@ -19,7 +19,7 @@ export function mixAll(names = Object.keys(SIZES)) {
       const many = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 2)), queue = order.slice();
       await Promise.all(Array.from({ length: many }, () => new Promise((ok, no) => {
         const w = new Worker(new URL('./surfaces.worker.js', import.meta.url), { type: 'module' }), late = setTimeout(() => stop(no, new Error('a texture worker did not answer')), 20000);
-        const stop = (f, v) => { clearTimeout(late); w.terminate(); f(v); }, next = () => { const n = queue.shift(); if (n) w.postMessage({ name: n, part: LEAN.part }); else stop(ok); };
+        const stop = (f, v) => { clearTimeout(late); w.terminate(); f(v); }, next = () => { const n = queue.shift(); if (n) w.postMessage({ name: n, part: LEAN.mix }); else stop(ok); };
         w.onmessage = ({ data: q }) => { take(q.name, q); clearTimeout(late); next(); }; w.onerror = (e) => stop(no, e); next();
       })));
     } catch (e) { console.info('Textures are mixed on the page itself:', e?.message || 'no workers here'); }

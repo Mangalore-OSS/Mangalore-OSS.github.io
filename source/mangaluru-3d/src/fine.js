@@ -1,7 +1,7 @@
 // Leaves out what is too thin to see. A street is merged into a few big meshes, each made of thousands of small pieces (a bar, a
 // bracket, a twig). A piece narrower than about a pixel where it stands is taken out of the index list, and put back when you come near.
 // Knows nothing about the place: it only needs meshes whose geometry carries userData.pieces (src/kit.js).
-import * as THREE from 'three';
+import * as THREE from 'three'; import { LEAN } from './lean.js';
 
 /** How wide a piece looks: its area shared out along its longest side. A 2 m bar 3 cm thick counts as about 6 cm, a wall as metres. */
 export function widthOf(P, X, from, to) {
@@ -48,12 +48,12 @@ export class Fine {
       let on = false; if (i < N && !q.off?.[i]) { const j = i * 5, w = D[j + 4], d = Math.sqrt((D[j] - e.x) ** 2 + (D[j + 1] - e.y) ** 2 + (D[j + 2] - e.z) ** 2) - D[j + 3]; on = d < 6 || w > d * k; }
       if (on) { if (run < 0) run = from[i]; } else if (run >= 0) { out.set(all.subarray(run, from[i]), n); n += from[i] - run; run = -1; }
     }
-    if (n === q.n) return; q.n = n; g.setDrawRange(0, n); a.clearUpdateRanges(); if (n) a.addUpdateRange(0, n); a.needsUpdate = true; q.m.visible = n > 0;
+    if (n === q.n || (LEAN.on && n < q.n && n > q.n * 0.88)) return; /* phones: a few pieces too many cost less than sending the list again */ q.n = n; g.setDrawRange(0, n); a.clearUpdateRanges(); if (n) a.addUpdateRange(0, n); a.needsUpdate = true; q.m.visible = n > 0;
   }
   p = new THREE.Vector3();
   /** Look again at a few meshes per picture, or at all of them after a jump. */
   update() {
-    const c = this.camera, L = this.list, p = this.p.setFromMatrixPosition(c.matrixWorld), far = p.distanceTo(this.eye); if (!L.length) return; if (far > 3) { this.eye.copy(p); this.left = L.length; }
+    const c = this.camera, L = this.list, p = this.p.setFromMatrixPosition(c.matrixWorld), far = p.distanceTo(this.eye); if (!L.length) return; if (far > (LEAN.on ? 5 : 3)) { this.eye.copy(p); this.left = L.length; }
     if (!this.left) return; const k = this.px / (this.high / 2 / Math.tan(c.fov * Math.PI / 360)); for (let i = far > 25 ? L.length : 8; i > 0 && this.left > 0; i--) { this.one(L[this.at = (this.at + 1) % L.length], k); this.left--; }
   }
   /** px: thinnest thing still drawn, in pixels. 0 draws everything. */
