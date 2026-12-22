@@ -12,7 +12,7 @@ import { mixAll } from './mixer.js';
 import { VIEWS, CAMERA_HEIGHT, ORIGIN, EDGE, courtPoint, litterEdges, SHADE_TREES } from './site.js';
 import { groundHeight } from './terrain.js';
 /** Ground under wheels and feet: the street as it is, or the new one laid over it (src/improve). */
-let improved = null; const height = (e, n) => groundHeight(e, n) + (improved ? improved.lift(e, n) : 0);
+let improved = null; const height = (e, n) => groundHeight(e, n) + (improved ? improved.lift(e, n) : 0), soft = easy(height);
 import { PLACES, LAMPS_ALL, BUILDINGS } from './places/index.js';
 import { TILES, TILE, groundTile, tileSteps } from './route/ground.js';
 import { squares, buildRoute } from './route/build.js';
@@ -32,7 +32,7 @@ import { buildPlay } from './play.js';
 import { joinSteps } from './people/join.js';
 import { Watch } from './watch.js';
 import { Background } from './background.js';
-import { LEAN, settleAll, trim, release } from './lean.js';
+import { LEAN, settleAll, trim, release, easy } from './lean.js';
 import { Fine } from './fine.js';
 import { LampMap } from './lampmap.js';
 import { createSound } from './sound/index.js';
@@ -56,7 +56,8 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1, 0.1
 
 // Default clock time matches Street View, where lamp shadows on the slope point east in late May.
 const sun = new THREE.DirectionalLight('#ffeccb', 5.2); sun.castShadow = Q.shadow > 0; sun.shadow.mapSize.set(Q.shadow || 1024, Q.shadow || 1024); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.05; sun.shadow.radius = 2.2;
-Object.assign(sun.shadow.camera, { left: -72, right: 72, top: 60, bottom: -60, near: 10, far: 320 }); if (LEAN.on) { Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 40, bottom: -40 }); renderer.shadowMap.autoUpdate = false; } // phones: shadows close by, drawn again every second picture scene.add(sun, sun.target);
+Object.assign(sun.shadow.camera, { left: -72, right: 72, top: 60, bottom: -60, near: 10, far: 320 }); if (LEAN.on) { Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 40, bottom: -40 }); renderer.shadowMap.autoUpdate = false; } // phones: shadows close by, drawn again every third picture
+scene.add(sun, sun.target);
 const sky = makeSky(); scene.add(sky); scene.fog = new THREE.FogExp2('#cfd3cf', 0.0013);
 
 // ---- Post: one multisampled scene pass that also feeds its depth to ambient occlusion ----
@@ -107,7 +108,7 @@ Q.flow ||= 'auto'; Q.base = PRESETS[Q.preset] ? Q.preset : Q.base || 'balanced';
 const setDetail = (v) => { Object.assign(Q, v); if (PRESETS[Q.preset]) Q.base = Q.preset; Q.traffic = PRESETS[Q.base].traffic; save(Q); apply(Q, { scene, renderer, sun, passes: { first, ao }, fleet, litter, rain, env, fine, resize }); if (!race?.on || v.flow) fleet?.setTraffic(Q.flow); people?.setAmount(Q.people ? 1 : 0); ui.level(); };
 const FINISH = road('ksr-2').at(road('ksr-2').near(VIEWS.citycentre.e, VIEWS.citycentre.n).s), START = road('krr-3').at(road('krr-3').length);
 /** Trams, cycle lanes, wider footpaths. The code for them is fetched the first time somebody asks. */
-async function improve(v) { improving = { ...improving, ...v }; if (!improved) { const { joinImprove } = await import('./improve/join.js'); improved ||= joinImprove({ scene, M: mats, fleet, fine, env }); } improved.set(improving); }
+async function improve(v) { improving = { ...improving, ...v }; if (!improved) { const { joinImprove } = await import('./improve/join.js'); improved ||= joinImprove({ scene, M: mats, fleet, fine, env }); } improved.set(improving); soft.forget(); }
 let improving = { tram: 'none', cycle: false, foot: false }, mats = null;
 /** Maps over the street: 'flow' (where traffic slows), 'light' (how far the street lights reach), 'city' (how much of Mangaluru is done), null. Fetched the first time. */
 let heat = null, cityView = null; async function data(k) { if (k === 'flow' || k === 'light' || heat) { if (!heat) { const { buildHeat } = await import('./data/heat.js'); heat ||= buildHeat({ scene, height, fleet }); } heat.set(k === 'city' ? null : k); } if (k === 'city' || cityView) { if (!cityView) { const { buildCityView } = await import('./data/cityview.js'); cityView ||= buildCityView({ onClose: () => ui.data(null) }); } cityView.show(k === 'city'); } }
@@ -137,7 +138,7 @@ function step(dt, now) {
   if (mode === 'play') { play3.update(dt); const was = race.state; race.update(dt, now); if (race.state === 'done' && was !== 'done') ui.controls.cancel(); $('#fade').style.opacity = play3.fade; } else if (mode === 'shots') { if (!held) { shotAt += dt; reel(); } } else $('#fade').style.opacity = 0;
   crash?.update(dt, camera, mode === 'play' ? play3.me : null, mode === 'play' ? play3.mover : null);
   if (camHook) camHook();
-  if (env) { const h = mode === 'play' ? play3.me : null, inside = !!h && play3.kind !== 'walk' && play3.view === 'in'; focus.set(h ? h.e : camera.position.x, 0, h ? -h.n : camera.position.z); if ((mode === 'film' || mode === 'look') && Math.hypot(focus.x + 14, focus.z - 12) < 90) focus.lerp(tmp.set(-14, 0, 12), 0.7 * (1 - Math.hypot(focus.x + 14, focus.z - 12) / 90)); else if (mode === 'look') focus.addScaledVector(camera.getWorldDirection(tmp).setY(0).normalize(), 34); env.boost(inside ? 1.22 : 1); env.update(dt, focus); camera.updateMatrixWorld(); rain.update(dt, env); litter.update(dt, camera.position); tell(dt); hear(dt); if (taking) { if (taking.next().done) taking = null; } else if (Q.base !== 'phone' && Math.hypot(camera.position.x - seenAt[0], camera.position.z + seenAt[1]) > 70) taking = newReflections(camera.position.x, -camera.position.z); } fine?.update(); if (LEAN.on && ++pictures % 2) renderer.shadowMap.needsUpdate = true; if (draw) composer.render(dt);
+  if (env) { const h = mode === 'play' ? play3.me : null, inside = !!h && play3.kind !== 'walk' && play3.view === 'in'; focus.set(h ? h.e : camera.position.x, 0, h ? -h.n : camera.position.z); if ((mode === 'film' || mode === 'look') && Math.hypot(focus.x + 14, focus.z - 12) < 90) focus.lerp(tmp.set(-14, 0, 12), 0.7 * (1 - Math.hypot(focus.x + 14, focus.z - 12) / 90)); else if (mode === 'look') focus.addScaledVector(camera.getWorldDirection(tmp).setY(0).normalize(), 34); env.boost(inside ? 1.22 : 1); env.update(dt, focus); camera.updateMatrixWorld(); rain.update(dt, env); litter.update(dt, camera.position); tell(dt); hear(dt); if (taking) { if (taking.next().done) taking = null; } else if (Q.base !== 'phone' && Math.hypot(camera.position.x - seenAt[0], camera.position.z + seenAt[1]) > 70) taking = newReflections(camera.position.x, -camera.position.z); } fine?.update(); if (LEAN.on) { if (++pictures % 3 === 0) renderer.shadowMap.needsUpdate = true; bloom.enabled = AIR.dim.value > 0.2; } /* the glow round lamps takes twelve extra passes: phones have it only when lamps are lit */ if (draw) composer.render(dt);
 }
 const focus = new THREE.Vector3();
 // ---- sound: the first touch, click or key starts it. H is the horn, M silence.
@@ -174,7 +175,7 @@ const early = params.has('race') && !params.has('now') && !params.has('at') && !
   /** The Court Road junction, the part that was made first and by hand. */
   const junction = [['Laying the ground', (G) => groundSteps(G, S)], ['Stacking laterite', (G) => wallSteps(G, M)], ['Raising the buildings', (G) => buildingSteps(G, M)], ['Growing the banyan', function* (G) { yield* plantSteps(G, M); stats.leaves = gatherLeaves(G); }], ['Stringing the wires', (G) => streetSteps(G, M)]];
   if (!early) for (const [t, f] of junction) { await say(t); for (const _ of f(scene)) void _; }
-  for (const [t, f] of [['Filling in the town', () => buildFar(scene)], ['Letting the traffic in', () => { fleet = buildFleet(scene, { height, EDGE, LAMPS: LAMPS_ALL, near: early ? [...DRIVE_OFF, 110] : null }); settleAll(fleet.root); }], ['Scattering leaves', () => { litter = buildLitter({ scene, height, edges: litterEdges(), trees: SHADE_TREES, movers: allMovers }); }]]) { await say(t); f(); }
+  for (const [t, f] of [['Filling in the town', () => buildFar(scene)], ['Letting the traffic in', () => { fleet = buildFleet(scene, { height, soft, EDGE, LAMPS: LAMPS_ALL, near: early ? [...DRIVE_OFF, 110] : null }); settleAll(fleet.root); }], ['Scattering leaves', () => { litter = buildLitter({ scene, height, edges: litterEdges(), trees: SHADE_TREES, movers: allMovers }); }]]) { await say(t); f(); }
   if (!early) { await say('Separating touching surfaces'); const t = performance.now(), a = coplanar(solids(scene)); coplanar(solids(scene)); stats.zfound = a.pairs; stats.zmoved = a.moved; stats.zms = Math.round(performance.now() - t); }
   // ---- the routes: ground tiles and squares of buildings, nearest first
   const at = params.get('at')?.split('_'), begin = [[0, 0], STAND, ...(at ? [[+at[0], +at[1]]] : [])], way = fleet.T.paths.climb, line = []; for (let s = way.nearest(...DRIVE_OFF).s - 40; s < way.nearest(FINISH[0], FINISH[1]).s + 40; s += 30) line.push([...way.at(s).slice(0, 2), s]);
@@ -207,7 +208,7 @@ const early = params.has('race') && !params.has('now') && !params.has('at') && !
   bg.add('people', (function* () { stats.streets = Math.round(performance.now() - t0); const q = yield* joinSteps(scene, { height, fleet, detail: Q.base, grid: play3.grid, player: () => (play3.kind === 'walk' ? play3.me : null) }); q.setAmount(Q.people ? 1 : 0); people = q; fine?.add(scene); })(), { end: () => { stats.whole = Math.round(performance.now() - t0); } });
   if (params.has('now')) { await say('Letting people out'); await bg.run(); }
   race = buildRace({ enter: go, playing: () => mode === 'play', touch: () => ui.el.dataset.input === 'touch', onSignal: (n) => sound.chime(n), onFresh: () => crash.repair(), scene, play: play3, fleet, height, icon, onEnd: () => { ui.controls.cancel(); fleet.setTraffic(Q.flow); } });
-  env = buildEnv({ scene, camera, renderer, sun, sky, height, lamps: LAMPS_ALL, fleet, boards: () => BOARDS, extra: heroMover, inside: () => play3?.view === 'in', blocked: (e, n, ce, cn) => play3.grid.between(e, n, ce, cn), capture: () => { taking = null; fleet.setEnv(reflections(camera.position.x, 1.5, -camera.position.z)); } }); rain = buildRain({ scene, camera, renderer, height, movers: allMovers, hero: () => heroMover()[0], inside: () => play3?.kind !== 'walk' && play3?.view === 'in', roofs: () => [...fleet.movers.filter((m) => !m.hidden && !m.c.out && !m.c.two).map((m) => m.g), ...fleet.lodded, ...heroMover().map((m) => m.g)] });
+  env = buildEnv({ scene, camera, renderer, sun, sky, height: soft, lamps: LAMPS_ALL, fleet, boards: () => BOARDS, extra: heroMover, inside: () => play3?.view === 'in', blocked: (e, n, ce, cn) => play3.grid.between(e, n, ce, cn), capture: () => { taking = null; fleet.setEnv(reflections(camera.position.x, 1.5, -camera.position.z)); } }); rain = buildRain({ scene, camera, renderer, height, movers: allMovers, hero: () => heroMover()[0], inside: () => play3?.kind !== 'walk' && play3?.view === 'in', roofs: () => [...fleet.movers.filter((m) => !m.hidden && !m.c.out && !m.c.two).map((m) => m.g), ...fleet.lodded, ...heroMover().map((m) => m.g)] });
   fine = new Fine(camera).add(scene); const lampMap = new LampMap({ box: [-470, 420, -680, 210], ground: height, walls: BUILDINGS, cell: Q.base === 'phone' ? 2 : 1 }); for (const _ of lampMap.add(env.heads)) void _;
   bg.add('lamplight', (function* () { yield* lampMap.add(env.heads); })());
   resize(); air({ hour: +(params.get('hour') || 15.4), sky: params.has('sky') ? +params.get('sky') : skyOf(+(params.get('rain') || 0)) }, true); setDetail({}); await say('Mixing the last textures'); await mixed.ready; settleAll(scene); env.update(0.016, focus); fleet.setEnv(early ? reflections(DRIVE_OFF[0], 1.5, DRIVE_OFF[1]) : reflections(0, 1.5, 0)); await say('Compiling light'); clock.uT.value = 1e3; await renderer.compileAsync(scene, camera); stats.load = Math.round(performance.now() - t0);

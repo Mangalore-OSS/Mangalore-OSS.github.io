@@ -5,13 +5,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { make, assemble } from './vehicle/index.js';
 import { Q } from './vehicle/hull.js';
 import { thin } from './fine.js';
-import { LEAN, light as slim, weld, pack, settle, drop } from './lean.js';
+import { LEAN, light as slim, weld, pack, settle, drop, coarse } from './lean.js';
 import { crewMaterial } from './people/riders.js';
 import { SHELTER } from './people/cross.js';
 import { curtains, curtainMats } from './vehicle/curtain.js';
 import { Traffic, FLEET, crowdFleet, busy, parking, boxOf } from './traffic.js';
 
-const FAR = LEAN.on ? 0.42 : 0.34, FULL = LEAN.on ? FAR : 1, NEAR_AT = 24, TINY_AT = LEAN.on ? 34 : 65, SLIM = LEAN.on ? 0.14 : 0.09, SEEN = LEAN.on ? 150 : 260, SEEN_MOVING = LEAN.on ? 230 : 420, TICK = LEAN.on ? 1 / 30 : 1 / 60, // beyond TINY_AT metres a light model loses every bit narrower than SLIM metres
+const FAR = LEAN.on ? 0.42 : 0.34, FULL = LEAN.on ? FAR : 1, NEAR_AT = 24, TINY_AT = LEAN.on ? 28 : 65, SLIM = LEAN.on ? 0.14 : 0.09, SEEN = LEAN.on ? 150 : 260, SEEN_MOVING = LEAN.on ? 230 : 420, TICK = LEAN.on ? 1 / 30 : 1 / 60, // beyond TINY_AT metres a light model loses every bit narrower than SLIM metres
   mats = new Set();
 const depthMats = new Map();
 /** Shadow that lets light through glass and open sides. */
@@ -32,7 +32,7 @@ const setLod = (g, near) => { if (g.userData.lod === near) return; g.userData.lo
 /** The light shape is shown with the drawings of the close one, so its own can go. */
 const unused = (f, g) => { const a = f.userData.model.atlas; if (a !== g.userData.model.atlas) drop(a.c, a.m); };
 /** Body and wheels as one geometry (for parked vehicles), plus the glass. People: part of the body in the light models, a third piece in the detailed ones. */
-const thins = new WeakMap(), slimmer = (g) => { let t = thins.get(g); if (!t) thins.set(g, (t = thin(g, SLIM))); return t; }, stills = new WeakMap();
+const thins = new WeakMap(), slimmer = (g) => { let t = thins.get(g); if (!t) thins.set(g, (t = LEAN.on ? coarse(thin(g, SLIM), 0.085) : thin(g, SLIM))); return t; }, stills = new WeakMap();
 function still(g) { const v = g.userData.model; let s = stills.get(v); if (s) return s; stills.set(v, (s = {})); g.updateMatrixWorld(true); const solid = [], glass = [], inv = g.matrixWorld.clone().invert(); let crew = null; g.traverse((m) => { if (!m.isMesh) return; if (m.userData.crew) { if (m.geometry.attributes.position.count > 2) crew = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); return; } const q = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); (m.material.transparent ? glass : solid).push(q.index ? q.toNonIndexed() : q); }); return Object.assign(s, { solid: pack(weld(mergeGeometries(solid))), glass: glass.length ? pack(weld(mergeGeometries(glass))) : null, crew: crew && pack(weld(crew)) }); }
 
 /** Sit a vehicle on the ground: height, pitch and roll from the points under its wheels. */
@@ -49,7 +49,7 @@ const DRESS = { // back: people on the back seat of an auto
 };
 
 const MOST = 300, CLOSE = 30; // vehicles there can be at once; metres within which one is a full model with turning wheels
-export function buildFleet(scene, { height, EDGE, LAMPS, level = 'auto', hour = 12, near = null }) { // near = [e, n, metres]: only what stands or drives there is built now, the rest by later() while the page is already open
+export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 'auto', hour = 12, near = null }) { // near = [e, n, metres]: only what stands or drives there is built now, the rest by later() while the page is already open
   const parked = parking(EDGE, LAMPS), boxes = [...parked.map((p) => Object.assign(boxOf(p.e, p.n, p.h, p.L, p.W), { of: p })), SHELTER], T = new Traffic(crowdFleet(MOST), boxes), root = new THREE.Group(); root.name = 'traffic'; scene.add(root);
   const hang = (to, L) => { const k = curtains(); k.position.z = -L / 2; to.add(k); return k; }; for (const m of curtainMats()) mats.add(m);
   // ---- moving: full models only close by, handed from one vehicle to the next; the rest are light copies, one herd per kind and dress
@@ -86,11 +86,12 @@ export function buildFleet(scene, { height, EDGE, LAMPS, level = 'auto', hour = 
   const seenFrom = (e, n, d) => d < 45 || (e - cam.x) * eye.x + (-n - cam.z) * eye.z > -0.1 * d;
   function sortNear(camera) { camera.getWorldPosition(cam); camera.getWorldDirection(eye); const moved = (cam.x - lx) ** 2 + (cam.z - lz) ** 2 > 1 || eye.dot(was) < 0.995; if (moved) { was.copy(eye); lx = cam.x; lz = cam.z; for (const { A, B, C, M } of flocks) { let a = 0, b = 0, t = 0; for (const { m, c, p } of M) { const d = Math.hypot(p.e - cam.x, -p.n - cam.z); if (p.away || p.alone || d > SEEN || !seenFrom(p.e, p.n, d)) continue; const near = d < (p.two ? 11 : NEAR_AT), slim = d > (p.two ? 40 : TINY_AT), i = near ? a++ : slim ? t++ : b++; for (const I of near ? A : slim ? C : B) { I.setMatrixAt(i, m); I.setColorAt(i, c); } } for (const [L, n] of [[A, a], [B, b], [C, t]]) for (const I of L) { I.count = n; I.visible = n > 0; I.instanceMatrix.needsUpdate = true; I.instanceColor.needsUpdate = true; } } for (const { h, p } of hoods) h.visible = !p.away && !p.alone && Math.hypot(p.e - cam.x, -p.n - cam.z) < 90; }
   }
+  if (LEAN.on) T.spare = true;
   let frame = 0;
   function pose(m, dt) {
     const { c, g } = m; let e = c.e, n = c.n; if (c.glide) { e += Math.cos(c.h) * c.glide; n -= Math.sin(c.h) * c.glide; c.glide *= Math.exp(-dt * 2.4); if (Math.abs(c.glide) < 0.02) c.glide = 0; } if (m.hidden) return; if (!m.K) g.visible = !c.out; if (c.out) return;
-    if (m.K && !m.own && m.d > 90 && (frame + c.id) % 4) { g.position.x = e; g.position.z = -n; g.rotation.y = -c.h; return; } // far off: the lie of the ground now and then, the place every time
-    seat(g, e, n, c.h, height, c.two);
+    if (m.K && !m.own && m.d > (LEAN.on ? 45 : 90) && (frame + c.id) % 4) { g.position.x = e; g.position.z = -n; g.rotation.y = -c.h; return; } // far off: the lie of the ground now and then, the place every time
+    seat(g, e, n, c.h, c.hero ? height : soft, c.two);
     const k = 1 - Math.exp(-dt * 5), a = Math.max(-4, Math.min(2.5, c.a || 0)); m.pitch += (a * (c.two ? 0.006 : 0.0085) - m.pitch) * k; g.userData.body.rotation.x = m.pitch;
     if (c.two) { m.lean += (-Math.atan(c.v * c.v * Math.tan(c.steer) / c.wb / 9.8) - m.lean) * k; g.rotation.z = m.lean; } else { const roll = c.v * c.v * Math.tan(c.steer) / c.wb * 0.012; m.lean += (roll - m.lean) * k; g.userData.body.rotation.z = m.lean; }
     if (m.K && !m.own) return; for (const w of g.userData.wheels) { w.spin.rotation.x = -c.roll / w.r; if (w.front) w.steer.rotation.y = -c.steer; }
