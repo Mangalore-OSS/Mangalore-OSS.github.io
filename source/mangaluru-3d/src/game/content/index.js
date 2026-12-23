@@ -1,0 +1,24 @@
+// Everything creative that is plain data: routes, vehicles, looks, things in the way. No code to know: copy a file, change it, add one line here.
+// The form of each file is in schemas/game-*.schema.json. `node scripts/check-files.mjs` says what is wrong with a file.
+// Nothing here is a claim about the real city, and nothing here ever goes into the dataset.
+import { toMetres } from '../../geo.js';
+import vehicles from './vehicles.json' with { type: 'json' };
+import court from './routes/court.json' with { type: 'json' };
+import pvs from './routes/pvs.json' with { type: 'json' };
+import race from './looks/race.json' with { type: 'json' };
+import stalls from './things/street-stalls.json' with { type: 'json' };
+
+/** In the order of the menu. The first one is the usual one. */
+export const ROUTE_FILES = [court, pvs];
+export const LOOKS = [race];
+export const THING_SETS = [stalls];
+
+const at = (p) => toMetres(p.lon, p.lat), byId = (L, f) => Object.fromEntries(L.map((x) => [x.id, f(x)]));
+/** For src/game/race/course.js. */
+export const ROUTES_ALL = byId(ROUTE_FILES, (r) => ({ name: r.name, path: r.follows, phones: r.phones, keep: r.saved_as, marks: r.checkpoints.map((c) => [c.name, at(c)]), wrong: r.wrong_turns.map((w) => [w.road, w.at_m, w.closed_side === 'back' ? -1 : 1, w.sign, !w.barricades]) }));
+/** For src/game/things.js. */
+export const THINGS = byId(THING_SETS, (s) => ({ ...s, things: s.things.map((t) => { const [e, n] = at(t); return { ...t, e, n }; }) }));
+export const LOOK = byId(LOOKS, (l) => l);
+const SHORT = { L: 'length_m', W: 'width_m', wb: 'wheelbase_m', ax: 'axles_ahead_m', kg: 'mass_kg', watts: 'power_w', gears: 'gear_top_speeds_mps', shift: 'gear_change_s', max: 'top_speed_mps', lock: 'steering_lock_rad', side: 'side_pull_mps2', quick: 'steering_turns_per_s', brake: 'braking_mps2', area: 'front_area_m2', grip: 'grip_mps2', back: 'camera_behind_m', top: 'camera_above_m' };
+/** For src/game/handling.js, with its short names. */
+export const VEHICLE_NUMBERS = Object.fromEntries(Object.entries(vehicles.vehicles).map(([k, v]) => [k, Object.fromEntries(Object.entries(SHORT).filter(([, long]) => v[long] !== undefined).map(([s, long]) => [s, v[long]]))]));

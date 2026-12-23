@@ -5,7 +5,9 @@
 import { SOURCE as PU } from '../places/aloysius.pu.records.js';
 import { SOURCE as CHAPEL } from '../places/aloysius.chapel.records.js';
 import { SOURCE as XAVIER } from '../places/aloysius.xavier.records.js';
+import { SOURCE as MALLIN } from '../places/citycentre.in.records.js';
 import { SOURCE as HILL } from '../places/aloysius.hill.records.js';
+import { ADDED } from '../places/added.js';
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const SOURCES = {
   junction: { file: 'src/site.js, ground.js, walls.js, street.js, plants.js, buildings.js, src/places/junction.*.js', what: 'Foot of Court Road at KRR Road, Radha Medicals, Mahendra Arcade, Gate 7, the old laterite wall, Gate 6 and the primary school, the lane opposite (e -36 to 104)', imagery: '2025-05', looked: '2026-12-22', views: [
@@ -95,6 +97,32 @@ export const SOURCES = {
     { kind: 'video', at: 'the circle and the start of KS Rao Road, on foot, by day', title: 'Mangalore City Walking Tour, PVS Circle to Hampankatta Full Street Walk', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=5AsG_O7tcNM', posted: '2026-07-02', looked: '2026-12-22', times: ['0:05', '0:20', '0:35', '0:50', '1:05'] },
     { kind: 'video', at: 'KRR Road from Citi Plaza to the circle, on foot, by day', title: 'Exploring Mangalore City Streets, Walk from Bunts Hostel to PVS Circle', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=rEX8xyATBHQ', posted: '2025-11-05', looked: '2026-12-22', times: ['5:20', '5:36', '5:44', '5:52', '6:00', '6:08', '6:16', '6:24', '6:32', '6:40', '6:55', '7:05', '7:20', '7:30', '7:50', '8:10', '8:32'] },
     { kind: 'video', at: 'the circle and MG Road in the evening, in the festival week (strings of bulbs, left out here)', title: 'Evening Walk in MG Road Mangalore, Navaratri Lightings and Evening Vibes', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=Mz_vjAGaP7I', posted: '2025-09-30', looked: '2026-12-22', times: ['0:06', '0:20', '0:35', '0:50'] },
+  ] },
+  lobo: { file: 'src/places/lobo.data.js, lobo.build.js, lobo.near.js, lobo.js', what: 'Lobo Prabhu Court from outside: flats, yard, gate and fence, the lane north of it, Light House Hill Road before it and the houses next to it. The insides, the back and most of the west side are in no public picture', imagery: '2025-05', looked: '2026-12-23', views: [
+    { at: 'Light House Hill Road (A0)', link: pano('KtIuGDtNa75dVvDVnguqQg', 12.871255, 74.8440933, 235), headings: [235] },
+    { at: 'Light House Hill Road (R2)', link: pano('KfWRXNBVdAmp-jcpanMqMw', 12.8711138, 74.8440017, 315), headings: [315] },
+    { at: 'Light House Hill Road (R3)', link: pano('niKjCGr9YTqQLF-6G3YC4A', 12.8710268, 74.8439626, 235), headings: [235] },
+    { at: 'Light House Hill Road (R4)', link: pano('BwDuprFRzMrAptWOciGl4A', 12.870939, 74.8439346, 250), headings: [250] },
+    { at: 'Light House Hill Road (R5)', link: pano('V_3gRjtNnVOmymX7NEczQg', 12.8708442, 74.8439108, 15), headings: [15, 90, 185, 300] },
+    { at: 'Light House Hill Road (R6)', link: pano('Yx4L8L4TVmelfPfAcbfDUQ', 12.8707585, 74.8439038, 285), headings: [285] },
+    { at: 'Light House Hill Road (R7)', link: pano('odJB-5C4fPVM_BdbT2mE0Q', 12.8706816, 74.8439077, 235), headings: [235, 295] },
+    { at: 'Light House Hill Road (R8)', link: pano('s3MEOvhFUGrMeZMyYRjilQ', 12.8705941, 74.8439129, 310), headings: [310] },
+    { at: 'City Centre Road, the lane north of the building (L1)', link: pano('B-TcJ3KD3a-VGAiHwaziyg', 12.8711547, 74.8438781, 50), headings: [50, 230] },
+    { at: 'City Centre Road, the lane north of the building (L2)', link: pano('33dWdNsCFeGV6w7nXoIi_Q', 12.8711381, 74.8438009, 200), headings: [200] },
+    { at: 'City Centre Road, the lane north of the building (L3)', link: pano('nS8xbvaceDlwiIrIWxALjw', 12.8711067, 74.8437218, 170), headings: [170, 330] },
+    { at: 'City Centre Road, the lane north of the building (L4)', link: pano('VQ5nD-hTDmYXauZgP4dmiw', 12.871072, 74.8436352, 125), headings: [125, 165] },
+    { at: 'City Centre Road, the lane north of the building (L5)', link: pano('NCI1deEF6nKOh4orbneJZg', 12.8710356, 74.8435496, 165), headings: [165] },
+    { at: 'City Centre Road, the lane north of the building (L6)', link: pano('PkjB2d3HRlNw-ts694_vcA', 12.8710048, 74.843461, 160), headings: [160, 165, 189, 230, 340] },
+    { at: 'City Centre Road, the lane north of the building (L7)', link: pano('CQpJa8n_ziH4KkSS2Lv4Xw', 12.8709746, 74.8433733, 165), headings: [165] },
+    { at: 'City Centre Road, the lane north of the building (L8)', link: pano('tQ0gWkHFeHnr3oR_E2m1rg', 12.8709468, 74.8432838, 120), headings: [120, 185, 235, 300] },
+    { at: 'Light House Hill Road, January 2023 (J2)', link: pano('7RdCSSRSZy86Wp2VhRV2bQ', 12.8710921, 74.8439678, 235), headings: [235] },
+    { at: 'Light House Hill Road, January 2023 (J3)', link: pano('k7uuv6hroyCOZFNghv5MDw', 12.8709974, 74.8439452, 235), headings: [235] },
+    { at: 'Light House Hill Road, January 2023 (J5)', link: pano('R-pk3yDojTEPJMmSutNJ4A', 12.8708435, 74.8438952, 265), headings: [265, 285, 300, 320] },
+    { at: 'Light House Hill Road, January 2023 (J7)', link: pano('PLmFqhctShL-J4LO0z0b1A', 12.8706866, 74.8438869, 300), headings: [300] },
+    { at: 'from the air (map data 2026)', link: 'https://www.google.com/maps/@12.87078,74.8434,73m/data=!3m1!1e3', headings: [] },
+  ], newer: [
+    { kind: 'video', at: 'on foot up Light House Hill Road past the building, by day: road front, stalls, parked two-wheelers', title: 'POV Walking - Mangalore | Pandeshwar - Light House Hill Road | 2K Video | Walk Tour', by: 'Deep Walks', link: 'https://www.youtube.com/watch?v=nVuwhVjhirw', posted: '2025-04-03', looked: '2026-12-23', times: ['27:08', '28:02'] },
+    { kind: 'video', at: 'drive past at dusk; no picture of this spot at full night or in rain was found', title: 'Drive around Mangalore city- Lighthouse hill to Bejai', by: 'Traffic and Tarmac', link: 'https://www.youtube.com/watch?v=JKy8WyJSB_g', posted: '2025-09-11', looked: '2026-12-23', times: ['0:45', '1:05'] },
   ] },
   ornate: {
     file: 'src/places/ornate.data.js, ornate.build.js', what: 'Inland Ornate, Govinda Pai Circle and KS Rao Road down to ksr-1. Unfinished: only the views at C, L, D and B (part) have been compared with the scene.', imagery: '2025-05', looked: '2026-12-22',
@@ -236,6 +264,9 @@ export const SOURCES = {
     { kind: 'photo', at: 'the mall from the air and at night, on the developer\'s site (picture dates not stated; files named up to March 2023)', link: 'https://www.mohtisham.com/project/14/city-centre-mall-ks-rao-road/', looked: '2026-12-22' },
     { kind: 'photo', at: 'the mall at night (picture date not checked)', link: 'https://commons.wikimedia.org/wiki/File:City_Centre_Mall_at_Hampankatta_in_Mangalore.jpg', looked: '2026-12-22' }] },
 };
+SOURCES.ksr.newer.push(...MALLIN.newer);
 for (const part of [PU, CHAPEL, XAVIER, HILL]) if (part) for (const k of ['views', 'newer']) SOURCES.aloysius[k].push(...(part[k] || []));
 /** Every link for one place, for a caption or a check. */
 export const linksFor = (k) => [...(SOURCES[k]?.views || []), ...(SOURCES[k]?.newer || [])].map((v) => v.link);
+// places written as map files bring their own list
+for (const p of ADDED) SOURCES[p.id] = p.sourceRecord;

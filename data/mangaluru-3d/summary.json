@@ -1,8 +1,8 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 104,
-  "lamp_heads": 152,
+  "poles": 106,
+  "lamp_heads": 154,
   "poles_with_two_heads": 48,
   "poles_whose_existence_is_a_guess": 1,
   "other_lights": {
@@ -65,14 +65,14 @@
     "last_light_to_road_end_m": 93
    },
    "KS Rao Road": {
-    "poles": 38,
-    "heads": 72,
-    "lights_per_100_m": 3.88,
-    "spacing_median_m": 25.1,
-    "longest_dark_gap_m": 49.8,
+    "poles": 40,
+    "heads": 74,
+    "lights_per_100_m": 4.08,
+    "spacing_median_m": 24.9,
+    "longest_dark_gap_m": 48.4,
     "longest_dark_gap_between": [
-     "mlr-light-0056",
-     "mlr-light-0055"
+     "mlr-light-0111",
+     "mlr-light-0109"
     ],
     "road_start_to_first_light_m": 7,
     "last_light_to_road_end_m": 0.1
@@ -80,15 +80,15 @@
    "Light House Hill Road": {
     "poles": 9,
     "heads": 9,
-    "lights_per_100_m": 3.43,
+    "lights_per_100_m": 2.68,
     "spacing_median_m": 11.9,
     "longest_dark_gap_m": 70.9,
     "longest_dark_gap_between": [
-     "mlr-light-0084",
-     "mlr-light-0085"
+     "mlr-light-0085",
+     "mlr-light-0084"
     ],
-    "road_start_to_first_light_m": 25.3,
-    "last_light_to_road_end_m": 37
+    "road_start_to_first_light_m": 37,
+    "last_light_to_road_end_m": 99.4
    },
    "loop past the college gate and the library": {
     "poles": 0,
@@ -170,8 +170,8 @@
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 3.44,
-  "lanes_and_drives_km": 0.3,
+  "named_roads_km": 3.514,
+  "lanes_and_drives_km": 0.369,
   "by_road": {
    "Court Road": {
     "length_m": 512.7,
@@ -215,17 +215,17 @@
     "width_median_m": 15.2,
     "width_max_m": 17.2,
     "width_measured_share": 0.64,
-    "footpath_recorded_m": 1018.3,
-    "no_footpath_recorded_m": 940.7
+    "footpath_recorded_m": 1055.8,
+    "no_footpath_recorded_m": 903.2
    },
    "Light House Hill Road": {
-    "length_m": 262.1,
-    "width_min_m": 12.6,
+    "length_m": 336.3,
+    "width_min_m": 11,
     "width_median_m": 12.6,
     "width_max_m": 12.6,
     "width_measured_share": 0,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 524.2
+    "no_footpath_recorded_m": 672.5
    },
    "loop past the college gate and the library": {
     "length_m": 114.9,
@@ -294,27 +294,27 @@
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 42,
-  "recorded_m": 2169.1
+  "stretches": 43,
+  "recorded_m": 2206.6
  },
  "crossings_and_dividers": {
   "zebra_crossings": 7,
   "divider_m": 1392.2
  },
  "buildings": {
-  "count": 193,
-  "height_median_m": 12.8,
+  "count": 204,
+  "height_median_m": 13.1,
   "height_max_m": 81,
-  "footprint_m2": 75035
+  "footprint_m2": 77937
  },
  "trees": {
-  "counted_one_by_one": 490,
+  "counted_one_by_one": 505,
   "by_kind": {
-   "broad": 245,
-   "palm": 106,
-   "fine": 60,
-   "rain": 37,
-   "banyan": 33,
+   "broad": 250,
+   "palm": 108,
+   "fine": 62,
+   "rain": 41,
+   "banyan": 35,
    "banana": 4,
    "flower": 4,
    "araucaria": 1
@@ -322,18 +322,18 @@
   "wooded_patches": 9
  },
  "poles": {
-  "line-pole": 93,
-  "transformer": 12,
+  "line-pole": 101,
+  "transformer": 13,
   "traffic-signal": 5,
   "blinker": 1,
   "camera-post": 1
  },
  "walls_and_fences": {
-  "count": 66,
-  "length_m": 2120.2
+  "count": 73,
+  "length_m": 2201.4
  },
  "signs_and_hoardings": {
-  "hoarding": 37,
+  "hoarding": 44,
   "name-board": 11,
   "no-parking": 8,
   "roof-hoarding": 6,
@@ -345,26 +345,26 @@
   "notice": 1,
   "stop": 1
  },
- "parking_rows": 18,
+ "parking_rows": 20,
  "stops_and_stands": {
   "bus-shelter": 4,
   "auto-stand": 3,
   "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.226,
-  "share_mapped": 0.006,
-  "share_estimated": 0.769,
+  "share_measured": 0.23,
+  "share_mapped": 0.005,
+  "share_estimated": 0.765,
   "values": {
-   "measured": 474,
+   "measured": 514,
    "mapped": 12,
-   "estimated": 1614
+   "estimated": 1709
   },
   "by_layer": {
    "roads": {
     "measured": 68,
     "mapped": 0,
-    "estimated": 34
+    "estimated": 40
    },
    "road-widths": {
     "measured": 17,
@@ -374,7 +374,7 @@
    "footpaths": {
     "measured": 20,
     "mapped": 0,
-    "estimated": 64
+    "estimated": 66
    },
    "crossings-and-dividers": {
     "measured": 15,
@@ -384,22 +384,22 @@
    "street-lights": {
     "measured": 140,
     "mapped": 0,
-    "estimated": 92
+    "estimated": 96
    },
    "poles": {
-    "measured": 16,
+    "measured": 32,
     "mapped": 0,
-    "estimated": 157
+    "estimated": 158
    },
    "buildings": {
-    "measured": 118,
+    "measured": 125,
     "mapped": 12,
-    "estimated": 449
+    "estimated": 475
    },
    "trees": {
     "measured": 12,
     "mapped": 0,
-    "estimated": 577
+    "estimated": 594
    },
    "woods": {
     "measured": 0,
@@ -409,7 +409,7 @@
    "open-ground": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 10
+    "estimated": 11
    },
    "monuments": {
     "measured": 0,
@@ -419,32 +419,32 @@
    "floors": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 0
+    "estimated": 10
    },
    "rooms": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 0
+    "estimated": 8
    },
    "ways": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 0
+    "estimated": 9
    },
    "walls": {
-    "measured": 14,
+    "measured": 19,
     "mapped": 0,
-    "estimated": 107
+    "estimated": 114
    },
    "signs-and-hoardings": {
-    "measured": 54,
+    "measured": 66,
     "mapped": 0,
-    "estimated": 76
+    "estimated": 78
    },
    "parking": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 18
+    "estimated": 20
    },
    "stops-and-stands": {
     "measured": 0,

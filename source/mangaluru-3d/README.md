@@ -1,9 +1,22 @@
 # Mangaluru in 3D: the code
 
-A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, the outside of the St Aloysius campus, and Light House Hill. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.19 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
+A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. On a computer you can also walk into the City Centre mall, up to the food court. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.19 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
 
 - The page: `visualization/mangaluru-3d/` (built from this folder, do not edit it by hand)
 - The dataset, kept apart from the game: `data/mangaluru-3d/`. Its README says how to correct something without programming.
+
+## Which part do you want to work on?
+
+| Part | What it is | Folder | Which models |
+| --- | --- | --- | --- |
+| **The real city** | Streets, buildings, trees and lamps as they really stand there. Nothing invented, every thing with its source. | `src/places/` | For now only **Claude Opus 5.6** or **GPT-6.3 Astra**, on **high**. Or by hand. |
+| **The game** | Race routes, vehicles, handling, looks, things in the way, effects. Be creative. | `src/game/` | Any model. Say which one. |
+
+The two never mix. The game stands on top of the city and takes nothing away from it. What is invented never goes into the dataset.
+
+**How to write the files:** [docs/FILE-GUIDE.md](docs/FILE-GUIDE.md) shows every kind of file with an example: a road, a footpath, a lamp, a building, a building with its own model, a race route. Places are written with longitude and latitude, as map files that open in QGIS. The exact fields and their limits are in [schemas/](schemas/), an example to copy is in [templates/place/](templates/place/). The game has [its own README](src/game/README.md).
+
+Rules for pull requests are in the [README of the site](../../README.md#help-build-this).
 
 ## Run it
 
@@ -35,6 +48,7 @@ Roads, buildings, trees, lamps and walls follow pictures and videos of the place
 ## Checks
 
 ```bash
+node scripts/check-files.mjs      # files that people write: places, routes, looks, things
 node scripts/check-site.mjs       # roads, buildings, poles stand where they should
 node scripts/check-race.mjs       # the race can be driven from start to finish
 node scripts/check-traffic.mjs    # vehicles keep apart
@@ -47,3 +61,7 @@ node scripts/check-dataset.mjs    # the dataset is in order
 ```
 
 `check-jumps` still finds some faults. It prints where.
+
+## Licence
+
+MIT, like the rest of the site: use it, change it, build your own game on it. A few outlines come from OpenStreetMap (ODbL). See [THIRD-PARTY.md](../../THIRD-PARTY.md).

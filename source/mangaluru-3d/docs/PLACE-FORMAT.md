@@ -1,5 +1,7 @@
 # How a place is built
 
+New places are written as map files with longitude and latitude: start with [FILE-GUIDE.md](FILE-GUIDE.md). This page is for whoever builds models, or works on the older places, which hold the same things in metres. Everything that is made up lives apart, in `src/game/`.
+
 A place is two or three files in `src/places/`, listed in `src/places/index.js`:
 - `<id>.data.js`: numbers only (roads, buildings, lamps, walls, trees). It can be read by the checks and the counts.
 - `<id>.build.js`: models of buildings that need more than the general builder. Registered in `CUSTOM` in `src/route/build.js`.
@@ -145,11 +147,11 @@ What stands today: points 1 and 3 for the campus (rough, light, full, inside), a
 
 ## Race routes and the real street
 
-- A race route is one entry in `ROUTES` in `src/race/course.js`: the traffic's way it follows, its checkpoints, and where a wrong turn is closed or signed. The menu, the address (`?race&route=pvs`), best times and ghosts follow from it. `node scripts/check-race.mjs` drives every route.
+- A race route is one file in `src/game/content/routes/` (form: `schemas/game-route.schema.json`): the traffic's way it follows, its checkpoints, and where a wrong turn is closed or signed. The menu, the address (`?race&route=pvs`), best times and ghosts follow from it. `node scripts/check-race.mjs` drives every route.
 - Outside the race every open road can be driven both ways (`src/route/fence.js` says what is open).
 - **The street as it is never shows cycle lanes, tram tracks or new footpaths.** Those belong to the imagined street in `src/improve/`, which is not even loaded until somebody turns it on.
 - **Cycle lanes come with cycles.** `src/improve/riders.js` moves people on bicycles and electric kick scooters (numbers only), `src/improve/cyclists.js` draws them. They exist only while cycle lanes are chosen and only within 170 m of the viewer. How many would really ride is not known: the number, the speeds (11 to 22 km/h) and the mix are choices of ours, not a forecast, and none of it goes into the data set. Parked vehicles leave the moment the lane is chosen, people on foot move to the new footpath. `node scripts/check-cycles.mjs` fails if a vehicle is in the lane, or a rider leaves it or touches somebody.
-- People shout in Kannada, Tulu and Konkani (`TONGUES` in `src/crash/bits.js`); each person keeps to one language.
+- People shout in Kannada, Tulu and Konkani (`TONGUES` in `src/game/crash/bits.js`); each person keeps to one language.
 
 ## Before you say it is done
 Compare every heading by day and one by night; `node scripts/check-traffic.mjs` (no overlaps, no parking faults); no errors in the console; links in `sources.js`; say plainly what is measured, seen, estimated or not checked.

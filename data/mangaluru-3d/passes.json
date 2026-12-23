@@ -8,9 +8,9 @@
   "detailed_percent": 0
  },
  "counted": {
-  "street_light_poles": 104,
-  "lamp_heads": 152,
-  "trees_one_by_one": 482,
+  "street_light_poles": 106,
+  "lamp_heads": 154,
+  "trees_one_by_one": 505,
   "wooded_patches": 9
  },
  "coarse": [
@@ -151,8 +151,8 @@
    "boards": "part",
    "surfaces": "part",
    "night": "part",
-   "inside": "no",
-   "open": "insides"
+   "inside": "part",
+   "open": "City Centre mall: insides of shops, basement, cinema, lifts, east end; insides of all other buildings"
   },
   {
    "id": "pvs",
@@ -268,6 +268,23 @@
    "night": "no",
    "inside": "no",
    "open": "backs, insides"
+  },
+  {
+   "id": "lobo",
+   "name": "Lobo Prabhu Court",
+   "stage": "coarse, details begun",
+   "roads": "yes",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "yes",
+   "heights": "yes",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "back and west side, night and rain are estimated: no such picture found; the stair hall is in no picture"
   },
   {
    "id": "courtaround",

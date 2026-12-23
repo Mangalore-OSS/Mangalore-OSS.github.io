@@ -7,7 +7,7 @@
 import { OPEN } from '../route/fence.js';
 import { road } from '../route/roads.js';
 import { BUILDINGS } from '../places/index.js';
-import { Obstacles } from '../play.js';
+import { Obstacles } from '../game/play.js';
 import { crowdSteps } from './crowd.js';
 import { Crossing, reach } from './cross.js';
 import { stream, clamp } from './mesh.js';
@@ -28,7 +28,9 @@ function ground(height, fleet, grid) {
   const line = (a, b, ok = (v) => v === 0) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(1, Math.ceil(L / 0.25)); let h = height(a[0], a[1]); for (let i = 0; i <= m; i++) { const e = a[0] + (b[0] - a[0]) * i / m, n = a[1] + (b[1] - a[1]) * i / m; if (!ok(look(e, n))) return false; const g = height(e, n); if (Math.abs(g - h) > 0.3) return false; h = g; } return true; };
   /** One short step between two free places. */
   const step = (a, b) => look((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) === 0 && Math.abs(height(a[0], a[1]) - height(b[0], b[1])) < 0.35;
-  return { look, line, step, height };
+  /** No bank or wall foot between two places: nowhere more than 0.22 m up or down within a quarter of a metre. A kerb is less. */
+  const even = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.25); let h = height(a[0], a[1]); for (let i = 1; i <= n; i++) { const t = i / n, q = height(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t); if (Math.abs(q - h) > 0.22) return false; h = q; } return true; };
+  return { look, line, step, height, even };
 }
 
 /** The ground under a pair of feet, remembered per 10 cm. Never per half metre (grid.height): beside a wall that one number can be the top of the wall, and whoever passes below is set on it. */
@@ -42,13 +44,13 @@ function* sideLines(R, a, b, side, G) {
   const f = side > 0 ? R.foot.r : R.foot.l, edge = side > 0 ? R.right : R.left, offs = []; for (let o = -1.6; o <= 3.4; o += 0.2) offs.push(o); const pt = (s, o) => R.at(s, side * (edge + o)), has = (s) => f && s >= (f.from || 0) && s <= (f.to ?? 1e9) && !(f.gaps || []).some(([p, q]) => s > p && s < q);
   const out = []; let prev = null, rows = []; const finish = () => { if (rows.length > 9) { const p = []; let j = rows[rows.length - 1].cost.reduce((m, v, i, A) => (v < A[m] ? i : m), 0); for (let i = rows.length - 1; i >= 0; i--) { p.push([rows[i].s, offs[j]]); j = rows[i].from[j]; } p.reverse(); const q = p.map(([s, o], i) => [s, (p[Math.max(0, i - 1)][1] + 2 * o + p[Math.min(p.length - 1, i + 1)][1]) / 4]), keep = []; q.forEach(([s, o], i) => { let e = pt(s, o); { const w = pt(s, p[i][1]); if (G.look(e[0], e[1]) || Math.abs(G.height(e[0], e[1]) - G.height(w[0], w[1])) > 0.15) e = w; } if (i % 2 === 0 || i === q.length - 1) keep.push([e[0], e[1], s]); }); out.push({ R, side, pts: keep, foot: !!has(p[p.length >> 1][0]) }); } rows = []; prev = null; };
   for (let s = a + 1; s <= b - 1; s += 1) { if (Math.round(s - a) % 12 === 0) yield null; const ideal = has(s) ? f.w * 0.5 : 0.7, cost = offs.map(() => 1e9), from = offs.map(() => 0); let any = false;
-    offs.forEach((o, j) => { const p = pt(s, o); if (G.look(p[0], p[1])) return; const own = Math.abs(o - ideal) * (o < 0 ? 1.6 : 0.7); if (!prev) { cost[j] = own; any = true; return; } for (let k = Math.max(0, j - 3); k <= Math.min(offs.length - 1, j + 3); k++) { if (prev.cost[k] > 1e8) continue; const c = prev.cost[k] + own + Math.abs(k - j) * 0.5; if (c < cost[j] && G.step(pt(prev.s, offs[k]), p)) { cost[j] = c; from[j] = k; any = true; } } });
+    offs.forEach((o, j) => { const p = pt(s, o); if (G.look(p[0], p[1])) return; const h1 = G.height(p[0], p[1]), own = Math.abs(o - ideal) * (o < 0 ? 1.6 : 0.7); if (!prev) { cost[j] = own; any = true; return; } for (let k = Math.max(0, j - 3); k <= Math.min(offs.length - 1, j + 3); k++) { if (prev.cost[k] > 1e8) continue; const q = pt(prev.s, offs[k]), c = prev.cost[k] + own + Math.abs(k - j) * 0.5 + 25 * Math.max(0, Math.abs(h1 - G.height(q[0], q[1])) - 0.18); /* nobody climbs a bank where there is a way round it */ if (c < cost[j] && G.step(q, p)) { cost[j] = c; from[j] = k; any = true; } } });
     if (!any) { finish(); continue; } prev = { s, cost, from }; rows.push(prev); } finish(); return out;
 }
 /** How far one can step to the left and right of a line at each of its points: narrow beside a tree or a parked bike. */
 function beside(pts, G) { const free = pts.map((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[0] - a[0]) / L, y = (b[1] - a[1]) / L, go = (w) => { let o = 0; while (o < 1 && [-0.7, 0, 0.7].every((t) => { const e = p[0] + y * w * (o + 0.15) + x * t, n = p[1] - x * w * (o + 0.15) + y * t; return !G.look(e, n) && Math.abs(G.height(e, n) - G.height(p[0] + x * t, p[1] + y * t)) < 0.22; /* never up onto the wall beside the road, or down from one */ })) o += 0.15; return o; }; return [-go(-1), go(1)]; }); return free; }
 /** Lines whose ends almost meet become one, so people do not turn round at every join of two roads. */
-function chain(list, G) { const L = list.map((o) => ({ ...o })); for (let again = true; again;) { again = false; for (let i = 0; i < L.length && !again; i++) for (let j = 0; j < L.length && !again; j++) { if (i === j) continue; for (const [ra, rb] of [[0, 0], [0, 1], [1, 0]]) { const A = ra ? [...L[i].pts].reverse() : L[i].pts, B = rb ? [...L[j].pts].reverse() : L[j].pts, p = A[A.length - 1], q = B[0]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 5 && G.line(p, q)) { L[i] = { ...L[i], pts: [...A, ...B] }; L.splice(j, 1); again = true; break; } } } } return L; }
+function chain(list, G) { const L = list.map((o) => ({ ...o })); for (let again = true; again;) { again = false; for (let i = 0; i < L.length && !again; i++) for (let j = 0; j < L.length && !again; j++) { if (i === j) continue; for (const [ra, rb] of [[0, 0], [0, 1], [1, 0]]) { const A = ra ? [...L[i].pts].reverse() : L[i].pts, B = rb ? [...L[j].pts].reverse() : L[j].pts, p = A[A.length - 1], q = B[0]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 5 && G.line(p, q) && G.even(p, q)) { L[i] = { ...L[i], pts: [...A, ...B] }; L.splice(j, 1); again = true; break; } } } } return L; }
 
 // ---- where people cross: road, metres along it, how many go over and back. Kept away from the points where turning vehicles wait.
 const CROSS = [['kadri', 22, 5, 'Kadri Road, worn zebra before the divider begins'], ['krr-3', 18, 5, 'KRR Road at Bunts Hostel, worn zebra'], ['krr-2', 118, 4, 'KRR Road by the rickshaw stand'], ['krr-2', 80, 2, 'KRR Road between the shops'], ['krr-2', 38, 3, 'KRR Road by AJ Grand'], ['krr-1', 178, 2, 'KRR Road by the junction'], ['court-4', 100, 2, 'Court Road going down'], ['ksr-1', 55.5, 4, 'KS Rao Road by the church, end of the gap in the divider'] /* vehicles turn round in the gap at 60 to 72 m */, ['ksr-2', 94, 5, 'KS Rao Road by Hotel Manorama, gap in the divider'], ['ksr-2', 179, 7, 'KS Rao Road at City Centre, gap in the divider']];

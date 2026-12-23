@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../../schemas/game-route.schema.json",
+  "id": "court",
+  "name": "Court Road",
+  "about": "The short way, up and over the hill.",
+  "made_by": "Mangalore OSS",
+  "follows": "climb",
+  "phones": true,
+  "saved_as": "court-road",
+  "checkpoints": [
+    { "name": "Bunts Hostel", "lon": 74.8478511, "lat": 12.8765651 },
+    { "name": "Court Road junction", "lon": 74.8451882, "lat": 12.8758058 },
+    { "name": "Hilltop", "lon": 74.8425898, "lat": 12.8751006 },
+    { "name": "Bishop's House", "lon": 74.8419909, "lat": 12.8734373 },
+    { "name": "City Centre", "lon": 74.8421061, "lat": 12.8710146 }
+  ],
+  "wrong_turns": [
+    { "road": "krr-1", "at_m": 121, "closed_side": "back", "sign": "Court Road", "barricades": true },
+    { "road": "courts-lane", "at_m": 14, "closed_side": "further", "sign": "Bishop's House", "barricades": true },
+    { "road": "ksr-1", "at_m": 52, "closed_side": "back", "sign": "City Centre", "barricades": true }
+  ]
+}

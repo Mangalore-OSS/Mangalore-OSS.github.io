@@ -1,0 +1,139 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "A race route",
+ "description": "A route for the race.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "about",
+  "made_by",
+  "follows",
+  "phones",
+  "saved_as",
+  "checkpoints",
+  "wrong_turns"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "description": "Small letters, figures and hyphens.",
+   "pattern": "^[a-z][a-z0-9-]*$"
+  },
+  "name": {
+   "type": "string",
+   "description": "In the menu, short.",
+   "minLength": 3,
+   "maxLength": 24
+  },
+  "about": {
+   "type": "string",
+   "description": "One sentence."
+  },
+  "made_by": {
+   "type": "string",
+   "description": "Your nickname, and the model if one helped: `kavya, Claude Sonnet 5.6`.",
+   "minLength": 2
+  },
+  "follows": {
+   "enum": [
+    "climb",
+    "thru"
+   ],
+   "description": "The way of the traffic that it runs along (src/traffic.js). climb: Bunts Hostel, Court Road, City Centre. thru: Bunts Hostel, PVS Circle, City Centre."
+  },
+  "phones": {
+   "type": "boolean",
+   "description": "Offered on phones. Only for streets that are open there."
+  },
+  "saved_as": {
+   "type": "string",
+   "description": "Small letters, figures and hyphens.",
+   "pattern": "^[a-z][a-z0-9-]*$"
+  },
+  "checkpoints": {
+   "type": "array",
+   "description": "In driving order. The first is the start, the last the finish.",
+   "items": {
+    "type": "object",
+    "description": "A line across the road.",
+    "required": [
+     "name",
+     "lon",
+     "lat"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Shown on the way.",
+      "maxLength": 28
+     },
+     "lon": {
+      "type": "number",
+      "description": "Longitude in degrees, WGS84. East of Greenwich, so about 74.8.",
+      "minimum": 74.78,
+      "maximum": 74.93
+     },
+     "lat": {
+      "type": "number",
+      "description": "Latitude in degrees, WGS84. About 12.9.",
+      "minimum": 12.8,
+      "maximum": 12.96
+     }
+    }
+   },
+   "minItems": 2,
+   "maxItems": 12
+  },
+  "wrong_turns": {
+   "type": "array",
+   "description": "Where one could leave the route.",
+   "items": {
+    "type": "object",
+    "description": "A closed road.",
+    "required": [
+     "road",
+     "at_m",
+     "closed_side",
+     "sign",
+     "barricades"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "road": {
+      "type": "string",
+      "description": "Id of the road that is closed."
+     },
+     "at_m": {
+      "type": "number",
+      "description": "Metres along that road.",
+      "minimum": 0,
+      "maximum": 2000
+     },
+     "closed_side": {
+      "enum": [
+       "further",
+       "back"
+      ],
+      "description": "further: what lies beyond that point is closed. back: what lies before it."
+     },
+     "sign": {
+      "type": "string",
+      "description": "Where the arrow says to go.",
+      "maxLength": 28
+     },
+     "barricades": {
+      "type": "boolean",
+      "description": "false: only the sign."
+     }
+    }
+   },
+   "minItems": 0
+  }
+ }
+}

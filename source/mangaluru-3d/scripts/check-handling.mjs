@@ -4,8 +4,8 @@
 import { makePaths, boxOf } from '../src/traffic.js';
 import { groundHeight as height } from '../src/terrain.js';
 import { room } from '../src/route/fence.js';
-import { course } from '../src/race/course.js';
-import { drive, VEHICLES } from '../src/handling.js';
+import { course } from '../src/game/race/course.js';
+import { drive, VEHICLES } from '../src/game/handling.js';
 const C = course(makePaths()), P = C.P, dt = 1 / 60, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), bad = [], kmh = (v) => (v * 3.6).toFixed(0);
 const world = (S, wall) => ({ height, box: (e, n, h) => boxOf(e, n, h, S.L, S.W), hit: (a, b) => wall ? wall(b) : false, steep: () => false, most: () => 1e9, guide: (e, n) => { const q = P.nearest(e, n); return q.d < 8 ? P.heading(q.s) : null; } });
 const flat = { ...world(VEHICLES.auto), height: () => 0, guide: null };

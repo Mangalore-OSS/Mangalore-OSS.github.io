@@ -1,0 +1,437 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "How vehicles drive",
+ "description": "Numbers of the vehicles that one can steer.",
+ "type": "object",
+ "required": [
+  "about",
+  "vehicles"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "about": {
+   "type": "string",
+   "description": "Where the numbers come from."
+  },
+  "vehicles": {
+   "type": "object",
+   "description": "By name.",
+   "required": [
+    "car",
+    "auto",
+    "bus"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "car": {
+     "type": "object",
+     "description": "One vehicle.",
+     "required": [
+      "length_m",
+      "width_m",
+      "wheelbase_m",
+      "mass_kg",
+      "power_w",
+      "gear_top_speeds_mps",
+      "gear_change_s",
+      "top_speed_mps",
+      "steering_lock_rad",
+      "side_pull_mps2",
+      "steering_turns_per_s",
+      "braking_mps2",
+      "front_area_m2",
+      "grip_mps2",
+      "camera_behind_m",
+      "camera_above_m"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "length_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.5,
+       "maximum": 14
+      },
+      "width_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.4,
+       "maximum": 2.8
+      },
+      "wheelbase_m": {
+       "type": "number",
+       "description": "Front axle to back axle.",
+       "minimum": 0.4,
+       "maximum": 8
+      },
+      "axles_ahead_m": {
+       "type": "number",
+       "description": "How far the middle between the axles lies ahead of the middle of the vehicle.",
+       "minimum": -2,
+       "maximum": 2
+      },
+      "mass_kg": {
+       "type": "number",
+       "description": "With the people in it.",
+       "minimum": 40,
+       "maximum": 20000
+      },
+      "power_w": {
+       "type": "number",
+       "description": "At the wheels.",
+       "minimum": 100,
+       "maximum": 300000
+      },
+      "gear_top_speeds_mps": {
+       "type": "array",
+       "description": "Speed at full revs in each gear, in metres a second.",
+       "items": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50
+       },
+       "minItems": 1,
+       "maxItems": 8
+      },
+      "gear_change_s": {
+       "type": "number",
+       "description": "Seconds without pull.",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "top_speed_mps": {
+       "type": "number",
+       "description": "In town, in metres a second.",
+       "minimum": 1,
+       "maximum": 25
+      },
+      "steering_lock_rad": {
+       "type": "number",
+       "description": "Widest turn of the front wheel.",
+       "minimum": 0.1,
+       "maximum": 1.2
+      },
+      "side_pull_mps2": {
+       "type": "number",
+       "description": "Most sideways pull in a bend.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "steering_turns_per_s": {
+       "type": "number",
+       "description": "How fast the wheel comes round.",
+       "minimum": 0.2,
+       "maximum": 6
+      },
+      "braking_mps2": {
+       "type": "number",
+       "description": "Hardest braking.",
+       "minimum": 1,
+       "maximum": 10
+      },
+      "front_area_m2": {
+       "type": "number",
+       "description": "For the air.",
+       "minimum": 0.2,
+       "maximum": 9
+      },
+      "grip_mps2": {
+       "type": "number",
+       "description": "Most pull that the tyres take.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "camera_behind_m": {
+       "type": "array",
+       "description": "Behind and above, metres.",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "camera_above_m": {
+       "type": "number",
+       "description": "Height of the view from above.",
+       "minimum": 5,
+       "maximum": 60
+      }
+     }
+    },
+    "auto": {
+     "type": "object",
+     "description": "One vehicle.",
+     "required": [
+      "length_m",
+      "width_m",
+      "wheelbase_m",
+      "mass_kg",
+      "power_w",
+      "gear_top_speeds_mps",
+      "gear_change_s",
+      "top_speed_mps",
+      "steering_lock_rad",
+      "side_pull_mps2",
+      "steering_turns_per_s",
+      "braking_mps2",
+      "front_area_m2",
+      "grip_mps2",
+      "camera_behind_m",
+      "camera_above_m"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "length_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.5,
+       "maximum": 14
+      },
+      "width_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.4,
+       "maximum": 2.8
+      },
+      "wheelbase_m": {
+       "type": "number",
+       "description": "Front axle to back axle.",
+       "minimum": 0.4,
+       "maximum": 8
+      },
+      "axles_ahead_m": {
+       "type": "number",
+       "description": "How far the middle between the axles lies ahead of the middle of the vehicle.",
+       "minimum": -2,
+       "maximum": 2
+      },
+      "mass_kg": {
+       "type": "number",
+       "description": "With the people in it.",
+       "minimum": 40,
+       "maximum": 20000
+      },
+      "power_w": {
+       "type": "number",
+       "description": "At the wheels.",
+       "minimum": 100,
+       "maximum": 300000
+      },
+      "gear_top_speeds_mps": {
+       "type": "array",
+       "description": "Speed at full revs in each gear, in metres a second.",
+       "items": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50
+       },
+       "minItems": 1,
+       "maxItems": 8
+      },
+      "gear_change_s": {
+       "type": "number",
+       "description": "Seconds without pull.",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "top_speed_mps": {
+       "type": "number",
+       "description": "In town, in metres a second.",
+       "minimum": 1,
+       "maximum": 25
+      },
+      "steering_lock_rad": {
+       "type": "number",
+       "description": "Widest turn of the front wheel.",
+       "minimum": 0.1,
+       "maximum": 1.2
+      },
+      "side_pull_mps2": {
+       "type": "number",
+       "description": "Most sideways pull in a bend.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "steering_turns_per_s": {
+       "type": "number",
+       "description": "How fast the wheel comes round.",
+       "minimum": 0.2,
+       "maximum": 6
+      },
+      "braking_mps2": {
+       "type": "number",
+       "description": "Hardest braking.",
+       "minimum": 1,
+       "maximum": 10
+      },
+      "front_area_m2": {
+       "type": "number",
+       "description": "For the air.",
+       "minimum": 0.2,
+       "maximum": 9
+      },
+      "grip_mps2": {
+       "type": "number",
+       "description": "Most pull that the tyres take.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "camera_behind_m": {
+       "type": "array",
+       "description": "Behind and above, metres.",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "camera_above_m": {
+       "type": "number",
+       "description": "Height of the view from above.",
+       "minimum": 5,
+       "maximum": 60
+      }
+     }
+    },
+    "bus": {
+     "type": "object",
+     "description": "One vehicle.",
+     "required": [
+      "length_m",
+      "width_m",
+      "wheelbase_m",
+      "mass_kg",
+      "power_w",
+      "gear_top_speeds_mps",
+      "gear_change_s",
+      "top_speed_mps",
+      "steering_lock_rad",
+      "side_pull_mps2",
+      "steering_turns_per_s",
+      "braking_mps2",
+      "front_area_m2",
+      "grip_mps2",
+      "camera_behind_m",
+      "camera_above_m"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "length_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.5,
+       "maximum": 14
+      },
+      "width_m": {
+       "type": "number",
+       "description": "As the drawn vehicle.",
+       "minimum": 0.4,
+       "maximum": 2.8
+      },
+      "wheelbase_m": {
+       "type": "number",
+       "description": "Front axle to back axle.",
+       "minimum": 0.4,
+       "maximum": 8
+      },
+      "axles_ahead_m": {
+       "type": "number",
+       "description": "How far the middle between the axles lies ahead of the middle of the vehicle.",
+       "minimum": -2,
+       "maximum": 2
+      },
+      "mass_kg": {
+       "type": "number",
+       "description": "With the people in it.",
+       "minimum": 40,
+       "maximum": 20000
+      },
+      "power_w": {
+       "type": "number",
+       "description": "At the wheels.",
+       "minimum": 100,
+       "maximum": 300000
+      },
+      "gear_top_speeds_mps": {
+       "type": "array",
+       "description": "Speed at full revs in each gear, in metres a second.",
+       "items": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50
+       },
+       "minItems": 1,
+       "maxItems": 8
+      },
+      "gear_change_s": {
+       "type": "number",
+       "description": "Seconds without pull.",
+       "minimum": 0,
+       "maximum": 2
+      },
+      "top_speed_mps": {
+       "type": "number",
+       "description": "In town, in metres a second.",
+       "minimum": 1,
+       "maximum": 25
+      },
+      "steering_lock_rad": {
+       "type": "number",
+       "description": "Widest turn of the front wheel.",
+       "minimum": 0.1,
+       "maximum": 1.2
+      },
+      "side_pull_mps2": {
+       "type": "number",
+       "description": "Most sideways pull in a bend.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "steering_turns_per_s": {
+       "type": "number",
+       "description": "How fast the wheel comes round.",
+       "minimum": 0.2,
+       "maximum": 6
+      },
+      "braking_mps2": {
+       "type": "number",
+       "description": "Hardest braking.",
+       "minimum": 1,
+       "maximum": 10
+      },
+      "front_area_m2": {
+       "type": "number",
+       "description": "For the air.",
+       "minimum": 0.2,
+       "maximum": 9
+      },
+      "grip_mps2": {
+       "type": "number",
+       "description": "Most pull that the tyres take.",
+       "minimum": 0.5,
+       "maximum": 10
+      },
+      "camera_behind_m": {
+       "type": "array",
+       "description": "Behind and above, metres.",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      "camera_above_m": {
+       "type": "number",
+       "description": "Height of the view from above.",
+       "minimum": 5,
+       "maximum": 60
+      }
+     }
+    }
+   }
+  }
+ }
+}

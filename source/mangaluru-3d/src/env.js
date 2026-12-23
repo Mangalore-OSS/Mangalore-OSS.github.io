@@ -11,10 +11,10 @@ export function sunAt(hour) { const H = (hour - NOON) * 15 * D, f = LAT * D, d =
 const KEY = [
   [-18, [0.0035, 0.0048, 0.012], [0.014, 0.015, 0.02], [0.022, 0.017, 0.013], [0.42, 0.55, 0.9], 0.13, 1.5],
   [-9, [0.007, 0.013, 0.04], [0.03, 0.036, 0.062], [0.05, 0.032, 0.03], [0.42, 0.55, 0.9], 0.12, 1.45],
-  [-4, [0.022, 0.046, 0.125], [0.13, 0.12, 0.17], [0.42, 0.17, 0.1], [0.9, 0.5, 0.4], 0.05, 1.28],
-  [0, [0.055, 0.12, 0.28], [0.34, 0.3, 0.32], [0.95, 0.42, 0.18], [1, 0.42, 0.16], 0.7, 1.1],
-  [6, [0.09, 0.2, 0.46], [0.5, 0.52, 0.56], [0.98, 0.68, 0.4], [1, 0.62, 0.32], 2.6, 1.0],
-  [18, [0.12, 0.28, 0.61], [0.6, 0.69, 0.78], [0.95, 0.83, 0.67], [1, 0.79, 0.54], 4.3, 0.94],
+  [-4, [0.022, 0.046, 0.125], [0.13, 0.12, 0.17], [0.42, 0.17, 0.1], [0.9, 0.5, 0.4], 0.05, 1.36],
+  [0, [0.055, 0.12, 0.28], [0.34, 0.3, 0.32], [0.95, 0.42, 0.18], [1, 0.42, 0.16], 0.8, 1.42],
+  [6, [0.09, 0.2, 0.46], [0.5, 0.52, 0.56], [0.98, 0.68, 0.4], [1, 0.6, 0.3], 3.3, 1.38],
+  [18, [0.12, 0.28, 0.61], [0.6, 0.69, 0.78], [0.95, 0.83, 0.67], [1, 0.77, 0.5], 4.6, 1.08],
   [45, [0.13, 0.31, 0.66], [0.62, 0.74, 0.86], [0.93, 0.88, 0.78], [1, 0.84, 0.6], 5.2, 0.92],
   [80, [0.12, 0.3, 0.68], [0.62, 0.75, 0.88], [0.88, 0.87, 0.82], [1, 0.92, 0.78], 5.6, 0.86],
 ];
@@ -62,11 +62,12 @@ function strips(kind) {
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.renderOrder = kind === 'shade' ? 1 : 3; o.name = 'light-' + kind; o.userData = { P, U, C, n: 0 }; return o;
 }
 
-// ---- floodlit walls: a sheet just in front of a wall that adds the light falling on it, so a lit front costs no real light
+// ---- floodlit walls: a sheet just in front of a wall that brightens what is behind it in its own colour (light times the picture so far), so a lit front costs no real light.
+// It is drawn right after everything solid; boards with their own light come after it (renderOrder in route/signs.js), or they would shine many times over.
 function washes(dens) {
-  const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, blending: THREE.AdditiveBlending, uniforms: { on: { value: 0 }, dens }, vertexShader: 'attribute vec3 color; attribute float up; varying vec3 c; varying vec2 q; varying float s, z; void main(){ c=color; q=uv; s=up; vec4 p=modelViewMatrix*vec4(position,1.); z=-p.z; gl_Position=projectionMatrix*p; }',
-    fragmentShader: 'varying vec3 c; varying vec2 q; varying float s, z; uniform float on,dens; void main(){ float x=abs(q.x-.5)*2., y=q.y, cone=exp(-pow(x/mix(.42,.95,y),2.)*2.)*pow(1.-y,1.2)*smoothstep(0.,.03,y), g1=length((q-vec2(.2,.3))*vec2(1.5,1.)), g2=length((q-vec2(.72,.3))*vec2(1.5,1.)), wall=(.5+.75*exp(-g1*g1*9.)+.75*exp(-g2*g2*9.))*mix(1.,.45,y)*smoothstep(0.,.08,y)*smoothstep(1.,.9,y)*smoothstep(1.,.94,x); float f=dens*z; gl_FragColor=vec4(c*mix(wall,cone,s)*on*exp(-f*f),1.); }' });
-  const o = new THREE.Mesh(new THREE.BufferGeometry(), m); o.frustumCulled = false; o.renderOrder = 2; o.name = 'walllight'; o.visible = false; const P = [], U = [], C = [], K = [], I = [];
+  const m = new THREE.ShaderMaterial({ depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2, blending: THREE.CustomBlending, blendSrc: THREE.DstColorFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { on: { value: 0 }, dens }, vertexShader: 'attribute vec3 color; attribute float up; varying vec3 c; varying vec2 q; varying float s, z; void main(){ c=color; q=uv; s=up; vec4 p=modelViewMatrix*vec4(position,1.); z=-p.z; gl_Position=projectionMatrix*p; }',
+    fragmentShader: 'varying vec3 c; varying vec2 q; varying float s, z; uniform float on,dens; void main(){ float x=abs(q.x-.5)*2., y=q.y, cone=exp(-pow(x/mix(.42,.95,y),2.)*2.)*pow(1.-y,1.2)*smoothstep(0.,.03,y), g1=length((q-vec2(.2,.3))*vec2(1.5,1.)), g2=length((q-vec2(.72,.3))*vec2(1.5,1.)), wall=(.5+.75*exp(-g1*g1*9.)+.75*exp(-g2*g2*9.))*mix(1.,.45,y)*smoothstep(0.,.08,y)*smoothstep(1.,.9,y)*smoothstep(1.,.94,x); float f=dens*z; gl_FragColor=vec4(c*mix(wall,cone,s)*on*7.*exp(-f*f),1.); }' }); // 7: how much stronger a floodlight is than the light of the night around it, estimated by eye
+  const o = new THREE.Mesh(new THREE.BufferGeometry(), m); o.frustumCulled = false; o.renderOrder = 1; o.name = 'walllight'; o.visible = false; const P = [], U = [], C = [], K = [], I = [];
   /** w: {a, b: [e, n] left and right end as the viewer sees them, y: [low, high], k: strength, warm, up: a narrow beam from below, off: metres in front of the wall, g: [e, n] where the ground is read}, h = that height. */
   o.userData.add = (w, h) => { const dx = w.b[0] - w.a[0], dy = w.b[1] - w.a[1], L = Math.hypot(dx, dy), d = w.off ?? 0.3, e = dy / L * d, n = -dx / L * d, i = P.length / 3; for (const [v, y, u, t] of [[w.a, w.y[0], 0, 0], [w.b, w.y[0], 1, 0], [w.b, w.y[1], 1, 1], [w.a, w.y[1], 0, 1]]) { P.push(v[0] + e, h + y, -(v[1] + n)); U.push(u, t); C.push(...(w.warm ? [1.15, 0.78, 0.42] : [0.92, 1.02, 1.03]).map((q) => q * (w.k ?? 1))); K.push(w.up ? 1 : 0); } I.push(i, i + 1, i + 2, i, i + 2, i + 3); const g = new THREE.BufferGeometry(); for (const [k, v, z] of [['position', P, 3], ['uv', U, 2], ['color', C, 3], ['up', K, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(v, z)); g.setIndex(I); o.geometry.dispose(); o.geometry = g; };
   return o;
@@ -87,11 +88,13 @@ export function buildEnv(o) {
   function apply() { // everything that only depends on the clock and the weather
     const s = sunAt(st.hour), k = at(s.el), day = ss(s.el, -7, 14), W = mixSky(st.s), r = W.haze, cast = W.cloud; st.applied = st.s; st.el = s.el; const nightSun = s.el < -5, az = (nightSun ? 128 : s.az) * D, el = (nightSun ? 52 : Math.max(2.5, s.el)) * D; tmp.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); sun.userData.dir = tmp.clone();
     U.s.value.set(Math.sin(s.az * D) * Math.cos(s.el * D), Math.sin(s.el * D), -Math.cos(s.az * D) * Math.cos(s.el * D)); for (const [n, v] of [['zen', k.zen], ['hor', k.hor], ['band', k.band], ['sunC', k.sun]]) U[n].value.set(...v); U.disc.value = ss(s.el, -3, 1) * (1 - ss(cast, 0.25, 0.7)); U.ovc.value = cast; const g = lerp(0.012, 0.6, Math.pow(day, 1.4)) * lerp(1, 0.62, r); U.grey.value.set(g * 0.93, g * 0.99, g * 1.07); if (day < 0.5) U.grey.value.add(new THREE.Vector3(0.012, 0.011, 0.0115));
-    AIR.night.value = 1 - ss(s.el, -5, 3.5); AIR.dim.value = Math.max(AIR.night.value, r * 0.6); AIR.day.value = day; sun.color.setRGB(...k.sun); sun.intensity = k.power * lerp(1, 0.07, cast);
+    AIR.night.value = 1 - ss(s.el, -5, 3.5); AIR.dim.value = Math.max(AIR.night.value, r * 0.6); AIR.day.value = day; sun.color.setRGB(...k.sun); sun.intensity = k.power * lerp(1, 0.07, cast); AIR.hazeD.value.copy(U.s.value); AIR.hazeC.value.set(...k.sun).multiplyScalar((0.34 + 0.26 * (1 - ss(s.el, 8, 30))) * U.disc.value * ss(s.el, -4, 6) * (1 - 0.5 * ss(s.el, 20, 60)));
     const hz = new THREE.Vector3(...k.hor).lerp(new THREE.Vector3(...k.band), 0.35), c = new THREE.Vector3(0.62, 0.65, 0.62).multiplyScalar(Math.pow(day, 1.2)).lerp(hz, 0.25 + 0.6 * (1 - ss(s.el, 0, 25))).lerp(U.grey.value.clone().multiplyScalar(1.05), cast); scene.fog.color.setRGB(c.x, c.y, c.z); scene.fog.density = 0.0013 + 0.0125 * Math.pow(r, 1.25); glow.material.uniforms.dens.value = scene.fog.density;
     st.exposure = lerp(k.exp, k.exp * 1.12, cast); renderer.toneMappingExposure = st.exposure * (st.boost || 1); scene.environmentIntensity = lerp(1.12, 1.25, Math.max(cast * day, 1 - day));
-    const lit = AIR.night.value > 0.04; if (lit !== spotOn) { spotOn = lit; beam.visible = lit; } boards ||= o.boards(); for (const b of boards) b.m.emissiveIntensity = b.k * AIR.night.value; dirty = 1; capT = 0.5;
+    const lit = AIR.night.value > 0.04; if (lit !== spotOn) { spotOn = lit; beam.visible = lit; } shineBoards(); dirty = 1; capT = 0.5;
   }
+  /** Lit boards. Streets come and go while it is night, so this is done all the time, not only when the hour changes. */
+  function shineBoards() { boards ||= o.boards(); const v = AIR.night.value; for (const b of boards) b.m.emissiveIntensity = b.k * v; }
   function envMap() { const p = sky.parent; box.add(sky); U.env.value = 1; const f = U.flash.value; U.flash.value = 0; const rt = gen.fromScene(box, 0.01, 0.1, 10); U.env.value = 0; U.flash.value = f; p.add(sky); scene.environment = rt.texture; envRT?.dispose(); envRT = rt; }
   const strip = (S, a, b, w0, w1, c, lift = 0.03) => { const d = S.userData; if (d.n >= MAXS) return; const i = d.n++ * SEG * 2, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, rx = dy / L, ry = -dx / L; for (let k = 0; k < SEG; k++) { const t = k / (SEG - 1), e = a[0] + dx * t, n = a[1] + dy * t, w = (w0 + (w1 - w0) * t) / 2; for (const s of [-1, 1]) { const j = (i + k * 2 + (s > 0 ? 1 : 0)) * 3, x = e + rx * w * s, y = n + ry * w * s; d.P[j] = x; d.P[j + 1] = height(x, y) + lift; d.P[j + 2] = -y; d.U[j] = s > 0 ? 2 * w : 0; d.U[j + 1] = 2 * w; d.U[j + 2] = t; d.C[j] = c[0]; d.C[j + 1] = c[1]; d.C[j + 2] = c[2]; } } };
   const spark = (e, y, n, c, size) => { const d = glow.userData; if (d.n >= MAXG) return; const i = d.n++; d.P[i * 3] = e; d.P[i * 3 + 1] = y; d.P[i * 3 + 2] = -n; d.C.set(c, i * 3); d.S[i] = size; };
@@ -121,7 +124,7 @@ export function buildEnv(o) {
     set(v, instant) { if (v.rain !== undefined) v.sky = skyOf(v.rain); if (v.sky !== undefined && v.drift === undefined) v.drift = false; for (const k of ['hour', 'sky', 'drift']) if (v[k] !== undefined) st[k] = v[k]; if (instant) { st.s = st.sky; const W = mixSky(st.s); for (const k of ['rain', 'wet', 'pool', 'run', 'flood']) AIR[k].value = W[k]; AIR.screen.value = W.rain > 0.12 ? 1 : 0; } apply(); },
     boost(k) { if (st.boost === k) return; st.boost = k; renderer.toneMappingExposure = st.exposure * k; },
     update(dt, focus) {
-      const t = clock.uTime.value; if (st.drift) st.sky = clamp(2 + 1.15 * Math.sin(t * 0.045) + 0.5 * Math.sin(t * 0.11 + 1), 1, 3); st.s += clamp(st.sky - st.s, -dt / 8, dt / 8); since += dt; if (since > 0.25 && Math.abs(st.s - st.applied) > 0.012 || (st.s === st.sky && st.applied !== st.s && !st.drift)) { since = 0; apply(); }
+      shineBoards(); const t = clock.uTime.value; if (st.drift) st.sky = clamp(2 + 1.15 * Math.sin(t * 0.045) + 0.5 * Math.sin(t * 0.11 + 1), 1, 3); st.s += clamp(st.sky - st.s, -dt / 8, dt / 8); since += dt; if (since > 0.25 && Math.abs(st.s - st.applied) > 0.012 || (st.s === st.sky && st.applied !== st.s && !st.drift)) { since = 0; apply(); }
       // the sky changes first, rain follows in gusts, then the road wets, puddles fill and the slope starts to run; draining is slower than filling
       const W = mixSky(st.s), gust = 1 + 0.22 * Math.sin(t * 0.7) * Math.sin(t * 0.23 + 2), to = (k, v, up, down) => { AIR[k].value += clamp(v - AIR[k].value, -dt / down, dt / up); };
       to('rain', Math.min(1, W.rain * gust), 2.5, 4); const rn = AIR.rain.value; to('wet', W.wet, 5 / (0.35 + rn), 45); to('pool', W.pool, 14 / (0.4 + rn), 60); to('run', W.run, 6, 12); to('flood', W.flood, 40, 130); to('screen', rn > 0.12 ? 1 : 0, 2.2, 3.5);

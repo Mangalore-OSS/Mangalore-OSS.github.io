@@ -27,8 +27,9 @@ import { barrier } from './barrier.js';
 import { makePaths } from '../traffic.js';
 import * as PVS from '../places/pvs.build.js';
 import * as ORNATE from '../places/ornate.build.js';
+import { ADDED_MODELS } from '../places/added.models.js';
 
-const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE };
+const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE, ...ADDED_MODELS };
 const mid = (P) => [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length);
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Everything that has to be drawn, sorted into squares. */

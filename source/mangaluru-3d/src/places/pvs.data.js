@@ -1,8 +1,8 @@
 // KRR Road from Court Road's junction to PVS Circle, the circle, and the first 90 m of MG Road and of KS Rao Road.
 // Street View (May 2025), looked at 22 Dec 2026; links and newer photos: src/data/sources.js, `pvs`.
 // Points were crossed from two or more of 13 camera positions whose places were first fitted to each other (all sight lines agree to about 0.3 degrees).
-// Heights: Street View puts the circle about 4 m below the scene's zero and the road at e -142 already 2 m below it. The first junction's own ground is flat
-// at 0 out to e -152, so the road here starts at 0 and reaches its true height only at e -250; from there west the heights are the measured ones.
+// Heights: Street View puts the circle about 4 m below the scene's zero and the road at e -142 already 2 m below it. The first junction's own ground
+// falls to -2 at e -150 as well (krrFall in src/site.js), so the road here starts at -2 and falls evenly to -3.4 at e -250; from there west the heights are the measured ones.
 // KS Rao Road ends here at e -400: centre of the divider n -30.8, running to compass 234, 8 m clear on each side, height -2.3.
 const M = { line: 'measured', width: 'measured', height: 'measured' };
 const K = { surface: 'concrete', slab: true, grey: 0.4, verge: 0.25, foot: {}, flatL: 30, flatR: 30, blend: 26, basis: M };
@@ -14,9 +14,9 @@ const grooves = (e, n0, n1, w = 1.6) => Array.from({ length: 7 }, (_, i) => ({ k
 export default {
   id: 'pvs', label: 'PVS Circle', source: 'pvs',
   roads: [
-    { id: 'pvs-krr-1', name: 'KRR Road', pts: [[-190, 5.6, -1.5], [-175, 3.6, -0.95], [-162, 1.7, -0.4], [-150, 0.5, 0]], left: 6.6, right: 7.6, ...K },
-    { id: 'pvs-krr-2', name: 'KRR Road', pts: [[-232, 10.5, -2.95], [-210, 7.9, -2.25], [-190, 5.6, -1.5]], left: 7.6, right: 8.4, ...K },
-    { id: 'pvs-krr-3', name: 'KRR Road', pts: [[-268, 12.2, -3.7], [-250, 11.4, -3.4], [-232, 10.5, -2.95]], left: 9.2, right: 9.2, ...K },
+    { id: 'pvs-krr-1', name: 'KRR Road', pts: [[-190, 5.6, -2.56], [-175, 3.6, -2.35], [-162, 1.7, -2.17], [-150, 0.5, -2]], left: 6.6, right: 7.6, ...K },
+    { id: 'pvs-krr-2', name: 'KRR Road', pts: [[-232, 10.5, -3.15], [-210, 7.9, -2.84], [-190, 5.6, -2.56]], left: 7.6, right: 8.4, ...K },
+    { id: 'pvs-krr-3', name: 'KRR Road', pts: [[-268, 12.2, -3.7], [-250, 11.4, -3.4], [-232, 10.5, -3.15]], left: 9.2, right: 9.2, ...K },
     { id: 'pvs-krr-4', name: 'KRR Road', pts: [[-314, 12.9, -4], [-306.6, 13.4, -4], [-290, 12.6, -3.9], [-268, 12.2, -3.7]], left: 9.2, right: 9.8, ...K },
     { id: 'pvs-ksr', name: 'KS Rao Road', pts: [[-341, 4.6, -3.85], [-357.5, -6.1, -3.6], [-367, -12, -3.5], [-384.8, -23.1, -3.2], [-400, -30.8, -2.3]], left: 8, right: 8, median: { w: 0.5, h: 0.42, paint: 'blackyellow', from: 32.5 }, ...K },
     { id: 'pvs-mg', name: 'MG Road', pts: [[-322.6, 14, -4.05], [-324.6, 27, -4.7], [-327.3, 41, -5.7], [-329.6, 61, -6.6], [-330.8, 78.6, -7.2], [-333.3, 88.4, -7.45], [-337.6, 108, -7.9]], left: 11, right: 10.8, median: { w: 0.55, h: 0.4, paint: 'blackyellow', from: 11.5 }, ...K },

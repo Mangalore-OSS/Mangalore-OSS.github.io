@@ -32,6 +32,12 @@ export class LampMap {
       E[o] += v * c[0]; E[o + 1] += v * c[1]; E[o + 2] += v * c[2]; D[o] += v * dx / d; D[o + 1] += v * up / d; D[o + 2] -= v * dn / d; D[o + 3] += v;
     }
   }
+  /** The ground was measured anew inside this box [e0, e1, n0, n1], because a place with its own ground has opened. Light counts as high up when it is far over the ground kept here. */
+  *level([a, b, c, d], ground) {
+    const { W, H, e0, n1, cell, E } = this, g = 3, i0 = Math.max(0, Math.floor((a - e0) / cell)), i1 = Math.min(W - 1, Math.floor((b - e0) / cell)), j0 = Math.max(0, Math.floor((n1 - d) / cell)), j1 = Math.min(H - 1, Math.floor((n1 - c) / cell)), w = Math.ceil((i1 - i0 + 1) * cell / g) + 2, h = Math.ceil((j1 - j0 + 1) * cell / g) + 2; if (i1 <= i0 || j1 <= j0) return;
+    const G = new Float32Array(w * h), x0 = e0 + i0 * cell, y0 = n1 - j0 * cell; for (let j = 0; j < h; j++) { for (let i = 0; i < w; i++) G[j * w + i] = ground(x0 + i * g, y0 - j * g); if (j % 4 === 0) yield null; }
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i - i0 + 0.5) * cell / g, y = (j - j0 + 0.5) * cell / g, p = Math.floor(x), q = Math.floor(y), u = x - p, v = y - q, k = q * w + p; E[(j * W + i) * 4 + 3] = (G[k] * (1 - u) + G[k + 1] * u) * (1 - v) + (G[k + w] * (1 - u) + G[k + w + 1] * u) * v; } yield null;
+  }
   /** Everything not yet on the map, a few at a time. heads: street lamps {e, n, y, k, warm}. */
   *add(heads) {
     let i = 0; for (const h of heads) { if (this.done.has(h)) continue; this.done.add(h); this.light({ e: h.e, n: h.n, y: h.y, I: 125 * h.k, c: h.warm ? [1, 0.6, 0.27] : [0.77, 0.86, 1], R: 38 }); if (++i % 4 === 0) yield null; }

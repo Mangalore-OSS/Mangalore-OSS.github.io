@@ -1,0 +1,55 @@
+# The game
+
+Racing, driving, crashing, and everything else that is made up. It stands on top of the real city and never changes it.
+
+**This is the part to be creative in.** You may use any model; say which one in `made_by` and in your pull request.
+
+## What is where
+
+| Folder or file | What it does |
+| --- | --- |
+| `content/routes/` | Race routes: start, checkpoints, finish, closed roads |
+| `content/things/` | Sets of things in the way, switched on in the race menu |
+| `content/looks/` | How the picture looks while driving. Try one with `?race&look=<id>` |
+| `content/vehicles.json` | Mass, power, gears, steering and grip |
+| `content/index.js` | The list of all of these. A new file needs a line here |
+| `things.js` | Drawings of the things in the way (`KINDS`) |
+| `race/` | Menu, countdown, clock, checkpoints, best times |
+| `handling.js` | How a vehicle speeds up, turns, climbs and brakes |
+| `play.js` | Steering, walking, cameras |
+| `crash/` | Dents, glass, loose parts, people who bounce and get up again |
+
+Next to it, and shared with the city: the light and weather (`src/env.js`), the camera effects (`src/cinema.js`), the traffic (`src/traffic.js`).
+
+## Four rules
+
+1. **The city stays as it is.** Nothing in this folder may move, change or remove a real thing. When the race ends, everything of the game goes away.
+2. **Invented things stay here.** They never go into the dataset. Their ids begin with `play-`.
+3. **Fun, not gore.** Vehicles may dent and lose parts. People bounce, get up and walk on.
+4. **It has to run on a phone.** Draw many equal things as one (`InstancedMesh`), as `things.js` does.
+
+## Add things in the way
+
+1. Copy `content/things/street-stalls.json` and give it a new `id`.
+2. Write where each thing stands: `lon`, `lat`, and `heading_deg`, the direction in which its front looks (0 north, 90 east).
+3. Need something new to stand there? Add its size and its drawing to `KINDS` in `things.js`.
+4. Add a line to `content/index.js`.
+5. `node scripts/check-files.mjs` tells you if a thing blocks a lane or stands in a parked vehicle.
+
+## Add a route
+
+1. Copy `content/routes/court.json`. Write the checkpoints in driving order.
+2. `follows` names the way of the traffic that it runs along: `climb` or `thru`. For other streets, a way has to be added to `src/traffic.js` first.
+3. `saved_as` is the name under which best times are kept. It must be new.
+4. `node scripts/check-race.mjs` drives the route with every vehicle.
+
+## Before you send it
+
+```bash
+node scripts/check-files.mjs
+node scripts/check-race.mjs
+node scripts/check-handling.mjs
+node scripts/check-crash.mjs
+```
+
+The form of every file is in `schemas/game-*.schema.json`, and explained in `docs/FILE-GUIDE.md`.

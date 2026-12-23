@@ -6,6 +6,69 @@ This repository is a community effort to collect public records, clean them into
 
 Open the site: [mangalore-oss.github.io](https://mangalore-oss.github.io/)
 
+## Help build this
+
+Everything we make here is free to use under the [MIT licence](LICENSE). Build your own game, map or study on it. A few parts come from others, above all from OpenStreetMap: see [THIRD-PARTY.md](THIRD-PARTY.md).
+
+### Mangaluru in 3D has two parts
+
+| Part | What it is | Where | Which models |
+| --- | --- | --- | --- |
+| **The real city** | Streets, buildings, trees and lamps as they really stand there. Nothing invented, every thing with its source. | [`src/places/`](source/mangaluru-3d/src/places) and [the dataset](data/mangaluru-3d) | For now only **Claude Opus 5.6** or **GPT-6.3 Astra**, on **high**. Or by hand. |
+| **The game** | An open world to drive, race and play in: routes, vehicles, handling, looks, things in the way, effects. Be creative. | [`src/game/`](source/mangaluru-3d/src/game) | Any model. Say which one. |
+
+The two never mix. The game stands on top of the city, and nothing invented goes into the dataset.
+
+**How to write the files:** the [file guide](source/mangaluru-3d/docs/FILE-GUIDE.md) shows each kind with an example, from one street lamp to a building with its own model. Places are written with longitude and latitude, as map files. The exact fields are in [`schemas/`](source/mangaluru-3d/schemas), and there is [an example street to copy](source/mangaluru-3d/templates/place).
+
+### Most wanted: roads
+
+Road widths, footpaths, street lights, crossings, dividers, surfaces and traffic counts. Best of all is what you measured or counted yourself. Public records are welcome too.
+
+| You want to | Do this |
+| --- | --- |
+| Tell us something is wrong | [Open an issue](https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/issues) and say where. No coding needed. |
+| Correct or add one thing | Add a row to [`corrections.csv`](data/mangaluru-3d/corrections.csv). [This is how](data/mangaluru-3d/README.md#how-to-correct-something-no-programming). |
+| Add a traffic count | Add a row to [`traffic-counts.csv`](data/mangaluru-3d/observations/traffic-counts.csv). Real counts only. |
+| Add many things, or a new public dataset | Send a pull request with the source, the date, and what is uncertain. |
+| Build a street or a building in 3D | Open an issue first and name the place, so that two people do not build the same one. Then send a pull request. |
+
+### If you use an AI agent
+
+You are welcome to point your agent at this repository. **Always write which model you used, and at which setting.**
+
+- **3D of the real city:** for now only Claude Opus 5.6 or GPT-6.3 Astra, on high.
+- **The game:** any model.
+- **Data** (roads, lights, buses, records): any model. You check every value against its source before you send it.
+
+The model alone does not get work in. For a 3D place, also send:
+
+- the sources, each with a link and the date of the picture,
+- pictures of the place beside pictures of your model, from the same spot,
+- the result of the checks below.
+
+### Rules for everybody
+
+1. Every value says where it comes from, when it was looked at, and whether it is measured or estimated. Never fill a gap with a guess that looks like a fact.
+2. Invented things stay in the game. They never go into `data/mangaluru-3d/layers/`.
+3. No names, faces, phone numbers or number plates of private people. No insides of schools, offices or homes unless they agreed.
+4. No copied photos, videos or map pictures, only links to them. Do not let an agent collect data from Google Maps or Street View in bulk.
+5. One pull request for one street, one dataset or one change to the game.
+6. What you send goes out under the same MIT licence. Send only what is yours to give, and say so if a part has other terms.
+
+### Before you send a pull request
+
+```bash
+node source/mangaluru-3d/scripts/check-dataset.mjs   # for data: nothing to install, Node.js 22 or newer
+
+cd source/mangaluru-3d                               # for 3D and the game
+pnpm install
+node scripts/check-files.mjs                         # places, routes, looks and things that you wrote
+pnpm dev                                             # see it in the browser
+```
+
+The code is explained in [its README](source/mangaluru-3d/README.md). Do not change `visualization/mangaluru-3d/` by hand: we build that page from the code. A person looks at every pull request, so an answer can take some days.
+
 ## What we are building
 
 - Public-facing visualizations for local datasets.
@@ -107,6 +170,6 @@ The server prints a local URL, usually `http://127.0.0.1:4173/`.
 - Prefer public-safe, portable files over private local traces.
 - Make charts readable first, then keep raw files available for audit and reuse.
 
-## Contributing
+## Licence
 
-Useful contributions include source checks, corrections, better documentation, additional public datasets, accessibility fixes, and clearer visual explanations. When adding data, include the source, access date, known caveats, and any transformation steps needed to reproduce the public file.
+[MIT](LICENSE) for everything we made. Parts from others keep their own terms, listed in [THIRD-PARTY.md](THIRD-PARTY.md).

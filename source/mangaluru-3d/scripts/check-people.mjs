@@ -4,7 +4,7 @@
 import { spawn } from 'node:child_process';
 import { plan } from '../src/people/join.js';
 import { SHELTER } from '../src/people/cross.js';
-import { Obstacles } from '../src/play.js';
+import { Obstacles } from '../src/game/play.js';
 import { Traffic, FLEET, crowdFleet, busy, parking, boxOf, overlap } from '../src/traffic.js';
 import { EDGE } from '../src/site.js';
 import { LAMPS_ALL } from '../src/places/index.js';

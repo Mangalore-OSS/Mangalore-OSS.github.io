@@ -1,7 +1,7 @@
 // Drives the race course along its line without drawing it: order of checkpoints, times, best run, wrong turns, and that all of it lies inside the open route.
 import { makePaths } from '../src/traffic.js';
 import { room } from '../src/route/fence.js';
-import { course, Race, clockText, ROUTES, wrongWays, closed } from '../src/race/course.js';
+import { course, Race, clockText, ROUTES, wrongWays, closed } from '../src/game/race/course.js';
 const paths = makePaths(); let faults = 0; for (const id in ROUTES) {
 const C = course(paths, id), bad = []; let last = -1; for (const m of C.marks) { if (m.s <= last) bad.push(m.name + ' is out of order'); last = m.s; if (room(m.e, m.n) < 1) bad.push(m.name + ' lies outside the open route'); }
 for (let s = C.start.s; s < C.finish.s + 25; s += 2) { const [e, n] = C.P.at(s); if (room(e, n) < 0.5) { bad.push('closed at ' + e.toFixed(0) + ',' + n.toFixed(0)); break; } }

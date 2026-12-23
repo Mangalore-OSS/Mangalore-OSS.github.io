@@ -1,7 +1,7 @@
 // Knocks and tumbles, without drawing. Are dents where the knock was, never deeper than allowed, and does the lighter one take more?
 // Does everybody who is bumped into stay out of walls, come down on the ground and get back to where they were?
 // node scripts/check-crash.mjs
-import { contact, seenBy, share, dent, fresh, worn } from '../src/crash/dents.js';
+import { contact, seenBy, share, dent, fresh, worn } from '../src/game/crash/dents.js';
 import { toss, hop, stagger, tumble, tumbled } from '../src/people/tumble.js';
 import { solve, skeleton, habits } from '../src/people/pose.js';
 import { person } from '../src/people/record.js';

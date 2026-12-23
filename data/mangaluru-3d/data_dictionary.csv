@@ -2,7 +2,7 @@ layer,field,type,unit,required,allowed_values,meaning
 *,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
 *,code_id,text,,no,,The id the app code uses for the same thing; only roads, buildings, floors, rooms and ways have one.
 *,name,text,,no,,Name on the sign or a plain description. No names of private persons.
-*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road.
 *,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
 *,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
 *,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
@@ -88,7 +88,7 @@ floors,clear_m,number,m,no,1.8 to 20,Height from floor to ceiling. Estimated.
 floors,footprint_m2,number,m2,no,1 to 20000,Ground area. Empty where only a door is seen.
 floors,evidence,text,,yes,inside|door|windows|text|told|floor not certain,"What shows it: inside = a picture taken in it; door = only its door; windows = only its windows from outside; text = only named in writing; told = told by somebody who knows the building, in no picture yet; floor not certain = seen in a picture that may belong to another floor."
 floors,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery,What the room is used for.
+rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery|entrance|escalators|food court|lobby,What the room is used for.
 rooms,building,text,,yes,,The code_id of the building it is in.
 rooms,floor,text,,yes,b4|b3|b2|b1|f0|f1|f2|f3|f4|f5|gallery,"f0 is the floor of the main entrance, f1 the one above it, b1 the one below it. The college counts its room numbers in another way."
 rooms,level_m,number,m,no,-60 to 100,"Floor of the room above the yard of St Aloysius High School, only where it differs from its storey."

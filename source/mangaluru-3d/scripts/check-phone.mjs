@@ -1,6 +1,6 @@
 // Phones keep to one route: runs the checks of the fence and the race the way a phone sees them, and looks that nothing beyond it can be opened. node scripts/check-phone.mjs
 globalThis.matchMedia = () => ({ matches: true }); globalThis.location = { search: '' }; globalThis.localStorage = { getItem: () => null };
-const [{ LEAN }, { OPEN, CLOSED, beyond, room }, { ROUTES }, { PLACES }, { makePaths }] = await Promise.all(['lean', 'route/fence', 'race/course', 'places/index', 'traffic'].map((f) => import(`../src/${f}.js`)));
+const [{ LEAN }, { OPEN, CLOSED, beyond, room }, { ROUTES }, { PLACES }, { makePaths }] = await Promise.all(['lean', 'route/fence', 'game/race/course', 'places/index', 'traffic'].map((f) => import(`../src/${f}.js`)));
 let bad = 0; const say = (t) => { bad++; console.log('FAULT', t); }; if (!LEAN.on) say('not a phone');
 if (OPEN.some((o) => /^(pvs|orn)-/.test(o.id))) say('roads beyond the route are open'); if (Object.keys(ROUTES).join() !== 'court') say('more than one race'); for (const id of ['krr-1', 'ksr-1']) if (!CLOSED.some((c) => c.R.id === id)) say(id + ' is not closed');
 for (const p of PLACES) { const V = Object.entries(p.views || {}), out = V.filter(([, v]) => beyond(v.e, v.n)).length; console.log(`${p.id}: ${V.length - out} of ${V.length} views`); if (['pvs', 'ornate'].includes(p.id) ? out < V.length : ['bunts', 'court', 'ksr'].includes(p.id) && out) say(`${p.id}: ${out} of ${V.length} views left out`); }

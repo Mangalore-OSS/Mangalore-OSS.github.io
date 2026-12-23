@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../../schemas/game-route.schema.json",
+  "id": "pvs",
+  "name": "PVS Circle",
+  "about": "The long way round, on level roads.",
+  "made_by": "Mangalore OSS",
+  "follows": "thru",
+  "phones": false,
+  "saved_as": "pvs-circle",
+  "checkpoints": [
+    { "name": "Bunts Hostel", "lon": 74.8478511, "lat": 12.8765651 },
+    { "name": "Court Road junction", "lon": 74.8451882, "lat": 12.8758058 },
+    { "name": "PVS Circle", "lon": 74.8420554, "lat": 12.8759142 },
+    { "name": "Inland Ornate", "lon": 74.8402679, "lat": 12.8745763 },
+    { "name": "Bishop's House", "lon": 74.8418159, "lat": 12.8733107 },
+    { "name": "City Centre", "lon": 74.8421061, "lat": 12.8710146 }
+  ],
+  "wrong_turns": [
+    { "road": "court-1", "at_m": 24, "closed_side": "further", "sign": "PVS Circle", "barricades": true },
+    { "road": "pvs-mg", "at_m": 26, "closed_side": "further", "sign": "KS Rao Road", "barricades": false },
+    { "road": "court-4", "at_m": 24, "closed_side": "back", "sign": "City Centre", "barricades": true }
+  ]
+}

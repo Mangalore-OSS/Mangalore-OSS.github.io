@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/place.schema.json",
+  "type": "FeatureCollection",
+  "name": "example",
+  "place": {
+    "id": "example",
+    "name": "Example Street",
+    "about": "A street of 90 m that does not exist. It shows every kind of thing once.",
+    "status": "example",
+    "made": { "by": "Mangalore OSS", "with": "Claude Opus 5.6", "setting": "high", "date": "2026-12-23" },
+    "views": [
+      { "id": "example", "name": "Example Street", "lon": 74.7934882, "lat": 12.8785629, "heading_deg": 72 }
+    ],
+    "sources": [
+      { "id": "visit-1", "type": "visit", "title": "Walk along the street with a tape measure", "author": "your-nickname", "date_of_image": "2026-12-23", "date_looked": "2026-12-23" },
+      {
+        "id": "video-1",
+        "type": "video",
+        "title": "Walking video that shows the trees",
+        "author": "Name of the channel",
+        "url": "https://example.org/video",
+        "date_of_image": "2026-11",
+        "date_looked": "2026-12-23",
+        "times": [
+          "1:24",
+          "1:52"
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      }
+    ],
+    "passes": { "roads": "yes", "lights": "yes", "trees": "part", "shapes": "yes", "heights": "part", "conditions": "no", "windows": "no", "boards": "no", "surfaces": "part", "night": "no", "inside": "no", "open": "night and rain, backs of the buildings" },
+    "hides_map_buildings": []
+  },
+  "features": [
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[74.7934606, 12.878572], [74.793737, 12.878572], [74.7940134, 12.878572], [74.7942898, 12.878572]]}, "properties": {"layer": "roads", "code_id": "example-1", "name": "Example Street", "kind": "road", "surface": "concrete", "width_left_m": 3.6, "width_right_m": 3.4, "line_heights_m": [4, 4.1, 4.3, 4.6], "basis_line": "measured", "basis_width": "measured", "basis_heights": "estimated", "seen": "yes", "sources": ["visit-1"], "draw": {"slab": true, "grey": 0.3}}},
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[74.7934606, 12.8786127], [74.7938107, 12.8786127]]}, "properties": {"layer": "footpaths", "kind": "footpath", "road": "example-1", "side": "left", "width_m": 1.8, "material": "paver", "basis_line": "measured", "basis_width": "measured", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[74.793866, 12.8786127], [74.7942898, 12.8786127]]}, "properties": {"layer": "footpaths", "kind": "footpath", "road": "example-1", "side": "left", "width_m": 1.8, "material": "paver", "basis_line": "measured", "basis_width": "measured", "seen": "yes", "sources": ["visit-1"], "note": "Broken off for a gate between 38 and 44 m."}},
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[74.7936448, 12.8786027], [74.7936448, 12.8785431]]}, "properties": {"layer": "crossings-and-dividers", "kind": "zebra-crossing", "road": "example-1", "width_m": 3, "basis_position": "measured", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7935711, 12.8785358]}, "properties": {"layer": "street-lights", "kind": "street-light", "height_m": 7.5, "heads": 1, "arm_deg": 0, "basis_position": "measured", "basis_height": "estimated", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7938476, 12.8785358]}, "properties": {"layer": "street-lights", "kind": "street-light", "height_m": 7.5, "heads": 1, "arm_deg": 0, "basis_position": "measured", "basis_height": "estimated", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.794124, 12.8785358]}, "properties": {"layer": "street-lights", "kind": "street-light", "height_m": 7.5, "heads": 1, "arm_deg": 0, "basis_position": "measured", "basis_height": "estimated", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7935066, 12.8785304]}, "properties": {"layer": "poles", "kind": "line-pole", "material": "concrete", "height_m": 8, "basis_position": "estimated", "basis_height": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7937646, 12.8785304]}, "properties": {"layer": "poles", "kind": "line-pole", "material": "concrete", "height_m": 8, "basis_position": "estimated", "basis_height": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7940226, 12.8785304]}, "properties": {"layer": "poles", "kind": "line-pole", "material": "concrete", "height_m": 8, "basis_position": "estimated", "basis_height": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7942714, 12.8785304]}, "properties": {"layer": "poles", "kind": "line-pole", "material": "concrete", "height_m": 8, "basis_position": "estimated", "basis_height": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7937001, 12.8785141]}, "properties": {"layer": "trees", "kind": "broad", "drawn_size": 0.8, "basis_position": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7939397, 12.8785141]}, "properties": {"layer": "trees", "kind": "rain", "drawn_size": 0.95, "basis_position": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [74.7941977, 12.8785141]}, "properties": {"layer": "trees", "kind": "palm", "drawn_size": 1.1, "basis_position": "estimated", "seen": "yes", "sources": ["video-1"]}},
+    {"type": "Feature", "geometry": {"type": "LineString", "coordinates": [[74.793479, 12.8785214], [74.794253, 12.8785214]]}, "properties": {"layer": "walls", "kind": "wall", "height_m": 1.6, "thickness_m": 0.4, "material": "laterite", "basis_position": "measured", "basis_height": "measured", "seen": "yes", "sources": ["visit-1"], "draw": {"cap": "#8d8475"}}},
+    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[74.7935527, 12.8786208], [74.7937923, 12.8786208], [74.7937923, 12.8786624], [74.7935527, 12.8786624], [74.7935527, 12.8786208]]]}, "properties": {"layer": "open-ground", "kind": "forecourt", "surface": "concrete", "basis_position": "estimated", "seen": "yes", "sources": ["visit-1"]}},
+    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[74.7935527, 12.8786624], [74.7937186, 12.8786624], [74.7937186, 12.8787889], [74.7935527, 12.8787889], [74.7935527, 12.8786624]]]}, "properties": {"layer": "buildings", "code_id": "exampleflats", "name": "Example Flats", "kind": "building", "storeys": 4, "ground_floor_height_m": 3.8, "floor_height_m": 3.1, "basis_front": "measured", "basis_depth": "estimated", "basis_height": "estimated", "seen": "yes", "sources": ["visit-1"], "draw": {"style": "balcony", "roof": "flat", "wall": "#e3d9c4", "trim": "#b9a988", "bay": 3.6, "shops": [{"name": "EXAMPLE STORES", "name_kannada": "ಅಂಗಡಿ", "board": "#b7372c", "letters": "#ffffff", "open": true, "awning": "#3b7f4a"}, {"name": "TEA AND SNACKS", "board": "#e2c04e", "letters": "#2b2b2b", "open": true}, {"open": false}, {"name": "TAILOR", "board": "#27508a", "letters": "#ffffff", "open": false}], "old": 0.4, "faces": ["main", "side", "blank", "side"]}}},
+    {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [[[74.7939213, 12.8786353], [74.7940318, 12.8786353], [74.7940318, 12.8787166], [74.7939213, 12.8787166], [74.7939213, 12.8786353]]]}, "properties": {"layer": "buildings", "code_id": "exampleshop", "name": "Example Tea Shop", "kind": "building", "storeys": 1, "ground_floor_height_m": 3.6, "floor_height_m": 3, "height_m": 5, "basis_front": "measured", "basis_depth": "estimated", "basis_height": "measured", "seen": "yes", "sources": ["visit-1"], "draw": {"model": true}}}
+  ]
+}

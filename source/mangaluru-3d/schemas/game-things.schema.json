@@ -1,0 +1,91 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Things in the way",
+ "description": "A set of invented things that can be switched on for a race.",
+ "type": "object",
+ "required": [
+  "id",
+  "name",
+  "about",
+  "made_by",
+  "status",
+  "things"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "id": {
+   "type": "string",
+   "description": "Small letters, figures and hyphens.",
+   "pattern": "^[a-z][a-z0-9-]*$"
+  },
+  "name": {
+   "type": "string",
+   "description": "In the menu.",
+   "minLength": 3,
+   "maxLength": 24
+  },
+  "about": {
+   "type": "string",
+   "description": "One sentence."
+  },
+  "made_by": {
+   "type": "string",
+   "description": "Your nickname, and the model if one helped: `kavya, Claude Sonnet 5.6`.",
+   "minLength": 2
+  },
+  "status": {
+   "const": "invented",
+   "description": "Always. Real stalls belong into the dataset, with a source."
+  },
+  "things": {
+   "type": "array",
+   "description": "The things.",
+   "items": {
+    "type": "object",
+    "description": "One thing.",
+    "required": [
+     "id",
+     "kind",
+     "lon",
+     "lat",
+     "heading_deg"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "play-, what it is, a number.",
+      "pattern": "^play-[a-z0-9-]+-\\d{4}$"
+     },
+     "kind": {
+      "type": "string",
+      "description": "One of KINDS in src/game/things.js: stall-banana, stall-panipuri, crates, cone. New kinds are welcome there."
+     },
+     "lon": {
+      "type": "number",
+      "description": "Longitude in degrees, WGS84. East of Greenwich, so about 74.8.",
+      "minimum": 74.78,
+      "maximum": 74.93
+     },
+     "lat": {
+      "type": "number",
+      "description": "Latitude in degrees, WGS84. About 12.9.",
+      "minimum": 12.8,
+      "maximum": 12.96
+     },
+     "heading_deg": {
+      "type": "number",
+      "description": "Where its front looks: 0 north, 90 east.",
+      "minimum": 0,
+      "maximum": 360
+     }
+    }
+   },
+   "minItems": 1,
+   "maxItems": 60
+  }
+ }
+}

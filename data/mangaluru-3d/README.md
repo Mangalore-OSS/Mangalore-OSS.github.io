@@ -1,6 +1,6 @@
 # Mangaluru city centre: the open dataset
 
-This folder lists what stands in one part of Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road with PVS Circle and City Centre, Light House Hill, and the St Aloysius campus between them (outsides only). It holds more than 1,200 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
+This folder lists what stands in one part of Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road with PVS Circle and City Centre, Light House Hill with Lobo Prabhu Court, and the St Aloysius campus between them. Most buildings are known from outside only; the halls and floors of the City Centre mall are listed too. It holds more than 1,300 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
 
 **How it fits with the 3D city.** This folder and the [3D city](https://mangalore-oss.github.io/visualization/mangaluru-3d/) describe the same streets. A correction you send is kept here first. It does not appear in the 3D city by itself yet; we add it there by hand.
 
@@ -152,7 +152,7 @@ A row that was taken gets the state `applied`. If a row is not wanted, write `de
 
 You are welcome to look around, check it and correct it. Please read these four points before you use it in work of your own.
 
-- **There is no licence yet.** We have not decided the terms for reuse. If you want to use the data in a project, open an issue and ask first.
+- **It is free to use.** What we made is under the [MIT licence](../../LICENSE): use it, change it, build a game on it, also for money. Keep the licence text with it. The points below are the parts that are not ours to give. The whole list is in [THIRD-PARTY.md](../../THIRD-PARTY.md).
 - **Please credit OpenStreetMap.** Some building outlines come from OpenStreetMap. Write "© OpenStreetMap contributors" next to anything you make with them. If you change those outlines and share the result, its [Open Database Licence](https://www.openstreetmap.org/copyright) asks you to share it under the same terms.
 - **Most sizes were read from Google Street View.** No Google picture is in this folder, only the numbers we read from them. We have not yet confirmed that Google's terms allow this, so take care before you build on it, above all for paid work.
 - **Photos and videos belong to the people who made them.** `source_manifest.csv` links to them, so you can see what we looked at.

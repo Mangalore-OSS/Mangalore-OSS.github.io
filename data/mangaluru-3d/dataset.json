@@ -3,7 +3,7 @@
  "title": "Mangaluru city centre: roads, lights, buildings and trees from Bunts Hostel to City Centre",
  "version": "0.1.0",
  "generated": "2026-12-23",
- "licence": "not chosen yet; see README.md before publishing",
+ "licence": "MIT for what we made; parts from OpenStreetMap: ODbL 1.0; see README.md",
  "coordinate_system": "WGS84 longitude, latitude (EPSG:4326), 7 decimals",
  "origin": {
   "what": "Point 0, 0 of the metres used in the app: the junction of Court Road and KRR Road. x = east, y = north. Height 0 is the road there (41 m in Street View).",
@@ -19,9 +19,9 @@
    "what": "Centre lines of roads, lanes and drives, with width, surface and height",
    "idPrefix": "mlr-road-",
    "geometry": "LineString",
-   "count": 34,
-   "lines": 34,
-   "hash": "021a6a0fd90d9848"
+   "count": 36,
+   "lines": 36,
+   "hash": "5f19f258477a97aa"
   },
   {
    "name": "road-widths",
@@ -39,9 +39,9 @@
    "what": "Stretches of footpath, as the middle line of the walk",
    "idPrefix": "mlr-footpath-",
    "geometry": "LineString",
-   "count": 42,
-   "lines": 42,
-   "hash": "f4ff20c8e66068c6"
+   "count": 43,
+   "lines": 43,
+   "hash": "c13f603a77e8303f"
   },
   {
    "name": "crossings-and-dividers",
@@ -59,9 +59,9 @@
    "what": "Street lights and other lamps on poles; one line is one pole",
    "idPrefix": "mlr-light-",
    "geometry": "Point",
-   "count": 116,
-   "lines": 116,
-   "hash": "64d9f4adb97eb96e"
+   "count": 118,
+   "lines": 118,
+   "hash": "c74796e02b3dc262"
   },
   {
    "name": "poles",
@@ -69,9 +69,9 @@
    "what": "Power and cable poles, transformers, traffic signals",
    "idPrefix": "mlr-pole-",
    "geometry": "Point",
-   "count": 112,
-   "lines": 113,
-   "hash": "d1428153f45d4df6"
+   "count": 121,
+   "lines": 122,
+   "hash": "602744ba5dcca82d"
   },
   {
    "name": "buildings",
@@ -79,9 +79,9 @@
    "what": "Outlines of the buildings that were modelled one by one",
    "idPrefix": "mlr-building-",
    "geometry": "Polygon",
-   "count": 193,
-   "lines": 193,
-   "hash": "68c9732772a978e2"
+   "count": 204,
+   "lines": 204,
+   "hash": "0c755a8577f97a8e"
   },
   {
    "name": "trees",
@@ -89,9 +89,9 @@
    "what": "Trees that were placed one by one",
    "idPrefix": "mlr-tree-",
    "geometry": "Point",
-   "count": 490,
-   "lines": 491,
-   "hash": "4f5370c1eb99ad36"
+   "count": 505,
+   "lines": 506,
+   "hash": "5a7fbfff364c1f95"
   },
   {
    "name": "woods",
@@ -109,9 +109,9 @@
    "what": "Courtyards, playgrounds, forecourts and stages, as outlines",
    "idPrefix": "mlr-ground-",
    "geometry": "Polygon",
-   "count": 10,
-   "lines": 10,
-   "hash": "e7d3f2a8bd9c757b"
+   "count": 11,
+   "lines": 11,
+   "hash": "99d8ee27d7500bc6"
   },
   {
    "name": "monuments",
@@ -129,9 +129,9 @@
    "what": "Floors of buildings whose inside was modelled, one outline for each floor",
    "idPrefix": "mlr-floor-",
    "geometry": "Polygon",
-   "count": 0,
-   "lines": 0,
-   "hash": "c8c928d59c7bf740"
+   "count": 5,
+   "lines": 5,
+   "hash": "e5ea62e4f98699be"
   },
   {
    "name": "rooms",
@@ -139,9 +139,9 @@
    "what": "Rooms, corridors and stairs inside buildings",
    "idPrefix": "mlr-room-",
    "geometry": "Polygon",
-   "count": 0,
-   "lines": 0,
-   "hash": "d9bbdc57e29c8f08"
+   "count": 8,
+   "lines": 8,
+   "hash": "56657932fa2cf2b6"
   },
   {
    "name": "ways",
@@ -149,9 +149,9 @@
    "what": "What joins two places inside and round a building: stairs, lifts, doors and gates, with who may use them (a lift is a point, the others are the line one walks)",
    "idPrefix": "mlr-way-",
    "geometry": "Point|LineString",
-   "count": 0,
-   "lines": 0,
-   "hash": "95a02b0c1757d21a"
+   "count": 9,
+   "lines": 9,
+   "hash": "5587b1a09c7ba94d"
   },
   {
    "name": "walls",
@@ -159,9 +159,9 @@
    "what": "Walls, fences, rails and gates",
    "idPrefix": "mlr-wall-",
    "geometry": "LineString",
-   "count": 66,
-   "lines": 69,
-   "hash": "c4ebd44f64434a39"
+   "count": 73,
+   "lines": 76,
+   "hash": "b24b116db1d15ec0"
   },
   {
    "name": "signs-and-hoardings",
@@ -169,9 +169,9 @@
    "what": "Hoardings (as a line from one lower corner to the other) and road signs (as a point)",
    "idPrefix": "mlr-sign-",
    "geometry": "Point|LineString",
-   "count": 75,
-   "lines": 75,
-   "hash": "1b1ae1bc6397c2d5"
+   "count": 82,
+   "lines": 82,
+   "hash": "e196f6ad277c3771"
   },
   {
    "name": "parking",
@@ -179,9 +179,9 @@
    "what": "Kerbs where rows of vehicles stand",
    "idPrefix": "mlr-parking-",
    "geometry": "LineString",
-   "count": 18,
-   "lines": 18,
-   "hash": "8c21d3736478fac3"
+   "count": 20,
+   "lines": 20,
+   "hash": "3730e1572d63d381"
   },
   {
    "name": "stops-and-stands",

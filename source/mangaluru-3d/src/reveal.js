@@ -7,7 +7,11 @@ export const clock = { uT: { value: 0 }, uTime: { value: 0 } };
 // Weather and light shared by every shader: all 0..1, except flood = water level in metres above the road crown.
 export const AIR = { night: { value: 0 }, day: { value: 1 }, dim: { value: 0 }, wet: { value: 0 }, rain: { value: 0 }, flood: { value: -0.2 }, flash: { value: 0 },
   // pool = how full the puddles are, run = water running down the slope, screen = rain curtains down, scr = last frame (colour, distance) for road reflections
-  pool: { value: 0 }, run: { value: 0 }, screen: { value: 0 }, scr: { value: null }, scrOn: { value: 0 }, proj: { value: new THREE.Matrix4() } };
+  pool: { value: 0 }, run: { value: 0 }, screen: { value: 0 }, scr: { value: null }, scrOn: { value: 0 }, proj: { value: new THREE.Matrix4() },
+  // hazeD, hazeC = where the sun stands and how much of its colour the haze carries
+  hazeD: { value: new THREE.Vector3(0, 1, 0) }, hazeC: { value: new THREE.Vector3() },
+  // stir = moves the dot pattern of soft shadows from picture to picture
+  stir: { value: 0 } };
 /** The map of street light (src/lampmap.js): map = light and ground height in one half, where the light comes from in the other, box = its corner and 1 / size, on = how far the lamps are up. */
 export const LAMPLIGHT = { map: { value: null }, box: { value: new THREE.Vector4(0, 0, 1, 1) }, on: { value: 0 } };
 // layer: [start second, seconds per metre from the junction, seconds per metre of height]
@@ -66,6 +70,20 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
       #endif
       #include <opaque_fragment>`);
   }
+  // Air between here and there: blue is scattered first, haze lies low, and towards the sun it glows.
+  if (this.fog !== false) { sh.uniforms.uHazeD = AIR.hazeD; sh.uniforms.uHazeC = AIR.hazeC; sh.uniforms.uHazeK = AIR.day; sh.fragmentShader = 'uniform vec3 uHazeD,uHazeC; uniform float uHazeK;\n' + sh.fragmentShader.replace('#include <fog_fragment>', `
+    #ifdef USE_FOG
+      { vec3 hv=normalize(vRW-cameraPosition); float hd=vFogDepth, dd=hd*fogDensity; vec3 hf=1.-exp(-(dd*dd*mix(.6,1.,exp(-max(vRW.y-6.,0.)*.03))*vec3(.9,1.,1.16)+hd*.00055*uHazeK*vec3(.7,1.,1.45)));
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor+uHazeC*pow(max(dot(hv,uHazeD),0.),5.),hf); }
+    #endif`); }
+  // The soft edge of a shadow is five dots in a pattern. While pictures are joined over time (src/cinema.js) the pattern moves with each one, so it melts into an even edge.
+  if (!LEAN.on && sh.fragmentShader.includes('#include <shadowmap_pars_fragment>')) { sh.uniforms.uStir = AIR.stir; sh.fragmentShader = 'uniform float uStir;\n' + sh.fragmentShader.replace('#include <shadowmap_pars_fragment>', THREE.ShaderChunk.shadowmap_pars_fragment.replaceAll('interleavedGradientNoise( gl_FragCoord.xy )', 'interleavedGradientNoise( gl_FragCoord.xy + uStir )')); }
+  // Paint, metal and glass have no picture of their surface. Close by they get one worked out here: panes that are not quite flat, brushed and touched metal, smudges in the gloss.
+  if (!LEAN.on && !this.normalMap && !this.bumpMap && (u.litglass || u.macro)) { const G = u.litglass ? [1.1, 0.011, 9, 0.5] : this.metalness > 0.3 ? [16, 0.0011, 5, 0.42] : this.roughness < 0.3 ? [1.6, 0.006, 6, 0.6] : [26, 0.0009, 4, 0.3];
+    sh.fragmentShader = sh.fragmentShader.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      float nearK=1.-smoothstep(${u.litglass ? '40.,90.' : '9.,26.'},length(vViewPosition)); if(nearK>0.) roughnessFactor*=1.+${G[3].toFixed(2)}*nearK*(rvN(vRW*${G[2].toFixed(1)}+3.)*2.-1.);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      if(nearK>0.){ float bh=rvN(vRW*${G[0].toFixed(1)})*${G[1].toFixed(4)}*nearK; vec3 bx=dFdx(-vViewPosition), by=dFdy(-vViewPosition), r1=cross(by,normal), r2=cross(normal,bx); float bd=dot(bx,r1); vec3 bg=sign(bd)*(dFdx(bh)*r1+dFdy(bh)*r2); normal=normalize(max(abs(bd),1e-9)*normal-bg); }`); }
   // Rain darkens and polishes everything out of doors, most of all what faces the sky.
   sh.uniforms.uWet = AIR.wet; sh.uniforms.uNight = AIR.night; sh.fragmentShader = 'uniform float uWet; uniform float uNight;\n' + sh.fragmentShader;
   if (u.key !== 'ground' && (u.layer || 'always') !== 'always') sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
@@ -80,7 +98,7 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
 };
 THREE.Material.prototype.customProgramCacheKey = function () {
   const u = this.userData || {};
-  return [u.macro || 0, u.streak || 0, !!u.foliage, !!u.sway, !!u.litglass, u.indoor || '', !!u.xray, u.mesh || 0, (u.layer || 'always') === 'always', u.key || ''].join();
+  return [u.macro || 0, u.streak || 0, !!u.foliage, !!u.sway, !!u.litglass, u.indoor || '', !!u.xray, u.mesh || 0, (u.layer || 'always') === 'always', u.key || '', this.fog === false, !LEAN.on && !this.normalMap && !this.bumpMap && (this.metalness > 0.3 ? 'm' : this.roughness < 0.3 ? 'g' : 'p')].join();
 };
 
 const depth = {};
