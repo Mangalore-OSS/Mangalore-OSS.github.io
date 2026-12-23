@@ -112,7 +112,7 @@ export function* buildingSteps(scene, M) {
     gable(k, 0, W, -Dp, 0, H + 0.4, H + 3, 'tile', '#e9ded2', 0.9); };
   yield null; // the cream and the tan block behind the wall, the kiosk and the yellow shop house: src/places/junction.build.js
   { k.frame(32, 9, -52, 2.82); k.box('plaster', 0, 0, -12, 26, 3.6, 12, '#6d5a4e'); const g = box(28, 0.1, 14.6); g.rotateX(-0.2); g.translate(13, 5, -6); k.add('sheet', g, '#5d5650'); } // long low shed under a dark sheet roof
-  block(-3, 17.5 + 40, 0, 26, 14, 12, 0, '#cfd3d4', '#a9b2b6', false); block(-116, -13, 3.16, 34, 14, 16.5, 0, '#b8644c', '#8e4636', true);
+  block(-3, 17.5 + 40, 0, 26, 14, 12, 0, '#cfd3d4', '#a9b2b6', false); // the invented red block at (-116, -13) is gone: the ITI's own buildings stand there (src/places/aloysius.iti.js)
   k.frame(-2.8, 7, -34, 3.2); k.box('laterite', 0, 0, -4.6, 4.2, 4.6, 4.6); { const g = box(5.4, 0.1, 6); g.rotateZ(0.12); g.translate(2.1, 4.95, -2.3); k.add('sheet', g, '#8d877c'); }
   k.frame(7.4, 7, -34.4, 3.2); for (let x = 0; x <= 9; x += 2.25) { k.tube('metal', [[x, 0, 0], [x, 3.3, 0]], 0.05, '#4c443c'); k.tube('metal', [[x, 0, -5], [x, 3.9, -5]], 0.05, '#4c443c'); } { const g = box(10, 0.08, 6.4); g.rotateX(0.11); g.translate(4.5, 3.7, -2.5); k.add('sheet', g, '#77706a'); } k.box('laterite', 0, 0, -5.4, 9.4, 2.4, 0.4); k.box('plaster', 1, 0, -4.8, 6, 2.6, 3.4, '#8a6f5d');
   yield* k.steps(scene, 'buildings');

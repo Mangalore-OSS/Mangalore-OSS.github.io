@@ -9,9 +9,11 @@ const up = new THREE.Vector3(0, 1, 0); let FM = null, FROND = null;
 function leaves() {
   if (FM) return FM; const T = {}; for (const n of ['banyan', 'fine', 'broad', 'vine', 'flower']) T[n] = leafCard(n); for (const n of ['grass', 'dry', 'root', 'palm', 'banana']) T[n] = strandCard(n);
   const mat = (map, o = {}) => { const m = new THREE.MeshStandardMaterial({ map, alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.96, metalness: 0, envMapIntensity: 0.55 }); m.userData = { foliage: true, sway: o.sway ?? true }; return m; };
-  return (FM = Object.fromEntries(Object.keys(T).map((k) => [k, mat(T[k], { sway: !['root', 'dry'].includes(k) })])));
+  return (FM = Object.fromEntries(Object.keys(T).map((k) => { const m = mat(T[k], { sway: !['root', 'dry'].includes(k) }); m.userData.kind = k; return [k, m]; })));
 }
-const frond = (L) => { const g = new THREE.PlaneGeometry(1.9, L, 2, 9); g.translate(0, L / 2, 0); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i), t = y / L; P.setXYZ(i, P.getX(i) * (t < 0.12 ? 0.35 : 1), y * (1 - 0.12 * t), t * t * L * 0.6 - Math.abs(P.getX(i)) * 0.3); } g.computeVertexNormals(); return g; };
+/** Its own copy of the material of one kind of leaf (for src/light.js). */
+export const leafMaterial = (kind) => { const F = leaves()[kind], m = F.clone(); m.userData = { ...F.userData }; return m; };
+export const frond = (L, rows = 9) => { const g = new THREE.PlaneGeometry(1.9, L, 2, rows); g.translate(0, L / 2, 0); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i), t = y / L; P.setXYZ(i, P.getX(i) * (t < 0.12 ? 0.35 : 1), y * (1 - 0.12 * t), t * t * L * 0.6 - Math.abs(P.getX(i)) * 0.3); } g.computeVertexNormals(); return g; };
 
 /** Every leafy crown that was drawn, as a flattened ball: [e, height, n, radius, half height]. For working out the shade (src/data/walks.js). */
 export const CROWNS = [];
@@ -59,6 +61,8 @@ export function plantKit(scene, M, height, hold = false) {
     const tw = near ? 7 : 3, J = (v) => v * rr(0.88, 1.12);
     if (kind === 'rain') return tree(e, n, { r: 0.42 * s, fork: 5 * s, leaf: 'fine', size: 1.35 * z, density: 3.4 * d, twigs: tw, tone: 1.2, bark: '#d9cbb9', crown: [[0, J(11.5 * s), 0, 5 * s, 3 * s], [J(5.4 * s), J(10 * s), 1.6 * s, 4.4 * s, 2.5 * s], [-J(5.2 * s), J(9.8 * s), -s, 4.4 * s, 2.5 * s], [s, 9.2 * s, J(5 * s), 4 * s, 2.3 * s], [-s, 9.4 * s, -J(4.6 * s), 4 * s, 2.3 * s]] });
     if (kind === 'banyan') return tree(e, n, { r: 0.62 * s, fork: 3.8 * s, leaf: 'banyan', size: 1.45 * z, density: 3.4 * d, twigs: tw, tone: 0.95, crown: [[0, J(10 * s), 0, 5 * s, 3.8 * s], [J(4.6 * s), 7.8 * s, -s, 4 * s, 3 * s], [-J(4.6 * s), 8 * s, s, 4 * s, 3 * s], [s, 7.4 * s, -J(4 * s), 3.7 * s, 2.7 * s], [0, 7.6 * s, J(4 * s), 3.8 * s, 2.7 * s]] });
+    // old roadside tree, crown lifted high over the traffic by years of cutting: long bare trunk, open branches, leaves from the third floor up
+    if (kind === 'tall') return tree(e, n, { r: 0.4 * s, fork: 6.6 * s, leaf: 'banyan', size: 1.3 * z, density: 2.7 * d, twigs: near ? 11 : 4, tone: 0.92, bark: '#a08f7c', lean: [rr(-0.4, 0.4), rr(-0.8, 0)], branch: 0.2 * s, crown: [[0, J(14.6 * s), 0, 4.6 * s, 3.2 * s], [J(4.8 * s), 12.2 * s, -1.4 * s, 3.9 * s, 2.5 * s], [-J(4.8 * s), 12.6 * s, -s, 3.9 * s, 2.6 * s], [0.6 * s, J(11.4 * s), -J(5.6 * s), 4.2 * s, 2.3 * s], [-1.6 * s, 10.4 * s, -J(8 * s), 2.8 * s, 1.7 * s], [s, 13 * s, 2.6 * s, 3 * s, 2.2 * s]] });
     return tree(e, n, { r: 0.3 * s, fork: 3.6 * s, leaf: kind, size: 1.35 * z, density: 3 * d, twigs: tw, tone: rr(0.95, 1.2), crown: [[0, J(8.6 * s), 0, 4 * s, 3.1 * s], [J(2.9 * s), 6.8 * s, s, 3.1 * s], [-J(2.9 * s), 7.1 * s, -s, 3.1 * s], [0.4 * s, 6.4 * s, -J(2.6 * s), 2.7 * s]] });
   }
   /** Draw what was held back. */

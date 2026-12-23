@@ -7,10 +7,10 @@ import { layBands, layGates } from './lanes.js';
 const CELL = 0.5, BOX = [-560, 420, -700, 210], NX = Math.ceil((BOX[1] - BOX[0]) / CELL), NY = Math.ceil((BOX[3] - BOX[2]) / CELL), LOW = 1.7; // metres: anything lower than this on a new strip is cleared
 const plain = (s) => s.tram === 'none' && !s.cycle && !s.foot;
 
-export function joinImprove({ scene, M, fleet, fine, env }) {
-  const layer = buildImprove(scene, M, { height: groundHeight }), T = fleet.T; let up = null, kind = null, lamps = [], ready = false, asked = null;
+export function joinImprove({ scene, M, fleet, fine, env, people = () => null }) {
+  const layer = buildImprove(scene, M, { height: groundHeight }), T = fleet.T; let up = null, kind = null, lamps = [], ready = false, asked = null, cycles = null;
   const cell = (e, n) => { const i = Math.floor((e - BOX[0]) / CELL), j = Math.floor((n - BOX[2]) / CELL); return i < 0 || j < 0 || i >= NX || j >= NY ? -1 : j * NX + i; };
-  const plans = (s) => [layer.plan('main'), ...(s.cycle || s.foot ? [layer.plan('court')] : [])].filter((P) => P.V);
+  const wanted = (s) => [layer.plan('main'), ...(s.cycle || s.foot ? [layer.plan('court')] : [])], plans = (s) => wanted(s).filter((P) => P.V);
 
   /** How much higher the new street lies than the ground, and what each spot has become: 1 street, 2 the divider that stays, 3 under a tram. */
   function* survey(s) {
@@ -31,20 +31,28 @@ export function joinImprove({ scene, M, fleet, fine, env }) {
   /** Quick look before the corners are read: could a piece this big here touch the new street at all? */
   function near(e, n, r) { const d = Math.min(r, 6); if (kind[cell(e, n)] || (r > 6)) return true; for (const [a, b] of [[d, 0], [-d, 0], [0, d], [0, -d]]) { const c = cell(e + a, n + b); if (c >= 0 && kind[c]) return true; } return false; }
   function parked(on) {
-    for (const F of fleet.flocks) for (const m of F.M) { const p = m.p; let off = false; if (on) for (const P of plans(layer.state)) { const o = P.line.road.near(p.e, p.n), g = o.r > 0 ? 1 : 0, half = p.W / 2; if (o.over > 0.5) continue; const at = (k) => P.at(o.s, g, k), free = at('bay') - at('lane') > 1.9 && o.d - half > at('lane') - 0.15 && o.d + half < at('rest') + 0.2; if (o.d - half < at('foot') && !free) off = true; } p.away = off; }
+    for (const F of fleet.flocks) for (const m of F.M) { const p = m.p; let off = false; if (on) for (const P of wanted(layer.state)) { const o = P.line.road.near(p.e, p.n), g = o.r > 0 ? 1 : 0, half = p.W / 2; if (o.over > 0.5) continue; const at = (k) => P.at(o.s, g, k), free = at('bay') - at('lane') > 1.9 && o.d - half > at('lane') - 0.15 && o.d + half < at('rest') + 0.2; if (o.d - half < at('foot') && !free) off = true; } p.away = off; }
     for (const b of fleet.boxes) { const p = b.of; if (!p) continue; if (p.away && b.e < 1e5) { b.was = b.e; b.e = 1e6; } else if (!p.away && b.was !== undefined) { b.e = b.was; delete b.was; } } fleet.look();
   }
   /** The moment the street changes, everyone on it finds a place in the new lanes (drawn as a quick glide across, c.glide); whoever has none comes back later from the end of the road. */
   function settle() { for (const c of T.cars) { if (c.out || c.hero || c.lane === undefined || !c.P.band?.[Math.round(c.s / 2)]) continue; const off = T.aim(c, c.s); if (Math.abs(off - c.off) < 0.5) continue; c.glide = c.off - off; c.off = off; c.slant = c.steer = 0; T.pose(c); if (T.blocked(c, c.box, 0.2, T.cars)) { c.out = true; c.wait = 2 + (c.id % 9); } } }
   function lights(on) { for (const l of lamps) { const i = env.heads.indexOf(l); if (i >= 0) env.heads.splice(i, 1); } lamps = []; if (on) { const n = env.heads.length; env.addLamps(layer.lamps()); lamps = env.heads.slice(n); } }
-  function* clean(on) { if (on) yield* survey(layer.state); else up = kind = null; parked(on); lights(on); yield null; yield* layBands(T.paths, on ? plans(layer.state) : []); layGates(T.paths, on ? layer.plan('main') : null); if (on) settle(); yield* fine.clear(on ? goes : null, near); }
+  function* clean(on) { if (on) yield* survey(layer.state); else up = kind = null; changed = true; parked(on); lights(on); yield null; yield* layBands(T.paths, on ? plans(layer.state) : []); layGates(T.paths, on ? layer.plan('main') : null); if (on) settle(); if (layer.state.cycle) yield* ride(); yield* fine.clear(on ? goes : null, near); }
+  /** Where people on foot go: from the cycle lane and the edge of the road onto the new footpath, clear of the trees and benches along its edge where it is wide enough. Metres [east, north], or null. */
+  function aside(e, n, stands) { let best = null; for (const P of wanted(layer.state)) { const o = P.line.road.near(e, n); if (o.over <= 0 && o.d < 16 && (!best || o.d < best.o.d)) best = { P, o }; } if (!best) return null; const { P, o } = best, g = o.r > 0 ? 1 : 0, L = P.line, foot = P.at(o.s, g, 'foot'), cyc = P.at(o.s, g, 'cyc'), f = foot - cyc; if (f < 0.9 || o.d > foot || o.d < 1.2 || L.inJunction(o.s, g, 0.5) || (stands && o.d > cyc + 0.25)) return null; // whoever stands on the footpath already stays
+    const a = cyc + Math.min(1.4, f * 0.55), b = foot - Math.min(0.35, f * 0.3), s = g ? 1 : -1, p = L.at(o.s, s * o.d); for (let q = a + (b - a) * (o.d - 1.2) / (foot - 1.2); q > cyc + 0.3; q -= 0.3) { const t = L.at(o.s, s * q); if (!people()?.look || people().look(t[0], t[1]) === 0) return [t[0] - p[0], t[1] - p[1]]; } return null; }
+  let told = null, changed = false; const tell = () => { const p = people(); if (p?.street && (changed || (up && told !== p))) { told = p; changed = false; p.street(plain(layer.state) ? null : aside); } };
+  /** People on bicycles and kick scooters: made the first time somebody asks for cycle lanes, out only while there are any. */
+  const height = (e, n) => groundHeight(e, n) + lift(e, n), carBoxes = () => [...T.cars.filter((c) => !c.out).map((c) => Object.assign(c.box, { v: c.v })), ...T.guests.filter((g) => !g.rider)], walkers = () => (people()?.crowd?.people || []).filter((x) => x.out && !x.fall);
+  function* ride() { if (!cycles) { const { cyclists } = yield* wait(import('./cyclists.js')); cycles = yield* cyclists(scene, { height, cars: carBoxes, people: walkers, env: () => fleet.env, mats: fleet.mats }); } cycles.set(layer.state.cycle && !plain(layer.state) ? wanted(layer.state) : []); }
+  function* wait(p) { let v = null, bad = null; p.then((x) => { v = x; }, (e) => { bad = e; }); while (!v) { if (bad) throw bad; yield null; } return v; }
   let job = null; /** Works for a few milliseconds a frame, so the picture never stops. */ const work = (ms = 10) => { const t = performance.now(); while (job && performance.now() - t < ms) if (job.next().done) job = null; };
 
   layer.traffic = () => [...T.cars.filter((c) => !c.out).map((c) => c.box), ...T.guests.filter((g) => g.tram === undefined)];
   return {
-    layer, lift, work, get busy() { return !!job || !ready; }, get state() { return layer.state; },
+    layer, lift, work, get cycles() { return cycles; }, get busy() { return !!job || !ready; }, get state() { return layer.state; },
     /** Choose: {tram: 'none' | 'one' | 'two' | 'reserved', cycle, foot}. */
-    set(s) { layer.set(s); ready = false; asked = layer.state; job = plain(layer.state) ? clean(false) : null; if (job) ready = true; },
-    update(dt, camera) { layer.update(dt, camera); T.shut = layer.trams.shuts || null; if (!ready && asked && layer.standing()) { ready = true; job = clean(true); } work(); if (T.guests.some((g) => g.tram !== undefined) || layer.trams.list.length) T.guests = [...T.guests.filter((g) => g.tram === undefined), ...layer.boxes()]; },
+    set(s) { layer.set(s); ready = false; asked = layer.state; cycles?.set([]); job = plain(layer.state) ? clean(false) : null; if (job) ready = true; else parked(true); /* parked vehicles leave first, before the new lanes appear */ },
+    update(dt, camera) { layer.update(dt, camera); T.shut = layer.trams.shuts || null; if (!ready && asked && layer.standing()) { ready = true; job = clean(true); } if (changed || up) tell(); work(); cycles?.update(dt, camera); if (T.guests.some((g) => g.tram !== undefined || g.rider) || layer.trams.list.length || cycles?.on) T.guests = [...T.guests.filter((g) => g.tram === undefined && !g.rider), ...layer.boxes(), ...(cycles ? cycles.boxes() : [])]; },
   };
 }

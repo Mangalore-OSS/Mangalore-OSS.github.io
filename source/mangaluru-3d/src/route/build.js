@@ -25,8 +25,10 @@ import { northside, southside } from '../places/junction.street.js';
 import { barriers } from './fence.js';
 import { barrier } from './barrier.js';
 import { makePaths } from '../traffic.js';
+import * as PVS from '../places/pvs.build.js';
+import * as ORNATE from '../places/ornate.build.js';
 
-const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION };
+const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE };
 const mid = (P) => [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length);
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Everything that has to be drawn, sorted into squares. */
@@ -43,11 +45,16 @@ export function squares() {
   for (const b of barriers(makePaths())) add([b.e, b.n], 'barrier', b);
   return [...M.values()];
 }
+/** Runs of poles that are strung together, by the place and number of their first pole. The same lists every time: they are what `strings` remembers. */
+let RUNS = null;
+const runs = () => { if (RUNS) return RUNS; const M = RUNS = new Map(); for (const p of PLACES) { let run = []; for (const [i, q] of (p.poles || []).entries()) { const l = run[run.length - 1]; if (l && Math.hypot(l[0] - q[0], l[1] - q[1]) > 62) run = []; run.push(q); if (run.length === 1) M.set(p.id + i, Object.assign(run, { place: p })); } } return M; };
+/** Every run that does not hang yet, wherever it is, each as a group of its own. */
+export function* hang(scene, M, strings) { for (const run of runs().values()) { if (strings.has(run)) continue; strings.add(run); const k = new Kit(M), root = new THREE.Group(); root.name = 'strings'; line(k, run, run.place.buildings || []); yield* k.steps(root, 'street'); if (root.children.length) { root.visible = false; scene.add(root); yield root; } } }
 /** A generator: builds square after square and yields each as {root, e, n}. In between it yields null, a place to pause and draw a frame. off(square) says how far away a square still is; it is asked again before each one, so what lies ahead of a moving player is always built next. before(square): steps to take first (the ground there). Each result carries off: how far the nearest one still missing is, and square: what to hand in again as `left` to build it once more. within(square): build only these. strings: a list that remembers which runs of poles hang already; with it they come as results of their own (strings: true), since a run crosses several squares. */
 export function* buildRoute(scene, M, { off = (q) => Math.hypot(q.e, q.n), before = null, detail = 1, left = new Set(squares()), within = null, strings = null } = {}) {
   const nearest = () => { let b = null, d = Infinity; for (const q of left) { if (within && !within(q)) continue; const x = off(q); if (x < d) { d = x; b = q; } } return [b, d]; }, done = strings || new Set(), lamps = PLACES.flatMap((p) => p.lamps || []), trees = PLACES.flatMap((p) => p.trees || []);
   // Poles are strung in runs: neighbours less than 62 m apart that follow each other along a road.
-  const strung = new Map(); for (const p of PLACES) { let run = []; for (const [i, q] of (p.poles || []).entries()) { const l = run[run.length - 1]; if (l && Math.hypot(l[0] - q[0], l[1] - q[1]) > 62) run = []; run.push(q); if (run.length === 1) strung.set(p.id + i, run); } }
+  const strung = runs();
   while (left.size) {
     const [q] = nearest(); if (!q) return; left.delete(q); if (before) yield* before(q);
     setSeed(20011 + q.i * 577 + q.j * 131); const root = new THREE.Group(); root.name = 'route'; const kb = new Kit(M), kw = new Kit(M), ks = new Kit(M), kp = strings ? new Kit(M) : ks, S = new Signs(), P = plantKit(root, M, groundHeight, true), of = (t) => q.todo.filter((o) => o[0] === t).map((o) => o[1]);

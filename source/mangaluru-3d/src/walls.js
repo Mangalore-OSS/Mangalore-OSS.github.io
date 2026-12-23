@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { SOUTH_WALL, COURT_LEFT_WALL, COURT_RIGHT_WALL, COURT_RIGHT_WALL_2, KRR_ITI_WALL, GATE_FAR_POST, EDGE, RAMP, KRR, courtPoint, courtFrame, courtHeight, leftTop, height, krrCentre, southBoundary, range } from './site.js';
+import { SOUTH_WALL, COURT_LEFT_WALL, COURT_RIGHT_WALL, COURT_RIGHT_WALL_2, KRR_ITI_WALL, KRR_ITI_GATE, krrFall, itiWallN, GATE_FAR_POST, EDGE, RAMP, KRR, courtPoint, courtFrame, courtHeight, leftTop, height, krrCentre, southBoundary, range } from './site.js';
 import { Kit, wall, box, paint } from './kit.js';
 import { rr, rnd, pick, setSeed, noise, canvas } from './textures.js';
 import { hexa } from './route/shape.js';
@@ -85,10 +85,12 @@ export function* wallSteps(scene, M) {
   yield null; { const pts = up.filter((p) => p[0] < -64 && p[0] > -92); for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), y = topAt((a[0] + b[0]) / 2) + 0.05, H = 1.35; k.frame(a[0], y, a[1], Math.atan2(b[1] - a[1], b[0] - a[0])); k.box('metal', -0.03, -0.1, 0.02, 0.05, H + 0.15, 0.05, '#4a3d34'); for (let x = -H; x < L; x += 0.17) { const c = (u, v) => { const x0 = Math.max(0, u), x1 = Math.min(L, v); return [x0, x1]; }, [x0, x1] = c(x, x + H); if (x1 - x0 > 0.05) { k.tube('metal', [[x0, x0 - x, 0.045], [x1, x1 - x, 0.045]], 0.0045, '#8a8f8c', 3); k.tube('metal', [[x0, H - (x0 - x), 0.05], [x1, H - (x1 - x), 0.05]], 0.0045, '#8a8f8c', 3); } } for (const v of [0.02, H]) k.tube('metal', [[0, v, 0.047], [L, v, 0.047]], 0.007, '#77706a', 4); } }
   yield null; wall(k, [KRR_ITI_WALL[0], COURT_RIGHT_WALL[0]], { mat: 'laterite', thick: 0.4, base: g0, top: (s) => 3.72 + s * 0.055 + (rnd() - 0.5) * 0.05, color: '#a48f80' });
   k.frame(-26.9, 0, -11.3); k.box('laterite', -0.45, -0.4, -0.45, 0.9, 4.1, 0.9, '#8a7566');
-  const north = KRR_ITI_WALL;
-  yield null; wall(k, north, { mat: 'laterite', thick: 0.45, base: () => -0.4, top: (s) => 3.62 + 0.04 * Math.sin(s) });
-  for (let e = -31; e > -110; e -= 4) { k.frame(e, 0, -11.2); k.box('laterite', -0.2, 2.2, -0.02, 0.4, 1.5, 0.42); }
-  yield null; wall(k, [[-28, -10.6], [-73, -10.8], [-150, -9.6]], { mat: 'rubble', thick: 1, base: () => -0.4, top: (s) => 0.82 + 0.05 * Math.sin(s * 2) });
+  // Along KRR Road: a high dark wall to the gate of the workshops, a lower one holding up the yard beyond the drive (Street View May 2025; heights by crossed sight lines, 0.3 m)
+  const high = KRR_ITI_WALL.slice(0, KRR_ITI_GATE), yardWall = KRR_ITI_WALL.slice(KRR_ITI_GATE + 1);
+  yield null; wall(k, high, { mat: 'laterite', thick: 0.45, base: (e) => krrFall(e) - 0.4, top: (s, e) => 3.62 + 0.05 * Math.sin(s * 0.7) + 0.03 * Math.sin(s * 2.9), color: '#a7aa9f' });
+  for (let e = -31; e > -47; e -= 4) { k.frame(e, 0, itiWallN(e) + 0.4); k.box('laterite', -0.2, 2.2, -0.02, 0.4, 1.35, 0.42); }
+  yield null; wall(k, [-28, -34.8, -48].map((e) => [e, itiWallN(e) + 0.7]), { mat: 'rubble', thick: 1, base: () => -0.4, top: (s) => 0.82 + 0.05 * Math.sin(s * 2) });
+  yield null; wall(k, yardWall, { mat: 'laterite', thick: 0.42, base: () => -2.6, top: (s) => 0.02 + 0.03 * Math.sin(s * 1.7), color: '#a8937f' }); wall(k, yardWall, { mat: 'algae', thick: 0.36, base: () => 0, top: (s) => 0.74 + 0.03 * Math.sin(s * 0.9) + 0.02 * Math.sin(s * 3.1), color: '#8f8070' });
   yield* k.steps(scene, 'walls');
 
   // Kerbs laid stone by stone

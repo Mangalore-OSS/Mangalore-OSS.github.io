@@ -11,11 +11,12 @@ const clipArea = (A, B) => { // overlap area of two 2D triangles (Sutherland-Hod
 const Q = new Float64Array(9); // the three corners at hand
 /**
  * list: [{ geo, matrix?, pieces?: start vertices/indices of each part, mesh? }]
+ * fixed: true on a piece that is on screen already: it stays, and whatever lies in its plane moves, however large. Only its triangles inside `zone` (Box3) are looked at.
  * gap: smallest safe distance between two overlapping faces, metres. fix: move faces, or only count.
  */
 export function coplanar(list, o) { const g = coplanarSteps(list, o); for (;;) { const q = g.next(); if (q.done) return q.value; } }
 /** The same in small steps, for work between frames: yields every few milliseconds, returns the result. */
-export function* coplanarSteps(list, { gap = 0.008, minArea = 0.002, fix = true } = {}) {
+export function* coplanarSteps(list, { gap = 0.008, minArea = 0.002, fix = true, zone = null } = {}) {
   // Plain numbers instead of objects and text keys: this runs over a million triangles while the visitor waits.
   const buckets = new Map(), faces = new Map(); let ids = 0;
   let work = 0; for (const [li, L] of list.entries()) {
@@ -24,21 +25,22 @@ export function* coplanarSteps(list, { gap = 0.008, minArea = 0.002, fix = true 
     for (let i = 0; i < N; i += 3) { if (++work > 6000) { work = 0; yield; }
       if (pi + 1 < st.length && st[pi + 1] <= i) { while (pi + 1 < st.length && st[pi + 1] <= i) pi++; faces.clear(); }
       const v0 = X ? X[i] : i, v1 = X ? X[i + 1] : i + 1, v2 = X ? X[i + 2] : i + 2; get(v0, 0); get(v1, 3); get(v2, 6);
+      if (L.fixed && zone && ((Q[0] < zone.min.x && Q[3] < zone.min.x && Q[6] < zone.min.x) || (Q[0] > zone.max.x && Q[3] > zone.max.x && Q[6] > zone.max.x) || (Q[1] < zone.min.y && Q[4] < zone.min.y && Q[7] < zone.min.y) || (Q[1] > zone.max.y && Q[4] > zone.max.y && Q[7] > zone.max.y) || (Q[2] < zone.min.z && Q[5] < zone.min.z && Q[8] < zone.min.z) || (Q[2] > zone.max.z && Q[5] > zone.max.z && Q[8] > zone.max.z))) continue;
       const ax = Q[0], ay = Q[1], az = Q[2], ux = Q[3] - ax, uy = Q[4] - ay, uz = Q[5] - az, wx = Q[6] - ax, wy = Q[7] - ay, wz = Q[8] - az; let nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx; const len = Math.sqrt(nx * nx + ny * ny + nz * nz), area = len / 2; if (!(area >= minArea)) continue; nx /= len; ny /= len; nz /= len;
       const d = nx * ax + ny * ay + nz * az, qn = ((Math.round(nx * 90) + 90) * 181 + Math.round(ny * 90) + 90) * 181 + Math.round(nz * 90) + 90, fk = qn * 4194304 + Math.round(d * 250) + 2097152; let f = faces.get(fk);
-      if (!f) { f = { li, pi, n: new THREE.Vector3(nx, ny, nz), d, area: 0, verts: [], up: 0, id: ids++ }; faces.set(fk, f); } f.area += area; f.verts.push(v0, v1, v2);
+      if (!f) { f = { li, pi, n: new THREE.Vector3(nx, ny, nz), d, area: 0, verts: [], up: 0, id: ids++, fixed: !!L.fixed }; faces.set(fk, f); } f.area += area; f.verts.push(v0, v1, v2);
       let ex = 1, ez = 0; if (Math.abs(ny) <= 0.9) { const k = 1 / Math.sqrt(nx * nx + nz * nz); ex = -nz * k; ez = nx * k; } const fx = ny * ez, fy = nz * ex - nx * ez, fz = -ny * ex, a0 = Q[0] * ex + Q[2] * ez, a1 = Q[3] * ex + Q[5] * ez, a2 = Q[6] * ex + Q[8] * ez, b0 = Q[0] * fx + Q[1] * fy + Q[2] * fz, b1 = Q[3] * fx + Q[4] * fy + Q[5] * fz, b2 = Q[6] * fx + Q[7] * fy + Q[8] * fz;
       const T = { f, d, a0, b0, a1, b1, a2, b2, x0: Math.min(a0, a1, a2), x1: Math.max(a0, a1, a2), y0: Math.min(b0, b1, b2), y1: Math.max(b0, b1, b2) }, cell = Math.floor(d / 0.05), kk = qn * 131072 + cell + 65536; let B = buckets.get(kk); if (!B) buckets.set(kk, (B = { kk, a: [], w: 0 })); B.a.push(T); if (T.x1 - T.x0 > B.w) B.w = T.x1 - T.x0;
     }
   }
-  const pairs = new Map(), tri = (T) => [[T.a0, T.b0], [T.a1, T.b1], [T.a2, T.b2]], hit = (S, T) => { if (S.y1 <= T.y0 || T.y1 <= S.y0 || Math.abs(S.d - T.d) >= gap || S.f === T.f || (S.f.li === T.f.li && S.f.pi === T.f.pi)) return; const lo = Math.min(S.f.id, T.f.id), hi = Math.max(S.f.id, T.f.id), k = lo * 4194304 + hi; if (pairs.has(k)) return; if (clipArea(tri(S), tri(T)) > minArea * 0.4) pairs.set(k, [S.f, T.f]); };
+  const pairs = new Map(), tri = (T) => [[T.a0, T.b0], [T.a1, T.b1], [T.a2, T.b2]], hit = (S, T) => { if (S.y1 <= T.y0 || T.y1 <= S.y0 || Math.abs(S.d - T.d) >= gap || S.f === T.f || (S.f.fixed && T.f.fixed) || (S.f.li === T.f.li && S.f.pi === T.f.pi)) return; const lo = Math.min(S.f.id, T.f.id), hi = Math.max(S.f.id, T.f.id), k = lo * 4194304 + hi; if (pairs.has(k)) return; if (clipArea(tri(S), tri(T)) > minArea * 0.4) pairs.set(k, [S.f, T.f]); };
   for (const B of buckets.values()) { B.a.sort((p, q) => p.x0 - q.x0); if ((work += B.a.length) > 20000) { work = 0; yield; } }
   /** Both lists run along x. Nothing in B is wider than w, so whatever starts more than w before S cannot reach it. */
   const sweep = (A, B, w, own) => { let j = 0; for (let i = 0; i < A.length; i++) { const S = A[i]; while (j < B.length && B[j].x0 < S.x0 - w) j++; for (let k = own ? i + 1 : j; k < B.length && B[k].x0 < S.x1; k++) if (B[k].x1 > S.x0) hit(S, B[k]); } };
   for (const B of buckets.values()) { if ((work += B.a.length) > 4000) { work = 0; yield; } if (B.a.length > 1) sweep(B.a, B.a, B.w, true); const C = buckets.get(B.kk + 1); if (C) sweep(B.a, C.a, C.w, false); }
   if (!fix) return { pairs: pairs.size, list: [...pairs.values()] };
   // Largest faces stay. Each smaller one rises until it clears every larger face it overlaps.
-  const near = new Map(); for (const [f, g] of pairs.values()) { const [big, small] = f.area > g.area || (f.area === g.area && f.id < g.id) ? [f, g] : [g, f]; (near.get(small) || near.set(small, []).get(small)).push(big); }
+  const near = new Map(); for (const [f, g] of pairs.values()) { const [big, small] = f.fixed || g.fixed ? (f.fixed ? [f, g] : [g, f]) : f.area > g.area || (f.area === g.area && f.id < g.id) ? [f, g] : [g, f]; (near.get(small) || near.set(small, []).get(small)).push(big); }
   let moved = 0; for (const f of [...near.keys()].sort((p, q) => q.area - p.area || p.id - q.id)) { let up = 0; for (const g of near.get(f)) up = Math.max(up, g.d + g.up + gap * 1.25 - f.d); if (up <= 0) continue; f.up = up; moved++;
     const L = list[f.li], P = L.geo.attributes.position; if (L.mesh) { L.mesh.position.addScaledVector(f.n, up); L.mesh.updateMatrixWorld(); continue; }
     const dir = f.n.clone(); if (L.matrix) dir.transformDirection(L.matrix.clone().invert()); for (const v of new Set(f.verts)) P.setXYZ(v, P.getX(v) + dir.x * up, P.getY(v) + dir.y * up, P.getZ(v) + dir.z * up); P.needsUpdate = true; }

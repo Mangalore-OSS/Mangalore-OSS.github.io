@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { COURT, COURT_JOINT, KRR, SOUTH_WALL, SOUTH_KERB, EDGE, RAMP, height, meshHeight, courtPoint, courtFrame, krrCentre, southBoundary, range } from './site.js';
 import { canvas, rr, rnd, setSeed } from './textures.js';
-import { LEAN, flatten } from './lean.js';
+import { LEAN, flatten, half } from './lean.js';
 import { place, AIR } from './reveal.js';
 import { groundMaterial, waterFieldSteps } from './water.js';
 import JUNCTION from './places/junction.data.js'; // marks and paved patches read off the photographs
@@ -112,7 +112,7 @@ export function* groundSteps(scene, S) {
   yield null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals(); if (LEAN.on) g.setIndex(flatten(W + 1, D + 1, (i, j) => pos[(j * (W + 1) + i) * 3 + 1], () => true));
   yield null; // For the water: metres along and across the nearer road, the way that road points, and how far its edge is.
   yield* waterFieldSteps(g, W + 1, D + 1, st, (e, n) => { const c = courtFrame(e, n), on = n < -14, [, , h] = on ? courtPoint(c.s) : [0, 0, Math.PI / 2], r = on ? c.r : krrCentre(e) - n; return { s: on ? c.s : e, r, heading: h, edge: (on ? EDGE.kerbR : 7) - Math.abs(r), tone: 0.74 + 0.26 * ss(8, 17, -n), joint: 0, line: 0 }; });
-  yield null; const sp = splat(); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground', { cast: !LEAN.on }); scene.add(mesh);
+  yield null; const sp = half(splat()); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground', { cast: !LEAN.on }); scene.add(mesh);
 }
 /** All of it at once. groundSteps is the same with places to pause. */
 export function buildGround(scene, S) { for (const _ of groundSteps(scene, S)) void _; }

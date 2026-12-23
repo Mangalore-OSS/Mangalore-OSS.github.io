@@ -1,5 +1,5 @@
 // Runs every check that needs no picture, side by side: node scripts/check-site.mjs  (or: pnpm check)
-// 1 every source file parses  2 places: ids used once, walls and lamps that stand where they can, every place names its sources  3 fence, race and traffic.
+// 1 every source file parses  2 places: ids used once, walls and lamps that stand where they can, every place names its sources  3 fence, race, traffic, the rule for big places, the imagined streets and the riders in the cycle lane.
 import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,6 @@ const places = async () => {
   for (const R of roads) for (const [n, l, r] of R.widths || []) if (!(l > 2 && r > 2 && l < 14 && r < 14)) bad.push(`${R.id} has an impossible width at ${n}`);
   return `${PLACES.length} places, ${BUILDINGS.length} buildings, ${roads.length} roads, ${LAMPS_ALL.length} lamp entries`;
 };
-const t0 = Date.now(), [, count, fence, race, traffic] = await Promise.all([parse(), places().catch((e) => (bad.push('places: ' + e.message), '')), run(['scripts/check-fence.mjs']), run(['scripts/check-race.mjs']), run(['scripts/check-traffic.mjs'])]);
-for (const [n, r] of [['fence', fence], ['race', race], ['traffic', traffic]]) { console.log(r.t.trim()); if (r.code) bad.push(n + ' check failed'); }
+const t0 = Date.now(), [, count, fence, race, traffic, nearby, feet, imagined, cycles, phone] = await Promise.all([parse(), places().catch((e) => (bad.push('places: ' + e.message), '')), run(['scripts/check-fence.mjs']), run(['scripts/check-race.mjs']), run(['scripts/check-traffic.mjs']), run(['scripts/check-nearby.mjs']), run(['scripts/check-feet.mjs']), run(['src/improve/check.js']), run(['scripts/check-cycles.mjs']), run(['scripts/check-phone.mjs'])]);
+for (const [n, r] of [['fence', fence], ['race', race], ['traffic', traffic], ['nearby', nearby], ['feet', feet], ['imagined streets', imagined], ['cycles', cycles], ['phone', phone]]) { console.log(n === 'imagined streets' && !r.code ? 'imagined streets: ' + r.t.trim().split('\n').at(-1).toLowerCase() : r.t.trim()); if (r.code) bad.push(n + ' check failed'); }
 console.log(`${all.length} files, ${count}, ${((Date.now() - t0) / 1000).toFixed(0)} s`); for (const w of warn) console.log('look at: ' + w); console.log(bad.length ? 'WRONG:\n  ' + bad.join('\n  ') : 'all checks passed'); process.exit(bad.length ? 1 : 0);

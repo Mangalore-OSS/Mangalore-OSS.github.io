@@ -18,8 +18,13 @@
 
 /* How do you want to race: three plain choices, the auto first. */
 .race-pick{position:absolute;left:0;right:0;top:30%;padding:0 16px}.race-h{font-size:clamp(26px,4.6vw,44px);font-weight:600;line-height:1.15}
-.race-pick>div{display:flex;justify-content:center;gap:clamp(18px,6vw,64px);margin:26px 0 22px}.race-pick button{display:grid;justify-items:center;gap:4px;min-width:84px;padding:8px 4px;color:inherit;background:none;border:0;font:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:color .2s}
+.race-pick>.race-w{display:flex;justify-content:center;gap:clamp(18px,6vw,64px);margin:22px 0}.race-pick button{display:grid;justify-items:center;gap:4px;min-width:84px;padding:8px 4px;color:inherit;background:none;border:0;font:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:color .2s}
 .race-pick button svg.ic{width:52px;height:52px;stroke-width:1.5}.race-pick button b{font-size:17px;font-weight:600}.race-pick button span{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}.race-pick button:focus{outline:none}.race-pick button:focus{color:var(--u-on,hsla(38,92%,66%,1))}
 @media(hover:hover){.race-pick button:hover{color:var(--u-on,hsla(38,92%,66%,1))}}.race-k{font-size:13px;max-width:440px;margin-inline:auto!important;text-wrap:balance}
-@media(max-height:480px){.race-pick{top:14%}.race-pick>div{margin:12px 0 10px}}
-@media(max-width:480px){.race-pick>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.race-pick button{min-width:0}.race-pick button svg.ic{width:40px;height:40px}.race-pick button b{font-size:15px;white-space:nowrap}.race-pick button span{font-size:11px;white-space:nowrap}}
+@media(max-height:480px){.race-pick{top:8%}.race-pick>.race-w{margin:8px 0}}
+@media(max-width:480px){.race-pick>.race-w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.race-pick button{min-width:0}.race-pick button svg.ic{width:40px;height:40px}.race-pick button b{font-size:15px;white-space:nowrap}.race-pick button span{font-size:11px;white-space:nowrap}}
+
+/* Which way: two words, the chosen one coloured. */
+.race-pick>.race-v{display:flex;justify-content:center;gap:clamp(8px,3vw,28px);margin-top:14px}.race-pick .race-v button{display:flex;align-items:baseline;gap:7px;min-width:0;min-height:44px;padding:9px 8px;font-size:18px;font-weight:600;opacity:.78}.race-pick .race-v button[aria-checked=true]{opacity:1;color:var(--u-on,hsla(38,92%,66%,1))}
+.race-pick .race-v button:focus-visible{outline:2px solid var(--u-on,hsla(38,92%,66%,1));border-radius:12px}@media(max-width:480px){.race-pick .race-v button{font-size:16px}.race-pick .race-v button span{font-size:13px}}
+.race-pick>.race-v[hidden]{display:none}

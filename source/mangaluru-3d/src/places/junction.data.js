@@ -1,7 +1,7 @@
 // Foot of Court Road at KRR Road, and KRR Road east to Gate 6 of the college. Walls, Radha Medicals, Mahendra Arcade and the ITI are the hand-built
 // first scene (src/site.js and friends); the buildings from the kiosk eastwards are in junction.build.js, what stands along the road in junction.street.js.
 // Street View links and dates: src/data/sources.js, `junction`. e < 60 is painted by src/ground.js, which reads `marks` and `areas` from here too.
-import { COURT, EDGE, KRR, LAMPS, courtFrame, courtHeight, courtPoint } from '../site.js';
+import { COURT, EDGE, KRR, LAMPS, krrFall, courtFrame, courtHeight, courtPoint } from '../site.js';
 const court = COURT.filter((_, i) => i % 10 === 0 || i === COURT.length - 1).map(([e, n]) => [e, n, courtHeight(courtFrame(e, n).s)]);
 
 /** The lane between the yellow shop house and the brick shed: its two edges, from the road to where it bends out of sight. */
@@ -25,11 +25,12 @@ export default {
   roads: [
     // Court Road carries on in court.data.js, KRR Road in bunts.data.js; the pieces meet end to end.
     { id: 'court-1', name: 'Court Road', pts: court, left: -EDGE.kerbL, right: EDGE.kerbR, surface: 'concrete', foot: {}, basis: { line: 'measured', width: 'measured', height: 'measured' } },
-    { id: 'krr-1', name: 'KRR Road', pts: KRR.filter(([e]) => e < 90).map(([e, n]) => [e, n, 0]), left: 6.6, right: 7.4, surface: 'worn', foot: {}, basis: { line: 'measured', width: 'measured', height: 'measured' } },
+    { id: 'krr-1', name: 'KRR Road', pts: KRR.filter(([e]) => e < 90).map(([e, n]) => [e, n, krrFall(e)]), left: 6.6, right: 7.4, surface: 'worn', foot: {}, basis: { line: 'measured', width: 'measured', height: 'measured' } },
   ],
   lamps: [...LAMPS.map((l) => ({ ...l, basis: 'seen', drawn: true })), // drawn by src/street.js
     { e: 81.5, n: 10.4, H: 6.8, arm: 175, basis: 'measured' }, { e: 67.9, n: -5.6, H: 5.3, arm: 5, basis: 'measured' }],
   areas: [
+    { p: [[-152, -4], [-60, -5], [-34, -6], [-34, -9.4], [-60, -10], [-90, -9.8], [-121, -10.2], [-152, -9.4]], surface: 'concrete' }, // KRR Road below the ITI is concrete right to the kerb (Street View May 2025)
     // north verge before Mahendra Arcade and Radha Medicals: old tar under brown dust, not red soil; the walk goes on along the wall to Gate 7
     { p: [[-34, 4.4], [-10, 4.6], [10, 5], [24.4, 5.8], [58.4, 6.4], [58.4, 8], [24.4, 7.4], [24.4, 10.9], [11, 10.9], [6.4, 8.6], [-1, 8.4], [-4, 10.4], [-34, 10.4]], surface: 'worn' },
     { p: [[18, -8.2], [15.8, -9.1], [8, -12.4], [5, -15.4], [6.4, -15.9], [9, -14.4], [17.4, -10]], surface: 'concrete' },

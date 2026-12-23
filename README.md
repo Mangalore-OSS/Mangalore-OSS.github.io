@@ -71,11 +71,11 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 
 ### Mangaluru in 3D
 
-A true-scale 3D copy of one stretch of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road, City Centre. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.13 % of the city's streets so far.
+A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, and KS Rao Road from PVS Circle to City Centre. The outside of the St Aloysius campus and Light House Hill can be looked at too. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.19 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
 
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
-- Scope: 1.6 km of road, 124 buildings, 66 lamp poles, 286 trees, each with its source and date.
+- Scope: 2.4 km of road, 193 buildings, 104 lamp poles, 490 trees, each with its source and date. Inland Ornate is marked as not confirmed yet.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout

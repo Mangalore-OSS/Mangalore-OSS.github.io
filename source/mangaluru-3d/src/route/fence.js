@@ -1,13 +1,21 @@
-// Which part of the city is finished and open to walk and drive in. For now one route: Bunts Hostel, KRR Road, Court Road, Bishop's House, City Centre.
+// Which part of the city is finished and open to walk and drive in. One route, Bunts Hostel, KRR Road, Court Road, Bishop's House, City Centre, and the way round it: KRR Road on to PVS Circle and KS Rao Road past Inland Ornate.
 // Pure numbers. To open more, add a road here or move its end. from / to = metres along the road; shut = this end is closed by police barricades.
 import { road } from './roads.js';
 import { LAMPS_ALL } from '../places/index.js';
+import { LEAN } from '../lean.js';
 
-export const OPEN = [
-  { id: 'krr-1', from: 90, shut: ['from'] }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri', to: 46, shut: ['to'] }, { id: 'balmatta', to: 46, shut: ['to'] },
+const ALL = [
+  { id: 'krr-1' }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri', to: 46, shut: ['to'] }, { id: 'balmatta', to: 46, shut: ['to'] },
   { id: 'court-1' }, { id: 'court-2' }, { id: 'court-3' }, { id: 'courts-lane', to: 22, shut: ['to'] }, { id: 'court-4' },
-  { id: 'ksr-1', from: 5, shut: ['from'] }, { id: 'ksr-2', to: 348, shut: ['to'] },
+  { id: 'ksr-1' }, { id: 'ksr-2', to: 348, shut: ['to'] },
+  { id: 'pvs-krr-1' }, { id: 'pvs-krr-2' }, { id: 'pvs-krr-3' }, { id: 'pvs-krr-4' }, { id: 'pvs-mg', to: 42, shut: ['to'] }, { id: 'pvs-ksr' },
+  { id: 'orn-1' }, { id: 'orn-2' }, { id: 'orn-3' }, { id: 'orn-4' }, { id: 'orn-n', to: 20, shut: ['to'] }, { id: 'orn-w', to: 13, shut: ['to'] }, { id: 'orn-sw', to: 20, shut: ['to'] },
 ];
+/** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
+const ENDS = { 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] } }, ONE = LEAN.on ? ALL.filter((o) => !/^(pvs|orn)-/.test(o.id)).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
+export const OPEN = ONE || ALL;
+/** Is this place left out on phones? */
+export const beyond = (e, n) => !!ONE && room(e, n, true) < -25;
 const R = OPEN.map((o) => { const r = road(o.id), a = o.from ?? 0, b = o.to ?? r.length; return { r, a, b, sa: !!o.shut?.includes('from'), sb: !!o.shut?.includes('to') }; });
 /** Metres left before the edge of the open area: above 0 inside, below 0 outside. feet: people may go further off the road than wheels. */
 export function room(e, n, feet = false) {

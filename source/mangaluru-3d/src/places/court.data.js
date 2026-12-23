@@ -21,13 +21,14 @@ export default {
     { id: 'courts-lane-2', name: 'Lane to the District Courts', pts: [[-232, -84.6, 23.1], [-213, -92.6, 24.3], [-190, -98.2, 25], [-160, -99.2, 25.2], [-139, -98.4, 25.2]], left: 5.6, right: 4.9, surface: 'concrete', foot: {}, flatL: 1.4, blend: 4, flatR: 4, basis: { line: 'seen', width: 'estimated', height: 'seen' } },
   ],
   lamps: [
+    { e: -104, n: -11.6, H: 6.5, arm: 5, basis: 'measured' }, // KRR Road in front of the ITI (Street View cuPXbnNA, 215 degrees)
     { e: -153.5, n: -73.4, H: 8.8, arm: 175, basis: 'seen' }, { e: -168.6, n: -85.6, H: 8.6, arm: 5, basis: 'seen' }, { e: -184.4, n: -83.2, H: 8.6, arm: 15, basis: 'seen' }, { e: -226, n: -52.4, H: 9, arm: 195, basis: 'seen' }, { e: -246.6, n: -54, H: 8.4, arm: 200, basis: 'seen' }, { e: -274, n: -69.4, H: 8.8, arm: 140, basis: 'seen' },
   ],
   buildings: [
     { id: 'itihall', name: 'Hall and gate of the St Aloysius ITI', p: [[-74.3, -26.9], [-32.9, -21.8], [-27, -19.2], [-27.6, -11.2], [-75, -17]], custom: true, fl: 0, gh: 4, basis: 'measured' },
     { id: 'iticanteen', name: 'ITI canteen', p: [[-96.4, -50.3], [-83, -44.3], [-87.8, -33.4], [-101, -39.4]], custom: true, fl: 0, gh: 3, basis: 'measured' },
-    { id: 'itiblock', name: 'ITI classroom block', p: [[-147, -73.5], [-98.6, -52.2], [-103.7, -40.8], [-152, -62]], custom: true, fl: 1, gh: 3.9, fh: 3.3, basis: 'measured' },
-    { id: 'itimain', name: 'St Aloysius ITI', p: [[-103, -34.5], [-100.9, -21.2], [-138.4, -15.3], [-140.5, -28.6]], custom: true, fl: 4, gh: 3.4, fh: 3.4, basis: 'measured' },
+    { id: 'itiblock', name: 'ITI classroom block', p: [[-147.8, -65.9], [-98.8, -49], [-102.8, -37.4], [-151.8, -54.3]], custom: true, fl: 1, gh: 3.9, fh: 3.3, basis: 'measured' },
+    { id: 'itimain', name: 'St Aloysius ITI', p: [[-100.9, -20.7], [-142.8, -18.2], [-143.6, -31.7], [-101.7, -34.2]], custom: true, fl: 4, gh: 3.25, fh: 3.7, basis: 'measured' },
     { id: 'whiteframe', name: 'White concrete frame across KRR Road', p: [[-132, 10.6], [-107, 22.4], [-87.5, 63], [-100, 69], [-136, 30]], custom: true, fl: 4, gh: 4, fh: 4, basis: 'seen' },
     { id: 'courtsoffice', name: 'Red court office on the laterite bank', p: [[-224.2, -95.3], [-250, -84.4], [-255.6, -97.6], [-229.6, -108.6]], custom: true, fl: 0, gh: 3.5, basis: 'measured' },
     { id: 'courts', name: 'District and Sessions Court', p: [[-134.5, -106.5], [-204, -104], [-208, -133], [-137, -143]], custom: true, fl: 6, gh: 4, fh: 3.65, basis: 'seen' },

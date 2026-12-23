@@ -35,7 +35,7 @@ export class Crossing {
       w.tired = (w.tired || 0) + dt; const ok = this.safe(z, (to + b - a) / Math.max(0.8, want || 1.2), w.tired); if (ok === 2) { w.got.add(z); w.tired = 0; continue; } if (ok && w.tired > (z === list[0] ? 14 : 6)) ask = b; /* a hand up: those still coming wait, whoever is on the line drives off */ allow = Math.min(allow, Math.max(0, (to - (z === list[0] ? 0.35 : 0.12)) * 1.6)); w.held = true; break; }
     if (!list.length) return allow;
     // Traffic sees the walker, and the road ahead of the walker as far as it was found safe.
-    const road = [side(list[0])[0], side(list[list.length - 1])[1]]; const stuck = (w.still = (inside || edge > road[0]) && edge < road[1] && Math.abs(m - (w.at ?? m)) < dt * 0.2 ? (w.still || 0) + dt : 0) % 12 > 8.5; w.at = m; /* wedged for a while: give way for some seconds */ let far = edge + 0.3; if (!stuck) for (const z of w.got) far = Math.max(far, side(z)[1]); const mine = far; if (ask !== null && !stuck) far = Math.max(far, ask);
+    const road = [side(list[0])[0], side(list[list.length - 1])[1]]; const stuck = (w.still = (inside || edge > road[0]) && edge < road[1] && Math.abs(m - (w.at ?? m)) < dt * 0.2 ? (w.still || 0) + dt : 0) % 12 > 8.5; w.stood = Math.abs(m - (w.at ?? m)) < dt * 0.05 ? (w.stood || 0) + dt : Math.max(0, (w.stood || 0) - dt * 2); w.at = m; /* wedged for a while: give way for some seconds */ let far = edge + 0.3; if (!stuck) for (const z of w.got) far = Math.max(far, side(z)[1]); const mine = far; if (ask !== null && !stuck) far = Math.max(far, ask);
     if (far > edge + 0.4) for (let x = edge + 0.35; x < far; x += 0.25) { const p = this.at(x * dir); if (this.T.cars.some((c) => !c.out && (x < mine ? this.over(c.box, p.e, p.n, 0.5) : this.soon(c, p.e, p.n, 0.62)))) { far = Math.max(edge + 0.3, x - 0.1); break; } } // never claim the ground under a vehicle: it could not drive off
     if (w.got.size || ask !== null || (inside || (edge > road[0] && edge < road[1]))) { const a = edge - 0.3, l = (far - a) / 2, p = this.at((a + l) * dir); w.box ||= { person: true }; Object.assign(w.box, { e: p.e, n: p.n, c: p.de * dir, s: p.dn * dir, l, w: stuck ? 0.24 : 0.4, v: 0 }); if (!this.T.guests.includes(w.box)) this.T.guests.push(w.box); } else this.leave(w);
     return allow;
@@ -43,7 +43,7 @@ export class Crossing {
   /** Is that place under a vehicle, or so close before it that it could not stop in time? Nobody holds up a hand to those. */
   soon(c, e, n, air) { const b = c.box, x = e - b.e, y = n - b.n, f = x * b.c + y * b.s; return f > -b.l - air && f < b.l + air + c.v * 0.7 + c.v * c.v / 5 && Math.abs(x * b.s - y * b.c) < b.w + air; }
   over(b, e, n, air) { const x = e - b.e, y = n - b.n; return Math.abs(x) < 8 && Math.abs(y) < 8 && Math.abs(x * b.c + y * b.s) < b.l + air && Math.abs(x * b.s - y * b.c) < b.w + air; }
-  /** Is a vehicle right in front of someone at m? */
-  body(m, dir) { const p = this.at(m + dir * 0.5); return this.T.cars.some((c) => !c.out && this.over(c.box, p.e, p.n, 0.14)); }
+  /** Is a vehicle right in front of someone at m? w = the walker's own record: whoever has been wedged for ten seconds squeezes past the end of a vehicle that stands still. */
+  body(m, dir, w = null) { const p = this.at(m + dir * 0.5), tight = (w?.stood || 0) > 10; return this.T.cars.some((c) => !c.out && this.over(c.box, p.e, p.n, tight && c.v < 0.05 ? -0.3 : 0.14)); }
   leave(w) { const i = w.box ? this.T.guests.indexOf(w.box) : -1; if (i >= 0) this.T.guests.splice(i, 1); w.got?.clear(); }
 }

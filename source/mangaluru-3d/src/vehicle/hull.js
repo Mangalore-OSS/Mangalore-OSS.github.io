@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { lampShader } from './lights.js';
 import { coplanar } from '../zfix.js';
-import { LEAN } from '../lean.js';
+import { LEAN, half } from '../lean.js';
 
 /** Mesh density: 1 near, lower for distant copies. */
 export const Q = { k: 1 };
@@ -60,7 +60,7 @@ export class Atlas {
   }
   uv(panel, x, y, z) { const r = this.R[panel], p = this.ppm; let u, v; if (panel === 'side') { u = r.x + z * p; v = r.y + r.h - y * p; } else if (panel === 'sideR') { u = r.x + r.w - z * p; v = r.y + r.h - y * p; } else if (panel === 'top') { u = r.x + z * p; v = r.y + r.h / 2 + x * p; } else { u = r.x + r.w / 2 + (panel === 'front' ? -x : x) * p; v = r.y + r.h - y * p; } u = Math.max(r.x + 0.5, Math.min(r.x + r.w - 0.5, u)); v = Math.max(r.y + 0.5, Math.min(r.y + r.h - 0.5, v)); return [u / this.w, 1 - v / this.h]; }
   swatch(name) { if (/^p\d/.test(name)) return [(+name.slice(1) * 32 + 16) / this.w, 1 - (this.sy + 51) / this.h]; const i = SW.indexOf(name); if (i < 0) throw new Error('no swatch ' + name); return [(i * 32 + 16) / this.w, 1 - (this.sy + 17) / this.h]; }
-  textures() { if (this.t) return this.t; const mk = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }; return (this.t = [mk(this.c, true), mk(this.m)]); }
+  textures() { if (this.t) return this.t; const mk = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }; return (this.t = [mk(this.c, true), mk((this.m = half(this.m)))]); }
 }
 
 // ---- 2D path helpers in metres

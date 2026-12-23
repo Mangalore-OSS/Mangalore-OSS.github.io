@@ -1,20 +1,27 @@
-// The optional race: Bunts Hostel to City Centre. Only numbers and rules here, no drawing, so it can be tested: scripts/check-race.mjs.
-// The course follows the traffic's own way up Court Road ("climb"), so start, checkpoints and finish are places on that line.
+// The optional race: Bunts Hostel to City Centre, over Court Road or the long way by PVS Circle. Only numbers and rules here, no drawing, so it can be tested: scripts/check-race.mjs.
+// Each course follows one of the traffic's own ways, so start, checkpoints and finish are places on that line.
 
 import { road } from '../route/roads.js';
+import { LEAN } from '../lean.js';
 
-/** [name, a point near it]. The first is the start, the last the finish line. */
-export const MARKS = [['Bunts Hostel', [303, 78]], ['Court Road junction', [14, -6]], ['Hilltop', [-268, -84]], ["Bishop's House", [-333, -268]], ['City Centre', [-320.5, -536]]];
+/** The routes to choose from. path: the traffic's way it follows. marks: [name, a point near it]; the first is the start, the last the finish line.
+ *  wrong: where a racer could take the wrong road: [road, metres along it, 1 if the closed side is further along it or -1 if it is back, what the sign says, true for a sign alone, without barricades]. */
+const ALL = {
+  court: { name: 'Court Road', path: 'climb', marks: [['Bunts Hostel', [303, 78]], ['Court Road junction', [14, -6]], ['Hilltop', [-268, -84]], ["Bishop's House", [-333, -268]], ['City Centre', [-320.5, -536]]],
+    wrong: [['krr-1', 121, -1, 'Court Road'], ['courts-lane', 14, 1, "Bishop's House"], ['ksr-1', 52, -1, 'City Centre']] },
+  pvs: { name: 'PVS Circle', path: 'thru', marks: [['Bunts Hostel', [303, 78]], ['Court Road junction', [14, -6]], ['PVS Circle', [-326, 6]], ['Inland Ornate', [-520, -142]], ["Bishop's House", [-352, -282]], ['City Centre', [-320.5, -536]]],
+    wrong: [['court-1', 24, 1, 'PVS Circle'], ['pvs-mg', 26, 1, 'KS Rao Road', true], ['court-4', 24, -1, 'City Centre']] },
+};
+/** Phones have the one route (src/route/fence.js). */
+export const ROUTES = LEAN.on ? { court: ALL.court } : ALL;
 
-export function course(P) {
-  const marks = MARKS.map(([name, at]) => { const s = P.nearest(...at).s, [e, n] = P.at(s); return { name, s, e, n, h: P.heading(s) }; });
-  return { P, marks, start: marks[0], finish: marks[marks.length - 1], length: marks[marks.length - 1].s - marks[0].s };
+export function course(paths, id = 'court') {
+  const D = ROUTES[id], P = paths[D.path], marks = D.marks.map(([name, at]) => { const s = P.nearest(...at).s, [e, n] = P.at(s); return { name, s, e, n, h: P.heading(s) }; });
+  return { id, name: D.name, wrong: D.wrong, P, marks, start: marks[0], finish: marks[marks.length - 1], length: marks[marks.length - 1].s - marks[0].s };
 }
-/** Where a racer could take the wrong road: [road, metres along it, 1 if the closed side is further along it or -1 if it is back, what the sign says]. */
-export const WRONG = [['krr-1', 121, -1, 'Court Road'], ['courts-lane', 14, 1, "Bishop's House"], ['ksr-1', 52, -1, 'City Centre']];
 /** Barricades across each of them from edge to edge: {name, side: 1 if the right way is to the right of the barricades for whoever comes along, -1 left, e, n, yaw, bars: [{e, n, yaw, w}]}. Vehicles of the ordinary traffic that would drive through them stay away during a race: see closed(). */
 export function wrongWays(C) {
-  return WRONG.map(([id, s, out, name]) => { const R = road(id), bars = [], w = 1.6, L = R.left + (id === 'krr-1' ? 3.6 : 1.9), W = L + R.right + (id === 'krr-1' ? 3.6 : 1.9), N = Math.ceil(W / (w + 0.22)), gap = W / N; for (let i = 0; i < N; i++) { const j = Math.sin((i + s) * 12.9) * 0.22, [e, n, , h] = R.at(s + j, -L + gap * (i + 0.5)); if (C.P.nearest(e, n).d < 4.4) continue; bars.push({ e, n, yaw: h + (out > 0 ? 0 : Math.PI) + Math.sin((i + s) * 7.7) * 0.09, w }); }
+  return C.wrong.map(([id, s, out, name, bare]) => { const R = road(id), bars = [], w = 1.6, L = R.left + (id === 'krr-1' ? 3.6 : 1.9), W = L + R.right + (id === 'krr-1' ? 3.6 : 1.9), N = Math.ceil(W / (w + 0.22)), gap = W / N; if (!bare) for (let i = 0; i < N; i++) { const j = Math.sin((i + s) * 12.9) * 0.22, [e, n, , h] = R.at(s + j, -L + gap * (i + 0.5)); if (C.P.nearest(e, n).d < 4.4) continue; bars.push({ e, n, yaw: h + (out > 0 ? 0 : Math.PI) + Math.sin((i + s) * 7.7) * 0.09, w }); }
     const [e, n, , h] = R.at(s), q = C.P.nearest(e, n), a = C.P.at(q.s - 22), b = C.P.at(q.s + 16), to = (p) => Math.atan2(p[0] - a[0], p[1] - a[1]), d = to(b) - to([e, n]); return { id, name, e, n, yaw: h + (out > 0 ? 0 : Math.PI), side: Math.sin(d) > 0 ? 1 : -1, bars }; });
 }
 /** Names of the traffic's paths that run through the barricades. */

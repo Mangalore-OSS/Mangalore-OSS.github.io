@@ -1,6 +1,6 @@
 // Maps laid over the real street: where traffic slows, and how far the street lights reach.
 // flow:  worked out from the vehicles of this scene. They are simulated; nobody has counted the traffic of these roads yet.
-// light: worked out from the 66 street lights of the data set (place and height seen in pictures; strength estimated: 3000 candela a lamp). Not a light reading.
+// light: worked out from the street lights of the data set (place and height seen in pictures; strength estimated: 3000 candela a lamp). Not a light reading.
 import * as THREE from 'three';
 import { roads } from '../route/roads.js';
 import { LAMPS_ALL } from '../places/index.js';
@@ -47,7 +47,7 @@ export class Heat {
   /** 0 the street lights of today .. 1 with the planned ones. */
   relight(g) { this.plan(); const a = this.val.array; for (let i = 0; i < a.length; i += 2) { a[i] = this.light[i] + (this.light2[i] - this.light[i]) * g; a[i + 1] = this.light[i + 1]; } this.val.needsUpdate = true; }
   /** 'flow' | 'light' | null. */
-  set(mode) { if (mode && mode !== this.mode) { this.show = mode; if (mode === 'light') { for (let i = 0; i < this.val.array.length; i++) this.val.array[i] = this.light[i]; this.val.needsUpdate = true; } else { this.past.clear(); this.slow.fill(0); this.pres.fill(0); this.since = 1; } this.u.light.value = mode === 'light' ? 1 : 0; this.tails.visible = mode === 'flow'; for (const p of this.pins) p.visible = mode === 'light'; } this.mode = mode; }
+  set(mode) { this.fleet.setWhole?.(mode === 'flow'); if (mode && mode !== this.mode) { this.show = mode; if (mode === 'light') { for (let i = 0; i < this.val.array.length; i++) this.val.array[i] = this.light[i]; this.val.needsUpdate = true; } else { this.past.clear(); this.slow.fill(0); this.pres.fill(0); this.since = 1; } this.u.light.value = mode === 'light' ? 1 : 0; this.tails.visible = mode === 'flow'; for (const p of this.pins) p.visible = mode === 'light'; } this.mode = mode; }
   /** Every vehicle leaves its mark on the carpet: how many are there, and how many of them hardly move. */
   count(dt) {
     const keep = Math.exp(-dt / 9), { slow, pres } = this; for (let i = 0; i < pres.length; i++) { slow[i] *= keep; pres[i] *= keep; }

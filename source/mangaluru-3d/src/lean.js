@@ -7,12 +7,16 @@ const asked = () => { try { const d = new URLSearchParams(location.search).get('
 export const LEAN = { on: false, part: 1, mix: 1, paint: 1, gl: null };
 if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, mix: 0.375, paint: 0.36 });
 
-/** Hand finished pictures to the graphics chip and forget the drawing they came from. Only for pictures that are never drawn on or read again. */
+/** Computers forget finished drawings too, at full size: they took 1.1 GB for nothing. Not while light versions are made (?bake) or things are taken out of the finished city (?now, scripts/card.mjs): those read them. */
+const KEEP = typeof location === 'object' && ['bake', 'now'].some((k) => new URLSearchParams(location.search).has(k));
+/** Hand finished pictures to the graphics chip and forget the drawing they came from. Only for pictures that are never drawn on or read again. Phones also make them smaller. */
 export function settle(...list) {
-  if (!LEAN.on || !LEAN.gl) return; for (const t of list) { const c = t?.image; if (!c?.getContext || c.width < 2 || c.waiting) continue; const s = fit(c); if (s !== c) { t.dispose(); t.image = s; t.needsUpdate = true; } LEAN.gl.initTexture(t); c.width = c.height = s.width = s.height = 1; }
+  if (KEEP || !LEAN.gl) return; for (const t of list) { const c = t?.image; if (!c?.getContext || c.width < 2 || c.waiting) continue; const s = LEAN.on ? fit(c) : c; if (s !== c) { t.dispose(); t.image = s; t.needsUpdate = true; } LEAN.gl.initTexture(t); c.width = c.height = s.width = s.height = 1; }
 }
 const MOST = 2.6e5; // points in one picture. The game is drawn about 400 points wide on a phone, so bigger sheets only take room.
 function fit(c) { const k = Math.sqrt(MOST / (c.width * c.height)); if (k > 0.9) return c; const s = document.createElement('canvas'); s.width = Math.max(1, Math.round(c.width * k)); s.height = Math.max(1, Math.round(c.height * k)); const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); return s; }
+/** A finished drawing at half the width and height, on computers (phones make everything smaller anyway): for how shiny a thing is and which kind of ground lies where, which nobody sees that sharply. The large one is thrown away. */
+export function half(c) { if (LEAN.on) return c; const s = document.createElement('canvas'); s.width = Math.ceil(c.width / 2); s.height = Math.ceil(c.height / 2); const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); c.width = c.height = 1; return s; }
 /** Corners for a grid of ground, W x D points: where four or two squares in a row are flat to about a centimetre, one bigger square does. h(i, j): height. quad(i, j): false where there is no ground, else true, or 2 to cut the square the other way. */
 export function flatten(W, D, h, quad, off = 0.012) {
   const out = [], big = [], used = new Uint8Array(W * D), use = (i, j, z) => { const a = j * W + i; used[a] = used[a + z] = used[a + z * W] = used[a + z * W + z] = 1; };
@@ -25,7 +29,7 @@ export function flatten(W, D, h, quad, off = 0.012) {
   return out;
 }
 /** The same for every picture under `root`. Call it when that part of the street is finished. */
-export function settleAll(root) { if (!LEAN.on || !LEAN.gl) return; root.traverse((o) => { for (const m of [o.material].flat()) if (m) for (const k in m) if (m[k]?.isTexture) settle(m[k]); }); }
+export function settleAll(root) { if (KEEP || !LEAN.gl) return; root.traverse((o) => { for (const m of [o.material].flat()) if (m) for (const k in m) if (m[k]?.isTexture) settle(m[k]); }); }
 /** Throw away a drawing nobody will use. */
 export const drop = (...canvases) => { for (const c of canvases) c.width = c.height = 1; };
 

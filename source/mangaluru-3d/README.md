@@ -1,6 +1,6 @@
 # Mangaluru in 3D: the code
 
-A true-scale 3D copy of one stretch of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road, City Centre. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.13 % of the city's streets so far.
+A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, the outside of the St Aloysius campus, and Light House Hill. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.19 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
 
 - The page: `visualization/mangaluru-3d/` (built from this folder, do not edit it by hand)
 - The dataset, kept apart from the game: `data/mangaluru-3d/`. Its README says how to correct something without programming.
@@ -19,7 +19,7 @@ pnpm build     # writes visualization/mangaluru-3d
 | --- | --- |
 | `?race` | the race; choose a vehicle or go on foot |
 | `?race=auto`, `car`, `bus`, `walk` | the race at once |
-| `?view=krrwest` | a free look at the city |
+| `?view=krrwest`, `pvs`, `xavier`, `hill` | a free look at the city |
 | `&hour=20`, `&sky=3`, `&detail=light` | time of day, weather 0 to 3, amount of detail |
 
 Keys: W A S D or arrows, C for inside and outside, R to be put back on the road.

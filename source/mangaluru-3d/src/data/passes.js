@@ -1,0 +1,23 @@
+// How far each area has come. In the project owner's words, 23 December 2026:
+//   coarse     all buildings are there with the right shape, structure and height; street lights are marked and counted; every tree and wood as right as possible; roads with their width; and it works by day, at night and in the rain
+//   detailed   windows in their true places, boards and banners, surfaces, night and rain matched closely, and the insides of buildings as far as pictures reach
+// Below coarse: `blocks` (place, height, floors and colours looked up, plain painted windows) and `outline` (only the map's outline, the rest guessed).
+// yes = done and compared with pictures, part = begun or not compared everywhere, no = not begun or guessed. When in doubt the lower word stands.
+// A new area gets a line here with its first drawing. `node scripts/passes.mjs` prints the table with counts; the finest version there is always the one that is shown.
+export const COARSE = ['roads', 'lights', 'trees', 'shapes', 'heights', 'conditions'], DETAILED = ['windows', 'boards', 'surfaces', 'night', 'inside'];
+const a = (name, coarse, detailed, open = '') => ({ name, ...Object.fromEntries([...COARSE.map((k, i) => [k, W[coarse[i]]]), ...DETAILED.map((k, i) => [k, W[detailed[i]]])]), open }), W = { y: 'yes', p: 'part', n: 'no' };
+/** Letters: roads lights trees shapes heights conditions, then windows boards surfaces night inside. */
+export const AREAS = {
+  junction: a('Court Road junction', 'yyyyyy', 'yyyyn', 'insides'), bunts: a('Bunts Hostel', 'yypyyy', 'ppypn', 'backs of buildings, insides'), krrwest: a('KRR Road by AJ Grand Hotel', 'yypyyy', 'ppypn', 'insides'),
+  court: a('Court Road', 'yypyyy', 'pypnn', 'night light is estimated: no night picture found; insides'), bishop: a('Bishop\'s House road', 'yypyyy', 'pppyn', 'insides'), ksr: a('KS Rao Road and City Centre', 'yypyyy', 'ppppn', 'insides'),
+  pvs: a('PVS Circle', 'yypyyy', 'ppppn', 'backs of buildings, KS Rao Road by the sweet shop at night and in rain (no picture found), insides'), ornate: a('Inland Ornate', 'yypppp', 'ppppn', 'wires and poles, comparing half of the views, side lanes, night in the side lanes; rain is estimated: no picture of this stretch in rain found'),
+  school: a('St Aloysius High School', 'yppppp', 'pppnn', 'insides'), chapel: a('St Aloysius Chapel', 'ypppyp', 'pppnn', 'inside with its paintings'), xavier: a('Xavier Block', 'ypppyp', 'ppppp', 'laboratories, washrooms, upper classrooms'), hill: a('Light House Hill', 'yypypp', 'pppnn', 'backs, insides'),
+  courtaround: a('Around the courts and the Gonzaga school', 'pnnppp', 'nnnnn', 'street lights, trees, fronts seen from the lanes'), hillaround: a('Below Light House Hill: Balmatta Road and the medical college', 'pnnppp', 'nnnnn', 'roads measured, street lights, trees, fronts from Street View'),
+};
+/** Areas that must not be called confirmed yet, with how far each pass has come. The owner's word, 23 December 2026: Inland Ornate cannot be confirmed. Everything of such an area carries `passes_unfinished` in the dataset. An area that is not here has only its letters above: that is no promise that it is finished. */
+export const UNCONFIRMED = { ornate: { day: 'part', night: 'part', rain: 'no', why: 'By day and at night only about half of the views were compared with pictures, and no picture of this stretch in rain was found.' } };
+/** 'day, night, rain' for an area that is not confirmed, '' for the others. */
+export const unfinished = (id) => ['day', 'night', 'rain'].filter((k) => UNCONFIRMED[id] && UNCONFIRMED[id][k] !== 'yes').join(', ');
+const all = (x, L, v) => L.every((k) => v.includes(x[k]));
+/** One word for an area. A place counts as coarse from the moment nothing coarse is missing altogether. */
+export const stage = (x) => (all(x, [...COARSE, ...DETAILED], ['yes']) ? 'detailed' : !all(x, COARSE, ['yes', 'part']) ? 'blocks' : DETAILED.some((k) => x[k] !== 'no') ? 'coarse, details begun' : 'coarse');

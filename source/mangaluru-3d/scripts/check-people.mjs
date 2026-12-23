@@ -17,7 +17,7 @@ const W = []; for (const c of G.over) { if (!c.X) { console.log('no free line ac
 const dt = 1 / 30; let hits = 0, longest = 0, who = '', vs = 0, vn = 0;
 for (let i = 0; i < minutes * 60 / dt; i++) {
   for (const q of W) {
-    q.wait -= dt; let want = q.X.step(q.w, q.s, q.dir, q.wait > 0 ? 0 : 1.3, dt); if (want > 0.05 && q.X.body(q.s, q.dir)) want = 0; q.v += Math.max(-2.6 * dt, Math.min(1.3 * dt, want - q.v)); q.s += q.v * dt * q.dir;
+    q.wait -= dt; let want = q.X.step(q.w, q.s, q.dir, q.wait > 0 ? 0 : 1.3, dt); if (want > 0.05 && q.X.body(q.s, q.dir, q.w)) want = 0; q.v += Math.max(-2.6 * dt, Math.min(1.3 * dt, want - q.v)); q.s += q.v * dt * q.dir;
     if (q.w.held && q.v < 0.1) q.worst = Math.max(q.worst, (q.held += dt)); else if (q.v > 0.5) q.held = 0; if (q.s <= 0 || q.s >= q.L) { q.s = Math.max(0, Math.min(q.L, q.s)); q.dir = q.s <= 0 ? 1 : -1; q.wait = 3; q.trips++; }
     const p = q.X.at(q.s), body = { e: p.e, n: p.n, c: p.de, s: p.dn, l: 0.22, w: 0.25 }; for (const c of T.cars) if (!c.out && c.v > 0.3 && overlap(body, c.box)) { if (!hits++) console.log('RUN OVER', q.c.name, 'by', c.kind, 'on', c.path, 'at', (i * dt).toFixed(1), 's'); }
   }

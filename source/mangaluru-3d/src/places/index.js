@@ -6,7 +6,9 @@ import * as krrwest from './krrwest.data.js';
 import * as court from './court.data.js';
 import * as bishop from './bishop.data.js';
 import * as ksr from './ksr.data.js';
+import * as pvs from './pvs.data.js';
+import * as ornate from './ornate.data.js';
 
-export const PLACES = [junction, bunts, krrwest, court, bishop, ksr].map((m) => m.default);
+export const PLACES = [junction, bunts, krrwest, court, bishop, ksr, pvs, ornate].map((m) => m.default);
 const all = (k) => PLACES.flatMap((p) => (p[k] || []).map((x) => ({ ...x, place: p.id })));
 export const ROADS = all('roads'), LAMPS_ALL = all('lamps'), BUILDINGS = all('buildings'), PADS = all('pads'), REPLACES = PLACES.flatMap((p) => p.replaces || []);

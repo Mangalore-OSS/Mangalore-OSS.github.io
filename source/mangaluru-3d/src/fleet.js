@@ -9,7 +9,7 @@ import { LEAN, light as slim, weld, pack, settle, drop, coarse } from './lean.js
 import { crewMaterial } from './people/riders.js';
 import { SHELTER } from './people/cross.js';
 import { curtains, curtainMats } from './vehicle/curtain.js';
-import { Traffic, FLEET, crowdFleet, busy, parking, boxOf } from './traffic.js';
+import { Traffic, FLEET, crowdFleet, busy, parking, boxOf, AROUND, MOST } from './traffic.js';
 
 const FAR = LEAN.on ? 0.42 : 0.34, FULL = LEAN.on ? FAR : 1, NEAR_AT = 24, TINY_AT = LEAN.on ? 28 : 65, SLIM = LEAN.on ? 0.14 : 0.09, SEEN = LEAN.on ? 150 : 260, SEEN_MOVING = LEAN.on ? 230 : 420, TICK = LEAN.on ? 1 / 30 : 1 / 60, // beyond TINY_AT metres a light model loses every bit narrower than SLIM metres
   mats = new Set();
@@ -33,7 +33,7 @@ const setLod = (g, near) => { if (g.userData.lod === near) return; g.userData.lo
 const unused = (f, g) => { const a = f.userData.model.atlas; if (a !== g.userData.model.atlas) drop(a.c, a.m); };
 /** Body and wheels as one geometry (for parked vehicles), plus the glass. People: part of the body in the light models, a third piece in the detailed ones. */
 const thins = new WeakMap(), slimmer = (g) => { let t = thins.get(g); if (!t) thins.set(g, (t = LEAN.on ? coarse(thin(g, SLIM), 0.085) : thin(g, SLIM))); return t; }, stills = new WeakMap();
-function still(g) { const v = g.userData.model; let s = stills.get(v); if (s) return s; stills.set(v, (s = {})); g.updateMatrixWorld(true); const solid = [], glass = [], inv = g.matrixWorld.clone().invert(); let crew = null; g.traverse((m) => { if (!m.isMesh) return; if (m.userData.crew) { if (m.geometry.attributes.position.count > 2) crew = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); return; } const q = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); (m.material.transparent ? glass : solid).push(q.index ? q.toNonIndexed() : q); }); return Object.assign(s, { solid: pack(weld(mergeGeometries(solid))), glass: glass.length ? pack(weld(mergeGeometries(glass))) : null, crew: crew && pack(weld(crew)) }); }
+export function still(g) { const v = g.userData.model; let s = stills.get(v); if (s) return s; stills.set(v, (s = {})); g.updateMatrixWorld(true); const solid = [], glass = [], inv = g.matrixWorld.clone().invert(); let crew = null; g.traverse((m) => { if (!m.isMesh) return; if (m.userData.crew) { if (m.geometry.attributes.position.count > 2) crew = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); return; } const q = m.geometry.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld)); (m.material.transparent ? glass : solid).push(q.index ? q.toNonIndexed() : q); }); return Object.assign(s, { solid: pack(weld(mergeGeometries(solid))), glass: glass.length ? pack(weld(mergeGeometries(glass))) : null, crew: crew && pack(weld(crew)) }); }
 
 /** Sit a vehicle on the ground: height, pitch and roll from the points under its wheels. */
 export function seat(g, e, n, h, ground, two) {
@@ -48,7 +48,7 @@ const DRESS = { // back: people on the back seat of an auto
   bike: [{ rider: true, helmet: '#1c1d21' }, { rider: true, helmet: '#8c1b1b' }, { rider: true, pillion: true }, { rider: true, bare: true }, { rider: true, pillion: 'side' }], scooter: [{ rider: true, helmet: '#d0d0cc' }, { rider: true, woman: true, helmet: '#26334d' }, { rider: true, pillion: true, helmet: '#1c1d21' }, { rider: true, woman: true, helmet: '#8c1b1b' }],
 };
 
-const MOST = 300, CLOSE = 30; // vehicles there can be at once; metres within which one is a full model with turning wheels
+const CLOSE = 30; // metres within which one is a full model with turning wheels
 export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 'auto', hour = 12, near = null }) { // near = [e, n, metres]: only what stands or drives there is built now, the rest by later() while the page is already open
   const parked = parking(EDGE, LAMPS), boxes = [...parked.map((p) => Object.assign(boxOf(p.e, p.n, p.h, p.L, p.W), { of: p })), SHELTER], T = new Traffic(crowdFleet(MOST), boxes), root = new THREE.Group(); root.name = 'traffic'; scene.add(root);
   const hang = (to, L) => { const k = curtains(); k.position.z = -L / 2; to.add(k); return k; }; for (const m of curtainMats()) mats.add(m);
@@ -96,8 +96,10 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
     if (c.two) { m.lean += (-Math.atan(c.v * c.v * Math.tan(c.steer) / c.wb / 9.8) - m.lean) * k; g.rotation.z = m.lean; } else { const roll = c.v * c.v * Math.tan(c.steer) / c.wb * 0.012; m.lean += (roll - m.lean) * k; g.userData.body.rotation.z = m.lean; }
     if (m.K && !m.own) return; for (const w of g.userData.wheels) { w.spin.rotation.x = -c.roll / w.r; if (w.front) w.steer.rotation.y = -c.steer; }
   }
+  /** Metres within which vehicles really drive: past what the street lets you see, and as far as they are drawn from up high or through a long lens. */
+  const reach = (camera) => (whole ? Infinity : LEAN.on ? 240 : Math.min(SEEN_MOVING + 10, 300 * Math.max(1, Math.min(1.5, 45 / (camera.fov || 45))) + Math.max(0, camera.position.y - soft(cam.x, -cam.z) - 15) * 3));
   function moving(dt, camera) {
-    frame++; camera.getWorldPosition(cam); T.eye = { e: cam.x, n: -cam.z }; const on = new Set(T.cars); for (const K of kinds.values()) K.n = K.t = 0; camera.getWorldDirection(eye);
+    frame++; camera.getWorldPosition(cam); T.eye = { e: cam.x, n: -cam.z }; T.reach = reach(camera); const on = new Set(T.cars); for (const K of kinds.values()) K.n = K.t = 0; camera.getWorldDirection(eye);
     for (const m of movers) {
       const { c } = m; m.hidden = !m.K.ready || !on.has(c); m.d = Math.hypot(c.e - cam.x, c.n + cam.z); const show = !m.hidden && !c.out && m.d < SEEN_MOVING; if (m.own && (!show || m.d > CLOSE + 5)) light(m); else if (!m.own && show && m.d < CLOSE) full(m); if (!show) continue;
       pose(m, dt); if (!m.own && seenFrom(c.e, c.n, m.d)) { m.far.updateMatrix(); if (m.d > TINY_AT) { for (const I of m.K.tiny) I.setMatrixAt(m.K.t, m.far.matrix); m.K.t++; } else { for (const I of m.K.far) I.setMatrixAt(m.K.n, m.far.matrix); m.K.n++; } }
@@ -107,7 +109,7 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
   /** Every kind and every group of parked ones not built yet, the nearest to e, n first. */
   const todo = [...[...kinds.values()].map((K) => ({ steps: () => kindSteps(K), d: (e, n) => Math.min(...movers.filter((m) => m.K === K && T.cars.includes(m.c)).map((m) => Math.hypot(m.c.e - e, m.c.n - n)), 9e3) })), ...Object.values(herds).map((list) => ({ steps: () => flockSteps(list), d: (e, n) => Math.min(...list.map((p) => Math.hypot(p.e - e, p.n - n))) }))];
   function* build(e, n, r = Infinity) { while (todo.length) { let b = 0, d = Infinity; todo.forEach((q, i) => { const x = q.d(e(), n()); if (x < d) { d = x; b = i; } }); if (d > r) return; yield* todo.splice(b, 1)[0].steps(); yield root; } }
-  let since = 0; const count = (now) => { const b = busy(want.level, want.hour); T.jam = b.jam; want.n = Math.min(MOST, Math.round(FLEET.length * b.k * want.share)); T.fill(cars, want.n, now); }; count(true);
+  let whole = false, since = 0; const count = (now) => { const b = busy(want.level, want.hour); T.jam = b.jam; want.n = Math.min(MOST, Math.round(FLEET.length * b.k * (whole ? 1 : AROUND) * want.share)); T.fill(cars, want.n, now); }; count(true);
   let left = 0; for (let i = 0; i < (near ? 90 : 240); i++) T.step(1 / 30); // start with traffic already spread out
   for (const _ of near ? build(() => near[0], () => near[1], near[2]) : build(() => 0, () => 0)) void _;
   return {
@@ -116,6 +118,7 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
     update(dt, camera) { left = Math.min(0.12, left + dt); while (left >= TICK) { T.step(TICK); left -= TICK; } if ((since += dt) > 0.6) { since = 0; count(); } moving(dt, camera); sortNear(camera); },
     want, /** How busy: 'auto' follows the time of day, or 'light', 'normal', 'heavy', 'jam'. */ setTraffic(level) { want.level = level; count(); }, setHour(h) { const jump = Math.abs(h - want.hour) > 1.5; want.hour = h; if (jump) count(); },
     /** Share of the vehicles a slower device draws, 0 to 1. */ setAmount(k) { if (k === want.share) return; want.share = k; count(true); },
+    /** Everybody drives, however far off: for the map of where traffic slows down. */ setWhole(on) { if (whole === on) return; whole = on; count(); },
     pose, setEnv(t) { this.env = env3 = t; for (const m of mats) { if (!m.envMap) m.needsUpdate = true; m.envMap = t; } },
   };
 }

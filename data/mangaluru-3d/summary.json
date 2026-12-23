@@ -1,14 +1,15 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 66,
-  "lamp_heads": 100,
-  "poles_with_two_heads": 34,
+  "poles": 104,
+  "lamp_heads": 152,
+  "poles_with_two_heads": 48,
   "poles_whose_existence_is_a_guess": 1,
   "other_lights": {
-   "floodlight": 4,
-   "building-light": 2,
-   "other-light": 2
+   "floodlight": 6,
+   "building-light": 3,
+   "other-light": 2,
+   "mast-light": 1
   },
   "by_road": {
    "Court Road": {
@@ -25,17 +26,17 @@
     "last_light_to_road_end_m": 78.6
    },
    "KRR Road": {
-    "poles": 14,
-    "heads": 15,
-    "lights_per_100_m": 2.86,
-    "spacing_median_m": 15.8,
-    "longest_dark_gap_m": 33.7,
+    "poles": 22,
+    "heads": 23,
+    "lights_per_100_m": 3.37,
+    "spacing_median_m": 20.7,
+    "longest_dark_gap_m": 101.1,
     "longest_dark_gap_between": [
-     "mlr-light-0032",
-     "mlr-light-0024"
+     "mlr-light-0001",
+     "mlr-light-0075"
     ],
-    "road_start_to_first_light_m": 147.3,
-    "last_light_to_road_end_m": 75.5
+    "road_start_to_first_light_m": 75.5,
+    "last_light_to_road_end_m": 8.7
    },
    "Kadri Road": {
     "poles": 3,
@@ -64,24 +65,113 @@
     "last_light_to_road_end_m": 93
    },
    "KS Rao Road": {
-    "poles": 24,
-    "heads": 48,
-    "lights_per_100_m": 3.89,
-    "spacing_median_m": 26.1,
+    "poles": 38,
+    "heads": 72,
+    "lights_per_100_m": 3.88,
+    "spacing_median_m": 25.1,
     "longest_dark_gap_m": 49.8,
     "longest_dark_gap_between": [
-     "mlr-light-0055",
-     "mlr-light-0056"
+     "mlr-light-0056",
+     "mlr-light-0055"
     ],
-    "road_start_to_first_light_m": 5,
-    "last_light_to_road_end_m": 7
+    "road_start_to_first_light_m": 7,
+    "last_light_to_road_end_m": 0.1
+   },
+   "Light House Hill Road": {
+    "poles": 9,
+    "heads": 9,
+    "lights_per_100_m": 3.43,
+    "spacing_median_m": 11.9,
+    "longest_dark_gap_m": 70.9,
+    "longest_dark_gap_between": [
+     "mlr-light-0084",
+     "mlr-light-0085"
+    ],
+    "road_start_to_first_light_m": 25.3,
+    "last_light_to_road_end_m": 37
+   },
+   "loop past the college gate and the library": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "St Aloysius College Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "MG Road": {
+    "poles": 4,
+    "heads": 8,
+    "lights_per_100_m": 4.19,
+    "spacing_median_m": 21.3,
+    "longest_dark_gap_m": 25.5,
+    "longest_dark_gap_between": [
+     "mlr-light-0097",
+     "mlr-light-0098"
+    ],
+    "road_start_to_first_light_m": 17,
+    "last_light_to_road_end_m": 15.3
+   },
+   "Govinda Pai Circle": {
+    "poles": 2,
+    "heads": 2,
+    "lights_per_100_m": 2.6,
+    "spacing_median_m": 27,
+    "longest_dark_gap_m": 27,
+    "longest_dark_gap_between": [
+     "mlr-light-0108",
+     "mlr-light-0110"
+    ],
+    "road_start_to_first_light_m": 0,
+    "last_light_to_road_end_m": 50
+   },
+   "Lane beside City Point": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Road west of the circle": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 1.84,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 7.6,
+    "last_light_to_road_end_m": 46.6
+   },
+   "Lane beside the taco shop": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
    }
   },
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 2.118,
-  "lanes_and_drives_km": 0.171,
+  "named_roads_km": 3.44,
+  "lanes_and_drives_km": 0.3,
   "by_road": {
    "Court Road": {
     "length_m": 512.7,
@@ -93,13 +183,13 @@
     "no_footpath_recorded_m": 606.1
    },
    "KRR Road": {
-    "length_m": 488.7,
+    "length_m": 653.4,
     "width_min_m": 13.3,
     "width_median_m": 14,
-    "width_max_m": 14.9,
+    "width_max_m": 19,
     "width_measured_share": 1,
-    "footpath_recorded_m": 148.1,
-    "no_footpath_recorded_m": 829.2
+    "footpath_recorded_m": 254.2,
+    "no_footpath_recorded_m": 1052.5
    },
    "Kadri Road": {
     "length_m": 278.6,
@@ -120,84 +210,161 @@
     "no_footpath_recorded_m": 442.6
    },
    "KS Rao Road": {
-    "length_m": 617,
+    "length_m": 979.5,
     "width_min_m": 12.3,
-    "width_median_m": 14.5,
+    "width_median_m": 15.2,
     "width_max_m": 17.2,
-    "width_measured_share": 0.48,
-    "footpath_recorded_m": 486.9,
-    "no_footpath_recorded_m": 747.1
+    "width_measured_share": 0.64,
+    "footpath_recorded_m": 1018.3,
+    "no_footpath_recorded_m": 940.7
+   },
+   "Light House Hill Road": {
+    "length_m": 262.1,
+    "width_min_m": 12.6,
+    "width_median_m": 12.6,
+    "width_max_m": 12.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 524.2
+   },
+   "loop past the college gate and the library": {
+    "length_m": 114.9,
+    "width_min_m": 11,
+    "width_median_m": 11,
+    "width_max_m": 11,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 229.9
+   },
+   "St Aloysius College Road": {
+    "length_m": 68.6,
+    "width_min_m": 9.5,
+    "width_median_m": 9.5,
+    "width_max_m": 9.5,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 137.3
+   },
+   "MG Road": {
+    "length_m": 95.4,
+    "width_min_m": 21.8,
+    "width_median_m": 21.8,
+    "width_max_m": 21.8,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 190.7
+   },
+   "Govinda Pai Circle": {
+    "length_m": 77,
+    "width_min_m": 11.8,
+    "width_median_m": 11.8,
+    "width_max_m": 11.8,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 154
+   },
+   "Lane beside City Point": {
+    "length_m": 56.1,
+    "width_min_m": 7,
+    "width_median_m": 7,
+    "width_max_m": 7,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 112.2
+   },
+   "Road west of the circle": {
+    "length_m": 54.2,
+    "width_min_m": 11.2,
+    "width_median_m": 11.2,
+    "width_max_m": 11.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 108.4
+   },
+   "Lane beside the taco shop": {
+    "length_m": 66.3,
+    "width_min_m": 8,
+    "width_median_m": 8,
+    "width_max_m": 8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 132.7
    }
   },
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 25,
-  "recorded_m": 1493.8
+  "stretches": 42,
+  "recorded_m": 2169.1
  },
  "crossings_and_dividers": {
   "zebra_crossings": 7,
-  "divider_m": 1057.7
+  "divider_m": 1392.2
  },
  "buildings": {
-  "count": 124,
-  "height_median_m": 13.1,
-  "height_max_m": 42.8,
-  "footprint_m2": 45941
+  "count": 193,
+  "height_median_m": 12.8,
+  "height_max_m": 81,
+  "footprint_m2": 75035
  },
  "trees": {
-  "counted_one_by_one": 286,
+  "counted_one_by_one": 490,
   "by_kind": {
-   "broad": 156,
-   "palm": 63,
-   "fine": 34,
-   "banyan": 18,
-   "rain": 7,
+   "broad": 245,
+   "palm": 106,
+   "fine": 60,
+   "rain": 37,
+   "banyan": 33,
    "banana": 4,
-   "flower": 4
+   "flower": 4,
+   "araucaria": 1
   },
-  "wooded_patches": 8
+  "wooded_patches": 9
  },
  "poles": {
-  "line-pole": 66,
-  "transformer": 9,
+  "line-pole": 93,
+  "transformer": 12,
   "traffic-signal": 5,
   "blinker": 1,
   "camera-post": 1
  },
  "walls_and_fences": {
-  "count": 27,
-  "length_m": 982.8
+  "count": 66,
+  "length_m": 2120.2
  },
  "signs_and_hoardings": {
-  "hoarding": 21,
-  "no-parking": 5,
-  "roof-hoarding": 5,
+  "hoarding": 37,
+  "name-board": 11,
+  "no-parking": 8,
+  "roof-hoarding": 6,
+  "warning-sign": 4,
   "bus-stop-sign": 2,
   "direction-board": 2,
   "street-name-board": 2,
-  "warning-sign": 2
+  "information": 1,
+  "notice": 1,
+  "stop": 1
  },
- "parking_rows": 7,
+ "parking_rows": 18,
  "stops_and_stands": {
+  "bus-shelter": 4,
   "auto-stand": 3,
-  "bus-shelter": 2,
-  "police-kiosk": 2
+  "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.243,
-  "share_mapped": 0.009,
-  "share_estimated": 0.748,
+  "share_measured": 0.226,
+  "share_mapped": 0.006,
+  "share_estimated": 0.769,
   "values": {
-   "measured": 311,
+   "measured": 474,
    "mapped": 12,
-   "estimated": 959
+   "estimated": 1614
   },
   "by_layer": {
    "roads": {
-    "measured": 35,
+    "measured": 68,
     "mapped": 0,
-    "estimated": 16
+    "estimated": 34
    },
    "road-widths": {
     "measured": 17,
@@ -205,59 +372,84 @@
     "estimated": 0
    },
    "footpaths": {
-    "measured": 16,
+    "measured": 20,
     "mapped": 0,
-    "estimated": 34
+    "estimated": 64
    },
    "crossings-and-dividers": {
-    "measured": 10,
+    "measured": 15,
     "mapped": 0,
     "estimated": 9
    },
    "street-lights": {
-    "measured": 88,
+    "measured": 140,
     "mapped": 0,
-    "estimated": 60
+    "estimated": 92
    },
    "poles": {
-    "measured": 8,
+    "measured": 16,
     "mapped": 0,
-    "estimated": 112
+    "estimated": 157
    },
    "buildings": {
-    "measured": 85,
+    "measured": 118,
     "mapped": 12,
-    "estimated": 275
+    "estimated": 449
    },
    "trees": {
     "measured": 12,
     "mapped": 0,
-    "estimated": 358
+    "estimated": 577
    },
    "woods": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 8
+    "estimated": 9
+   },
+   "open-ground": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 10
+   },
+   "monuments": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 2
+   },
+   "floors": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 0
+   },
+   "rooms": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 0
+   },
+   "ways": {
+    "measured": 0,
+    "mapped": 0,
+    "estimated": 0
    },
    "walls": {
-    "measured": 2,
+    "measured": 14,
     "mapped": 0,
-    "estimated": 46
+    "estimated": 107
    },
    "signs-and-hoardings": {
-    "measured": 38,
+    "measured": 54,
     "mapped": 0,
-    "estimated": 27
+    "estimated": 76
    },
    "parking": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 7
+    "estimated": 18
    },
    "stops-and-stands": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 7
+    "estimated": 10
    }
   }
  },

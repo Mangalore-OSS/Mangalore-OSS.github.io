@@ -20,10 +20,9 @@ export const STATES = { tram: ['none', 'one', 'two', 'reserved'], cycle: [false,
 export const norm = (s = {}) => ({ tram: STATES.tram.includes(s.tram) ? s.tram : 'none', cycle: !!s.cycle, foot: !!s.foot });
 export const keyOf = (s) => `${s.tram}${s.cycle ? '+cycle' : ''}${s.foot ? '+foot' : ''}`;
 
-// The 550 m of KRR Road west of the built part, round Navabharath Circle to the top of KS Rao Road. Not built from Street View yet:
-// the line is the middle of the two mapped carriageways (OpenStreetMap), the width is a guess and the height is the satellite survey.
-export const LINK = { id: 'krr-west', name: 'KRR Road, west', left: 7.5, right: 7.5, basis: { line: 'mapped', width: 'estimated', height: 'estimated' },
-  pts: [[-150, 0.5], [-172, -1], [-200, 0.6], [-244, 4.6], [-291, 6.5], [-325, 6.6], [-355, -2.6], [-400, -33], [-437, -62], [-480, -96.5], [-506, -118.5], [-519, -140], [-522, -161], [-511, -184], [-479, -212.5], [-464.5, -225], [-450, -233]] };
+// Two short links through the open middle of PVS Circle and Inland Ornate, where no single road runs: they join the measured roads on both sides.
+export const LINK = { id: 'krr-west', name: 'KRR Road, west', basis: { line: 'joined', width: 'estimated', height: 'measured beside it' } };
+const LINKS = [{ ...LINK, left: 8.5, right: 8.5, pts: [[-314, 12.9], [-323, 11.6], [-332, 8.8], [-341, 4.6]] }, { ...LINK, name: 'Govinda Pai circle', left: 7.6, right: 7.6, pts: [[-512, -118.2], [-518, -124.6], [-521.6, -132], [-523.8, -139.6], [-526, -147]] }];
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 /** Lateral move of d metres spread over a length, shaped like a real reverse curve. */
@@ -51,6 +50,7 @@ export class Line {
   constructor(id, pieces, list) {
     this.id = id; const pts = [], joint = []; this.map = []; let x = 0;
     for (const [R, a, b] of pieces) { const d = Math.sign(b - a), L = Math.abs(b - a), n = Math.max(1, Math.round(L / 4)); this.map.push({ R, a, b, d, x0: x, x1: x + L }); for (let i = pts.length ? 1 : 0; i <= n; i++) { const s = a + d * L * i / n, p = R.at(s); pts.push([p[0], p[1], p[2]]); } x += L; joint.push(pts.length - 1); }
+    for (let i = 1; i < pts.length - 1; i++) { const u = Math.atan2(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]), v = Math.atan2(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); if (Math.abs(Math.atan2(Math.sin(v - u), Math.cos(v - u))) > 0.2 && !joint.some((j) => Math.abs(j - i) < 4)) joint.push(i); } // nor where one road has a sharp corner: Inland Ornate
     for (let k = 0; k < 10; k++) { const q = pts.map((p) => p.slice()); for (const j of joint) for (let i = Math.max(1, j - 6); i <= Math.min(pts.length - 2, j + 6); i++) for (const c of [0, 1]) { const w = 0.25 * (1 - Math.abs(i - j) / 7); pts[i][c] += (q[i - 1][c] + q[i + 1][c] - 2 * q[i][c]) * w; } } // no kink where two roads meet
     this.road = new Road({ id, pts, left: 8, right: 8 }); const L = this.L = this.road.length, k = L / x; for (const m of this.map) { m.x0 *= k; m.x1 *= k; } this.n = Math.floor(L) + 1;
     const A = (f) => Array.from({ length: this.n }, (_, i) => f(i)), half = (g) => blur(A((i) => { const m = this.piece(i); return (m.d * g > 0) ? m.R.right : m.R.left; }), 5);
@@ -86,14 +86,14 @@ export class Line {
 let cache = null;
 /** The two lines everything is planned on, and the stops. Built once, on first use. */
 export function lines(list = ROADS) {
-  if (cache) return cache; const all = list.filter((r) => r.id !== LINK.id), link = byId(list, LINK.id) || new Road({ ...LINK, pts: LINK.pts.map(([e, n]) => [e, n, groundHeight(e, n)]) }), R = (id) => byId(all, id), full = [...all, link], end = R('ksr-2').length;
-  const main = new Line('main', [[R('krr-3'), 36, 0], [R('krr-2'), R('krr-2').length, 0], [R('krr-1'), R('krr-1').length, 0], [link, 0, link.length], [R('ksr-1'), 0, R('ksr-1').length], [R('ksr-2'), 0, end - 14]], full);
-  const court = new Line('court', [[R('court-1'), 16, R('court-1').length], ...['court-2', 'court-3'].map((id) => [R(id), 0, R(id).length]), [R('court-4'), 0, R('court-4').length - 12]], full);
-  main.link = [main.fromRoad(LINK.id, 0), main.fromRoad(LINK.id, link.length)]; main.ksr = main.link[1]; const at = (id, s) => main.fromRoad(id, s);
+  if (cache) return cache; const all = list.filter((r) => r.id !== LINK.id), [west, round] = LINKS.map((l) => new Road({ ...l, pts: l.pts.map(([e, n]) => [e, n, groundHeight(e, n)]) })), R = (id) => byId(all, id), back = (id) => [R(id), R(id).length, 0], along = (id) => [R(id), 0, R(id).length], end = R('ksr-2').length;
+  const main = new Line('main', [[R('krr-3'), 36, 0], [R('krr-2'), R('krr-2').length, 0], [R('krr-1'), R('krr-1').length, 0], back('pvs-krr-1'), back('pvs-krr-2'), back('pvs-krr-3'), back('pvs-krr-4'), [west, 0, west.length], along('pvs-ksr'), along('orn-1'), [round, 0, round.length], along('orn-3'), along('orn-4'), [R('ksr-1'), 0, R('ksr-1').length], [R('ksr-2'), 0, end - 14]], all);
+  const court = new Line('court', [[R('court-1'), 16, R('court-1').length], ...['court-2', 'court-3'].map((id) => [R(id), 0, R(id).length]), [R('court-4'), 0, R('court-4').length - 12]], all);
+  const at = (id, s) => main.fromRoad(id, s); main.ksr = at('ksr-1', 0);
   main.centre = at('ksr-2', 0); main.stops = [ // x = middle of the platform
-    { id: 'bunts', en: 'Bunts Hostel', kn: 'ಬಂಟ್ಸ್ ಹಾಸ್ಟೆಲ್', x: 32, end: true }, { id: 'court', en: 'Court Road', kn: 'ಕೋರ್ಟ್ ರಸ್ತೆ', x: at('krr-1', 98) }, { id: 'nava', en: 'Navabharath Circle', kn: 'ನವಭಾರತ ವೃತ್ತ', x: main.link[0] + 345 },
+    { id: 'bunts', en: 'Bunts Hostel', kn: 'ಬಂಟ್ಸ್ ಹಾಸ್ಟೆಲ್', x: 32, end: true }, { id: 'court', en: 'Court Road', kn: 'ಕೋರ್ಟ್ ರಸ್ತೆ', x: at('krr-1', 98) }, { id: 'nava', en: 'Navabharath Circle', kn: 'ನವಭಾರತ ವೃತ್ತ', x: at('orn-1', 100) },
     { id: 'ksr', en: 'KS Rao Road', kn: 'ಕೆ.ಎಸ್. ರಾವ್ ರಸ್ತೆ', x: at('ksr-1', 50) }, { id: 'city', en: 'City Centre', kn: 'ಸಿಟಿ ಸೆಂಟರ್', x: at('ksr-2', 214), end: true } ];
-  main.medians = [[0, 36], [at('ksr-1', 0), at('ksr-1', 107)], [at('ksr-2', 3), main.L]]; return (cache = { main, court, link, all: full });
+  main.medians = [[0, 36], ...main.map.filter((m) => /^(pvs|orn)-/.test(m.R.id) && m.R.median).map((m) => [m.R.median.from ?? 0, m.R.median.to ?? m.R.length].map((v) => at(m.R.id, v)).sort((p, q) => p - q)), [at('ksr-1', 0), at('ksr-1', 107)], [at('ksr-2', 3), main.L]]; return (cache = { main, court, all });
 }
 export const inMedian = (L, x) => (L.medians || []).some(([a, b]) => x >= a && x <= b);
 
@@ -170,7 +170,7 @@ export function inTheWay(state) { const { tram, cycle } = norm(state), T = track
 export function findings(state) {
   const st = norm(state), F = [], say = (kind, s, text) => F.push({ kind, road: s.road, name: s.name, a: s.a, b: s.b, metres: s.metres, text });
   const { all, court } = lines(), g = ['court-1', 'court-2', 'court-3', 'court-4'].map((id) => steepest(byId(all, id))), top = Math.max(...g.map((v) => v.percent)), narrow = Math.min(...court.W[0].map((v, i) => v + court.W[1][i]));
-  if (st.tram !== 'none') { F.push({ kind: 'heart', road: 'ksr-2', name: 'KS Rao Road', metres: Math.round(lines().main.stops[4].x - lines().main.centre), text: `Cars follow the tram's line to City Centre: no lane of their own.${st.cycle || st.tram === 'one' ? ' One line there, and a signal lets a tram coming back go first.' : ''}` }); F.push({ kind: 'route', road: 'court-4', name: 'Court Road', metres: Math.round(court.L), text: `The tram goes round, not up Court Road. Court Road climbs up to ${top.toFixed(0)}% and is only ${narrow.toFixed(1)} m wide at its narrowest. A normal low-floor tram is happy to about 6 to 8%.` }); F.push({ kind: 'estimate', road: LINK.id, name: LINK.name, metres: Math.round(lines().link.length), text: 'The part round Navabharath Circle is planned from the map only. Its width and height still need Street View.' }); }
+  if (st.tram !== 'none') { F.push({ kind: 'heart', road: 'ksr-2', name: 'KS Rao Road', metres: Math.round(lines().main.stops[4].x - lines().main.centre), text: `Cars follow the tram's line to City Centre: no lane of their own.${st.cycle || st.tram === 'one' ? ' One line there, and a signal lets a tram coming back go first.' : ''}` }); F.push({ kind: 'route', road: 'court-4', name: 'Court Road', metres: Math.round(court.L), text: `The tram goes round, not up Court Road. Court Road climbs up to ${top.toFixed(0)}% and is only ${narrow.toFixed(1)} m wide at its narrowest. A normal low-floor tram is happy to about 6 to 8%.` }); }
   for (const which of ['main', 'court']) { if (which === 'court' && !st.cycle && !st.foot) continue; const P = layout(st, which), k = (x, g2, n) => P.at(x, g2, n), pos = ['left', 'right'];
     if (st.cycle) for (const s of span(P, (x) => P.cycAt(x) === 'slow')) say('cycle', s, `No room for a cycle lane for ${s.metres} m. Marked as a slow street, 20 km/h.`); if (st.cycle) for (const s of span(P, (x) => ['left', 'right'].includes(P.cycAt(x)))) say('cycle', s, `Room for one two-way cycle lane, not two, for ${s.metres} m.`);
     if (st.foot) for (const h of [0, 1]) { const f = (x) => k(x, h, 'foot') - k(x, h, 'cyc'), side = (s) => (P.line.onRoad((s.a + s.b) / 2).d > 0 ? pos[h] : pos[1 - h]); for (const s of span(P, (x) => f(x) < 1 && !P.line.inJunction(x, h, 1))) say('foot', s, `No room for a footpath on the ${side(s)} for ${s.metres} m.`); for (const s of span(P, (x) => f(x) >= 1 && f(x) < 1.75 && !P.line.inJunction(x, h, 1))) say('foot', s, `Footpath on the ${side(s)} is narrower than the 1.8 m guidance for ${s.metres} m.`); }

@@ -97,13 +97,23 @@ export const COURT_RIGHT_WALL_2 = [[-62, -37.6], [-65.2, -39.1], [-68.6, -40.6],
 /** The ITI gateway: tall and short pylon, and the terracotta wall that joins it to the boundary wall. */
 export const ITI_GATE = { tall: [-61.6, -37], short: [-59.2, -30.2], end: [-53.6, -31.3] };
 export const ITI_CORNER_N = [-26.9, -11.3];
-export const KRR_ITI_WALL = [ITI_CORNER_N, [-73, -11.6], [-150, -10.4]];
+// Along KRR Road, from sight lines crossed between four Street View positions (May 2025; docs/ALOYSIUS-SURVEY.md): a high laterite wall as far as the gate of the workshops,
+// a drive 8 m wide, then a lower wall holding up the yard.
+export const KRR_ITI_WALL = [ITI_CORNER_N, [-34.8, -12.6], [-52.8, -14.9], [-69.3, -15.5], [-77.6, -17.7], [-78.4, -17.2], [-87, -13.4], [-102, -13], [-121, -14.6], [-134.7, -16.1], [-150, -17.7]];
+export const KRR_ITI_GATE = 5; // the gap in it: between this point and the next
+/** The yard behind Court Road's gate lies on top of the workshops, one storey above KRR Road. Front of the workshops, edge of the terrace with canteen and classrooms, edge of the paved lane above the ball court. */
+export const ITI_TERRACE = [[-152, -54.2], [-103.4, -37.6], [-99.7, -40.4], [-87.9, -34.9], [-82.6, -37.2], [-81.4, -48]];
+const DECK = 5.8, ITI_FRONT = [[-101.4, -19.9], [-80.4, -21.5], [-74.4, -22.2]], ITI_NORTH = [[-142.8, -18.2], [-100.9, -20.7]], ITI_LANE = [[-152, -49.6], [-124, -40], [-119, -33]];
+/** KRR Road falls two metres from Court Road to the west end of the institute (Street View altitude 41, 40, 39 m; three crossed views agree). */
+export const krrFall = (e) => -2 * ss(-46, -122, e);
 // East of the laterite wall: Gate 6, then a low terracotta wall up to the hotel's brick pier (Street View U, headings 200 and 250, May 2025; about 1 m). The hotel's own ground is level with the road.
 export const LOW_WALL = [[104.6, -6.2], [98, -5.7], [91.2, -5.3]], GATE6 = [[90.9, -5.6], [89.1, -7.2], [84.2, -8], [80.6, -6.8]];
 const southLine = line([[112, -97], [105.3, -96], [104.9, -6.6], [91.2, -5.7], [89.1, -7.7], [84.2, -8.3], [82.6, -8], ...SOUTH_WALL, ...COURT_LEFT_WALL, ...range(152, 175, 3).map((s) => courtPoint(s, EDGE.wallL - 0.1).slice(0, 2))]);
 const itiSouth = line([ITI_CORNER_N, ...COURT_RIGHT_WALL, ITI_GATE.short, ...COURT_RIGHT_WALL_2, ...range(153, 175, 3).map((s) => courtPoint(s, 5).slice(0, 2))]);
-const itiNorth = line(KRR_ITI_WALL);
+const itiNorth = line([...KRR_ITI_WALL.slice(0, KRR_ITI_GATE), [-78.5, -9.6], [-87, -9.6], [-87.1, -13.3], ...KRR_ITI_WALL.slice(KRR_ITI_GATE + 2)]), ITI_HALL = [[-74.4, -26.1], [-65.2, -28.1], [-60.6, -28.4], [-52, -30.3]]; // the step down to the hall is hidden behind the low parapet
 export const southBoundary = (e) => yAt(southLine, e);
+/** Middle of the ITI's wall along KRR Road. */
+export const itiWallN = (e) => yAt(itiNorth, e);
 const southKerb = line(SOUTH_KERB);
 export function range(a, b, st) { const o = []; for (let x = a; x <= b; x += st) o.push(x); return o; }
 
@@ -125,7 +135,7 @@ export function rampInfo(e, n) {
 /** Which land the point belongs to. Decides height and surface. */
 export function zone(e, n) {
   if (n < southBoundary(e)) return 'campus';
-  if (e < ITI_CORNER_N[0] && n < KRR_ITI_WALL[0][1] - 0.1 && n > yAt(itiSouth, e)) return 'iti';
+  if (e < ITI_CORNER_N[0] && n < yAt(itiNorth, e) - 0.1 && n > yAt(itiSouth, e)) return 'iti';
   return 'street';
 }
 
@@ -137,23 +147,27 @@ export const northDip = (e, n) => { const w = ss(22, 32, n); return ss(11, 31, n
 const apron = (e) => ss(-51.8, -53.8, e) * ss(-65.4, -63.4, e);
 /** Height of the road and its edges. */
 function streetHeight(e, n, s, r, hc) {
-  const onCourt = ss(-9.5, -17, n), k = apron(e);
+  const onCourt = e < -27 && n > (itiWallN(e) + yAt(itiSouth, e)) / 2 ? 0 : ss(-9.5, -17, n), k = apron(e); // along the ITI's wall the ground belongs to KRR Road
   let h = hc * onCourt;
   if (r > EDGE.kerbR && s > 20) h += (0.15 * (1 - k * (1 - ss(EDGE.kerbR + 0.3, 5, r))) + (1 - k) * (s < 60 ? ss(EDGE.pathR, 6.6, r) * 0.22 : ss(EDGE.pathR + 0.1, 5.6, r) * (0.55 + 0.12 * Math.sin(s * 0.7)) * ss(110, 104, s))) * onCourt; // earth verge below the gate, a cut bank of red earth above it
   if (r < EDGE.kerbL && s > 24) h += 0.15 * onCourt;
   if (n > 7) h += 0.05 * Math.min(6, n - 7);
   if (n < -6 && e < 57.2 && e > 16.5 && n < yAt(southKerb, e)) h += 0.14; // raised concrete walk
   if (n < -4) h += 0.5 * ss(-4.4, -8, n) * ss(82.6, 84.4, e) * (1 - ss(89, 90.8, e)); // broken concrete apron rising to Gate 6
-  h -= NORTH_DIP * northDip(e, n);
+  h += krrFall(e) * (1 - onCourt) - NORTH_DIP * northDip(e, n);
   return h - 0.012 * Math.abs(n - krrCentre(e)) * (1 - onCourt) * (1 - 0.8 * ss(10, 24, n));
 }
-/** Yard of the ITI: level with the hall below, a drive falling from the gate, the canteen and the long block on a terrace beside Court Road. */
+/** Grounds of the ITI: a low strip along KRR Road with the drive to the workshops, the paved yard on top of them, the ball court at the west end, the terrace with canteen and classrooms. */
 function yardHeight(e, n, hc) {
-  const low = 2.7 + 0.5 * ss(-78, -95, e), high = 9.35, up = ss(-73, -80, e) * ss(-31, -36.5, n);
-  let h = low + (high - low) * up; const W = [[-59.6, -33.4, 6.35], [-67, -32.6, 5.8], [-77, -29.6, 4.4], [-85, -22, 3.2]]; let best = 1e9, q = 0;
-  for (let i = 1; i < W.length; i++) { const [a, b] = [W[i - 1], W[i]], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * dx + (n - a[1]) * dy) / (dx * dx + dy * dy))), d = Math.hypot(e - a[0] - dx * t, n - a[1] - dy * t); if (d < best) { best = d; q = a[2] + (b[2] - a[2]) * t; } }
-  h += (q - h) * (1 - ss(3.6, 6, best)) * (1 - up * 0.5); const near = n - yAt(itiSouth, e); // earth is heaped against the inside of the wall along the upper part
-  return h + (Math.max(h, hc + 0.35) - h) * (1 - ss(0.3, 2.6, near)) * ss(-62.5, -66, e);
+  const near = n - yAt(itiSouth, e), top = yAt(ITI_TERRACE, e), heap = (h) => h + (Math.max(h, hc + 0.35) - h) * (1 - ss(0.3, 2.6, near)) * ss(-62.5, -66, e); // earth is heaped against the inside of the wall along the upper part
+  if (e > -74.4 && n > yAt(ITI_HALL, e)) return 2.7; // beside the hall
+  if (e < -74.4) {
+    const drive = krrFall(e) - 0.05 + (0.55 - krrFall(e)) * ss(-9, -22, n), low = drive + (0.7 - drive) * ss(-85.6, -88.8, e);
+    if (n > (e > -101.4 ? yAt(ITI_FRONT, e) - 1 : yAt(ITI_NORTH, e) - 3)) return low;
+    if (e < -124 && n > yAt(ITI_LANE, e)) return e < -149.6 ? 3 : 1;
+    if (e < -82.2 && n < top - 1.2) return heap(9.35); // the step stands behind a wall
+  }
+  return heap(DECK + 0.4 * ss(-73, -61, e));
 }
 /** Ground height in metres above the junction. */
 export function height(e, n) {
@@ -176,7 +190,7 @@ export function height(e, n) {
 }
 /** Same ground, but the step up to a higher plot is kept behind its wall so no earth pokes through the masonry. */
 export function meshHeight(e, n) {
-  if (e > 84.3 && e < 89 && n > -11 && n < -5) return height(e, n); // the open gate has no wall to hide a step behind
+  if ((e > 84.3 && e < 89 && n > -11 && n < -5) || (e > -89 && e < -78.6 && n > -21 && n < -9) || (e > -63.5 && e < -58.9 && n > -37 && n < -30.4)) return height(e, n); // an open gate has no wall to hide a step behind
   if (zone(e, n) !== 'street') { if (e < -104) for (const [x, y] of [[0, e < -147 ? 2.2 : 1.35], [0, 1.35], [0.8, 0.9], [-0.8, 0.9], [0, -1.1], [0.7, -0.8], [-0.7, -0.8]]) if (zone(e + x, n + y) === 'street') { const { s, r } = courtFrame(e, n); return streetHeight(e, n, s, r, courtHeight(s)) - 0.1; } /* coarser ground here */ for (const [x, y] of [[0, 0.62], [0.5, 0.4], [-0.5, 0.4], [0, -0.45], [0.4, -0.3], [-0.4, -0.3]]) if (zone(e + x, n + y) === 'street') { const { s, r } = courtFrame(e, n); return streetHeight(e, n, s, r, courtHeight(s)) - 0.1; } }
   else { const { s, r } = courtFrame(e, n); if (n < -17 && s > 21 && ((r > EDGE.kerbR - 0.4 && r < EDGE.pathR + 0.05 && (s < 58.5 || s > 70.5)) || (r < EDGE.kerbL + 0.4 && r > EDGE.wallL - 0.6))) return courtHeight(s) - 0.03; } // the footpaths are slabs of their own (src/walls.js), so the step stays sharp
   return height(e, n);

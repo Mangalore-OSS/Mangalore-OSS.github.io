@@ -32,7 +32,10 @@ function ground(height, fleet, grid) {
 }
 
 /** The ground under a pair of feet, remembered per 10 cm. Never per half metre (grid.height): beside a wall that one number can be the top of the wall, and whoever passes below is set on it. */
-export function footing(height) { const M = new Map(); return (e, n) => { const k = Math.round(e * 10) * 100003 + Math.round(n * 10); let h = M.get(k); if (h === undefined) { if (M.size > 250000) M.clear(); M.set(k, (h = height(Math.round(e * 10) / 10, Math.round(n * 10) / 10))); } return h; }; }
+export function footing(height) {
+  const M = new Map(), at = (e, n) => { const x = Math.round(e * 10), y = Math.round(n * 10), k = x * 100003 + y; let h = M.get(k); if (h === undefined) { if (M.size > 250000) M.clear(); const a = x / 10, b = y / 10; h = height(a, b); if ([[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]].some(([p, q]) => Math.abs(height(a + p, b + q) - h) > 0.2)) h = null; M.set(k, h); } return h === null ? height(e, n) : h; }; // beside a step nothing is remembered: asked again every time
+  at.forget = () => M.clear(); return at;
+}
 
 /** The best line along one side of a road, in pieces where something blocks the way. o = metres out from the edge of the road. */
 function* sideLines(R, a, b, side, G) {
@@ -107,7 +110,7 @@ export function* joinSteps(scene, { height, fleet, night = 0.5, detail = 'balanc
   const made = yield* planSteps(scene, { height, fleet, grid }); yield null;
   const phone = detail === 'phone', T = fleet.T, { G, lines, over, walks, spots, t0, t1 } = made, t2 = performance.now();
   const live = () => { const p = player(); return p ? [p] : []; }, near = (b, e, n, m) => { const x = e - b.e, y = n - b.n; return Math.abs(x) < 8 && Math.abs(y) < 8 && Math.abs(x * b.c + y * b.s) < b.l + m && Math.abs(x * b.s - y * b.c) < b.w + m; };
-  const crowd = yield* crowdSteps(scene, { height: footing(height), spots, walks, blocked: (e, n) => G.look(e, n) > 0, night, seed: 5, near: phone ? 2 : 5, nearAt: phone ? 5 : 7, midAt: phone ? 16 : 26, far: phone ? 80 : 130, busy: (e, n) => { for (const c of T.cars) if (!c.out && near(c.box, e, n, 0.3)) return true; for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.6)) return true; return false; }, others: live, hard: (e, n) => G.look(e, n) === 2, taken: (e, n, flying) => { for (const c of T.cars) if (!c.out && !c.hero && near(c.box, e, n, 0.22)) return true; for (const g of T.guests) if (!flying && !g.person && g.l > 0.6 && near(g, e, n, 0.4)) return true; return false; }, out: (e, n) => { for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.42)) { const x = e - g.e, y = n - g.n, a = x * g.c + y * g.s, b = x * g.s - y * g.c; if (g.l - Math.abs(a) < g.w - Math.abs(b)) { const k = Math.sign(a) || 1; return [g.c * k, g.s * k]; } const k = Math.sign(b) || 1; return [g.s * k, -g.c * k]; } return null; } });
+  const foot = footing(height), crowd = yield* crowdSteps(scene, { height: foot, spots, walks, blocked: (e, n) => G.look(e, n) > 0, night, seed: 5, near: phone ? 2 : 5, nearAt: phone ? 5 : 7, midAt: phone ? 16 : 26, far: phone ? 80 : 130, busy: (e, n) => { for (const c of T.cars) if (!c.out && near(c.box, e, n, 0.3)) return true; for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.6)) return true; return false; }, others: live, hard: (e, n) => G.look(e, n) === 2, taken: (e, n, flying) => { for (const c of T.cars) if (!c.out && !c.hero && near(c.box, e, n, 0.22)) return true; for (const g of T.guests) if (!flying && !g.person && g.l > 0.6 && near(g, e, n, 0.4)) return true; return false; }, out: (e, n) => { for (const g of T.guests) if (!g.person && g.l > 0.6 && near(g, e, n, 0.42)) { const x = e - g.e, y = n - g.n, a = x * g.c + y * g.s, b = x * g.s - y * g.c; if (g.l - Math.abs(a) < g.w - Math.abs(b)) { const k = Math.sign(a) || 1; return [g.c * k, g.s * k]; } const k = Math.sign(b) || 1; return [g.s * k, -g.c * k]; } return null; } });
   const share = phone ? 0.45 : detail === 'balanced' ? 0.85 : 1; const seats = new Map(); let on = true, amount = 1; crowd.setAmount(share);
   const show = () => { const v = on && amount > 0; crowd.root.visible = v; if (v) crowd.rethink(); else for (const x of crowd.people) x.cross?.on.leave(x.cross); };
   const api = {
@@ -118,6 +121,8 @@ export function* joinSteps(scene, { height, fleet, night = 0.5, detail = 'balanc
     setOn(v) { on = !!v; show(); },
     /** 0 nobody .. 1 as many as this device should draw. */
     setAmount(k) { amount = clamp(k); crowd.setAmount(amount * share); show(); },
+    /** The street was changed or changed back: feet find the new ground, and bend(e, n) moves people off the new lanes, see crowd.js. */
+    street(bend) { foot.forget(); crowd.street(bend); },
     /** Bodies within r metres of a place: for whoever drives. */
     bodies: (e, n, m = 3) => (on && amount ? crowd.people.filter((x) => x.out && Math.hypot(x.e - e, x.n - n) < m) : []),
     get on() { return on; }, get amount() { return amount; }, crowd, lines, spots, crossings: over, look: G.look, stats: Object.assign(crowd.stats, { build: { walls: Math.round(t1 - t0), lines: Math.round(t2 - t1), bodies: Math.round(performance.now() - t2) }, walkers: walks.reduce((s, w) => s + w.count, 0), standing: spots.length }),

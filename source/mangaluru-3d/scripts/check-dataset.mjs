@@ -72,6 +72,7 @@ export const wrong = (rule, v) => {
   const allowed = rule.allowed_values, range = /^(-?[\d.]+) to (-?[\d.]+)$/.exec(allowed);
   if (rule.type === 'number' || rule.type === 'integer') { if (typeof v !== 'number' || !Number.isFinite(v)) return `"${v}" is not a number`; if (rule.type === 'integer' && !Number.isInteger(v)) return `${v} is not a whole number`; if (range && (v < +range[1] || v > +range[2])) return `${v} is outside ${allowed}`; return; }
   if (rule.type === 'list of numbers') return Array.isArray(v) && v.every((q) => Number.isFinite(q)) ? undefined : 'is not a list of numbers';
+  if (rule.type === 'list of texts') return Array.isArray(v) && v.length && v.every((q) => typeof q === 'string') ? undefined : 'is not a list of texts';
   if (rule.type === 'list of source ids') return Array.isArray(v) && v.length && v.every((q) => typeof q === 'string') ? undefined : 'is not a list of source ids';
   if (typeof v !== 'string') return `${JSON.stringify(v)} is not text`;
   if (rule.type === 'date') return DATE.test(v) ? undefined : `"${v}" is not a date like 2026-12-22`;
@@ -85,9 +86,10 @@ const tally = (L, key) => { const o = {}; for (const f of L) { const k = f.prope
 export function chains(roads) {
   const by = {}; for (const f of roads) if (f.properties.kind === 'road') (by[f.properties.road] ||= []).push(f);
   return Object.fromEntries(Object.entries(by).map(([name, L]) => {
-    L.sort((a, b) => a.properties.part - b.properties.part); const P = L.map((f) => f.geometry.coordinates.map(toEN)), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); let at = 0, end = null; const parts = [];
-    P.forEach((p, i) => { if (P.length > 1) { const q = i ? null : P[1], back = i ? gap(p[p.length - 1], end) < gap(p[0], end) : Math.min(gap(p[0], q[0]), gap(p[0], q[q.length - 1])) < Math.min(gap(p[p.length - 1], q[0]), gap(p[p.length - 1], q[q.length - 1])); if (back) p = [...p].reverse(); }
-      if (end) at += gap(p[0], end); parts.push({ f: L[i], p, at, len: lineLength(p) }); at += lineLength(p); end = p[p.length - 1]; });
+    L.sort((a, b) => a.properties.part - b.properties.part); const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), lines = L.map((f) => f.geometry.coordinates.map(toEN)); let at = 0, end = null; const parts = [];
+    // The pieces are numbered in the order they were built, not along the road: start with every piece both ways round, always go on with the nearest end, and keep the way with the shortest jumps.
+    let best = null; for (let i = 0; i < L.length; i++) for (const back of [false, true]) { const left = new Set(L.keys()), way = [[i, back]]; left.delete(i); let jumps = 0, e = back ? lines[i][0] : lines[i][lines[i].length - 1]; while (left.size) { let q = null; for (const k of left) for (const b of [false, true]) { const p = lines[k], d = gap(e, b ? p[p.length - 1] : p[0]); if (!q || d < q.d) q = { k, b, d }; } left.delete(q.k); way.push([q.k, q.b]); jumps += q.d; const p = lines[q.k]; e = q.b ? p[0] : p[p.length - 1]; } if (!best || jumps < best.jumps - 0.5) best = { jumps, way }; }
+    for (const [k, back] of best.way) { const p = back ? [...lines[k]].reverse() : lines[k]; if (end) at += gap(p[0], end); parts.push({ f: L[k], p, at, len: lineLength(p) }); at += lineLength(p); end = p[p.length - 1]; }
     const near = ([e, n]) => { let best = { d: Infinity }; for (const q of parts) { let s = q.at; for (let i = 1; i < q.p.length; i++) { const [a, b] = [q.p[i - 1], q.p[i]], x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y), t = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (l * l || 1))), d = Math.hypot(a[0] + x * t - e, a[1] + y * t - n); if (d < best.d) best = { d, s: s + t * l, part: q }; s += l; } } return best; };
     return [name, { name, parts, length: at, near }];
   }));

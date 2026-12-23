@@ -1,6 +1,6 @@
 # Mangaluru city centre: the open dataset
 
-This folder lists what stands along one route in Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road and City Centre. It holds 732 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
+This folder lists what stands in one part of Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road with PVS Circle and City Centre, Light House Hill, and the St Aloysius campus between them (outsides only). It holds more than 1,200 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
 
 **How it fits with the 3D city.** This folder and the [3D city](https://mangalore-oss.github.io/visualization/mangaluru-3d/) describe the same streets. A correction you send is kept here first. It does not appear in the 3D city by itself yet; we add it there by hand.
 
@@ -136,14 +136,17 @@ A row that was taken gets the state `applied`. If a row is not wanted, write `de
 ## What is missing or weak
 
 - **Traffic:** never counted. The parked vehicles in the app are typical for the place, not records, so they are left out.
-- **Street lights:** 66 poles with 100 lamps. One of them (`mlr-light-0031`) was filled in and may not exist. KRR Road west of Court Road was not looked at for lights, and the far ends of the roads were not looked at closely. Six more lamps and two lights on the mall are listed as other kinds.
+- **Street lights:** the numbers are in `summary.json`. One pole (`mlr-light-0031`) was filled in and may not exist. KRR Road west of Court Road was looked at for lights only in front of the ITI (one found), and the far ends of the roads were not looked at closely. Floodlights and lights on buildings are listed as other kinds.
 - **Dark gaps** in `summary.json` are distances between lights along a road. Nobody has measured how dark it is, or whether every lamp works.
 - **Footpaths:** where none is listed, there may still be one. "No footpath recorded" is not "no footpath".
-- **Storeys** are given for 31 of 124 buildings. For the others we are not sure of the number, so it is left out.
+- **Storeys** are given only where we are sure of the number. Elsewhere the field is left out.
 - **Building heights** were read from the finished 3D models, in steps of about half a metre. The depth and back of most buildings are guesses.
-- **Trees:** 286 placed one by one, mostly by eye. The eight wooded patches hold many more that nobody has counted.
+- **Trees:** placed one by one, mostly by eye. The wooded patches hold many more that nobody has counted.
+- **Inland Ornate** (area `ornate`): not confirmed yet. Not every look at it, by day and by night, has been finished. `passes.json` says what is open.
+- **St Aloysius High School** (area `aloysius`): no Street View exists there. Places come from one picture from the air that leans, the 360 degree picture from the school tower and the school's own photos, so they are good to about 2 m. The level of the yard above Court Road is estimated, about 3 m either way. The back of the school, the security cabin's place, and the trunks under the crowns are marked as unknown or judged by eye. No lamp is recorded because no picture shows one clearly.
 - **Shop boards:** only place and size. The pictures on them in the app are invented.
-- **Not in here:** gutters, drain covers, cracks, and paved areas beside the roads.
+- **St Aloysius PU college:** the courtyard was seen in one picture of December 2016; the backs of the General Block and Loyola Hall and the walls of the canteen building are in no picture.
+- **Not in here:** gutters, drain covers, cracks, and paved areas beside the public roads. Courtyards and playgrounds of the campus are in `open-ground`.
 
 ## Using this data
 

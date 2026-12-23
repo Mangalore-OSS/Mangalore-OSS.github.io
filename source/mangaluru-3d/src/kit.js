@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { place } from './reveal.js';
+import { TAGS } from './tags.js';
 
 export const V = (e, h, n) => new THREE.Vector3(e, h, -n);
 const col = new THREE.Color();
@@ -15,7 +16,15 @@ export function box(w, h, d) {
 export class Kit {
   constructor(mats) { this.mats = mats; this.bins = {}; this.m = new THREE.Matrix4(); }
   frame(e = 0, h = 0, n = 0, yaw = 0) { this.m = new THREE.Matrix4().makeRotationY(yaw).setPosition(e, h, -n); return this; }
+  /** Everything drawn until the returned function is called belongs to one named part (src/tags.js). more.name: its own name, else kind and number. k.place: building and floor. */
+  open(kind, more = {}) {
+    const up = this.now || null, base = up ? up.id : this.place || 'loose', { name, ...rest } = more, N = (this.numbers ||= {}); let id = name && `${base}.${name}`; if (!id) { const q = `${base}.${kind}`; id = q + (N[q] = (N[q] || 0) + 1); }
+    const old = TAGS.get(id), t = old && old.kit === this ? old : { id, kind, up: up?.id || null, place: this.place || null, frame: this.m.clone(), parts: [], ...rest }; Object.defineProperty(t, 'kit', { value: this, enumerable: false, configurable: true }); TAGS.set(id, t); this.now = t; return () => { this.now = up; };
+  }
+  /** The same for what f draws. */
+  tag(kind, more, f) { const end = this.open(kind, more); try { return f(); } finally { end(); } }
   add(mat, g, color = '#fff', local) {
+    if (this.now) g.userData.tag = this.now;
     if (g.index === null) { const n = g.attributes.position.count; g.setIndex([...Array(n).keys()]); }
     if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     if (!g.attributes.color) paint(g, color);
@@ -33,7 +42,7 @@ export class Kit {
   }
   build(scene, layer, opt) { for (const _ of this.steps(scene, layer, opt)) void _; }
   /** One material at a time, with a pause after each. */
-  *steps(scene, layer, opt) { for (const k in this.bins) { const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const g = mergeGeometries(this.bins[k]); let at = 0; g.userData = { pieces: this.bins[k].map((q) => { const v = at; at += q.index.count; return v; }) }; const m = new THREE.Mesh(g, mat); m.userData.solid = 'kit'; scene.add(place(m, layer, opt)); yield null; } this.bins = {}; }
+  *steps(scene, layer, opt) { for (const k in this.bins) { const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const g = mergeGeometries(this.bins[k]); let at = 0; g.userData = { pieces: this.bins[k].map((q) => { const v = at; at += q.index.count; return v; }) }; const m = new THREE.Mesh(g, mat); { let v = 0; for (const q of this.bins[k]) { const n = q.attributes.position.count, t = q.userData.tag; if (t) { const l = t.parts[t.parts.length - 1]; if (l && l.mesh === m && l.start + l.count === v) l.count += n; else t.parts.push({ mesh: m, start: v, count: n }); } v += n; } } m.userData.solid = 'kit'; m.userData.mat = k; scene.add(place(m, layer, opt)); yield null; } this.bins = {}; }
 }
 
 /** Wall that follows the ground along a polyline. o: {top(i,s,e,n) absolute height, base(e,n), thick, mat, color} */

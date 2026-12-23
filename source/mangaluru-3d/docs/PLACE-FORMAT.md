@@ -57,5 +57,99 @@ A place that is only roughly right is not done. Fewer metres, finished, are bett
 - Start with `setSeed(n)`, use `rr`, `rnd`, `pick`. Flat things at least 12 mm apart so they never flicker.
 - Weather and age: rain streaks, moss on ledges, patched plaster, air conditioners, cables, pipes, water tanks, things put down outside shops. Hand-placed things are uneven.
 
+## A building with its inside (Xavier Block)
+
+One file per building is not enough once floors and rooms are drawn. The name then goes from big to small: **place . building . floor . room**.
+
+| File | Holds |
+|---|---|
+| `aloysius.xavier.js`, `.data.js`, `.records.js` | the outside: walls, roof, ground around it |
+| `aloysius.xavier.levels.js` | every floor level and ceiling height, for outside, inside and dataset. **No other file writes a floor height** |
+| `aloysius.xavier.in.js` | the way in: calls the floors one after the other, nothing else |
+| `aloysius.xavier.kit.js` | pieces used on more than one floor: doors, benches, boards, railings |
+| `aloysius.xavier.stairs.js` | stairs and shafts that join floors |
+| `aloysius.xavier.b3.js` | one floor: its plan, corridor, floor and ceiling; calls its rooms |
+| `aloysius.xavier.b3.data.js` | measurements of that floor and of its rooms, with their pictures |
+| `aloysius.xavier.b3.x206.js` | one room, once it has more in it than walls and a door |
+| `aloysius.xavier.in.records.js` | dataset records of floors and rooms |
+| `aloysius.xavier.ways.js` | what its stairs, lift, doors and gates do: what they join, who may use them |
+
+- Floors: `f0` is the floor of the main entrance, `f1`, `f2` above it, `b1`, `b2` below.
+- Rooms take the college's own number in small letters (`x206`), and only if a picture shows it. Without a number: a plain name (`lobby`, `lab1`). A room is never given a number that was guessed.
+- The first figure of a room number need not be our floor number: X206 is on b3 and X303 on b2. `college` in `levels.js` says which is which, once a picture proves it; until then the room goes where the picture puts it, and the note says so.
+- Positions inside use the campus axes `s, t` of `aloysius.area.js`; heights are metres above that floor.
+- The same path is the id in the dataset: `xavierblock.b3.x206`.
+- **Parts carry tags** (`src/tags.js`), so they can be counted and moved later. They are given while drawing: `const end = k.open('stair', { name: 'stair' }); ... end();` or `k.tag('door', { name: 'door1' }, () => { ... })`. Kinds in use: floor, ceiling, wall, beam, light, room, door, leaf, gate, grille, lift, stair, flight, step, landing, rail, fan, blades, sign, board, screen, and outside facade, window, opening, parapet, pier.
+  - `count('step', 'xavierblock.b3.stair')` counts, `find('door', 'xavierblock.f0')` lists, `box(id)` measures, `turn(id, angle)` swings a leaf on its hinge, `slide(id, 0..1)` opens a lift door.
+  - Outside parts have `front`, `roof` and so on in their id, so they never take the place of an inside one.
+- **A thing with a function has a second record**, beside its shape: a stair joins two floors, a lift carries people, a gate lets them through. The record is pure data in `<building>.ways.js` and has the same id as the tag of the shape. The fields are explained in `src/ways.js`: `id, kind, joins, line, who, basis, note`, for a stair `risers, rise`, for a lift `stops, cabin, door, speed`.
+  - `route(WAYS, 'xavierblock.b3', 'xavierblock.observatory')` finds the quickest way on foot; with `{ who: 'staff' }` the lift is used too. `cost()` gives the seconds of one way.
+  - `src/lift.js` moves a lift from its record, `src/storeys.js` keeps what moves under one's feet. A second lift needs a record and its drawing, no new code for the movement.
+  - The dataset holds them as the layer `ways`.
+- What the project owner tells is written as `told by the project owner on <date>`, without a source, and its sizes as estimated.
+- A floor nobody has photographed keeps its row in `levels.js` with `seen: 'outside'` or `'text'` and gets no floor file.
+
+## A big place: full, light, gone
+
+A place too heavy to stand all the time is one entry in `src/places/parts.js`. Nothing else has to know about it.
+
+| Version | When it stands | Where it comes from |
+|---|---|---|
+| rough | until the light one is fetched | the city's own simple shapes |
+| light | from any distance; it stays for good, so taking the full one away leaves no hole | `src/places/light/<id>.bin`, made by a script, never by hand |
+| full | within `r` metres; goes 45 m further out, or sooner if more than 3 million triangles would stand | the place's own files |
+
+- `src/nearby.js` is the rule, `src/light.js` reads a light file, `src/lightbake.js` makes one: it looks at the full place from about eighty points around it and keeps what can be seen.
+- An entry has `id`, `on` (the line it lies along), `r`, `load`, `light`. `inside: 'id'` marks the inside of a house: it has no light version and keeps its outside standing. `after: 'id'` marks a part that needs another one's ground first.
+- **After changing the outside of a big place, make its light version again**: `node scripts/bake-light.mjs xavier` (about 20 seconds; without a name: all). Look at both from the distance where they change over.
+- Whatever a place puts anywhere else than into its own group (lit boards, tags, pictures it paints) has to go with it: `forget()` in `aloysius.join.js`. A texture that must survive for a function gets `userData.own = true`.
+- `node scripts/check-nearby.mjs` tries the rule on random walks (part of `npm run check`). `node scripts/check-places.mjs` walks up to every place and away again in a real browser and fails if anything is left in memory; run it after adding a place.
+
+## Layers: from the outline to the inside
+
+The city is covered in passes. Every road that has Street View gets its coarse pass first, satellite pictures and public footage fill the rest, and only then comes the detailed pass. The finest version that exists is always the one that is shown.
+
+| Layer | What is there | Where it lives |
+|---|---|---|
+| outline | the map's outline of a building, the rest guessed | `src/data/around.json` |
+| blocks | place, height, floors, colours and roof looked up; plain painted windows | `src/data/rough.js`, put over the outlines by `src/data/town.js` |
+| coarse | every building with the right shape, structure and height; street lights marked and counted; every tree and wood as right as possible; roads with their width. It works by day, at night and in the rain | `src/places/<id>.*` |
+| detailed | windows in their true places, boards and banners, surfaces, night and rain matched closely, insides as far as pictures reach | the same files, refined |
+
+- How far each area has come stands in `src/data/passes.js`, one line per area. When in doubt the lower word stands. A new area needs a line with its first drawing.
+- An area that cannot be confirmed also stands in `UNCONFIRMED` in that file, with how far day, night and rain have come (now: Inland Ornate). `passes.json` then says `confirmed: no`, and every thing of that area carries `passes_unfinished` in the dataset. Take the entry out only when all three have been compared with pictures.
+- `node scripts/passes.mjs` prints the table and the two percentages of the city's streets (coarse or better, detailed), counts lights and trees, and writes `dataset/passes.json`.
+- Ask `src/data/town.js` for the rough town (`TOWN`, already shifted by `SHIFT`), not `around.json`.
+- `keep: true` in `rough.js`: a building inside a place that the place itself does not draw, so it stays.
+- Trees are much alike. Draw a kind well once in `src/plantkit.js`, then reuse it with other seeds, sizes and leans. The place, kind and height of each tree is what has to be right.
+
+## Streaming: how the city can grow without the page growing
+
+Measured on 2026-12-23: 2.79 km of streets and the campus are 0.9 MB of zipped place code, about 0.3 MB a kilometre, and 3.3 MB of ready-made light shapes for four campus parts. The data set is 0.07 MB zipped. The city has 1255.9 km of streets, so at the same rate the whole of it would be about 0.4 GB as recipes (code and numbers). That is an estimate from a small and dense part of the city. The same places as finished shapes and pictures are many times larger.
+
+GitHub's own limits, read on 2026-12-23: a Pages site may be 1 GB with a soft 100 GB of traffic a month; a repository is best under 1 GB and should stay under 5 GB, a single file under 100 MB, a folder under 3,000 entries; a release takes up to 1,000 files of under 2 GiB each, with no limit on the total. So:
+
+1. **Recipes are kept, results are made.** The repository holds measurements, code and small light files. Finished shapes are made from them and can be thrown away. Source pictures and videos are never stored, only linked.
+2. **The page never holds the city.** It loads one small index, then squares of the map near the viewer. Budget: about 1 GB of memory on a computer, whatever the size of the city.
+3. **A square has up to five files**: rough, light, full, inside, and data (lights, trees, roads). Each is fetched only when it is needed: rough from far, light nearer, full near by, inside on entering. The rule is the one in `src/nearby.js`.
+4. **A file's name carries its content's fingerprint.** A changed square gets a new name, unchanged ones stay in the browser's store.
+5. **The storage is one address in one place.** While the whole is below 1 GB the files lie beside the page. After that they move to a file store made for it; the page only gets another address.
+6. **Moving things follow the same rule.** Vehicles and people exist near the viewer only.
+
+What stands today: points 1 and 3 for the campus (rough, light, full, inside), and the race address, which opens at Bunts Hostel and builds the rest on the way. The streets work this way too: 35 squares of 120 m. A square stands in full within 200 m of the viewer and goes at 290 m; further off its light version is seen (`src/places/light/street/<i>_<j>.bin`, 4.1 MB together). Vehicles drive only within 300 m of the viewer (240 m on a phone); further off they are counted along their road without being drawn or steered, and come back in out of sight (`roam` in `src/traffic.js`, checked by `scripts/check-near.mjs`). Not built yet: the index and fingerprints.
+
+- **After changing what a street looks like, make its light squares again**: `node scripts/bake-light.mjs streets` (about 40 seconds). After changing anything solid: `node scripts/bake-walls.mjs`, because the walls of far squares come from that file, on computers too.
+- `node scripts/check-squares.mjs` goes along the route twice and fails if a square is missing, stands twice, stays too long or leaves memory behind.
+- `?all` builds everything in full and keeps it. `?now` does too and also keeps the drawings behind the pictures, for scripts that copy them.
+- Measured on one 16 GB Mac at `?view=krrwest`, everything loaded: about 7.3 GB before, 4.6 GB now. The largest parts left are vehicle paint (about 480 MB), boards and the ground pictures. The budget of 1 GB is far from met.
+
+## Race routes and the real street
+
+- A race route is one entry in `ROUTES` in `src/race/course.js`: the traffic's way it follows, its checkpoints, and where a wrong turn is closed or signed. The menu, the address (`?race&route=pvs`), best times and ghosts follow from it. `node scripts/check-race.mjs` drives every route.
+- Outside the race every open road can be driven both ways (`src/route/fence.js` says what is open).
+- **The street as it is never shows cycle lanes, tram tracks or new footpaths.** Those belong to the imagined street in `src/improve/`, which is not even loaded until somebody turns it on.
+- **Cycle lanes come with cycles.** `src/improve/riders.js` moves people on bicycles and electric kick scooters (numbers only), `src/improve/cyclists.js` draws them. They exist only while cycle lanes are chosen and only within 170 m of the viewer. How many would really ride is not known: the number, the speeds (11 to 22 km/h) and the mix are choices of ours, not a forecast, and none of it goes into the data set. Parked vehicles leave the moment the lane is chosen, people on foot move to the new footpath. `node scripts/check-cycles.mjs` fails if a vehicle is in the lane, or a rider leaves it or touches somebody.
+- People shout in Kannada, Tulu and Konkani (`TONGUES` in `src/crash/bits.js`); each person keeps to one language.
+
 ## Before you say it is done
 Compare every heading by day and one by night; `node scripts/check-traffic.mjs` (no overlaps, no parking faults); no errors in the console; links in `sources.js`; say plainly what is measured, seen, estimated or not checked.

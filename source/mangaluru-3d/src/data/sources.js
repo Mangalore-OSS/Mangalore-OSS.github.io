@@ -2,6 +2,10 @@
 // the date of that imagery, the date it was looked at, and any newer photo that was used instead.
 // Only positions, sizes, colours and descriptions were taken. No image from these pages is stored or used as a texture.
 // `newer` lists photos more recent than the Street View. An empty list means a search found none that shows the spot.
+import { SOURCE as PU } from '../places/aloysius.pu.records.js';
+import { SOURCE as CHAPEL } from '../places/aloysius.chapel.records.js';
+import { SOURCE as XAVIER } from '../places/aloysius.xavier.records.js';
+import { SOURCE as HILL } from '../places/aloysius.hill.records.js';
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const SOURCES = {
   junction: { file: 'src/site.js, ground.js, walls.js, street.js, plants.js, buildings.js, src/places/junction.*.js', what: 'Foot of Court Road at KRR Road, Radha Medicals, Mahendra Arcade, Gate 7, the old laterite wall, Gate 6 and the primary school, the lane opposite (e -36 to 104)', imagery: '2025-05', looked: '2026-12-22', views: [
@@ -68,6 +72,58 @@ export const SOURCES = {
     { kind: 'video', at: 'evening drive after rain along KRR Road from PVS side to Bunts Hostel: clothes shop, gym hoardings, wine shop boards, coffee shop at Janvi Plaza, wet road; no divider yet', title: 'Mangalore City Drive in Rain | Lalbagh to Bikarnakatte via PVS, Bunts Hostel, Kadri & Nanthoor', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=EsI_TbUiGk4', posted: '2026-09-02', looked: '2026-12-22', times: ['6:03', '6:09', '6:15', '6:21', '6:27', '6:42', '6:56', '7:00', '7:04', '7:08'] },
     { kind: 'video', at: 'night drive along the same road: which boards and windows are lit, street lamps, and the new black and yellow divider', title: 'Mangaluru City Night Drive | City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte | Real Drive 4K', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-22', times: ['3:36', '3:40', '3:47', '3:52', '3:56', '3:59', '4:00', '4:01', '4:02'] },
     { at: 'newspaper photo of the KRR Road divider, about Dec 2026 (seen only as a small preview in image search)', link: 'https://www.thehindu.com/news/cities/Mangalore/mangaluru-activist-flags-missing-medians-on-two-busy-aterial-roads/article71814100.ece' }] },
+  pvs: { file: 'src/places/pvs.data.js, pvs.build.js', what: 'KRR Road from Court Road to PVS Circle, and the first 90 m of MG Road and KS Rao Road', imagery: '2025-05', looked: '2026-12-22', views: [
+    { at: 'KRR Road, by Citi Plaza', link: pano('ALKEgAG6LXrGNJDfWZ_z2Q', 12.8758804, 74.8437525, 270), headings: [173, 257, 270, 335] },
+    { at: 'KRR Road, opposite Ganesh Travels', link: pano('AgGQ05I5ole-gu58S7eNbQ', 12.8759115, 74.8434679, 278), headings: [0, 114, 200, 278] },
+    { at: 'KRR Road, by the yellow shelter', link: pano('Dxd_B3Rl6f2QbTm36gzuOg', 12.8759415, 74.8431852, 283), headings: [0, 112, 197, 245, 283, 300] },
+    { at: 'KRR Road, by the Birth Centenary Building', link: pano('LO21Bc7KHacR_U_RfCUGTA', 12.8759576, 74.8429011, 270), headings: [5, 40, 50, 64, 127, 130, 176, 208, 270] },
+    { at: 'KRR Road, opposite the students\' hostel', link: pano('8E1-qder6eeCGcSGzhoT7g', 12.8759691, 74.8426273, 279), headings: [0, 110, 197, 279] },
+    { at: 'KRR Road, start of the divider', link: pano('GUR_HchkSIEBHwe639hLKA', 12.8759464, 74.8423801, 278), headings: [0, 106, 192, 278] },
+    { at: 'PVS Circle, east side', link: pano('Ohr9vSokbQFnmX5FW0wb1Q', 12.8759737, 74.842196, 273), headings: [0, 114, 200, 273] },
+    { at: 'PVS Circle, by the corner of the tower', link: pano('xPWQOyxJC_2euTLx7j1hlQ', 12.8759516, 74.8420523, 250), headings: [109, 190, 250, 330] },
+    { at: 'PVS Circle, mouth of KS Rao Road', link: pano('e8iVijyawM1gFtuIzIRNIA', 12.8758919, 74.8417919, 200), headings: [10, 114, 200, 284] },
+    { at: 'KS Rao Road, 40 m from the circle', link: pano('e5-to9QfY8aOndSRGE3YGA', 12.875739, 74.8415435, 249), headings: [50, 175, 249, 329] },
+    { at: 'KS Rao Road, 75 m from the circle', link: pano('CNeLjY4IhsIR_tElVHs4-Q', 12.8755011, 74.8413343, 253), headings: [50, 88, 125, 168, 210, 253, 326] },
+    { at: 'MG Road, 35 m from the circle', link: pano('EDBOVN7BLX3LujNSH1CmbA', 12.8762544, 74.8420052, 350), headings: [111, 198, 282, 350] },
+    { at: 'MG Road, 65 m from the circle', link: pano('CebWcf7-mFZxB5Op-jnUdg', 12.8765421, 74.8419914, 350), headings: [91, 179, 264, 350] },
+  ], newer: [
+    { kind: 'video', at: 'MG Road down to PVS Circle, on foot, by day', title: 'MANGALORE CITY WALK, MG Road Walking Tour from Lalbagh to PVS Circle', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=GzZp6qIv7Ds', posted: '2026-12-20', looked: '2026-12-22', times: ['13:00', '14:00', '14:20', '14:40', '15:00', '15:18', '15:32'] },
+    { kind: 'video', at: 'KS Rao Road, the circle and KRR Road to Citi Plaza, at night: which lamps, windows and boards are lit', title: 'Mangaluru City Night Drive, City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-23', times: ['1:00', '2:01', '2:06', '2:12', '2:18', '2:24', '2:29', '2:34', '2:38', '2:40', '2:42', '2:46', '2:50', '2:51', '2:55', '2:56'] },
+    { kind: 'video', at: 'the circle and the first 90 m of MG Road in the evening, on foot: lamps on the divider, lit hoardings, the lit fireworks stall. The strings of bulbs hang there only for the festival and are left out', title: 'Evening Walk in MG Road Mangalore, Navaratri Lightings and Evening Vibes', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=Mz_vjAGaP7I', posted: '2025-09-30', looked: '2026-12-23', times: ['0:01', '0:04', '0:12', '0:22', '0:28', '0:34', '0:40', '0:46', '0:56', '1:20'] },
+    { kind: 'video', at: 'the circle in rain: thin even film of water, no large puddles', title: 'Mangalore City Drive in Rain, Lalbagh to Bikarnakatte via PVS, Bunts Hostel, Kadri and Nanthoor', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=EsI_TbUiGk4', posted: '2026-09-02', looked: '2026-12-23', times: ['3:12', '3:23', '3:30', '3:37', '3:52', '4:00', '4:06', '4:22', '4:30', '4:36'] },
+    { kind: 'video', at: 'KRR Road to the circle and up MG Road, by day', title: 'Mangalore City Drive, Jyothi Circle, PVS, Lalbagh', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=B83eWk7-uZY', posted: '2026-08-27', looked: '2026-12-22', times: ['2:40', '3:10', '3:40'] },
+    { kind: 'video', at: 'the circle and the start of KS Rao Road, on foot, by day', title: 'Mangalore City Walking Tour, PVS Circle to Hampankatta Full Street Walk', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=5AsG_O7tcNM', posted: '2026-07-02', looked: '2026-12-22', times: ['0:05', '0:20', '0:35', '0:50', '1:05'] },
+    { kind: 'video', at: 'KRR Road from Citi Plaza to the circle, on foot, by day', title: 'Exploring Mangalore City Streets, Walk from Bunts Hostel to PVS Circle', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=rEX8xyATBHQ', posted: '2025-11-05', looked: '2026-12-22', times: ['5:20', '5:36', '5:44', '5:52', '6:00', '6:08', '6:16', '6:24', '6:32', '6:40', '6:55', '7:05', '7:20', '7:30', '7:50', '8:10', '8:32'] },
+    { kind: 'video', at: 'the circle and MG Road in the evening, in the festival week (strings of bulbs, left out here)', title: 'Evening Walk in MG Road Mangalore, Navaratri Lightings and Evening Vibes', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=Mz_vjAGaP7I', posted: '2025-09-30', looked: '2026-12-22', times: ['0:06', '0:20', '0:35', '0:50'] },
+  ] },
+  ornate: {
+    file: 'src/places/ornate.data.js, ornate.build.js', what: 'Inland Ornate, Govinda Pai Circle and KS Rao Road down to ksr-1. Unfinished: only the views at C, L, D and B (part) have been compared with the scene.', imagery: '2025-05', looked: '2026-12-22',
+    views: [
+      { at: 'A: KRR Road side, 45 m before the building (picture blurred)', link: pano('CNeLjY4IhsIR_tElVHs4-Q', 12.8755011, 74.8413343, 225), headings: [225] },
+      { at: 'B: before Inland Ornate', link: pano('dedmupeKwTAjbt7gIHzJOw', 12.875276, 74.8410271, 212.8), headings: [212.8, 134.5, 53.7, 328.1] },
+      { at: 'C: in front of Inland Ornate', link: pano('-UzGprdI_gRl0VPZVNVbGQ', 12.8750947, 74.8408043, 225), headings: [225, 122.1, 46, 319, 248.6], down: [204.7, 152.5] },
+      { at: 'D: between the building and the circle', link: pano('pVy3oc2V6ilOHSXzUKvhaA', 12.8748714, 74.8405119, 66.8), headings: [66.8], down: [66.8, 149.3, 219.1] },
+      { at: 'E: circle, east side', link: pano('eB-6Ar5M0WO_wTssmfbikw', 12.8747539, 74.8403691, 300), headings: [300, 220.9, 143.8, 63.1] },
+      { at: 'G: circle, south side', link: pano('CMqUYiq-mi2NmvmJ6UzPaA', 12.8746146, 74.8402803, 300), headings: [300, 224.3, 137.7, 50.3] },
+      { at: 'H: KS Rao Road, first bend', link: pano('-KBRZBRj6ZzccOLjro6Y-g', 12.8744126, 74.8402557, 181.4), headings: [181.4, 94] },
+      { at: 'H2: KS Rao Road, first bend, looking back', link: pano('sd4rHbtGxI3XMrM4N5OXrQ', 12.8743805, 74.8402568, 0), headings: [0] },
+      { at: 'I: KS Rao Road below Rama Bhavan', link: pano('2tiZ2vQ0E7lqiYIJbVjE0A', 12.8741887, 74.8404123, 222.9), headings: [222.9, 134.6, 47.1] },
+      { at: 'J: KS Rao Road at Paradise row', link: pano('USKvexDptRlx0ni2W-Zvjw', 12.8739632, 74.8406969, 250), headings: [250, 154.7, 61.6, 331.4] },
+      { at: 'K: join with ksr-1', link: pano('ytbvKjCHS1UWr8eLEdq76w', 12.8737753, 74.8410029, 120), headings: [], down: [120, 300, 230] },
+      { at: 'L: Inland Ornate from the west', link: pano('PuT73Jb0v8t6j-CyF1eooA', 12.8750114, 74.8405579, 162.6), headings: [162.6, 77, 357.3, 269.8] },
+      { at: 'M: Inland Ornate, across the road', link: pano('btmtCwCOGffRhyD9qBdVMQ', 12.8752505, 74.8408586, 171.4), headings: [171.4] },
+      { at: 'N: circle, north side', link: pano('rongVxCWIJAxHHxfo9KISA', 12.8747816, 74.8401526, 132.9), headings: [132.9, 47.2, 326.4, 248] },
+    ],
+    newer: [
+      { kind: 'video', at: 'whole stretch', title: 'Mangalore City Walking Tour | PVS Circle to Hampankatta Full Street Walk | REAL STREET VIBES 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=5AsG_O7tcNM', posted: '2026-07-02', looked: '2026-12-22', times: ['1:13', '1:21', '1:28', '1:42', '1:49', '1:55', '2:01', '2:17', '2:24', '2:32', '2:39', '2:55', '3:03', '3:12', '3:30', '3:38', '3:47'] },
+      { kind: 'video', at: 'whole stretch', title: 'OPEN TOP DOUBLE DECKER BUS RIDE | MANGALURU Karavali Utsava | Town Hall to Navabharat Circle | 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=mW5Lk2ffFWg', posted: '2026-12-21', looked: '2026-12-22', times: ['5:19', '5:35', '6:06', '6:12', '6:26'] },
+      { kind: 'video', at: 'whole stretch', title: 'Mangalore City Walk INDIA | KS Rao Road | Street View in 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=aH_zbPL4zhA', posted: '2025-08-12', looked: '2026-12-22', times: ['0:22', '0:52', '1:12', '1:32', '1:52', '2:12', '2:32', '2:52', '3:17'] },
+      { kind: 'video', at: 'whole stretch', title: 'MANGALORE CITY FESTIVE NIGHT WALK | PVS Circle to Clock Tower | Beautiful Street Decorations | 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=v--gZPzMwf0', posted: null, looked: '2026-12-22', times: ['0:42', '1:17', '1:52', '2:27', '3:02', '3:37'] },
+      { kind: 'video', at: 'the bank, the hotel, the circle, the petrol station and the taco shop at night: which lamps, windows and boards are lit', title: 'Mangaluru City Night Drive | City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte | Real Drive 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-23', times: ['1:40', '1:48', '1:56', '2:01'] },
+      { kind: 'photo', at: 'the circle at night, just after it was rebuilt (address left out)', link: 'https://www.facebook.com/', posted: '2022-03', looked: '2026-12-22' },
+      { kind: 'photo', at: 'the circle and the statue (address left out)', link: 'https://www.instagram.com/', posted: '2022-03', looked: '2026-12-22' },
+    ],
+  },
   court: { file: 'src/places/court.data.js, court.build.js, court.top.js', what: 'Court Road over the hill, from the ITI to the bend by the courts', imagery: '2025-05', looked: '2026-12-22', views: [
     { at: 'end of the retaining wall', link: pano('CG7SKkO15HZUhXZUf5gLNA', 12.8752017, 74.8439504, 255), headings: [255] },
     { at: 'where the slope begins', link: pano('qNCp64qp9CUvLatPW3NgYQ', 12.8751352, 74.8436807, 230), headings: [230] },
@@ -78,6 +134,56 @@ export const SOURCES = {
     { at: 'lane to the courts', link: pano('1Fk67oFCzNtMGmERBAC6XA', 12.8752144, 74.8426739, 190), headings: [20, 100, 190] },
     // The way down from the bend is under `bishop`.
   ], newer: [] }, // 22 Dec 2026: no newer photo or video, and no night picture, was found that shows this stretch; its night light is estimated
+  aloysius: { file: 'src/places/aloysius.data.js, aloysius.school.js, aloysius.join.js, aloysius.pu.js', what: 'St Aloysius High School, St Aloysius College Road and the Pre-University College: long building with tower, yard, Institute of Konkani, gate, trees. No street view exists here', imagery: '2026', looked: '2026-12-22', views: [
+    { at: 'high school and its yard (the picture leans: roofs lie about 6 m east of their walls)', link: 'https://www.google.com/maps/@12.87488,74.84483,100m/data=!3m1!1e3', headings: [] },
+    { at: 'south end of the high school yard and the chapel', link: 'https://www.google.com/maps/@12.873909,74.845068,60m/data=!3m1!1e3', headings: [] },
+  ], newer: [ // the month is that of the upload
+    { kind: 'photo', title: 'St Aloysius campus tour, 360 degree picture from the top of the tower', by: 'St Aloysius (Deemed to be University)', link: 'https://vtour.aloysiuscampus.com/?scene=60caffa5adff395ed2092ee5', posted: '2021-06', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: the long front from the yard, with the north wing and the tower', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2020/05/slider1-1.jpg', posted: '2020-05', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: assembly in the yard, seen from the first floor of the red building', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2021/09/slider3.jpg', posted: '2021-09', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: rows of parked cars, south part of the front and porch', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4750-1.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: south gate of the yard and the chapel behind it', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4748-1.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: security cabin, trees and paving', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4754.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: porch from the north and the paving', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4767.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: arcade on the ground floor', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4728-1.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: stage before the Institute of Konkani', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4783.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: Institute of Konkani and the north wing at dusk', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/12/DSC_4933.jpg', posted: '2026-12', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius High school: lawn strip, rail, plank seats and arcade doors', by: 'St Aloysius High School', link: 'https://www.staloysiushighschool.com/wp-content/uploads/2026/06/DSC_0045.jpg', posted: '2026-06', looked: '2026-12-22' },
+  ] },
+  iti: { file: 'src/places/aloysius.iti.js, src/places/court.build.js', what: 'St Aloysius ITI: main building, workshops, yard, ball court, classroom block', imagery: '2025-05', looked: '2026-12-22', views: [
+    { at: 'KRR Road, opposite the main building', link: pano('3Ivh2PHX1IQe0r9WjGHBhg', 12.8758559, 74.843938, 180), headings: [152, 180, 205] },
+    { at: 'KRR Road, corner of the main building', link: pano('cuPXbnNAZnIojjMIhKZu2A', 12.8758344, 74.8442141, 215), headings: [215] },
+    { at: 'KRR Road, gate of the workshops', link: pano('n30idjoMT-mJkJNWzaMPfg', 12.8758323, 74.8443934, 200), headings: [165, 200, 222] },
+    { at: 'KRR Road, west end of the ITI', link: pano('w1AtA_6Y7trD02mA9HecRA', 12.8758919, 74.8436561, 145), headings: [145] },
+    { at: 'Court Road, ITI gate', link: pano('sRUmO1O2I_pO_3r68ZrDpQ', 12.8754785, 74.8445343, 290), headings: [290, 340] },
+    { at: 'Court Road, below the canteen', link: pano('0NnLoDny0QfxovOrPM3tNg', 12.87543, 74.8444567, 320), headings: [320] },
+    { at: 'Court Road, canteen', link: pano('SD1DU7BN8eW4176AaWA5Ew', 12.8753488, 74.8442937, 325), headings: [325] },
+    { at: 'Court Road, classroom block', link: pano('4wld0F8ps9J9zj0e8tbgkA', 12.8752291, 74.8440408, 340), headings: [340] },
+  ], newer: [ // the institute's own pictures: they show the sides no street sees. The month is that of the upload
+    { kind: 'photo', title: 'St Aloysius ITI: South side of the main building, stair tower and ball court', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2022/03/building.jpg', posted: '2022-03', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Court Road gate', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2022/03/entrance.jpg', posted: '2022-03', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Lane between the buildings', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2022/03/garden.jpg', posted: '2022-03', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Lane with potted plants', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2022/03/garden-1.jpg', posted: '2022-03', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Ball court', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2022/03/playground.jpg', posted: '2022-03', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Yard: niche and planter ledge', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2025/01/Republic-Front.jpg', posted: '2025-01', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Yard: flag pole', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2025/01/Republic-1.jpg', posted: '2025-01', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Yard, November 2025', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2025/11/karnataka-rajyotsava-2025-2.jpg', posted: '2025-11', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Ball court', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2024/01/Volley01.jpg', posted: '2024-01', looked: '2026-12-22' },
+    { kind: 'photo', title: 'St Aloysius ITI: Lobby and office; where in the building is not known', by: 'St Aloysius ITI', link: 'https://staloysiusiti.edu.in/wp-content/uploads/2018/04/Reception-_-Office-min.jpg', posted: '2018-04', looked: '2026-12-22' },
+  ] },
+  rough: { file: 'src/data/rough.js', what: 'Coarse layer round the courts and below Light House Hill: floors, colours, roofs, missing buildings, open grounds. The satellite view gives no picture date', imagery: '2025-05', looked: '2026-12-23', views: [
+    { at: 'H1 Light House Hill Road', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=nWmypKsvpwNFYtZWejaWow', headings: [] },
+    { at: 'H2 Light House Hill Road', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=GgTFQSaFH1nwuli2XUKqdg', headings: [] },
+    { at: 'H3 Light House Hill Road', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=Z-MOzIX-riuWRIALwzLSZg', headings: [] },
+    { at: 'L1 Light House Hill Road, lower part', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=Yx4L8L4TVmelfPfAcbfDUQ', headings: [] },
+    { at: 'L2 Light House Hill Road, lower part', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=nNuBhHkR24iI5mstOyvmaA', headings: [] },
+    { at: 'B1 Balmatta Road', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=u8tffvW9A3XbE6GbWaJrfg', headings: [] },
+    { at: 'B2 Balmatta Road', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=sDfByMPGRCxpM3AdBKKx_Q', headings: [] },
+    { at: 'K1 KS Rao Road, January 2023', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=xeiVPBVZns247wYodWI3uA', headings: [] },
+    { at: 'Satellite view, court area', link: 'https://www.google.com/maps/@12.874414,74.843401,290m/data=!3m1!1e3' },
+    { at: 'Satellite view, Light House Hill, west', link: 'https://www.google.com/maps/@12.8709332,74.8440457,290m/data=!3m1!1e3' },
+    { at: 'Satellite view, Light House Hill, east', link: 'https://www.google.com/maps/@12.8709332,74.846257,290m/data=!3m1!1e3' },
+  ], newer: [] },
   bishop: { file: 'src/places/bishop.data.js, bishop.build.js', what: "Bishop's House, KS Rao Road in front of it, and Court Road from the hilltop down", imagery: '2025-05', looked: '2026-12-22', views: [
     { at: 'KS Rao Road, foot of Court Road', link: pano('Z4yLOBYJ2bKZXOlfhsRQMQ', 12.8733635, 74.8419506, 60), headings: [0, 60, 114, 172, 230, 305] },
     { at: 'KS Rao Road, by the corner house', link: pano('dd0YYadoTKwZf9PBmTvd2g', 12.8734556, 74.8417724, 341), headings: [56, 131, 194, 234, 247, 291, 308, 319, 341] },
@@ -130,5 +236,6 @@ export const SOURCES = {
     { kind: 'photo', at: 'the mall from the air and at night, on the developer\'s site (picture dates not stated; files named up to March 2023)', link: 'https://www.mohtisham.com/project/14/city-centre-mall-ks-rao-road/', looked: '2026-12-22' },
     { kind: 'photo', at: 'the mall at night (picture date not checked)', link: 'https://commons.wikimedia.org/wiki/File:City_Centre_Mall_at_Hampankatta_in_Mangalore.jpg', looked: '2026-12-22' }] },
 };
+for (const part of [PU, CHAPEL, XAVIER, HILL]) if (part) for (const k of ['views', 'newer']) SOURCES.aloysius[k].push(...(part[k] || []));
 /** Every link for one place, for a caption or a check. */
 export const linksFor = (k) => [...(SOURCES[k]?.views || []), ...(SOURCES[k]?.newer || [])].map((v) => v.link);

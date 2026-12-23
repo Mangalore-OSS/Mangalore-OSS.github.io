@@ -2,8 +2,12 @@
 import * as THREE from 'three';
 
 const rr = (a, b) => a + Math.random() * (b - a), HIDE = new THREE.Matrix4().makeScale(0, 0, 0);
-/** What people here say when somebody bumps into them. Kannada and Tulu, friendly. */
-export const SHOUTS = ['ಅಯ್ಯೋ!', 'ಅಯ್ಯಯ್ಯೋ!', 'ಎಂಚಿನ ಮಾರಾಯ್ರೇ!', 'ಏನ್ರೀ ಇದು!', 'ಮಾರಾಯ್ರೇ!', 'Oh ho!'];
+/** What people shout, by language: Kannada, Tulu and Konkani, all written in Kannada script as in Mangaluru. Short everyday words, nothing rude.
+ *  Tulu: "oh God", "what is this, man", "what, man". Konkani: "oh God". The Tulu and Konkani words were confirmed for Mangaluru on 2026-12-23. */
+export const TONGUES = { kannada: ['ಅಯ್ಯೋ!', 'ಅಯ್ಯಯ್ಯೋ!', 'ಏನ್ರೀ ಇದು!', 'ಮಾರಾಯ್ರೇ!'], tulu: ['ಅಯ್ಯೋ ದೇವೆರೇ!', 'ಎಂಚಿನ ಮಾರಾಯ್ರೇ!', 'ದಾದ ಮಾರಾಯ್ರೇ!'], konkani: ['ಅಯ್ಯೋ ದೆವಾ!'] };
+export const SHOUTS = Object.values(TONGUES).flat();
+/** Everybody keeps to one language: id = who it is, k = a number that changes with time. */
+export const shoutOf = (id, k) => { const L = Object.values(TONGUES), w = L[Math.abs(id) % L.length]; return w[Math.abs(Math.floor(id / L.length) + Math.floor(k)) % w.length]; };
 
 export function buildBits(scene, height, few = false) {
   const root = new THREE.Group(); root.name = 'bits'; scene.add(root); const N = few ? 90 : 220, O = new THREE.Object3D(), tone = new THREE.Color();
