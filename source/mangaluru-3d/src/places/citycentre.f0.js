@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { RING, HOLES, DAIS, DOWN, PORCH } from './citycentre.in.data.js';
 import { CELLS, BANDS, SWEEP, CREAM } from './citycentre.f0.data.js';
-import { floor, sheet, slab, circle, prism, fronts, pillar, hexa, C } from './citycentre.kit.js';
+import { floor, sheet, circle, prism, fronts, pillar, hexa, C } from './citycentre.kit.js';
 import { PILLARS } from './citycentre.in.data.js';
+import { outline } from './citycentre.up.data.js';
 import { rnd, rr, pick } from '../textures.js';
 
 const D2 = Math.PI / 180, R = 7;
@@ -15,7 +16,7 @@ function pattern(k) {
   for (const [c, l] of by) { const g = new THREE.BufferGeometry(); for (let i = 0; i < l.length; i += 9) { const y = (l[i + 5] - l[i + 2]) * (l[i + 6] - l[i]) - (l[i + 3] - l[i]) * (l[i + 8] - l[i + 2]); if (y < 0) for (let q = 0; q < 3; q++) [l[i + 3 + q], l[i + 6 + q]] = [l[i + 6 + q], l[i + 3 + q]]; } g.setAttribute('position', new THREE.Float32BufferAttribute(l, 3)); g.computeVertexNormals(); k.add('ccfloor', g, c); }
 }
 export function* f0(k, S) {
-  k.place = 'citycentre.f0'; floor(k); let end = k.open('floor', { name: 'floor' }); const { x: [x0, x1], u: [u0, u1] } = DOWN, S0 = slab().map(([x, u]) => [x, u < PORCH.door + 0.1 ? PORCH.door : u]);
+  k.place = 'citycentre.f0'; floor(k); let end = k.open('floor', { name: 'floor' }); const { x: [x0, x1], u: [u0, u1] } = DOWN, S0 = outline('f0').map(([x, u]) => [x, u < PORCH.door + 0.1 ? PORCH.door : u]);
   sheet(k, 'ccfloor', S0, [circle(R, 72)], 0, CREAM); pattern(k); for (const [P, c] of BANDS) sheet(k, 'ccfloor', P, [], 0.007, c);
   { const s = SWEEP, P = [], n = 24; for (let i = 0; i <= n; i++) { const a = (s.a0 + (s.a1 - s.a0) * i / n) * D2; P.push([s.x + Math.cos(a) * s.r1, s.u - Math.sin(a) * s.r1]); } for (let i = n; i >= 0; i--) { const a = (s.a0 + (s.a1 - s.a0) * i / n) * D2; P.push([s.x + Math.cos(a) * s.r0, s.u - Math.sin(a) * s.r0]); } sheet(k, 'ccfloor', P.filter(([x]) => x < 38.9), [], 0.013, '#3f4d5e'); } end(); yield null;
   end = k.open('shops', { name: 'shops' }); fronts(k, S, 'f0', 0); end(); floor(k); for (const [x, u] of PILLARS.slice(0, 6)) pillar(k, x, u); yield null;

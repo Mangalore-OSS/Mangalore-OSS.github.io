@@ -9,6 +9,8 @@ Which file to write, where it goes, and what stands in it. Every kind of file ha
 | **The real city** | Streets, buildings, trees and lamps as they stand there | `src/places/<id>/` | Nothing invented. Every thing names its source. For now only by hand, or with Claude Opus 5.6 or GPT-6.3 Astra on high. |
 | **The game** | Routes, vehicles, handling, looks, things in the way, effects | `src/game/` | Be creative. Any model; say which one. |
 
+In which order a street is built, from the first picture to the last check: [MAPPING-PROCESS.md](MAPPING-PROCESS.md).
+
 The two never mix. A real banana stall with a source belongs to the city. A banana stall that makes the race more fun belongs to the game.
 
 | You want to add | Write this file | Schema |
@@ -19,6 +21,7 @@ The two never mix. A real banana stall with a source belongs to the city. A bana
 | Things in the way | `src/game/content/things/<id>.json` | `schemas/game-things.schema.json` |
 | A look (colours, film grain, blur) | `src/game/content/looks/<id>.json` | `schemas/game-look.schema.json` |
 | How a vehicle drives | `src/game/content/vehicles.json` | `schemas/game-vehicles.schema.json` |
+| Your name on a small placard, as a thank-you | `src/contributors/by-<your-name>.json` | `schemas/contributors.schema.json` |
 
 Only one value to correct, or one lamp to add? Then you need none of this: add a row to `corrections.csv` of the dataset.
 

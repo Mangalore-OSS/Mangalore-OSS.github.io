@@ -10,6 +10,12 @@ Open the site: [mangalore-oss.github.io](https://mangalore-oss.github.io/)
 
 Everything we make here is free to use under the [MIT licence](LICENSE). Build your own game, map or study on it. A few parts come from others, above all from OpenStreetMap: see [THIRD-PARTY.md](THIRD-PARTY.md).
 
+### How far we are
+
+[![Map of Mangaluru in black and white. A few streets in the middle glow: the part that stands in 3D so far.](assets/mangaluru-3d/contributions.png)](visualization/mangaluru-3d/contributions/)
+
+0.19 % of the streets and 0.22 % of the area. Streets that glow are built, dimmer ones are begun. Whoever adds a street gets their own colour.
+
 ### Mangaluru in 3D has two parts
 
 | Part | What it is | Where | Which models |
@@ -35,7 +41,13 @@ Road widths, footpaths, street lights, crossings, dividers, surfaces and traffic
 
 ### If you use an AI agent
 
-You are welcome to point your agent at this repository. **Always write which model you used, and at which setting.**
+Give it this one line:
+
+```text
+Read https://mangalore-oss.github.io/AGENTS.md and help me add to Mangaluru in 3D.
+```
+
+Point your agent at [AGENTS.md](AGENTS.md). It has everything: how a place is built, what to look for and mark, which ready-made parts exist, how something is added to the game, the schemas, the limits and the checks. **Always write which model you used, and at which setting.**
 
 - **3D of the real city:** for now only Claude Opus 5.6 or GPT-6.3 Astra, on high.
 - **The game:** any model.
@@ -56,7 +68,14 @@ The model alone does not get work in. For a 3D place, also send:
 5. One pull request for one street, one dataset or one change to the game.
 6. What you send goes out under the same MIT licence. Send only what is yours to give, and say so if a part has other terms.
 
-### Before you send a pull request
+### How to send a pull request
+
+1. **One thing for each:** one street, one place, one dataset, or one change to the game.
+2. **Title:** `[place]`, `[data]`, `[game]` or `[fix]`, then what and where. For example `[data] 14 street lights on Kadri Road`.
+3. **Text:** the form opens by itself. Fill in every line: what and where, how it was made, sources with their dates, counts, pictures side by side for a place, phones and cost for the game, what is not sure, and the results of the checks.
+4. We look at the shape first, then safety, truth, place and speed. [The details are here](AGENTS.md#the-pull-request).
+
+### Checks before you send it
 
 ```bash
 node source/mangaluru-3d/scripts/check-dataset.mjs   # for data: nothing to install, Node.js 22 or newer
@@ -134,11 +153,11 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 
 ### Mangaluru in 3D
 
-A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, and KS Rao Road from PVS Circle to City Centre. The outside of the St Aloysius campus and Light House Hill can be looked at too. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.19 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
+A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, and Balmatta Road by Jyoti Circle up to Light House Hill. The outside of the St Aloysius campus can be looked at too. The race has a hard mode with real potholes in the road, and the round map opens a 3D map of crossings, potholes, street lights and trees. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.19 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
 
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
-- Scope: 2.4 km of road, 193 buildings, 104 lamp poles, 490 trees, each with its source and date. Inland Ornate is marked as not confirmed yet.
+- Scope: 308 buildings, 141 lamp poles, 832 trees, 23 zebra crossings and a first list of potholes and broken footpaths, each with its source and date. 2.4 km of road count as finished. Balmatta Road is begun, Inland Ornate is not confirmed yet, and MG Road is only in the data so far, with little checked.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout

@@ -1,0 +1,33 @@
+// City Centre mall, fifth floor: hall at the head of the escalators, long corridor with shops, and the way to the back doors on City Centre Road. Plan, what is seen and what is estimated: citycentre.up.data.js.
+import * as THREE from 'three';
+import { level } from './citycentre.levels.js';
+import { floor, line, sheet, fronts, coffer, hexa, C } from './citycentre.kit.js';
+import { F5, PLAN5, WELL5, SHAFT5, GLASS5, GLASS, door } from './citycentre.up.data.js';
+import { DOORS } from './citycentre.back.data.js';
+import { rail } from './citycentre.up.js';
+
+const F = level('f5'), H = F.clear, WHITE = '#dcd8ce', ring = (x, u, r, n = 60) => Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 6.28319) * r, u + Math.sin(i / n * 6.28319) * r]);
+/** Plain wall along a to b, seen from its right side in reading order. */ const wall = (k, a, b, h = H, c = WHITE, y = 0) => { const L = line(k, a, b, F.y); k.box('ccwall', 0, y, -0.12, L, h - y, 0.12, c); if (!y) k.box('ccgloss', 0, 0, 0, L, 0.12, 0.012, '#57534d'); return L; };
+export function* f5(k, S) {
+  k.place = 'citycentre.f5'; floor(k, F.y); let end = k.open('floor', { name: 'floor' }); const { x, u, r } = F5.round;
+  sheet(k, 'ccfloor', PLAN5, [WELL5, SHAFT5, GLASS5, ring(x, u, r)], 0, '#a4978a'); [[r, r * 0.8, '#4e4c4d'], [r * 0.8, r * 0.55, '#c3b69f'], [r * 0.55, r * 0.28, '#7a4636'], [r * 0.28, 0, '#c3b69f']].forEach(([a, b, c]) => sheet(k, 'ccfloor', ring(x, u, a), b ? [ring(x, u, b)] : [], 0, c)); // round pattern [W 19:40]
+  for (let v = 40; v < 82; v += 7) sheet(k, 'ccfloor', [[12.7, v], [20.2, v], [20.2, v + 0.6], [12.7, v + 0.6]], [], 0.006, '#4e4c4d'); for (let v = 24; v < 54; v += 7) sheet(k, 'ccfloor', [[v, 83], [v + 0.6, 83], [v + 0.6, 91.6], [v, 91.6]], [], 0.006, '#4e4c4d'); end(); yield null;
+  end = k.open('ceiling', { name: 'ceiling' }); sheet(k, 'ccwall', PLAN5, [SHAFT5], H, C.ceil, false); sheet(k, 'ccgloss', ring(x, u, 2.9), [ring(x, u, 2.45)], H - 0.12, '#4b3226', false); sheet(k, 'cclit', ring(x, u, 2.45), [ring(x, u, 2.2)], H - 0.1, C.gold, false); sheet(k, 'cclit', ring(x, u, 1.2), [], H - 0.1, '#fff3dc', false); for (const q of [2.9]) { const g = new THREE.CylinderGeometry(q, q, 0.12, 60, 1, true); g.translate(x, H - 0.06, -u); k.add('ccgloss', g, '#4b3226'); }
+  for (let v = 41; v < 81; v += 6.5) coffer(k, 14.6, 18.3, v, v + 2.6, H, '#cfc8b8'); for (let v = 24; v < 52; v += 6.5) coffer(k, v, v + 2.6, 85.6, 89.2, H, '#cfc8b8'); coffer(k, 9.6, 12, 14, 18, H, '#cfc8b8'); end(); yield null;
+  end = k.open('shops', { name: 'shops' }); fronts(k, S, 'f5', F.y); end(); yield null;
+  // plain walls where no shop is: the short way to the south stair, the stair itself, both sides of the back doors
+  end = k.open('walls', { name: 'walls' }); wall(k, [36, 70.8], [36, 82.5]); wall(k, [38.9, 70.8], [36, 70.8]); wall(k, [38.9, 82.5], [38.9, 74.75]); wall(k, [38.9, 71.4], [38.9, 70.8]); wall(k, [38.9, 74.72], [43.64, 74.72]); wall(k, [43.64, 74.72], [43.64, 71.4]); wall(k, [43.64, 71.4], [38.9, 71.4]); floor(k, F.y); sheet(k, 'ccwall', [[38.9, 71.4], [43.64, 71.4], [43.64, 74.72], [38.9, 74.72]], [], H, C.ceil, false); k.box('cclit', 40.2, H - 0.05, -73.5, 1.6, 0.04, 0.5, '#fff3dc');
+  { const a = door(DOORS.s[0] - 0.6, 0.12), b = door(DOORS.s[1] + 0.5, 0.12); wall(k, [59.7, 91.07], [59.7, 82.5]); wall(k, a, [59.7, 91.07]); wall(k, [46.3, 92.3], b); void a; }
+  // shaft of the lifts: closed on three sides
+  wall(k, [18.9, 26.5], [18.9, 20.5]); wall(k, [18.9, 20.5], [20.95, 20.5]); wall(k, [20.95, 26.5], [18.9, 26.5]); end(); yield null;
+  // rails round the escalators and round the stair behind the glass
+  end = k.open('rails', { name: 'rails' }); floor(k, F.y); rail(k, [[13.5, 0, -13.24], [21.36, 0, -13.24], [21.36, 0, -18.92], [13.5, 0, -18.92]]); for (const [[a, b], [c, d]] of [[WELL5[1], WELL5[2]], [WELL5[3], WELL5[0]], [WELL5[2], WELL5[3]]]) { line(k, [a, b], [c, d], F.y); const L = Math.hypot(c - a, d - b); k.box('ccwall', 0, -0.62, -0.03, L, 0.62, 0.06, C.cream); } floor(k, F.y);
+  { const [s0, s1] = GLASS.s, [d0, d1] = GLASS.d, P = (s, d, y = 0) => { const [a, b] = door(s, d); return [a, y, -b]; }; rail(k, [P(s0 - 0.06, d0), P(s0 - 0.06, d1 + 0.06), P(s1 + 0.06, d1 + 0.06), P(s1 + 0.06, d0)]); const n = GLASS.n, R = GLASS.down / n, go = (d1 - d0) / (n - 1); for (let i = 1; i < n; i++) { const y = -R * i, a = d0 + go * (i - 1), b = a + go, q = (d) => [P(s0, d, y - R - 0.05), P(s1, d, y - R - 0.05), P(s1, d, y), P(s0, d, y)]; hexa(k, 'ccgloss', q(a), q(b), '#26272a'); }
+    const lo = -GLASS.down, e = GLASS.land, side = (s, t) => { const q = (d) => [P(s, d, lo), P(t, d, lo), P(t, d, -0.02), P(s, d, -0.02)]; hexa(k, 'ccwall', q(d0), q(e), WHITE); }; side(s0 - 0.1, s0); side(s1, s1 + 0.1); { const q = (d) => [P(s0, d, lo - 0.1), P(s1, d, lo - 0.1), P(s1, d, lo), P(s0, d, lo)]; hexa(k, 'ccfloor', q(d1 - 0.05), q(e), '#8b8171'); } { const q = (d) => [P(s0 - 0.1, d, lo), P(s1 + 0.1, d, lo), P(s1 + 0.1, d, -0.02), P(s0 - 0.1, d, -0.02)]; hexa(k, 'ccwall', q(e), q(e + 0.12), WHITE); } { const q = (d) => [P(s0 + 0.45, d, lo), P(s1 - 0.45, d, lo), P(s1 - 0.45, d, lo + 2.1), P(s0 + 0.45, d, lo + 2.1)]; hexa(k, 'ccwall', q(e - 0.05), q(e), '#8d8f90'); } }
+  end(); yield null;
+  // back doors from inside: two leaves standing open, mat, a lit way-out sign, a guard's table
+  end = k.open('door', { name: 'backdoors' }); { const L = line(k, door(DOORS.s[1] + 0.5, 0), door(DOORS.s[0] - 0.6, 0), F.y), X = (s) => DOORS.s[1] + 0.5 - s; void L; // seen from inside: s runs from right to left
+    for (const [s, w] of [[DOORS.open[0], 1], [DOORS.open[1], -1]]) { const m = k.m; k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(X(s), 0, 0.05)); k.box('ccpane', -0.008, 0.06, 0.02, 0.016, 2.4, 1.38, '#c3d2d2'); for (const [y, h] of [[0.03, 0.07], [2.42, 0.07]]) k.box('ccsteel', -0.022, y, 0, 0.044, h, 1.42, '#4c5256'); for (const z of [0, 1.38]) k.box('ccsteel', -0.022, 0.03, z, 0.044, 2.46, 0.05, '#4c5256'); k.box('ccsteel', w > 0 ? 0.03 : -0.06, 0.85, 1.2, 0.03, 0.5, 0.035, C.steel); k.m = m; }
+    for (const [a, b] of [[DOORS.s[0], DOORS.open[0]], [DOORS.open[1], DOORS.s[1]]]) { k.box('ccpane', X(b), 0.05, 0.05, b - a, 2.5, 0.014, '#c3d2d2'); k.box('ccsteel', X(b), 0.9, 0.055, b - a, 0.05, 0.03, '#5a5d60'); } k.box('ccgloss', X(DOORS.open[1]) + 0.2, 0.004, 0.5, 2.6, 0.012, 1.3, '#2a2725'); k.box('cclit', X(13.9), 2.72, 0.12, 1, 0.24, 0.05, '#1f8f5a'); S.add(k.m, X(13.85), 2.74, 0.18, 0.9, 0.2, { word: 'EXIT', art: 'word', clear: true, fg: '#f3f6f1' }); k.box('ccwall', X(17.4), 0.72, 1.6, 1.1, 0.04, 0.55, '#8a6a48'); for (const q of [0.04, 1.02]) k.box('ccsteel', X(17.4) + q, 0, 1.65, 0.04, 0.72, 0.45, '#54575a'); }
+  end(); yield null;
+}

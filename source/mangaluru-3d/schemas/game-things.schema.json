@@ -8,6 +8,8 @@
   "name",
   "about",
   "made_by",
+  "phones",
+  "phones_because",
   "status",
   "things"
  ],
@@ -36,9 +38,27 @@
    "description": "Your nickname, and the model if one helped: `kavya, Claude Sonnet 5.6`.",
    "minLength": 2
   },
+  "phones": {
+   "type": "boolean",
+   "description": "May phones have it too? If in doubt: false. For true, `node scripts/check-cost.mjs against <file> --phone` has to pass. Routes: only for streets that are open on phones."
+  },
+  "phones_because": {
+   "type": "string",
+   "description": "Why, or why not, in one sentence: what it adds to load, to draw and to work out.",
+   "minLength": 12,
+   "maxLength": 160
+  },
   "status": {
    "const": "invented",
    "description": "Always. Real stalls belong into the dataset, with a source."
+  },
+  "comes_with": {
+   "type": "array",
+   "description": "Optional: routes this set always belongs to. It is there in every race on them and is not listed in the menu.",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
   },
   "things": {
    "type": "array",
@@ -62,7 +82,7 @@
      },
      "kind": {
       "type": "string",
-      "description": "One of KINDS in src/game/things.js: stall-banana, stall-panipuri, crates, cone. New kinds are welcome there."
+      "description": "One of KINDS in src/game/things.js: stall-banana, stall-panipuri, crates, cone, lamp-lane. New kinds are welcome there."
      },
      "lon": {
       "type": "number",

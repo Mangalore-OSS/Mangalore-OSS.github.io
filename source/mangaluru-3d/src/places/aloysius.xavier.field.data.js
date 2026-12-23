@@ -7,7 +7,8 @@
 // [sat] Google satellite picture (imagery 2026), 290 m high, centre 12.87256, 74.847
 // The bearings of eight corners agree with [sat] within 2 degrees at the main block, LCRI and the north corner of Arrupe Block, within 5 at its east corner and at Maffei Block (there the middle between both is drawn). Heights from three buildings disagree by several metres: the level of the ground is ESTIMATED between them and agrees with the survey (13 to 17).
 // NEWER: on [sat] of 2026 a big new building stands on the south end of the ground and a steel frame before it. No picture from the ground shows them, so the ground is drawn as it was in 2020-21.
-import { off } from './aloysius.area.js';
+import { off, track } from './aloysius.area.js';
+import { GATEWAY, STAIR } from './jyoti.line.js';
 export const FIELD = 13.5;
 export const EDGE = [[153, -262], [155, -286], [157, -305], [161, -328], [166, -347], [180, -352], [204, -359], [231, -363], [233, -290], [233, -200], [178, -200], [163, -226]];
 /** Goals: middle, compass of the opening, width, height, depth. Bearing and foot measured, sizes of the big ones as the rules have them. */
@@ -28,4 +29,6 @@ export const AREAS = [
   en([[147.5, -307], [158, -307], [158, -291], [147.5, -291]], FIELD, 0.9),
   en([[153, -349.5], [161, -346], [180, -351], [233, -361], [236, -402], [208, -405], [198, -412], [172, -392], [160, -385], [158, -360]], FIELD, 3),
   en([[150, -448], [197, -412.5], [206, -424], [160, -458]], (e, n) => mix(17.8, ARRUPE.yard, (-n - 398 + (192 - e) * 0.7) / 22), 4),
+  // from the gate on Light House Hill Road into the yard, and the steps down to the ground. SEEN [arrupe]: gate, yard, head of the steps; the run of the steps is ESTIMATED
+  track(GATEWAY, 3.4, 2.5), track(STAIR, 3, 1.6),
 ];

@@ -1,13 +1,14 @@
 // The top of Court Road: banks, walls, barrier and lane mouth between the ITI and the bend, with the red court office and the District Court behind it.
 // Street View May 2025 from seven spots (links in src/data/sources.js, `court`), looked at 22 Dec 2026, eye 2.1 m. Kerbs, banks and barrier were read from the pictures against this scene's own ground,
-// so they hold to about 0.5 m near a camera and 1.5 m between two. The office front agrees with the aerial view to 2 m. The court's far sides are estimated.
+// so they hold to about 0.5 m near a camera and 1.5 m between two. The front of the old court agrees with the aerial view to 2 m.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed, noise } from '../textures.js';
 import { groundHeight, terrainHeight } from '../terrain.js';
 import { road } from '../route/roads.js';
 import { V } from '../kit.js';
-import { on, at, side, win, slope, tank, ac } from '../route/parts.js';
+import { on, side, slope } from '../route/parts.js';
 import { hexa, paving, stones, worldOf } from '../route/shape.js';
+import { block } from './courts.block.js';
 
 const mix = (a, b, t) => a + (b - a) * t;
 /** A broken face along a road: prof = [[metres behind the road edge, height above the road], ...] from foot to top. */
@@ -72,7 +73,7 @@ function hilltop(k, S, P) {
   // taller trees on the edge of the terrace: from the climb nothing of the court shows above them
   for (let i = 0; i < 13; i++) { const R = i < 7 ? A : B, [e, n] = R.at(i < 7 ? 146 + i * 4.3 : (i - 7) * 4, -(R.left + rr(8, 14))), H = rr(12, 17); P.tree(e, n, { r: 0.24, fork: H * 0.45, leaf: pick(['broad', 'banyan', 'fine']), size: 1.6, density: 2.4, twigs: 5, tone: rr(0.75, 1.1), bark: '#a89782', crown: [[0, H, 0, 3.8, 3.4], [2.4, H * 0.76, 1.2, 3.2], [-2.4, H * 0.72, 0.4, 3.2], [0.4, H * 0.5, 1.4, 2.8]] }); }
   // the slope up to the lane is shut in with leaves; nothing of the hill shows through
-  for (const [R, a, b, o0, o1, N] of [[B, 14, B.length, 9, 17, 34], [C, 0, 34, 6, 13, 46]]) for (let i = 0; i < N; i++) { const [e, n] = R.at(rr(a, b), -(R.left + rr(o0, o1))); if (n > -84 + (e < -235 ? 8 : 0) && e < -238) continue; P.shrub(e, n, rr(1.5, 2.6), pick(['broad', 'banyan', 'fine', 'broad']), 40, rr(0.7, 1.25)); }
+  for (const [R, a, b, o0, o1, N] of [[B, 14, B.length, 9, 17, 34], [C, 0, 34, 6, 13, 46]]) for (let i = 0; i < N; i++) { const [e, n] = R.at(rr(a, b), -(R.left + rr(o0, o1))); if (n > -84 + (e < -235 ? 8 : 0) && e < -238) continue; if (n < (e < -186 ? -80.6 - (e + 221) * 0.25 : -89.4 - (e + 186) * 0.33) + 2.6 && e > -232) continue; /* the parked cars of the court */ P.shrub(e, n, rr(1.5, 2.6), pick(['broad', 'banyan', 'fine', 'broad']), 40, rr(0.7, 1.25)); }
   // Right verge past the wall: brown trodden earth under the rain tree, thick with leaves
   paving(k, 'conc', [[-215.6, -58.9], [-219.6, -58], [-224, -57], [-230, -55.6], [-238, -55]], [[-215.4, -58.4], [-219.7, -57.1], [-221.9, -53], [-230, -51], [-239, -51.7]], 0.03, '#7a5f4a', 10, 0.8); { const L = []; for (let i = 0; i < 900; i++) { const e = rr(-239, -216), n = rr(-58, -51.6); if (n > -57 + (e < -221.5 ? 5.4 : 0)) continue; L.push([e, terrainHeight(e, n) + 0.05, n]); } litter(k, L); }
   // Rain has run black down the low wall, most below its cracks
@@ -101,8 +102,18 @@ function hilltop(k, S, P) {
 /** Dry leaves lying one by one. */
 function litter(k, L) { const pos = [], uv = [], id = [], by = new Map(); for (const [e, y, n] of L) { const c = pick(['#8a5a33', '#a8703f', '#6b4a30', '#7a4a2a', '#94683f', '#5d4430']); if (!by.has(c)) by.set(c, []); by.get(c).push([e, y, n]); } void pos; void uv; void id; k.frame(); for (const [c, Q] of by) { const p = [], u = [], d = []; for (const [e, y, n] of Q) { const a = rr(0, 6.28), s = rr(0.05, 0.11), t = rr(-0.02, 0.03), x = Math.cos(a), z = Math.sin(a), o = p.length / 3; p.push(e - x * s, y, -n - z * s, e + z * s * 0.55, y + t, -n - x * s * 0.55, e + x * s, y + 0.012, -n + z * s, e - z * s * 0.55, y + t, -n + x * s * 0.55); u.push(0, 0, 1, 0, 1, 1, 0, 1); d.push(o, o + 2, o + 1, o, o + 3, o + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setIndex(d); g.computeVertexNormals(); k.add('paint', g, c); } }
 
-// ---- Long red court office with a tiled roof, on its terrace above the lane -------------------------------
-export function courtsoffice(k, S, b, h0, P) {
+// ---- The old court: long red building with a tiled roof on its terrace above the lane ----------------------
+// It was pulled down between September and December 2026 (links in src/data/sources.js, `courts`), so the scene shows the site without it. true puts it back as Street View showed it in May 2025.
+const OLDCOURT = false;
+export function courtsoffice(k, S, b, h0, P) { (OLDCOURT ? oldcourt : cleared)(k, P); hilltop(k, S, P); }
+/** What is left on the side of the lane: the cream plinth, broken off below the windows, and the low red wall with creepers. */
+function cleared(k, P) {
+  setSeed(7202); const A = [-250, -84.4], B = [-224.2, -95.3], L = on(k, B, A, 0); for (let x = 0, c = 0; x < L; c++) { const w = Math.min(L - x, rr(0.35, 1.3)), t = 23.3 + Math.round(1.6 * (0.5 + 0.5 * Math.sin(x * 0.55 + 1)) * 4 + rr(-1, 1)) * 0.2; k.box('plaster', x, 21, -0.5, w, t - 21, 0.5, pick(['#c9b88c', '#c2b084', '#cdbd94'])); k.box('laterite', x + 0.02, t - 0.02, -0.46, Math.max(0.05, w - 0.05), rr(0.03, 0.16), 0.4, pick(['#a4745c', '#9a6a52', '#b08068'])); x += w; }
+  redwall(k, P);
+}
+/** Low dark red wall along the path, with creepers on top. */
+function redwall(k, P) { const Q = [[-222.6, -97], [-232.6, -92.7], [-241.6, -88.6], [-249.4, -85], [-252.4, -84.1]], T = [24.7, 24.5, 24.2, 23.9, 23.6]; for (let i = 1; i < Q.length; i++) { const l = on(k, Q[i - 1], Q[i], 0), a = groundHeight(...Q[i - 1]), c = groundHeight(...Q[i]), top = [T[i - 1], T[i]]; hexa(k, 'plaster', [[0, a - 0.4, -0.3], [0, Math.max(top[0], a + 0.5), -0.3], [0, Math.max(top[0], a + 0.5), 0], [0, a - 0.4, 0]], [[l, c - 0.4, -0.3], [l, Math.max(top[1], c + 0.5), -0.3], [l, Math.max(top[1], c + 0.5), 0], [l, c - 0.4, 0]], '#7a352c'); for (let x = 0.3; x < l; x += 0.8) { const [e, n] = worldOf(k, x, -0.5); if (rnd() < 0.75) P.tuft(e, n, rr(0.2, 0.5)); } } }
+function oldcourt(k, P) {
   setSeed(7202); const A = [-250, -84.4], B = [-224.2, -95.3], F = 25.6, W = '#6f2c25', PL = '#c9b88c', T = '#c08a6a', TR = '#6b2a22', L = on(k, B, A, F), D = 14; // seen from the lane: x runs from the far end to the near corner
   k.box('plaster', 0, 0, -D, L, 3.5, D, W); k.box('plaster', -0.06, -2.6, -D - 0.06, L + 0.12, 2.6, D + 0.12, PL); k.box('plaster', -0.12, -0.12, -D - 0.12, L + 0.24, 0.14, D + 0.24, '#b7a57c');
   const lat = (x, y, w, h) => { k.box('paint', x - 0.07, y - 0.07, 0, w + 0.14, h + 0.14, 0.06, '#d9d8d2'); k.box('dark', x, y, 0.02, w, h, 0.05, '#2f3a42'); for (let q = 0; q <= 4; q++) k.box('paint', x + q * (w - 0.04) / 4, y, 0.07, 0.04, h, 0.02, '#d9d8d2'); for (let q = 0; q <= 5; q++) k.box('paint', x, y + q * (h - 0.04) / 5, 0.075, w, 0.04, 0.02, '#d9d8d2'); };
@@ -120,19 +131,8 @@ export function courtsoffice(k, S, b, h0, P) {
   k.box('plaster', -5, 0.3, -9, 5, 2.9, 9.8, W); k.box('plaster', -5.05, -2.6, -9, 5.1, 2.9, 9.85, PL); slope(k, 'tile', -5.4, -2.5, 3.1, 1.2, 4.7, 1.2, 0.09, T); hexa(k, 'tile', [[-5.5, 3, 1.3], [-5.5, 3.1, 1.3], [-2.5, 4.9, 1.3], [-2.5, 4.8, 1.3]], [[-5.5, 3, -9], [-5.5, 3.1, -9], [-2.5, 4.9, -9], [-2.5, 4.8, -9]], T); hexa(k, 'tile', [[0.5, 3, 1.3], [0.5, 3.1, 1.3], [-2.5, 4.9, 1.3], [-2.5, 4.8, 1.3]], [[0.5, 3, -9], [0.5, 3.1, -9], [-2.5, 4.9, -9], [-2.5, 4.8, -9]], T); lat(-3.1, 1, 0.9, 1.5);
   // wing across the back of the terrace
   { const m = on(k, [-255.6, -97.4], [-265.4, -93.4], F - 0.5); k.box('plaster', 0, 0, -8, m, 3.3, 8, W); k.box('plaster', -0.05, -2.4, -8, m + 0.1, 2.4, 8.05, PL); slope(k, 'tile', -0.6, m, 3.1, 0.9, 6, -4, 0.1, T); slope(k, 'tile', -0.6, m, 3.1, -8.9, 6, -4, 0.1, T); lat(1.2, 0.9, 1, 1.5); lat(4, 0.9, 1, 1.5); k.box('paint', 6.4, 0, 0.02, 1, 2.2, 0.06, '#5f7f86'); }
-  // low dark red wall along the path, with creepers on top
-  { const Q = [[-222.6, -97], [-232.6, -92.7], [-241.6, -88.6], [-249.4, -85], [-252.4, -84.1]]; for (let i = 1; i < Q.length; i++) { const l = on(k, Q[i - 1], Q[i], 0), a = groundHeight(...Q[i - 1]), c = groundHeight(...Q[i]), top = [[24.7, 24.5, 24.2, 23.9, 23.6][i - 1], [24.7, 24.5, 24.2, 23.9, 23.6][i]]; void side; hexa(k, 'plaster', [[0, a - 0.4, -0.3], [0, Math.max(top[0], a + 0.5), -0.3], [0, Math.max(top[0], a + 0.5), 0], [0, a - 0.4, 0]], [[l, c - 0.4, -0.3], [l, Math.max(top[1], c + 0.5), -0.3], [l, Math.max(top[1], c + 0.5), 0], [l, c - 0.4, 0]], '#7a352c'); for (let x = 0.3; x < l; x += 0.8) { const [e, n] = worldOf(k, x, -0.5); if (rnd() < 0.75) P.tuft(e, n, rr(0.2, 0.5)); } } }
-  hilltop(k, S, P); void tank;
+  redwall(k, P);
 }
 
-// ---- District and Sessions Court: cream block of seven storeys, brick-red fins toward the lane -------------
-export function courts(k, S, b, h0, P) {
-  setSeed(7203); const N = 7, G = 4, H = 3.65, base = 25.2, W = '#e0d6bf', FIN = '#8f4a36', TR = '#cfc3a8', top = G + (N - 1) * H;
-  { const L = on(k, [-204, -104], [-208, -133], base); k.box('plaster', 0, -1.5, -72, L, top + 1.5, 72, W); k.box('plaster', -0.1, top, -72.1, L + 0.2, 0.9, 72.2, TR); // west face: pairs of dark windows under thin sunshades
-    for (let f = 0; f < N; f++) { const y = f ? G + (f - 1) * H : 0; k.box('plaster', -0.05, y - 0.1, 0, L + 0.1, 0.16, 0.14, TR); for (let i = 0; i < 6; i++) { const x = 5.4 + i * 3.95; win(k, x, y + 1.05, 1.15, 1.55, { frame: '#5b5750', glass: '#2f363a', z: 0.02 }); win(k, x + 1.5, y + 1.05, 1.15, 1.55, { frame: '#5b5750', glass: '#2f363a', z: 0.02 }); k.box('plaster', x - 0.25, y + 2.75, 0, 3.2, 0.09, 0.6, TR); if (rnd() < 0.3) ac(k, x + 0.4, y + 0.3, 0.02); if (rnd() < 0.5) k.box('plaster', x + rr(0, 2.4), y + 0.1, 0.004, rr(0.05, 0.2), rr(0.4, 0.9), 0.005, '#b7ab90'); } }
-    // rounded stair bays at the corner, white and open floor by floor
-    for (let f = 0; f <= N; f++) { const y = f ? G + (f - 1) * H : 0.1; const g = new THREE.CylinderGeometry(2.5, 2.5, 0.35, 22, 1, false, -Math.PI / 2, Math.PI); g.translate(2.5, y + 0.1, 0); k.add('plaster', g, '#eae5d8'); if (f < N) { const r = new THREE.CylinderGeometry(2.42, 2.42, 1.05, 22, 1, true, -Math.PI / 2, Math.PI); r.translate(2.5, y + 0.7, 0); k.add('plaster', r, '#e6dfcd'); const d = new THREE.CylinderGeometry(2.1, 2.1, H - 1.2, 22, 1, true, -Math.PI / 2, Math.PI); d.translate(2.5, y + 2.4, 0); k.add('glass', d, '#4a5254'); } }
-    hexa(k, 'plaster', [[8, top + 0.9, -0.4], [8, top + 1, -0.4], [18, top + 3.8, -0.4], [18, top + 0.9, -0.4]], [[8, top + 0.9, -12], [8, top + 1, -12], [18, top + 3.8, -12], [18, top + 0.9, -12]], '#e6dfcd'); hexa(k, 'plaster', [[28, top + 0.9, -0.4], [28, top + 1, -0.4], [18, top + 3.8, -0.4], [18, top + 0.9, -0.4]], [[28, top + 0.9, -12], [28, top + 1, -12], [18, top + 3.8, -12], [18, top + 0.9, -12]], '#e6dfcd'); tank(k, 3, top + 0.9, -6, 0.9, 1.6); tank(k, 5.4, top + 0.9, -7, 0.9, 1.6); }
-  { const L = on(k, [-134.5, -106.5], [-204, -104], base); for (let f = 0; f < N; f++) { const y = f ? G + (f - 1) * H : 0; k.box('glass', 0.5, y + 1, 0.02, L - 5, 1.7, 0.04, '#3a4144'); k.box('plaster', 0, y - 0.1, 0, L - 2.4, 0.2, 0.5, TR); for (let x = 1; x < L - 5; x += 3.6) k.box('paint', x, y + 1, 0.05, 0.08, 1.7, 0.04, '#6a655c'); } for (let x = 0.2; x < L - 4; x += 3.6) k.box('plaster', x, -1, 0, 0.55, top + 1.6, 0.95, FIN); k.box('plaster', L * 0.42, 0, 0, 9, 3.4, 5.4, W); k.box('conc', L * 0.42 - 0.3, 3.4, 0, 9.6, 0.3, 5.9, TR); k.box('dark', L * 0.42 + 2.6, 0, 5.38, 3.8, 2.7, 0.05, '#2e2a27'); } // north face and porch: the porch is estimated
-  void P; void S; void h0; void b; void at;
-}
+// ---- District and Sessions Court: the new block, courts.block.js ---------------------------------------------
+export function courts(k, S) { block(k, S); }

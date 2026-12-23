@@ -2,13 +2,14 @@
 // and a 30 m satellite survey everywhere else.
 import DATA from './data/around.json' with { type: 'json' };
 import { height as siteHeight, meshHeight as siteMesh } from './site.js';
+import { beyond } from './data/north.js';
 import { roadGround } from './route/roads.js';
 import { PADS, BUILDINGS } from './places/index.js';
 
 export const SITE = { e0: -152, e1: 112, n0: -98, n1: 74 }; // inside this box src/site.js decides
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 /** Satellite heights include roofs and tree tops, so high ground is taken down a little. */
-function survey(e, n) { const G = DATA.grid, x = Math.max(0, Math.min(G.n - 1.001, (e - G.from) / G.step)), y = Math.max(0, Math.min(G.n - 1.001, (n - G.from) / G.step)), i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, g = (a, b) => G.h[b * G.n + a], h = (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v; const d = h - 27; return d > 0 ? d * 0.78 : d * 0.9; }
+function survey(e, n) { const G = DATA.grid, x = Math.max(0, Math.min(G.n - 1.001, (e - G.from) / G.step)), y = Math.max(0, Math.min(G.n - 1.001, (n - G.from) / G.step)), i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, g = (a, b) => G.h[b * G.n + a], h = (g(i, j) * (1 - u) + g(i + 1, j) * u) * (1 - v) + (g(i, j + 1) * (1 - u) + g(i + 1, j + 1) * u) * v; const d = h - 27; return (d > 0 ? d * 0.78 : d * 0.9) + beyond(n); }
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 const pads = PADS.map((q) => ({ ...q, b: [Math.min(...q.p.map((v) => v[0])), Math.max(...q.p.map((v) => v[0])), Math.min(...q.p.map((v) => v[1])), Math.max(...q.p.map((v) => v[1]))] }));
 

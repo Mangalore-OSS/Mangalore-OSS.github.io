@@ -14,7 +14,9 @@ import { AREAS as PU } from './aloysius.pu.data.js';
 import { AREAS as CHAPEL, CLEAR as C1 } from './aloysius.chapel.data.js';
 import { AREAS as XAVIER, CLEAR as C2 } from './aloysius.xavier.data.js';
 import { AREAS as HILL, CLEAR as C3 } from './aloysius.hill.data.js';
+import { AREAS as ROAD, CLEAR as C4 } from './aloysius.campus.data.js';
 import { YARD, world, local, inside } from './aloysius.area.js';
+import { inStreet } from './jyoti.line.js';
 export { O, A, T, YAW, YARD, world, local } from './aloysius.area.js';
 
 /** The level top of the hill, in s, t. Outside it the ground runs down to the surveyed slope over EASE metres. */
@@ -22,15 +24,15 @@ export const TOP = [[-25, -52], [3, -52], [15, -49.5], [24, -45.6], [43, -40], [
 /** Metres from the level top: 0 on it. */
 export const beyond = (e, n) => { const [x, y] = local(e, n); if (inside(TOP, x, y)) return 0; let d = 1e9; for (let i = 0; i < TOP.length; i++) { const a = TOP[i], b = TOP[(i + 1) % TOP.length], u = b[0] - a[0], v = b[1] - a[1], q = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(a[0] + u * q - x, a[1] + v * q - y)); } return d; };
 /** Ground with its own height, part by part. d and h take s, t where st is set, else e, n. */
-const GROUND = { school: PU.map((a) => ({ ...a, st: true })), chapel: CHAPEL, xavier: XAVIER, hill: HILL }, ALL = Object.values(GROUND).flat();
+const GROUND = { school: PU.map((a) => ({ ...a, st: true })), chapel: CHAPEL, xavier: XAVIER, hill: HILL, road: ROAD }, ALL = Object.values(GROUND).flat();
 const blend = (k, h, base) => (k >= 1 ? base : h + (base - h) * k * k * (3 - 2 * k));
 const lay = (a, e, n, x, y, base) => { const u = a.st ? x : e, v = a.st ? y : n, k = a.d(u, v) / a.ease; return k >= 1 ? base : blend(k, a.h(u, v), base); };
 const mixed = (e, n, base) => { const [x, y] = local(e, n); for (const a of ALL) if (a.ease > 5) base = lay(a, e, n, x, y, base); base = blend(beyond(e, n) / EASE, YARD, base); for (const a of ALL) if (a.ease <= 5) base = lay(a, e, n, x, y, base); return base; };
 /** Like beyond, but for everything in one part of the campus that has its own height: below EASE the ground is ours. */
 export const reach = (e, n, part) => { const [x, y] = local(e, n); let d = part === 'school' ? beyond(e, n) : 1e9; for (const a of GROUND[part]) d = Math.min(d, (a.st ? a.d(x, y) : a.d(e, n)) * EASE / a.ease); return d; };
 /** Which part a piece of ground belongs to: the one that reaches it best. The high school gives way to the others. */
-export const owner = (e, n) => { let best = null, d = EASE + 1; for (const p of ['chapel', 'xavier', 'hill', 'school']) { const q = reach(e, n, p); if (q < d) { d = q; best = p; } } return best; };
-export const cleared = (part, e, n) => ({ chapel: C1, xavier: C2, hill: C3 }[part] || []).some(([a, b, r]) => Math.hypot(e - a, n - b) < r);
+export const owner = (e, n) => { if (inStreet(e, n)) return null; let best = null, d = EASE + 1; for (const p of ['road', 'chapel', 'xavier', 'hill', 'school']) { const q = reach(e, n, p); if (q < d) { d = q; best = p; } } return best; };
+export const cleared = (part, e, n) => ({ chapel: C1, xavier: C2, hill: C3, road: C4 }[part] || []).some(([a, b, r]) => Math.hypot(e - a, n - b) < r);
 /** Bare ground on the campus, whether or not all of it is built yet. */
 export const campusHeight = (e, n) => mixed(e, n, terrainHeight(e, n));
 /** What the finished parts add to the height where feet rest. */

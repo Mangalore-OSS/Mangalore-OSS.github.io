@@ -2,8 +2,8 @@
  "about": "How far each area has come. Made by scripts/passes.mjs from src/data/passes.js; do not edit by hand.",
  "streets": {
   "of_the_city_km": 1255.9,
-  "coarse_or_better_km": 2.79,
-  "coarse_or_better_percent": 0.222,
+  "coarse_or_better_km": 3.98,
+  "coarse_or_better_percent": 0.317,
   "detailed_km": 0,
   "detailed_percent": 0
  },
@@ -29,9 +29,9 @@
   "inside"
  ],
  "buildings_outside_the_campus": {
-  "modelled": 150,
-  "blocks": 48,
-  "outline_only": 277
+  "modelled": 269,
+  "blocks": 47,
+  "outline_only": 563
  },
  "areas": [
   {
@@ -60,7 +60,7 @@
    "stage": "coarse, details begun",
    "buildings": 34,
    "street_lights": 14,
-   "trees_one_by_one": 53,
+   "trees_one_by_one": 54,
    "roads": "yes",
    "lights": "yes",
    "trees": "part",
@@ -72,7 +72,7 @@
    "surfaces": "yes",
    "night": "part",
    "inside": "no",
-   "open": "backs of buildings, insides"
+   "open": "backs of buildings, the cream flats behind the gym lane (estimated), a few shop boards that changed since, insides"
   },
   {
    "id": "krrwest",
@@ -139,7 +139,7 @@
    "name": "KS Rao Road and City Centre",
    "stage": "coarse, details begun",
    "buildings": 39,
-   "street_lights": 27,
+   "street_lights": 31,
    "trees_one_by_one": 19,
    "roads": "yes",
    "lights": "yes",
@@ -155,12 +155,52 @@
    "open": "City Centre mall: insides of shops, basement, cinema, lifts, east end; insides of all other buildings"
   },
   {
+   "id": "mgroad",
+   "name": "MG Road, PVS to Lalbagh",
+   "stage": "blocks",
+   "buildings": 92,
+   "street_lights": 44,
+   "trees_one_by_one": 226,
+   "roads": "part",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "no",
+   "windows": "no",
+   "boards": "part",
+   "surfaces": "no",
+   "night": "no",
+   "inside": "no",
+   "open": "built in pieces from PVS outwards; the lamps on the divider are not counted yet, night and rain not compared, insides"
+  },
+  {
+   "id": "jyoti",
+   "name": "Jyoti Circle and Balmatta Road",
+   "stage": "coarse, details begun",
+   "buildings": 25,
+   "street_lights": 27,
+   "trees_one_by_one": 111,
+   "roads": "part",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "part",
+   "inside": "no",
+   "open": "backs of buildings, the arms to the east and south-west beyond the circle, insides"
+  },
+  {
    "id": "pvs",
    "name": "PVS Circle",
    "stage": "coarse, details begun",
-   "buildings": 23,
+   "buildings": 25,
    "street_lights": 14,
-   "trees_one_by_one": 52,
+   "trees_one_by_one": 55,
    "roads": "yes",
    "lights": "yes",
    "trees": "part",
@@ -172,7 +212,7 @@
    "surfaces": "part",
    "night": "part",
    "inside": "no",
-   "open": "backs of buildings, KS Rao Road by the sweet shop at night and in rain (no picture found), insides"
+   "open": "backs of buildings, height of the food court's back wing and place of the blue lattice hoarding (estimated), KS Rao Road by the sweet shop at night and in rain (no picture found), insides"
   },
   {
    "id": "ornate",

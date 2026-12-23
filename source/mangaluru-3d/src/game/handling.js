@@ -32,7 +32,8 @@ function step(me, i, dt, S, w) {
   let v = me.v; const go = i.y > 0 && v > -0.3, reverse = i.y < 0 && v < 0.3 && !i.stop, brake = i.stop ? 1 : i.y < 0 && v >= 0.3 ? -i.y : i.y > 0 && v <= -0.3 ? 1 : 0;
   me.gas += clamp((go && !brake ? i.y : 0) - me.gas, -6 * dt, 2.6 * dt); if (me.shifting > 0) me.shifting -= dt;
   const back = drag(S, Math.max(v, 0.1), me.slope), g = me.gear, up = S.gears[g + 1] && pull(S, g + 1, v) - back;
-  if (me.shifting <= 0 && v > 0) { if (up && v > S.gears[g] * 0.9 && (up > 0.12 * S.kg || v > S.gears[g] * 1.03)) { me.gear++; me.shifting = S.shift; } else if (g && v < S.gears[g] * (me.gas > 0.5 && pull(S, g, v) < back ? 0.6 : 0.4) && v < S.gears[g - 1] * 0.86) { me.gear--; me.shifting = S.shift * 0.75; } } if (v < 0.4) me.gear = 0;
+  if (S.kick && g && me.shifting <= 0 && me.gas > 0.85 && v < S.gears[g - 1] * 0.74 && pull(S, g - 1, v) > pull(S, g, v) * 1.2) { me.gear--; me.shifting = S.shift * 0.75; } // full gas in a race: down a gear for more pull
+  else if (me.shifting <= 0 && v > 0) { if (up && v > S.gears[g] * 0.9 && (up > 0.12 * S.kg || v > S.gears[g] * 1.03)) { me.gear++; me.shifting = S.shift; } else if (g && v < S.gears[g] * (me.gas > 0.5 && pull(S, g, v) < back ? 0.6 : 0.4) && v < S.gears[g - 1] * 0.86) { me.gear--; me.shifting = S.shift * 0.75; } } if (v < 0.4) me.gear = 0;
   me.revs = clamp(Math.abs(v) / S.gears[me.gear], me.shifting > 0 ? 0.35 : 0.12, 1);
   let a = 0; const held = !go && !reverse && Math.abs(v) < 0.25; // a foot on the brake: it never rolls back down the hill by itself
   if (held) v = 0; else {

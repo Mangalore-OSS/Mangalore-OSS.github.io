@@ -2,7 +2,7 @@ layer,field,type,unit,required,allowed_values,meaning
 *,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
 *,code_id,text,,no,,The id the app code uses for the same thing; only roads, buildings, floors, rooms and ways have one.
 *,name,text,,no,,Name on the sign or a plain description. No names of private persons.
-*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|elsewhere,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
 *,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
 *,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
 *,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
@@ -33,15 +33,34 @@ footpaths,length_m,number,m,yes,0.5 to 3000,Length along the line.
 footpaths,material,text,,no,concrete|slab|paver|tiles|carpet,What it is laid with.
 footpaths,basis_line,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 footpaths,basis_width,text,,yes,measured|mapped|estimated,How the width is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-crossings-and-dividers,kind,text,,yes,zebra-crossing|divider-kerb|divider-planted|divider-steel|circle-island,What sort of thing it is.
+crossings-and-dividers,kind,text,,yes,zebra-crossing|raised-crossing|divider-kerb|divider-planted|divider-steel|circle-island,What sort of thing it is.
 crossings-and-dividers,road,text,,yes,,Road it lies on.
 crossings-and-dividers,length_m,number,m,yes,0.5 to 3000,"Length of the line: across the road for a crossing, along it for a divider."
 crossings-and-dividers,width_m,number,m,no,0.05 to 12,Width of the crossing or divider.
 crossings-and-dividers,height_m,number,m,no,0.05 to 3,Height of the divider.
 crossings-and-dividers,paint,text,,no,black and yellow|plain,Colours of the divider.
 crossings-and-dividers,put_up,date,,no,,"When it was put up, as far as known."
+crossings-and-dividers,condition,text,,no,clear|worn|faded|traces,How well a driver sees the crossing. clear = every bar is easy to see; worn = bars broken in the wheel tracks; faded = could be missed; traces = only scraps are left.
+crossings-and-dividers,dropped_kerb,text,,no,both|one|none|not-seen,"Whether the kerb is lowered for a wheelchair: at both ends of the crossing, at one, at none."
+crossings-and-dividers,signal,text,,no,none|traffic-light|not-seen,Whether a traffic light stands at the crossing. It says nothing about the light being on.
+crossings-and-dividers,bars,integer,,no,2 to 40,"White bars counted in the picture, from one side of the road to the other."
+crossings-and-dividers,seen_on,text,,no,,"Date of the picture the crossing was read from: year and month, 2025-05. Not the day of looking."
+crossings-and-dividers,looked,date,,no,,The day the picture was looked at.
+crossings-and-dividers,source,text,,no,,"Link that opens the picture, with its heading."
 crossings-and-dividers,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-street-lights,kind,text,,yes,street-light|floodlight|building-light|mast-light|other-light,What sort of thing it is.
+road-damage,kind,text,,yes,pothole|broken-surface|broken-footpath|open-drain|no-footpath|broken-speed-breaker,"What is wrong. pothole = a hole in the road; broken-surface = cracked or crumbling road over a stretch; broken-footpath = slabs broken, sunk or missing; open-drain = a drain without its cover; no-footpath = the walk simply ends."
+road-damage,what,text,,yes,,"Where it is and what it looks like, in plain words."
+road-damage,length_m,number,m,no,0.1 to 60,Length along the road. A line runs from one end of the stretch to the other.
+road-damage,width_m,number,m,no,0.1 to 15,Width across the road or the walk.
+road-damage,depth_cm,number,cm,no,1 to 40,"Depth of a hole. Always estimated, for a picture does not show it."
+road-damage,state,text,,yes,seen|reported|reported-patched|gone,seen = in a picture that was looked at; reported = somebody reported it; reported-patched = somebody reported the repair; gone = a newer picture shows it repaired.
+road-damage,patched_on,text,,no,,"Day of the repair, as far as reported."
+road-damage,found_by,text,,yes,street-view|video|photo|mangalore-potholes,Where it was found. mangalore-potholes = the list of reports of that name.
+road-damage,seen_on,text,,yes,,"Date of the picture or report, not the day of looking. The damage may be repaired since."
+road-damage,looked,date,,yes,,The day the picture was looked at.
+road-damage,source,text,,yes,,Link that opens the picture or the report.
+road-damage,basis_position,text,,yes,measured|estimated,How the place is known. measured = sighted from two places; estimated = judged from one picture or taken from a report.
+street-lights,kind,text,,yes,street-light|floodlight|building-light|mast-light|ball-lamp|other-light,What sort of thing it is. ball-lamp = a low garden lamp with a round white shade.
 street-lights,road,text,,yes,,Nearest road.
 street-lights,side,text,,no,left|right|divider,"Where it stands, seen in the direction of the road line."
 street-lights,height_m,number,m,no,1 to 40,Height of the lamp above the ground.
@@ -49,8 +68,8 @@ street-lights,heads,integer,,no,1 to 12,Lamps on this one pole. One line in this
 street-lights,arm_deg,number,degrees,no,0 to 360,"Compass direction in which the arm points; 0 is north, 90 is east."
 street-lights,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 street-lights,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-poles,kind,text,,yes,line-pole|transformer|traffic-signal|blinker|camera-post,What sort of thing it is.
-poles,height_m,number,m,no,1 to 40,Height of the pole.
+poles,kind,text,,yes,line-pole|transformer|traffic-signal|blinker|camera-post|bench|sculpture,What sort of thing it is. bench = a fixed seat outdoors. sculpture = a work of art on its own foot, not a statue of a certain person or saint.
+poles,height_m,number,m,no,0.4 to 40,Height of the pole. Only a bench may be lower than 1 m.
 poles,material,text,,no,concrete|steel,What it is made of.
 poles,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 poles,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
@@ -66,6 +85,8 @@ trees,kind,text,,yes,palm|broad|fine|banyan|rain|banana|flower|araucaria,What so
 trees,height_m,number,m,no,0.5 to 60,Height of the tree.
 trees,crown_radius_m,number,m,no,0.3 to 30,From the trunk to the edge of the leaves.
 trees,drawn_size,number,,no,0.1 to 6,Size factor in the app. It is not a length.
+trees,species,text,,no,,"Scientific name, for example Cocos nucifera. Empty when no picture settles it: a wrong name is worse than none."
+trees,basis_species,text,,no,seen|estimated,How the species is known. seen = leaf, bark, outline or fruit in a picture settle it; estimated = likely for this kind of plant at this place, but no picture settles it.
 trees,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 trees,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 woods,kind,text,,yes,wooded-patch,What sort of thing it is.
@@ -75,8 +96,8 @@ woods,tree_spacing_m,number,m,no,1 to 50,Least distance between trees when the a
 woods,trees_drawn,integer,,no,1 to 5000,Trees that the app draws to stand for the patch. It is not a count of the real trees.
 woods,footprint_m2,number,m2,yes,2 to 1000000,Ground area.
 woods,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-open-ground,kind,text,,yes,courtyard|playground|forecourt|stage|lawn|park|garden|basin|parking-lot,What sort of thing it is.
-open-ground,surface,text,,no,interlocking blocks|earth|earth and worn tar|concrete|asphalt|grass|tiles|water,What the ground is made of.
+open-ground,kind,text,,yes,courtyard|playground|forecourt|stage|lawn|park|garden|basin|parking-lot|path|plaza|play-ground,What sort of thing it is. path = a way for walkers through a park or yard. plaza = an open paved place between beds or buildings. play-ground = ground with swings and things to climb for children; a playground is a sports ground of a school.
+open-ground,surface,text,,no,interlocking blocks|earth|earth and worn tar|concrete|asphalt|grass|tiles|water|sand|laterite,What the ground is made of. laterite = slabs of the red-brown local stone.
 open-ground,height_m,number,m,no,0.1 to 10,How high it stands above the ground beside it; only for a stage.
 open-ground,footprint_m2,number,m2,yes,2 to 1000000,Ground area.
 open-ground,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
@@ -88,7 +109,7 @@ floors,clear_m,number,m,no,1.8 to 20,Height from floor to ceiling. Estimated.
 floors,footprint_m2,number,m2,no,1 to 20000,Ground area. Empty where only a door is seen.
 floors,evidence,text,,yes,inside|door|windows|text|told|floor not certain,"What shows it: inside = a picture taken in it; door = only its door; windows = only its windows from outside; text = only named in writing; told = told by somebody who knows the building, in no picture yet; floor not certain = seen in a picture that may belong to another floor."
 floors,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery|entrance|escalators|food court|lobby,What the room is used for.
+rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery|entrance|escalators|food court|lobby|stairs and lifts,What the room is used for. stairs and lifts = one room that holds both a staircase and the lifts.
 rooms,building,text,,yes,,The code_id of the building it is in.
 rooms,floor,text,,yes,b4|b3|b2|b1|f0|f1|f2|f3|f4|f5|gallery,"f0 is the floor of the main entrance, f1 the one above it, b1 the one below it. The college counts its room numbers in another way."
 rooms,level_m,number,m,no,-60 to 100,"Floor of the room above the yard of St Aloysius High School, only where it differs from its storey."

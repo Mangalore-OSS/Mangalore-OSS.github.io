@@ -1,0 +1,34 @@
+{
+  "$schema": "../../../../schemas/game-route.schema.json",
+  "id": "upper",
+  "name": "Light House Hill",
+  "about": "Over the hill and down through the mall. Find your own way.",
+  "made_by": "Mangalore OSS, Claude Opus 5.6",
+  "follows": "free",
+  "phones": false,
+  "phones_because": "Hill, campus and mall are not loaded on phones: too much to hold in memory.",
+  "saved_as": "light-house-hill",
+  "modes": ["any", "walk"],
+  "checkpoints": [
+    { "name": "Bunts Hostel", "lon": 74.8478354, "lat": 12.8765895, "facing_deg": 62 },
+    { "name": "Light House Hill", "lon": 74.8456673, "lat": 12.871557, "reach_m": 14 },
+    { "name": "St Aloysius gate", "lon": 74.8449947, "lat": 12.8722079, "reach_m": 13 },
+    { "name": "Tagore Park", "lon": 74.8442926, "lat": 12.8717486, "reach_m": 9, "on_foot": true },
+    { "name": "Lobo Prabhu Court", "lon": 74.843878, "lat": 12.8711547, "reach_m": 11 },
+    { "name": "City Centre, upper doors", "lon": 74.8430929, "lat": 12.8711665, "reach_m": 5, "height_m": 27.3, "on_foot": true },
+    { "name": "Food court", "lon": 74.8429777, "lat": 12.8714214, "reach_m": 8, "height_m": 23.6, "on_foot": true },
+    { "name": "City Centre", "lon": 74.8421061, "lat": 12.8710146, "reach_m": 9, "facing_deg": 195 }
+  ],
+  "wrong_turns": [],
+  "vehicles": [
+    { "type": "auto", "lon": 74.845495, "lat": 12.8721446, "heading_deg": 205 },
+    { "type": "car", "lon": 74.8456342, "lat": 12.8719059, "heading_deg": 150 },
+    { "type": "car", "lon": 74.8456259, "lat": 12.8717776, "heading_deg": 331 },
+    { "type": "car", "lon": 74.8446593, "lat": 12.8718155, "heading_deg": 39 },
+    { "type": "car", "lon": 74.8487347, "lat": 12.8738188, "heading_deg": 8 },
+    { "type": "auto", "lon": 74.848602, "lat": 12.8724366, "heading_deg": 297 },
+    { "type": "car", "lon": 74.8486637, "lat": 12.8724158, "heading_deg": 72 },
+    { "type": "car", "lon": 74.8468244, "lat": 12.8718831, "heading_deg": 69 },
+    { "type": "auto", "lon": 74.8468737, "lat": 12.8719032, "heading_deg": 69 }
+  ]
+}

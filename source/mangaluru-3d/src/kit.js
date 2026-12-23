@@ -34,15 +34,15 @@ export class Kit {
   }
   /** x right, y up, z toward the viewer of the facade; position is the box minimum corner. */
   box(mat, x, y, z, w, h, d, color, rot) { const L = new THREE.Matrix4().makeTranslation(x + w / 2, y + h / 2, z + d / 2); if (rot) L.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...rot))); return this.add(mat, box(w, h, d), color, L); }
-  tube(mat, pts, r, color, seg = 6, r2 = r) {
-    const curve = new THREE.CatmullRomCurve3(pts.map((p) => (p.isVector3 ? p : new THREE.Vector3(...p)))), n = Math.max(1, (pts.length - 1) * 4), g = new THREE.TubeGeometry(curve, pts.length === 2 ? 1 : n, 1, seg, false);
-    const P = g.attributes.position, N = g.attributes.normal, rows = (pts.length === 2 ? 1 : n), len = curve.getLength(), uv = g.attributes.uv;
+  tube(mat, pts, r, color, seg = 6, r2 = r, steps = pts.length === 2 ? 1 : (pts.length - 1) * 4) {
+    const curve = new THREE.CatmullRomCurve3(pts.map((p) => (p.isVector3 ? p : new THREE.Vector3(...p)))), g = new THREE.TubeGeometry(curve, steps, 1, seg, false);
+    const P = g.attributes.position, N = g.attributes.normal, rows = steps, len = curve.getLength(), uv = g.attributes.uv;
     for (let i = 0; i < P.count; i++) { const t = Math.floor(i / (seg + 1)) / rows, q = r + (r2 - r) * t - 1; P.setXYZ(i, P.getX(i) + N.getX(i) * q, P.getY(i) + N.getY(i) * q, P.getZ(i) + N.getZ(i) * q); uv.setXY(i, t * len, uv.getY(i) * Math.max(0.3, r * 6)); }
     return this.add(mat, g, color);
   }
   build(scene, layer, opt) { for (const _ of this.steps(scene, layer, opt)) void _; }
   /** One material at a time, with a pause after each. */
-  *steps(scene, layer, opt) { for (const k in this.bins) { const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const g = mergeGeometries(this.bins[k]); let at = 0; g.userData = { pieces: this.bins[k].map((q) => { const v = at; at += q.index.count; return v; }) }; const m = new THREE.Mesh(g, mat); { let v = 0; for (const q of this.bins[k]) { const n = q.attributes.position.count, t = q.userData.tag; if (t) { const l = t.parts[t.parts.length - 1]; if (l && l.mesh === m && l.start + l.count === v) l.count += n; else t.parts.push({ mesh: m, start: v, count: n }); } v += n; } } m.userData.solid = 'kit'; m.userData.mat = k; scene.add(place(m, layer, opt)); yield null; } this.bins = {}; }
+  *steps(scene, layer, opt) { for (const k in this.bins) { if (!this.mats[k]) throw new Error(`there is no material called "${k}"`); const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const g = mergeGeometries(this.bins[k]); let at = 0; g.userData = { pieces: this.bins[k].map((q) => { const v = at; at += q.index.count; return v; }) }; const m = new THREE.Mesh(g, mat); { let v = 0; for (const q of this.bins[k]) { const n = q.attributes.position.count, t = q.userData.tag; if (t) { const l = t.parts[t.parts.length - 1]; if (l && l.mesh === m && l.start + l.count === v) l.count += n; else t.parts.push({ mesh: m, start: v, count: n }); } v += n; } } m.userData.solid = 'kit'; m.userData.mat = k; scene.add(place(m, layer, opt)); yield null; } this.bins = {}; }
 }
 
 /** Wall that follows the ground along a polyline. o: {top(i,s,e,n) absolute height, base(e,n), thick, mat, color} */

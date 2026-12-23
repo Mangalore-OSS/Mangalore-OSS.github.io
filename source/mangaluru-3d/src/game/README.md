@@ -11,7 +11,7 @@ Racing, driving, crashing, and everything else that is made up. It stands on top
 | `content/routes/` | Race routes: start, checkpoints, finish, closed roads |
 | `content/things/` | Sets of things in the way, switched on in the race menu |
 | `content/looks/` | How the picture looks while driving. Try one with `?race&look=<id>` |
-| `content/vehicles.json` | Mass, power, gears, steering and grip |
+| `content/vehicles.json` | Mass, power, gears, steering and grip. `race` holds what is different, and invented, while somebody races |
 | `content/index.js` | The list of all of these. A new file needs a line here |
 | `things.js` | Drawings of the things in the way (`KINDS`) |
 | `race/` | Menu, countdown, clock, checkpoints, best times |
@@ -21,17 +21,19 @@ Racing, driving, crashing, and everything else that is made up. It stands on top
 
 Next to it, and shared with the city: the light and weather (`src/env.js`), the camera effects (`src/cinema.js`), the traffic (`src/traffic.js`).
 
-## Four rules
+## Five rules
 
 1. **The city stays as it is.** Nothing in this folder may move, change or remove a real thing. When the race ends, everything of the game goes away.
 2. **Invented things stay here.** They never go into the dataset. Their ids begin with `play-`.
 3. **Fun, not gore.** Vehicles may dent and lose parts. People bounce, get up and walk on.
-4. **It has to run on a phone.** Draw many equal things as one (`InstancedMesh`), as `things.js` does.
+4. **It stays fast.** Measure with `node scripts/check-cost.mjs` before and after; the limits stand there. Draw many equal things as one (`InstancedMesh`), as `things.js` does.
+5. **Say whether phones get it:** `phones` and `phones_because` in every route, set of things and look. If in doubt, `false`. For `true` the measurement has to pass with `--phone` too.
 
 ## Add things in the way
 
 1. Copy `content/things/street-stalls.json` and give it a new `id`.
 2. Write where each thing stands: `lon`, `lat`, and `heading_deg`, the direction in which its front looks (0 north, 90 east).
+   Things that belong to one route only, such as the lanterns on the lane, name it in `comes_with`: they are there whenever that route is raced and are not in the menu.
 3. Need something new to stand there? Add its size and its drawing to `KINDS` in `things.js`.
 4. Add a line to `content/index.js`.
 5. `node scripts/check-files.mjs` tells you if a thing blocks a lane or stands in a parked vehicle.

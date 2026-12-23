@@ -8,8 +8,9 @@
   "name",
   "about",
   "made_by",
-  "follows",
   "phones",
+  "phones_because",
+  "follows",
   "saved_as",
   "checkpoints",
   "wrong_turns"
@@ -39,16 +40,23 @@
    "description": "Your nickname, and the model if one helped: `kavya, Claude Sonnet 5.6`.",
    "minLength": 2
   },
+  "phones": {
+   "type": "boolean",
+   "description": "May phones have it too? If in doubt: false. For true, `node scripts/check-cost.mjs against <file> --phone` has to pass. Routes: only for streets that are open on phones."
+  },
+  "phones_because": {
+   "type": "string",
+   "description": "Why, or why not, in one sentence: what it adds to load, to draw and to work out.",
+   "minLength": 12,
+   "maxLength": 160
+  },
   "follows": {
    "enum": [
     "climb",
-    "thru"
+    "thru",
+    "free"
    ],
-   "description": "The way of the traffic that it runs along (src/traffic.js). climb: Bunts Hostel, Court Road, City Centre. thru: Bunts Hostel, PVS Circle, City Centre."
-  },
-  "phones": {
-   "type": "boolean",
-   "description": "Offered on phones. Only for streets that are open there."
+   "description": "The way of the traffic that it runs along (src/traffic.js). climb: Bunts Hostel, Court Road, City Centre. thru: Bunts Hostel, PVS Circle, City Centre. free: no fixed line, everybody finds their own way from checkpoint to checkpoint."
   },
   "saved_as": {
    "type": "string",
@@ -84,6 +92,28 @@
       "description": "Latitude in degrees, WGS84. About 12.9.",
       "minimum": 12.8,
       "maximum": 12.96
+     },
+     "facing_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "description": "Free routes: where you look at the start, and across which way the finish line lies. 0 north, 90 east."
+     },
+     "reach_m": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 40,
+      "description": "Free routes: how near you have to come. 10 if left out."
+     },
+     "height_m": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": 120,
+      "description": "Free routes, inside a house: height of the floor in the model."
+     },
+     "on_foot": {
+      "type": "boolean",
+      "description": "Free routes: only counts when you walk."
      }
     }
    },
@@ -134,6 +164,64 @@
     }
    },
    "minItems": 0
+  },
+  "modes": {
+   "type": "array",
+   "description": "Ways of going, if not all four. any: automatic, on foot and with every vehicle that is marked with an arrow. Only for free routes.",
+   "minItems": 1,
+   "maxItems": 5,
+   "items": {
+    "enum": [
+     "any",
+     "walk",
+     "auto",
+     "car",
+     "bus"
+    ]
+   }
+  },
+  "vehicles": {
+   "type": "array",
+   "description": "Free routes: vehicles that the game puts beside the way, besides those that are parked in the street.",
+   "maxItems": 20,
+   "items": {
+    "type": "object",
+    "description": "A vehicle to take.",
+    "additionalProperties": false,
+    "required": [
+     "type",
+     "lon",
+     "lat",
+     "heading_deg"
+    ],
+    "properties": {
+     "type": {
+      "enum": [
+       "auto",
+       "car",
+       "bus"
+      ]
+     },
+     "lon": {
+      "type": "number",
+      "description": "Longitude in degrees, WGS84. East of Greenwich, so about 74.8.",
+      "minimum": 74.78,
+      "maximum": 74.93
+     },
+     "lat": {
+      "type": "number",
+      "description": "Latitude in degrees, WGS84. About 12.9.",
+      "minimum": 12.8,
+      "maximum": 12.96
+     },
+     "heading_deg": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360,
+      "description": "Where it looks: 0 north, 90 east."
+     }
+    }
+   }
   }
  }
 }

@@ -6,7 +6,7 @@ import { text } from '../buildings.js';
 import { rr, rnd } from '../textures.js';
 import { world } from './aloysius.area.js';
 import { campusHeight } from './aloysius.data.js';
-import { YARDLEVEL as Y, GARDEN as G, COURTS as C, PARK, TREELINE, STAIR } from './aloysius.xavier.main.data.js';
+import { YARDLEVEL as Y, GARDEN as G, COURTS as C, PARK, STAIR } from './aloysius.xavier.main.data.js';
 import { plan, side, redpot } from './aloysius.xavier.tools.js';
 
 const RED = '#b0523f', KERB = '#b4513c', BRICKRED = '#8c3f38', IRON = '#d9dcda';
@@ -21,26 +21,18 @@ const box4 = (k, s0, s1, t0, t1, c, up) => { for (const [a, b] of [[[s0, t0], [s
 
 function* paving(k) {
   plan(k, Y); prism(k, 'cobble', [[163, 13], [262, 13], ...PARK.wall.slice(0, 3).map(([s, t]) => [s, -t]), [253.3, 31.8], [163, 31.8]].map(([s, z]) => [s, z === 13 ? 1 : z]), 0, 0.02, '#efe3cf'); prism(k, 'cobble', [[262, 1], [292, 1], [292, 16.8], [262, 16.8]], 0, 0.02, '#efe3cf'); yield null;
-  prism(k, 'tar' in k.mats ? 'tar' : 'conc', C.tar.map(([s, t]) => [s, -t]), 0, 0.015, '#8b8681'); yield null;
+  prism(k, 'cobble', C.tar.map(([s, t]) => [s, -t]), 0, 0.015, '#e2d5c0'); yield null;
   // red crosses with a dark stone in the middle
   for (let i = -4; i < 12; i++) for (let j = 0; j < 3; j++) { const s = 189.4 + i * 6.17, t = -17.9 - j * 3.75 - (i % 2 ? 0 : 1.1); if (s > 258 || t < -30.5 || (t > -18.6 && (s < 186 || (s > 194 && s < 235.6)))) continue; for (const [w, d] of [[1.55, 0.32], [1.2, 0.75], [0.75, 1.15], [0.32, 1.5]]) k.box('cobble', s - w / 2, 0.018, -t - d / 2, w, 0.008 + 0.002 * w, d, '#c1604f'); k.box('conc', s - 0.17, 0.03, -t - 0.12, 0.34, 0.012, 0.24, '#5c5a57'); }
   yield null;
   for (const q of [C.a, C.b]) { const [s0, s1] = q.s, [t1, t0] = q.t, m = (s0 + s1) / 2, w = '#e6e2da', y = '#d6b24a'; box4(k, s0, s1, t0, t1, w); for (const s of [m, m - 3, m + 3]) line(k, [s, t0], [s, t1], 0.06, w); box4(k, s0 - 0.5, s1 + 0.5, t0 - 0.7, t1 + 0.7, y); line(k, [m + 4.5, t0], [m + 4.5, t1], 0.06, y); line(k, [m - 4.5, t0], [m - 4.5, t1], 0.06, y); }
-  // keys of the basketball courts in faded blue, arcs
-  for (const [s, o] of [[164.4, 1], [190.6, -1], [196.2, 1], [237.4, -1]]) { const t = s < 180 ? -37.4 : -42.6; strip(k, 'paint', Math.min(s, s + o * 5.8), Math.max(s, s + o * 5.8), t + 2.45, t - 2.45, 0.022, '#6f93b8'); const g = new THREE.CircleGeometry(1.8, 24); g.rotateX(-Math.PI / 2); g.translate(s + o * 5.8, 0.024, -t); k.add('paint', g, '#8aa7c2'); const r = new THREE.RingGeometry(6.7, 6.76, 40, 1, o > 0 ? -Math.PI / 2 : Math.PI / 2, Math.PI); r.rotateX(-Math.PI / 2); r.translate(s + o * 1.5, 0.028, -t); k.add('paint', r, '#dfe3e4'); }
   yield null;
 }
 function* courts(k, S) {
   // net between two posts, hoops on trusses, four-armed lamps
   plan(k, Y); { const s = C.b.net, a = C.b.t[0] + 0.7, b = C.b.t[1] - 0.3; for (const t of [a, b]) k.tube('paint', [[s, 0, -t], [s, 2.35, -t]], 0.05, '#d9d2c2', 8); for (let i = 0; i <= 56; i++) { const z = -a + (a - b) * i / 56, d = 0.12 * Math.sin(Math.PI * i / 56); k.box('dark', s - 0.004, 1.3 - d, z, 0.008, 0.95, 0.008, '#5a574f'); } for (let j = 0; j <= 7; j++) for (let i = 0; i < 8; i++) { const u = (q) => -0.12 * Math.sin(Math.PI * q / 8); k.tube('dark', [[s, 1.3 + j * 0.135 + u(i), -a + (a - b) * i / 8], [s, 1.3 + j * 0.135 + u(i + 1), -a + (a - b) * (i + 1) / 8]], j % 7 ? 0.005 : 0.028, j % 7 ? '#5a574f' : '#a98f63', 4); } }
   yield null;
-  for (const [s, t, o, c, d] of C.hoops) {
-    plan(k, Y); k.box('conc', s - 0.7, 0, -t - 0.7, 1.4, 0.22, 1.4, '#8f8b84'); const p = (u, y, z) => [s + o * u, y, -t + z]; for (const z of [-0.45, 0.45]) { k.tube('metal', [p(-0.5, 0.2, z), p(-0.35, 2.5, z), p(0.6, 3.25, z * 0.8), p(2.6, 3.3, z * 0.45)], 0.05, c, 6); k.tube('metal', [p(0.4, 0.2, z), p(0.3, 2.2, z), p(1, 2.75, z * 0.8), p(2.6, 2.95, z * 0.45)], 0.04, c, 6); for (let i = 0; i < 5; i++) { k.tube('metal', [p(-0.48 + i * 0.03, 0.4 + i * 0.45, z), p(0.38, 0.75 + i * 0.4, z)], 0.024, c, 4); } }
-    for (let i = 0; i < 5; i++) k.tube('metal', [p(0.6 + i * 0.4, 3.25, 0.34 - i * 0.03), p(0.8 + i * 0.4, 2.75 + i * 0.05, 0.34 - i * 0.03)], 0.02, d, 4); const a = world(s + o * 2.75, t + o * 0.9), b = world(s + o * 2.75, t - o * 0.9); void a; void b; side(k, [s + o * 2.75, t + o * -0.9], [s + o * 2.75, t + o * 0.9], Y); S.add(k.m, 0, 2.9, 0.02, 1.8, 1.05, { art: 'xvboard', clear: true, unlit: true }); k.box('glass', 0, 2.9, -0.02, 1.8, 1.05, 0.02, '#aab6ba'); const r = new THREE.TorusGeometry(0.225, 0.012, 6, 18); r.rotateX(Math.PI / 2); r.translate(0.9, 3.05, 0.4); k.add('metal', r, '#c4532f');
-  }
-  yield null; plan(k, Y); for (const [s, t] of C.lamps) { k.box('conc', s - 0.25, 0, -t - 0.25, 0.5, 0.45, 0.5, '#d5d2ca'); k.tube('metal', [[s, 0.4, -t], [s, 7.6, -t]], 0.06, '#b9bcbb', 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.5, x = Math.cos(a), z = Math.sin(a); k.tube('metal', [[s, 7.2, -t], [s + x * 1.3, 8, -t + z * 1.3]], 0.03, '#b9bcbb', 5); k.box('acp', s + x * 1.4 - 0.2, 7.95, -t + z * 1.4 - 0.2, 0.4, 0.2, 0.4, '#8d9294'); } }
-  // red wall behind the courts, chain-link fence
-  const w = [[163.4, -41], [187, -51], [217, -53], [247.6, -56.5]]; for (let i = 1; i < w.length; i++) { const L = side(k, w[i], w[i - 1], Y); k.box('plaster', 0, 0, -0.35, L, 0.5, 0.35, BRICKRED); k.box('plaster', 0, 0.5, -0.42, L, 0.08, 0.45, '#9c4a41'); for (let x = 0; x < L; x += 3) k.box('metal', x, 0.5, -0.24, 0.05, 2.2, 0.05, '#8c918f'); for (const y of [1.2, 1.9, 2.65]) k.box('metal', 0, y, -0.23, L, 0.02, 0.02, '#8c918f'); } yield null;
+  plan(k, Y); for (const [s, t] of C.lamps) { k.box('conc', s - 0.25, 0, -t - 0.25, 0.5, 0.45, 0.5, '#d5d2ca'); k.tube('metal', [[s, 0.4, -t], [s, 7.6, -t]], 0.06, '#b9bcbb', 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.5, x = Math.cos(a), z = Math.sin(a); k.tube('metal', [[s, 7.2, -t], [s + x * 1.3, 8, -t + z * 1.3]], 0.03, '#b9bcbb', 5); k.box('acp', s + x * 1.4 - 0.2, 7.95, -t + z * 1.4 - 0.2, 0.4, 0.2, 0.4, '#8d9294'); } }
 }
 function* garden(kg, k, S, P) {
   plan(k, Y); const kerb = (P0) => { for (let i = 1; i < P0.length; i++) { const [a, b] = [P0[i - 1], P0[i]], L = side(k, a, b, Y); k.box('plaster', -0.08, 0, -0.16, L + 0.16, 0.16, 0.16, KERB); } plan(k, Y); };
@@ -97,5 +89,5 @@ function* park(kg, k, P) {
 }
 export function* yard({ kg, kb, S, P }) {
   yield* paving(kg); yield* courts(kb, S); yield* garden(kg, kb, S, P); yield* gate(kb, S); yield* park(kg, kb, P);
-  for (const [s, t, kind, z] of TREELINE) { const [e, n] = world(s, t); if (kind === 'palm') P.palm(e, n, z, [0.3, 0.4]); else P.grow(kind, e, n, z, false); yield null; } for (let i = 0; i < 40; i++) { const s = rr(166, 246), t = -(43 + (s - 166) * 0.17 + rr(1, 7) + (s > 187 ? 0 : (s - 166) * 0.25)); P.shrub(...world(s, t), rr(0.6, 1.4), ['broad', 'fine', 'vine'][i % 3], 16); if (i % 8 === 0) yield null; } void STAIR;
+  void STAIR;
 }

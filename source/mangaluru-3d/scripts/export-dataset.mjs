@@ -4,15 +4,19 @@
 // Written by hand and left alone here: README.md, data_dictionary.csv, corrections.csv, observations/, proposals/.
 import { existsSync } from 'node:fs';
 import { PLACES, LAMPS_ALL } from '../src/places/index.js';
+import { CROSSINGS } from '../src/data/crossings/index.js';
+import { DAMAGE } from '../src/data/damage/index.js';
 import { roads, around, road } from '../src/route/roads.js';
 import * as SITE from '../src/site.js';
+import { PALMS as SPECIES } from '../src/flora/species.js';
 import { GROVE, PALMS } from '../src/places/junction.data.js';
 import { SOURCES } from '../src/data/sources.js';
 import { unfinished } from '../src/data/passes.js';
 import { RECORDS as CAMPUS } from '../src/places/aloysius.records.js'; // the grounds of St Aloysius keep their records beside their drawing code
 import { RECORDS as LOBO } from '../src/places/lobo.records.js';
 import { RECORDS as MALL } from '../src/places/citycentre.in.records.js';
-for (const part of [LOBO, MALL]) for (const [k, v] of Object.entries(part)) if (k === 'UNSEEN') continue; else if (Array.isArray(v)) (CAMPUS[k] ||= []).push(...v); else CAMPUS[k] = { ...CAMPUS[k], ...v };
+import { RECORDS as COURTS } from '../src/places/courts.records.js';
+for (const part of [LOBO, MALL, COURTS]) for (const [k, v] of Object.entries(part)) if (k === 'UNSEEN') continue; else if (Array.isArray(v)) (CAMPUS[k] ||= []).push(...v); else CAMPUS[k] = { ...CAMPUS[k], ...v };
 import { HEADS, ORIGIN, finish, hash, home, isMain, lineLength, load, middle, ringArea, tidy, toEN, toLL, validate } from './check-dataset.mjs';
 
 const CHECKED = '2026-12-22', EST = 'estimated', MEA = 'measured', r1 = (v) => +v.toFixed(1), r2 = (v) => +v.toFixed(2), gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -23,6 +27,7 @@ const LAYERS = [
   ['road-widths', 'mlr-width-', 'Point', 'Places where the width of a road was read, for roads that get wider and narrower'],
   ['footpaths', 'mlr-footpath-', 'LineString', 'Stretches of footpath, as the middle line of the walk'],
   ['crossings-and-dividers', 'mlr-crossing-', 'LineString', 'Zebra crossings, road dividers and the island of the circle'],
+  ['road-damage', 'mlr-damage-', 'Point|LineString', 'Potholes, broken road, broken footpaths and open drains, each with the date it was seen or reported'],
   ['street-lights', 'mlr-light-', 'Point', 'Street lights and other lamps on poles; one line is one pole'],
   ['poles', 'mlr-pole-', 'Point', 'Power and cable poles, transformers, traffic signals'],
   ['buildings', 'mlr-building-', 'Polygon', 'Outlines of the buildings that were modelled one by one'],
@@ -113,7 +118,7 @@ const beside = (R, s0, s1, off) => { const P = [], n = Math.max(1, Math.ceil((s1
 const spans = (from, to, gaps = []) => { let S = [[from, to]]; for (const [a, b] of gaps) S = S.flatMap(([p, q]) => [[p, Math.min(q, a)], [Math.max(p, b), q]]).filter(([p, q]) => q - p > 0.5); return S; };
 const along = (P, t) => { let l = lineLength(P) * t; for (let i = 1; i < P.length; i++) { const d = gap(P[i - 1], P[i]); if (l <= d || i === P.length - 1) return [0, 1].map((k) => P[i - 1][k] + (P[i][k] - P[i - 1][k]) * Math.min(1, l / (d || 1))); l -= d; } };
 const LL = { point: (p) => ({ type: 'Point', coordinates: toLL(p) }), line: (P) => ({ type: 'LineString', coordinates: P.map(toLL) }), ring: (P) => ({ type: 'Polygon', coordinates: [[...P, P[0]].map(toLL)] }) }, long = (g) => r1(lineLength(g.coordinates.map(toEN)));
-const nameOf = (R) => (R.id.startsWith('court-apron') ? 'Court Road' : R.name), kindOf = (R) => (R.id.startsWith('court-apron') ? 'apron' : R.id.startsWith('courts-lane') ? 'lane' : R.id === 'mall-drive' ? 'drive' : 'road');
+const nameOf = (R) => (R.id.startsWith('court-apron') ? 'Court Road' : R.name), kindOf = (R) => (R.id.startsWith('court-apron') ? 'apron' : R.id.startsWith('courts-lane') ? 'lane' : R.id === 'mall-drive' || R.id === 'mall-lane' ? 'lane' : 'road');
 /** Nearest road to a point: its name and the side. Strips of concrete at the bend count as Court Road. */
 const beside1 = (e, n) => { const q = roads.map((R) => ({ R, ...R.near(e, n) })).filter((o) => kindOf(o.R) === 'road').sort((a, b) => a.d - b.d)[0]; return { road: nameOf(q.R), side: q.r < 0 ? 'left' : 'right', r: q.r, R: q.R }; };
 
@@ -137,10 +142,10 @@ export function fromCode() {
     put(21.2, 59.3, (E.kerbR + E.pathR) / 2, E.pathR - E.kerbR, 'right'); put(69.8, 174.4, (E.kerbR + E.pathR) / 2, E.pathR - E.kerbR, 'right'); put(24.6, 174.4, (E.kerbL + E.wallL) / 2, E.kerbL - E.wallL, 'left'); }
   for (const [K, B, area, file, material, b, kind = 'footpath'] of [...WALKS, [SITE.SOUTH_KERB, SITE.SOUTH_WALL.slice(6, 15), 'junction', 'site.js', 'concrete', MEA, 'raised-walk']]) { const n = 24, M = [], W = []; for (let i = 0; i <= n; i++) { const p = along(K, i / n), q = along(B, i / n); M.push([0, 1].map((k) => (p[k] + q[k]) / 2)); W.push(gap(p, q)); } const g = LL.line(thin(M)), o = beside1(...M[12]); add('footpaths', area, kind, g, { road: o.road, side: o.side, width_m: r1(W.reduce((s, v) => s + v, 0) / W.length), length_m: long(g), material, basis_line: b || EST, basis_width: b || EST, seen: 'yes', note: inFile(file) }); }
 
-  const cross = (area, name, a, b, w, bs, more) => { const g = LL.line([a, b]); add('crossings-and-dividers', area, 'zebra-crossing', g, { road: name, width_m: w, length_m: long(g), basis_position: bs, seen: 'yes', ...more }); };
-  cross('junction', 'Court Road', courtPoint(21.45, -5.5), courtPoint(21.45, 3.5), 3.1, EST, { note: 'very worn; ' + inFile('ground.js'), src: ['rEX8xyATBHQ'] });
-  cross('bunts', 'Kadri Road', [344.4, 87.6], [330.6, 104.4], 2.6, EST, { note: 'worn' }); cross('bunts', 'Balmatta Road', [326.4, 71.6], [338.6, 77.2], 2.4, EST, { note: 'worn; seen in the walk video, its exact line is a guess', src: ['rEX8xyATBHQ'] }); cross('bunts', 'KRR Road', [312.6, 74.4], [304.6, 88.6], 2.4, EST, { note: 'worn; seen in the walk video, its exact line is a guess', src: ['rEX8xyATBHQ'] });
-  for (const p of PLACES) for (const z of p.zebras || []) { const R = road(z.road), [l, r] = R.widthAt(z.s), [a, b] = z.r || [-l + 0.4, r - 0.4]; cross(p.id, nameOf(R), R.at(z.s, a), R.at(z.s, b), z.w, EST); }
+  // crossings and damage are records with a date of their own (src/data/crossings, src/data/damage), not read back from what is painted
+  const roadAt = (e, n) => roads.map((R) => ({ R, d: R.near(e, n).d })).sort((a, b) => a.d - b.d)[0], areaAt = (e, n) => { const q = roadAt(e, n); return q.d < 30 ? areaOf[q.R.id] : 'elsewhere'; };
+  for (const { id, kind, what, lon, lat, to, state, basis_position, e, n, road: name, found_by, basis_width, ...c } of CROSSINGS) add('crossings-and-dividers', areaAt(e, n), kind, LL.line([[e, n], to]), { code_id: id, road: name, ...c, length_m: r2(gap([e, n], to)), basis_position, seen: 'yes', ...(state === 'gone' && { status: 'removed' }), note: what });
+  for (const { id, kind, lon, lat, to, e, n, state, ...d } of DAMAGE) add('road-damage', areaAt(e, n), kind, to ? LL.line([[e, n], to]) : LL.point([e, n]), { code_id: id, ...d, state, seen: /^reported/.test(state) ? 'unknown' : 'yes' });
   { const steel = [[225.9, 38.75], [250, 51], [270, 61.5], [283.2, 67.9]], circle = [[283.5, 67.8], [297.4, 74.6], [309, 81.2]], g = LL.line(steel), h = LL.line(circle), I = [[339.9, 90.9], [339, 91.5], [337.9, 90.8], [336.3, 87.6], [335.3, 85.3], [335.7, 84.2], [337, 84.1], [338.4, 85.4], [339.6, 88.3]], k = LL.line([...I, I[0]]);
     add('crossings-and-dividers', 'bunts', 'divider-steel', g, { road: 'KRR Road', length_m: long(g), paint: 'black and yellow', put_up: '2026-10', basis_position: EST, seen: 'yes', src: ['s8zZgIvnL3s', 'thehindu.com'], note: 'put up in autumn 2026: not there in the drive of September 2026, there in the one of October; ' + inFile('krr.build.js') });
     add('crossings-and-dividers', 'bunts', 'divider-kerb', h, { road: 'KRR Road', length_m: long(h), basis_position: EST, seen: 'yes', note: 'two rows of kerb blocks with soil between them, west of the circle; ' + inFile('route/build.js') }); add('crossings-and-dividers', 'bunts', 'circle-island', k, { road: 'Balmatta Road', length_m: long(k), basis_position: MEA, seen: 'yes', note: 'edge of the island; ' + inFile('bunts.circle.js') }); }
@@ -161,12 +166,13 @@ export function fromCode() {
   for (const [area, P, p] of CAMPUS.BUILDINGS) house(area, P, { basis_front: EST, basis_depth: EST, basis_height: EST, seen: 'yes', ...p });
   for (const [name, e, n, yaw, W, D, H, hb] of FIRST) { const f = (x, d) => [e + x * Math.cos(yaw) - d * Math.sin(yaw), n + x * Math.sin(yaw) + d * Math.cos(yaw)]; house('junction', [f(0, 0), f(W, 0), f(W, D), f(0, D)], { name, height_m: H, basis_front: 'mapped', basis_depth: 'mapped', basis_height: hb || EST, seen: 'yes', src: ['OSM'], note: 'outline from OpenStreetMap, moved about 4.5 m east and 7 m north to agree with Street View; ' + inFile('buildings.js') }); }
 
-  for (const p of PLACES) for (const t of p.trees || []) add('trees', p.id, ({ royal: 'palm', tall: 'broad' })[t.kind] || t.kind, LL.point([t.e, t.n]), { drawn_size: r2(t.s), basis_position: EST, seen: 'unknown', ...t.map });
+  for (const p of PLACES) for (const t of p.trees || []) add('trees', p.id, SPECIES[t.kind] ? 'palm' : ({ tall: 'broad' })[t.kind] || t.kind, LL.point([t.e, t.n]), { drawn_size: r2(t.s), ...(SPECIES[t.kind] ? { species: SPECIES[t.kind].name, basis_species: EST } : {}), basis_position: EST, seen: 'unknown', ...t.map });
   for (const [e, n, H, r, kind] of GROVE) add('trees', 'junction', kind, LL.point([e, n]), { height_m: H, crown_radius_m: r, basis_position: EST, basis_height: EST, seen: 'yes', src: ['AERIAL'], note: 'placed by sight lines or from the picture from the air' }); for (const [e, n, H] of PALMS) add('trees', 'junction', 'palm', LL.point([e, n]), { height_m: H, basis_position: EST, basis_height: EST, seen: 'yes', src: ['AERIAL'], note: 'placed by sight lines or from the picture from the air' });
+  // `species` and `basis_species: 'seen'` belong into the record of a tree where a picture settles them. A palm drawn as a coconut without one is only likely to be one (below).
   for (const [kind, e, n, area, file, { b, h, note, ...o } = {}] of TREES) add('trees', area, kind, LL.point([e, n]), { ...o, basis_position: b || EST, basis_height: o.height_m ? h || EST : undefined, seen: 'yes', note: [note, inFile(file)].filter(Boolean).join('; ') });
   for (const p of PLACES) for (const [id, side, a, b, near, far, sp] of p.woods || []) { const R = road(id), sg = side === 'L' ? -1 : 1, w = sg < 0 ? R.left : R.right, z = Math.min(b, R.length), A = beside(R, a, z, sg * (w + near)), B = beside(R, a, z, sg * (w + far)), P = [...A, ...B.reverse()], g = LL.ring(ringArea(P) > 0 ? P : P.reverse()); add('woods', p.id, 'wooded-patch', g, { road: nameOf(R), side: sg < 0 ? 'left' : 'right', tree_spacing_m: sp, footprint_m2: r1(Math.abs(ringArea(g.coordinates[0].slice(0, -1).map(toEN)))), basis_position: EST, seen: 'yes', note: 'the app fills this patch with trees by chance; their number is not known' }); }
 
-  const MAT = { coursed: 'coursed stone', metal: 'steel', conc: 'concrete' }, wall = (area, P, p) => { const g = LL.line(thin(P)); add('walls', area, p.kind || 'wall', g, { ...p, material: MAT[p.material] || p.material, length_m: long(g), basis_height: p.height_m ? p.basis_height || EST : undefined, basis_position: p.basis_position || EST, seen: 'yes' }); };
+  const MAT = { coursed: 'coursed stone', metal: 'steel', sheet: 'steel', conc: 'concrete' }, wall = (area, P, p) => { const g = LL.line(thin(P)); add('walls', area, p.kind || 'wall', g, { ...p, material: MAT[p.material] || p.material, length_m: long(g), basis_height: p.height_m ? p.basis_height || EST : undefined, basis_position: p.basis_position || EST, seen: 'yes' }); };
   for (const p of PLACES) { for (const w of p.walls || []) { let P = w.pts; if (w.along) { const R = road(w.along), sg = w.side === 'L' ? -1 : 1; P = beside(R, w.from, Math.min(w.to, R.length), sg * ((sg < 0 ? R.left : R.right) + w.off)); } wall(p.id, P, { height_m: w.h, thickness_m: w.thick, material: MAT[w.mat] || w.mat, note: w.note?.replace(/ \(position I, 320 degrees\)|, seen from Y heading 80/, ''), ...w.map }); }
     for (const w of p.rails || []) wall(p.id, w.pts, { kind: 'rail', height_m: w.h, material: 'steel', ...w.map }); }
   { const S = (f) => 'line from ' + f; wall('junction', SITE.SOUTH_WALL, { height_m: 4.5, material: 'laterite', basis_position: MEA, basis_height: MEA, note: `south side of KRR Road, 4.4 to 4.6 m high; ${S('site.js')}` }); wall('court', SITE.COURT_LEFT_WALL, { basis_position: EST, note: `left side of Court Road; first pass gives 3.9 to 4.7 m high from single views; ${S('site.js')}` }); wall('court', SITE.COURT_RIGHT_WALL, { note: `ITI wall up to its gate; ${S('site.js')}` }); wall('court', SITE.COURT_RIGHT_WALL_2, { note: `ITI wall above its gate; ${S('site.js')}` }); wall('court', SITE.KRR_ITI_WALL.slice(0, SITE.KRR_ITI_GATE), { height_m: 3.6, material: 'laterite', basis_position: MEA, basis_height: MEA, note: `ITI wall on KRR Road up to the gate of the workshops; ${S('site.js')}` }); wall('court', SITE.KRR_ITI_WALL.slice(SITE.KRR_ITI_GATE + 1), { height_m: 2.6, material: 'laterite', basis_position: MEA, basis_height: MEA, note: `ITI wall beyond the gate of the workshops; ${S('site.js')}` });
@@ -178,7 +184,8 @@ export function fromCode() {
 
   for (const [area, P, { kind = 'lane', name, width_m: w, ...p }] of CAMPUS.ROADS || []) { const g = LL.line(P); add('roads', area, kind, g, { name, road: name, part: 1, width_m: r2(w), width_left_m: r2(w / 2), width_right_m: r2(w / 2), length_m: long(g), line_heights_m: P.map((q) => r1(q[2])), basis_line: EST, basis_width: EST, basis_heights: EST, seen: 'yes', ...p }); }
   for (const [area, P, p] of CAMPUS.WOODS || []) { const g = LL.ring(ringArea(P) > 0 ? P : [...P].reverse()); add('woods', area, 'wooded-patch', g, { footprint_m2: r1(Math.abs(ringArea(P))), basis_position: EST, seen: 'yes', ...p }); }
-  for (const [area, kind, P, p] of CAMPUS.GROUNDS || []) { const g = LL.ring(ringArea(P) > 0 ? P : [...P].reverse()); add('open-ground', area, kind, g, { footprint_m2: r1(Math.abs(ringArea(P))), basis_position: EST, seen: 'yes', ...p }); }
+  const SURFACE = { 'old concrete': 'concrete', 'broken laterite slabs': 'laterite', 'broken laterite slabs, grass in the joints': 'laterite' }; // a short list for the column, the exact words go into the note
+  for (const [area, kind, P, q] of CAMPUS.GROUNDS || []) { const p = SURFACE[q.surface] ? { ...q, surface: SURFACE[q.surface], note: [q.surface, q.note].filter(Boolean).join('; ') } : q; const g = LL.ring(ringArea(P) > 0 ? P : [...P].reverse()); add('open-ground', area, kind, g, { footprint_m2: r1(Math.abs(ringArea(P))), basis_position: EST, seen: 'yes', ...p }); }
   // an inside: seen 'outside' or 'door' says that only its windows or its door are in a picture; 'estimated' that the picture may belong to another floor
   const inside = (layer) => ([area, P, { seen, use, ...p }]) => { const g = LL.ring(ringArea(P) > 0 ? P : [...P].reverse()), small = seen === 'door' || (seen === 'told' && Math.abs(ringArea(P)) < 1); add(layer, area, layer === 'floors' ? 'floor' : ROOM[use] || use, g, { footprint_m2: small ? undefined : r1(Math.abs(ringArea(P))), basis_position: EST, basis_level: layer === 'floors' ? EST : undefined, ...p, clear_m: small ? undefined : p.clear_m, evidence: { outside: 'windows', door: 'door', text: 'text', told: 'told', estimated: 'floor not certain' }[seen] || 'inside', seen: { text: 'unknown', told: 'unknown', estimated: 'unknown' }[seen] || 'yes' }); };
   const ROOM = { 'collection, hall of the stair': 'hall', 'hall of the stair': 'hall', 'entrance hall': 'hall', 'classroom and laboratory': 'laboratory', 'food counter': 'canteen', 'way down': 'escalators' };
@@ -191,6 +198,7 @@ export function fromCode() {
   row('court', 'bikes', court(28.2, 55.6, SITE.EDGE.kerbL + 1.22), 'Court Road', 'left', 'the long row of motorcycles; ' + inFile('traffic.js')); row('court', 'cars', court(72, 87, SITE.EDGE.kerbL + 1.15), 'Court Road', 'left', inFile('traffic.js')); row('junction', 'bikes', [[11.2, 8.9], [22.9, 8.9]], 'KRR Road', 'left', 'in front of Radha Medicals, about fourteen in May 2025; ' + inFile('traffic.js'));
   for (const r of CAMPUS.PARKING) row(...r);
   for (const [kind, P, area, file, note] of STOPS) { const m = [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length), o = beside1(...m); add('stops-and-stands', area, kind, LL.point(m), { road: o.road, side: o.side, length_m: P.length > 1 ? r1(lineLength(P)) : undefined, basis_position: EST, seen: 'yes', note: [note, inFile(file)].filter(Boolean).join('; ') }); }
+  for (const t of out.trees) { if (t.kind === 'palm' && !t.species) Object.assign(t, { species: SPECIES.coconut.name, basis_species: EST }); else if (t.species && !t.basis_species) t.basis_species = EST; }
   return out;
 }
 

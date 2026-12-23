@@ -88,7 +88,7 @@ export function shops(k, S, { a, b, s }, y, { deep = 2, H = 3.2 } = {}) {
 /** Clothes stand without head or face. */
 function figure(k, x, z, top, low) { const g = new THREE.CylinderGeometry(0.16, 0.2, 0.62, 8); g.scale(1, 1, 0.6); g.translate(x, 1.25, z); k.add('ccwall', g, top); const l = new THREE.CylinderGeometry(0.19, 0.12, 0.8, 8); l.scale(1, 1, 0.65); l.translate(x, 0.56, z); k.add('ccwall', l, low); k.box('ccsteel', x - 0.02, 0.05, z - 0.02, 0.04, 0.2, 0.04, C.steel); k.box('ccgloss', x - 0.24, 0.02, z - 0.24, 0.48, 0.05, 0.48, C.dark); }
 /** All shop lines of one floor. */
-export function fronts(k, S, id, y) { for (const l of LINES[id] || []) { const u = Math.max(l.a[1], l.b[1]), end = l.a[1] === l.b[1] && u > 76; shops(k, S, l, y, { deep: l.deep || (end ? 0.95 : 1.75), H: id === 'f4' ? 3.05 : 3.2 }); } }
+export function fronts(k, S, id, y) { for (const l of LINES[id] || []) { const u = Math.max(l.a[1], l.b[1]), end = l.a[1] === l.b[1] && u > 76; shops(k, S, l, y, { deep: l.deep || (end ? 0.95 : 1.75), H: id > 'f3' ? 3.05 : 3.2 }); } }
 /** Lamp places in a ceiling: on the grid, off the openings. */
 export function lamps(holes, clear) { const out = [], inside = (P, x, u) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > u) !== (P[j][1] > u) && x < (P[j][0] - P[i][0]) * (u - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }; for (let i = 0; i < 10; i++) for (let j = 0; j < 29; j++) { const x = 18.6 + i * GRID, u = 9 + j * GRID; if (x < 21.4 || x > 38.6 || u > 76.3 || Math.hypot(x - RING.x, u - RING.u) < clear || holes.some((P) => inside(P, x, u))) continue; out.push([x, u]); } return out; }
 /** A frame of light in the ceiling: a dark or cream field with a warm rim. */

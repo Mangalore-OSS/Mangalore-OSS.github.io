@@ -148,6 +148,8 @@ export function validate(ds, sums = true) {
     for (const f of L) { const p = f.properties || {}, id = p.id, say = (t) => bad.push(`${id || l.name + ' (no id)'}: ${t}`);
       if (!stamp.test(id || '')) say(`the id should look like ${l.idPrefix}0001`); if (ids.has(id)) say(`this id is there twice (${ids.get(id)} and ${l.name})`); ids.set(id, l.name); if (id < last) look.push(`${id} stands out of order`); last = id;
       for (const [k, q] of Object.entries(D)) { if (p[k] === undefined) { if (q.required === 'yes') say(`${k} is missing`); continue; } values++; const e = wrong(q, p[k]); if (e) say(`${k}: ${e}`); }
+      if (l.name === 'poles' && p.kind !== 'bench' && p.height_m < 1) say(`height_m: ${p.height_m} is under 1 m; only a bench may be`); // the limit in the dictionary is that of the benches
+      if (l.name === 'trees' && !p.species !== !p.basis_species) say('species and basis_species belong together');
       for (const k of Object.keys(p)) if (!D[k]) say(`the field "${k}" is not in data_dictionary.csv`);
       for (const s of Array.isArray(p.sources) ? p.sources : []) if (!src.has(s)) say(`source "${s}" is not in source_manifest.csv`);
       const g = f.geometry; if (!g || !l.geometry.split('|').includes(g.type)) { say(`the geometry should be ${l.geometry}`); continue; } const P = points(g);

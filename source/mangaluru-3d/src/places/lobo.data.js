@@ -6,6 +6,7 @@
 import { campusHeight } from './aloysius.data.js';
 import { TOP as HILL } from './aloysius.hill.data.js';
 import { terrainHeight, groundHeight } from '../terrain.js';
+import { A, B, M1, M2, M3, W4, W3 } from './citycentre.back.data.js';
 
 /** Own square axes: x along the lane to the east, z toward the lane (the building stands on negative z), both in metres from the north-west corner of the west wing. m */
 export const O = [-195.6, -550.9], U = [0.9432, 0.3322], N = [-0.3322, 0.9432], YAW = Math.atan2(U[1], U[0]);
@@ -13,7 +14,7 @@ export const W = (x, z) => [O[0] + U[0] * x + N[0] * z, O[1] + U[1] * x + N[1] *
 
 // ---- ground: heights are what Street View gives for its own car, less 41 m, as everywhere in this project
 const ROAD = [[-109.9, -516.5, 31.3], [-114.8, -525, 31], [-119, -534.6, 30.6], [-122.1, -544.4, 30.1], [-124.6, -554.8, 29.65], [-125.4, -564.3, 29], [-125, -572.8, 28.3], [-124.4, -582.5, 27.8], [-123.9, -592.5, 26.5], [-123.4, -602.8, 25.9], [-122.6, -622, 24.6], [-121.6, -646, 23]]; // m, last two g
-const LANE = [[-128.2, -520.5, 30.9], [-136.6, -522.3, 30.9], [-145.1, -525.8, 30.6], [-154.5, -529.6, 30.5], [-163.8, -533.7, 30.3], [-173.4, -537.1, 30.2], [-183, -540.4, 30.1], [-192.7, -543.5, 29.9], [...W(-9, 6.5), 29.2], [...W(-15, 12), 28]]; // m, last two g
+const LANE = [[-128.2, -520.5, 30.9], [-136.6, -522.3, 30.9], [-145.1, -525.8, 30.6], [-154.5, -529.6, 30.5], [-163.8, -533.7, 30.3], [-173.4, -537.1, 30.2], [-183, -540.4, 30.1], [-192.7, -543.5, 29.9], [-202.5, -546.4, 29.85], [-212.5, -549.2, 29.5], [-219.6, -546, 29.1], [-219.4, -538.8, 28.6], [-214.8, -532, 27.9], [-207.7, -526.7, 26.9], [-199.4, -521, 25.4], [-191.1, -515.1, 23.8], [-182.6, -508.8, 22.4]]; // m; from the second bend on it is City Centre Road (ksr.data.js, mall-lane), the same points
 const FORE = [[44.6, -36.5, 29.1], [43.6, -45, 28.3], [42, -53, 27.7], [44, -66, 26.2], [47, -80, 25.3]].map(([x, z, h]) => [...W(x, z), h]); // forecourt of the houses down the road, a step above the kerb. s
 export const FLOOR = 30.35, YARD = [[-7, -31], [50.4, -31], [51.6, -24], [53, -18.6], [54.2, -14.6], [55.4, 3.4], [-7, 3.4]]; // level of the paved yard, m at the gate and at the north front
 /** Ground that is ours; outside it runs over into the hill (north-east) or eases down to the rough survey, which lies about eight metres too low here. */
@@ -25,10 +26,11 @@ const strand = (P, e, n) => { let d = 1e9, h = 0; for (let i = 1; i < P.length; 
 const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }, near = (d) => 1 / (d * d + 0.35) ** 1.6;
 const own = (e, n) => { const [a, ha] = strand(ROAD, e, n), [b, hb] = strand(LANE, e, n), [f, hf] = strand(FORE, e, n), [x, z] = at(e, n), c = inside(YARD, x, z) ? 0 : ring(YARD, x, z), s = near(Math.max(0, f - 1.5)), p = near(Math.max(0, a - 5)), q = near(Math.max(0, b - 2.6)), r = near(c) * 1.6; return (ha * p + hb * q + FLOOR * r + hf * s) / (p + q + r + s); };
 const toHill = (e, n) => { let d = 1e9, at1 = null; for (let i = 0; i < HILL.length; i++) { const a = HILL[i], b = HILL[(i + 1) % HILL.length], [q, t] = seg([e, n], a, b); if (q < d) { d = q; at1 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } } return [d, at1]; };
-/** Metres outside our own ground, 0 inside it; the level hilltop itself belongs to the hill. */
-export const beyond = (e, n) => { if (inside(HILL, e, n)) return 1e3; const [x, z] = at(e, n); return inside(OURS, x, z) ? 0 : ring(OURS, x, z); };
+const MALL = [A, B, W4, W3, [-260, -480], M3, M2, M1]; // under the mall there is no hill: its rooms are there
+/** Metres outside our own ground, 0 inside it; the level hilltop itself belongs to the hill, the mall to itself. */
+export const beyond = (e, n) => { if (inside(HILL, e, n) || inside(MALL, e, n)) return 1e3; const [x, z] = at(e, n); return inside(OURS, x, z) ? 0 : ring(OURS, x, z); };
 export const mine = (e, n) => beyond(e, n) < EASE;
-const over = (e, n, base) => { const d = beyond(e, n); if (d > 900) return base + (inside(OURS, ...at(e, n)) ? 0.08 : 0); if (d >= EASE) return base; const [q, p] = toHill(e, n), rise = q < 26 ? (campusHeight(...p) - own(...p)) * (1 - ease(q / 26)) : 0, h = own(e, n) + rise; return Math.max(h + (base - h) * ease(d / EASE), q < 20 ? base + 0.08 + 0.1 * Math.min(1, q / 2) : -1e9); };
+const over = (e, n, base) => { const d = beyond(e, n); if (d > 900) return base + (inside(OURS, ...at(e, n)) && inside(HILL, e, n) ? 0.08 : 0); if (d >= EASE) return base; const [q, p] = toHill(e, n), rise = q < 26 ? (campusHeight(...p) - own(...p)) * (1 - ease(q / 26)) : 0, h = own(e, n) + rise; return Math.max(h + (base - h) * ease(d / EASE), q < 20 ? base + 0.08 + 0.1 * Math.min(1, q / 2) : -1e9); };
 /** Ground as drawn, and as felt under feet and wheels. */
 export const H = (e, n) => over(e, n, campusHeight(e, n)), Hx = (x, z) => H(...W(x, z));
 export const felt = (e, n) => over(e, n, Math.max(campusHeight(e, n), groundHeight(e, n) - terrainHeight(e, n) + campusHeight(e, n)));
@@ -82,7 +84,7 @@ export const POLES = [[52.5, -27.3, 8.6, 'mass'], [55.2, -6.3, 10.5, 'pair'], [5
 export const LAMPS = POLES.filter((p) => p[3] === 'steel').map(([x, z, h]) => { const [e, n] = W(x, z); return { e, n, H: h + 0.55, arm: Math.atan2(U[1], -U[0]) * 180 / Math.PI, basis: 'estimated' }; });
 export const STRANDS = [[[23.5, 9.5], [61.55, 4.7]], [[61.55, 4.7], [69.65, 2.4]], [[69.65, 2.4], [58.2, -4.1]], [[55.2, -6.3], [52.5, -27.3]], [[52.5, -27.3], [51.8, -37.4]], [[23.5, 9.5], [-9, 10]], [[69.65, 2.4], [98.9, -1.4]]]; // wires from pole to pole, s; the last goes over to the first pole of the hill
 export const TREES = [['own', 51.2, -20.8, 1, 'dark crown to 46 m, stands before the building [R4 J3]'], ['own', 53.3, -14.6, 1, 'light green [R4]'], ['rain', 72.6, -1.3, 0.62, 'corner [R3 J2]'], ['fine', 81.2, 7.4, 0.34, 'traffic island [L1]'], ['broad', -15, -8, 1.1, 'behind the west yard [L8 sat]'], ['broad', -17, -20, 1.2, 'sat'], ['broad', 9, 19, 0.8, 'L8'], ['rain', 65, 17.5, 0.95, 'park behind the wavy wall, crowns close to one roof [J5 L3 L1]'], ['rain', 73, 23, 1.05, 'park'], ['banyan', 60.5, 25, 1, 'park'], ['rain', 82, 26, 1, 'park'], ['banyan', 70, 33, 1.1, 'park'], ['broad', 59.6, 15.6, 0.72, 'beside the ramp [L1]']];
-export const PALMS = [[50.4, -25.2, 11.6], [-20, 2, 8]]; // areca by the wall [R4 J7], coconut in the west [L8]
+export const PALMS = [[50.4, -25.2, 11.6]]; // areca by the wall [R4 J7]; the palms seen in the west from L8 stand in the round bed behind the mall (ksr.back.js)
 /** Vehicles that stood there; kinds and colours change by the hour. [kind, x, z, turn in our axes: 0 = nose to the lane]. s */
 const P1 = [['scooter', 54.4, -34, 118], ['bike', 54.8, -32.6, 112], ['scooter', 55.2, -30.4, 115], ['bike', 55.6, -29, 118], ['scooter', 55.9, -27.6, 112], ['bike', 56.4, -25.8, 116], ['scooter', 57, -23.6, 112], ['bike', 57.6, -21.6, 114], ['scooter', 58.3, -19.2, 112], ['bike', 59, -17.2, 110], ['scooter', 60, -14.8, 112], ['hatch', 53.2, -41.5, -11], ['suv', 51.9, -47.5, -12], ['hatch', 50.2, -53.8, -12], ['sedan', 48.2, -60.4, -14], ['hatch', 46.4, -66.6, -16], ['hatch', -3.8, 1.5, 100], ['hatch', -6.6, -4.8, 90], ['hatch', -8.4, -10.6, 92], ['sedan', -8.6, -14.6, 90], ['hatch', 7.7, 2.35, 272], ['scooter', 3.2, 2.5, 80], ['bike', 11.6, 2.4, 85], ['scooter', 33, 2.5, 95], ['bike', 34.6, 2.6, 92], ['scooter', 44.2, 2.4, 100], ['scooter', 42.4, 8.8, 60]];
 export const STANDING = P1.map(([k, x, z, t]) => [k, ...W(x, z), (t - YAW * 180 / Math.PI + 360) % 360]);

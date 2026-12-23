@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Who helped: one placard in the game",
+  "description": "One file for each contributor: src/contributors/<id>.json. The placard is a thank-you that floats beside the street. It is not part of the real city and never goes into the dataset.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "did", "made_with", "since", "place", "facing_deg"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^by-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 40, "description": "Begins with by- and is the name of the file." },
+    "name": { "type": "string", "minLength": 2, "maxLength": 32, "description": "The name to show: your own, a nickname or a group. Only your own, never somebody else's." },
+    "link": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 120, "description": "A public page, with https. Shown in the list of contributors, not on the placard." },
+    "did": { "type": "string", "minLength": 4, "maxLength": 64, "description": "What you added, in a few words." },
+    "made_with": {
+      "type": "array", "minItems": 1, "maxItems": 3, "description": "How it was made.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["model"],
+        "properties": {
+          "model": { "type": "string", "minLength": 2, "maxLength": 28, "description": "Name and version of the model, for example Claude Opus 5.6, or: by hand" },
+          "effort": { "type": "string", "enum": ["low", "medium", "high", "max"], "description": "How hard the model was set to think." }
+        }
+      }
+    },
+    "part": { "type": "string", "enum": ["place", "game", "data"], "description": "What you helped with: a real place, the game, or the dataset. Without it: place." },
+    "areas": { "type": "array", "minItems": 1, "maxItems": 40, "uniqueItems": true, "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }, "description": "Ids of the places you built, as in the dataset (area). They light up in your colour on the map of contributors. Leave it out if you did not build a whole place: then a point shows where your placard stands." },
+    "since": { "type": "string", "pattern": "^20[0-9]{2}-(0[1-9]|1[0-2])$", "description": "Year and month of the first contribution, for example 2026-12." },
+    "place": {
+      "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" }, "description": "[longitude, latitude] with 7 places after the point: beside a street that is built, not on it and not in a building."
+    },
+    "facing_deg": { "type": "number", "minimum": 0, "maximum": 360, "description": "Where the front looks: 0 north, 90 east, 180 south, 270 west." }
+  }
+}

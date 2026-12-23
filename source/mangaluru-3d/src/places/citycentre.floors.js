@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { RING, HOLES, HALL, PILLARS, BANNERS, SLAB } from './citycentre.in.data.js';
 import { LEVELS, level, DISC } from './citycentre.levels.js';
-import { floor, line, sheet, slab, circle, band, ringEdge, ringRail, holeEdge, fronts, pillar, lamps, coffer, C, BASE } from './citycentre.kit.js';
+import { floor, line, sheet, circle, band, ringEdge, ringRail, holeEdge, fronts, pillar, lamps, coffer, C, BASE } from './citycentre.kit.js';
+import { outline, PLAN5, WELL5, SHAFT5, GLASS5 } from './citycentre.up.data.js';
 import { place } from '../reveal.js';
 
 const G = C.granite, DK = '#4e4c4d', RB = '#7a4636', D2 = Math.PI / 180;
@@ -13,8 +14,8 @@ const wedge = (a0, a1, r0, r1, n = 8) => { const p = (a, r) => [RING.x + Math.si
 const TURN = [[8, 40, 5.35, 6.3, DK], [40, 62, 5.35, 8.6, RB], [62, 100, 6.4, 7.4, DK], [104, 128, 5.35, 8.4, DK], [132, 156, 5.6, 7, RB], [160, 200, 7, 8.2, DK], [204, 228, 5.35, 8.8, RB], [230, 262, 5.35, 6.2, DK], [262, 284, 5.35, 9, DK], [288, 318, 6.2, 7.6, RB], [322, 352, 5.35, 8.4, DK]];
 export function* upper(k, S, id) {
   const { y, clear } = level(id), below = level(`f${+id[1] - 1}`), holes = HOLES[id], under = y - (below.y + below.clear); k.place = `citycentre.${id}`; floor(k, y); let end = k.open('floor', { name: 'floor' });
-  sheet(k, 'ccfloor', slab(), [...holes, circle(RING.r)], 0, G); for (const [a, b, r0, r1, c] of TURN) sheet(k, 'ccfloor', wedge(a, b, r0, r1), [], 0.007, c); if (id !== 'f4') for (const [x0, x1, u0, u1, c] of [[21.6, 24.4, 11.4, 12.2, DK], [36.4, 38.9, 11.4, 12.2, DK], [21.6, 24.4, 22.4, 23.2, RB], [25, 35.7, 23.4, 24.4, DK], [36.4, 38.9, 24.6, 25.6, RB], [21.4, 24.4, 31, 32, DK], [36.4, 38.9, 33, 34, DK]]) sheet(k, 'ccfloor', [[x0, u0], [x0, u1], [x1, u1], [x1, u0]].reverse(), [], 0.007, c);
-  sheet(k, 'ccwall', slab(), [...holes, circle(RING.out)], -under, C.ceil, false); end();
+  sheet(k, 'ccfloor', outline(id), [...holes, circle(RING.r)], 0, G); for (const [a, b, r0, r1, c] of TURN) sheet(k, 'ccfloor', wedge(a, b, r0, r1), [], 0.007, c); if (id !== 'f4') for (const [x0, x1, u0, u1, c] of [[21.6, 24.4, 11.4, 12.2, DK], [36.4, 38.9, 11.4, 12.2, DK], [21.6, 24.4, 22.4, 23.2, RB], [25, 35.7, 23.4, 24.4, DK], [36.4, 38.9, 24.6, 25.6, RB], [21.4, 24.4, 31, 32, DK], [36.4, 38.9, 33, 34, DK]]) sheet(k, 'ccfloor', [[x0, u0], [x0, u1], [x1, u1], [x1, u0]].reverse(), [], 0.007, c);
+  sheet(k, 'ccwall', outline(id, 'ceiling'), [...holes, circle(RING.out)], -under, C.ceil, false); end();
   end = k.open('ring', { name: 'ring' }); ringEdge(k, id === 'f1'); ringRail(k); end(); yield null;
   end = k.open('edges', { name: 'edges' }); for (const P of holes) { holeEdge(k, P, y, true, P === HALL); yield null; } end();
   end = k.open('shops', { name: 'shops' }); fronts(k, S, id, y); end(); floor(k, y); const near = (x, u) => holes.some((P) => P.some((p) => Math.hypot(p[0] - x, p[1] - u) < 1.3)); for (const [x, u] of PILLARS) if (id === 'f4' ? near(x, u) : true) pillar(k, x, u, clear); yield null;
@@ -24,7 +25,7 @@ export function* upper(k, S, id) {
 }
 /** Ceiling of the top floor with the cove, the dark ring with lamps and the golden disc; the warm coffers over the entrance hall. E, C, W 2:36, 2:48, 11:08 */
 export function top(k) {
-  const y4 = level('f4').y, clear = level('f4').clear, yc = y4 + clear; k.place = 'citycentre.f4'; floor(k, y4); const end = k.open('ceiling', { name: 'ceiling' }); sheet(k, 'ccwall', slab(), [circle(RING.out - 0.6)], clear, C.ceil, false);
+  const y4 = level('f4').y, clear = level('f4').clear, yc = y4 + clear; k.place = 'citycentre.f4'; floor(k, y4); const end = k.open('ceiling', { name: 'ceiling' }); sheet(k, 'ccwall', outline('f5', 'ceiling'), [circle(RING.out - 0.6)], clear, C.ceil, false);
   // from the edge inward (W 2:48): white step, cream cove with eight ribs, dark ring with seven lamps, golden disc with a bright rim
   const R = RING.out - 0.6; band(k, 'ccwall', R, clear, R, clear + 0.16, C.cream); band(k, 'ccwall', R, clear + 0.16, 4.9, clear + 0.16, C.white); band(k, 'cclit', 4.9, clear + 0.16, 4.9, clear + 0.24, C.gold); band(k, 'ccwall', 4.9, clear + 0.24, 3.55, clear + 0.44, '#d0b691'); band(k, 'ccwall', 3.55, clear + 0.44, 3.55, clear + 0.36, C.slot); band(k, 'ccgloss', 3.55, clear + 0.36, 2.62, clear + 0.4, '#1c2027'); band(k, 'cclit', 2.62, clear + 0.4, 2.56, DISC - 0.04, '#ffcf73'); band(k, 'cclit', 2.56, DISC - 0.04, 0.01, DISC, '#a87420');
   for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28319 + 0.3, m = k.m; k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(RING.x, 0, -RING.u)).multiply(new THREE.Matrix4().makeRotationY(a)); k.box('ccwall', 3.55, clear + 0.3, -0.05, 1.33, 0.05, 0.1, '#8a6f4e', [0, 0, -0.148]); k.m = m; }
@@ -35,5 +36,6 @@ export function top(k) {
 }
 /** All small lamps in one instanced mesh. */
 export function lights(root, M) {
-  const L = LEVELS.flatMap((l, i) => { const over = LEVELS[i + 1], H = over ? HOLES[over.id] : []; return lamps(H, i === 4 ? 6.2 : 6.7).map(([x, u]) => [x, l.y + l.clear - 0.012, u]); }), g = new THREE.CircleGeometry(0.06, 10); g.rotateX(Math.PI / 2); const m = M.cclit.clone(); m.userData = { ...M.cclit.userData }; m.vertexColors = false; m.userData.key = 'cclamp'; m.color.set('#fff3dc'); const I = new THREE.InstancedMesh(g, m, L.length), k = { frame(e, h, n, yaw) { this.m = new THREE.Matrix4().makeRotationY(yaw).setPosition(e, h, -n); return this; } }; floor(k); L.forEach(([x, y, u], i) => I.setMatrixAt(i, k.m.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, -u)))); I.name = 'lamps'; I.frustumCulled = false; root.add(place(I, 'buildings', { cast: false })); void BASE; void SLAB;
+  const in5 = (P, x, u) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > u) !== (P[j][1] > u) && x < (P[j][0] - P[i][0]) * (u - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; }, five = () => { const o = []; for (let x = 9; x < 60; x += 2.4) for (let u = 12.2; u < 98; u += 2.4) if ([[0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].every(([a, b]) => in5(PLAN5, x + a, u + b)) && ![SHAFT5].some((P) => in5(P, x, u))) o.push([x, u]); return o; };
+  void WELL5; void GLASS5; const L = LEVELS.flatMap((l, i) => { if (i === 5) return five().map(([x, u]) => [x, l.y + l.clear - 0.012, u]); const over = LEVELS[i + 1], H = (over && HOLES[over.id]) || []; return lamps(H, i === 4 ? 6.2 : 6.7).map(([x, u]) => [x, l.y + l.clear - 0.012, u]); }), g = new THREE.CircleGeometry(0.06, 10); g.rotateX(Math.PI / 2); const m = M.cclit.clone(); m.userData = { ...M.cclit.userData }; m.vertexColors = false; m.userData.key = 'cclamp'; m.color.set('#fff3dc'); const I = new THREE.InstancedMesh(g, m, L.length), k = { frame(e, h, n, yaw) { this.m = new THREE.Matrix4().makeRotationY(yaw).setPosition(e, h, -n); return this; } }; floor(k); L.forEach(([x, y, u], i) => I.setMatrixAt(i, k.m.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, -u)))); I.name = 'lamps'; I.frustumCulled = false; root.add(place(I, 'buildings', { cast: false })); void BASE; void SLAB;
 }

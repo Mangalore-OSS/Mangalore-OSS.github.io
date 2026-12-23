@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mangalore 3D contributions</title>
+<meta name="description" content="A map of Mangaluru. What people have built in 3D so far glows.">
+<style>
+:root{--ground:hsl(220 14% 3%);--ink:hsl(40 20% 94%);--quiet:hsl(220 6% 58%);--faint:hsl(220 6% 38%)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--ground);color:var(--ink);font:14px/1.5 Poppins,ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:32px;top:28px;pointer-events:none;max-width:min(80vw,440px)}h1{margin:0;font-size:21px;font-weight:600;letter-spacing:-.01em}dl{margin:16px 0 0;display:flex;gap:34px}dt{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}dd{margin:2px 0 0;color:var(--quiet);font-size:12px}dd small{display:block;color:var(--faint);font-size:11px}
+ul{position:fixed;left:24px;bottom:24px;margin:0;padding:0;list-style:none;max-height:40vh;overflow:auto}li button{all:unset;display:flex;align-items:center;gap:10px;padding:5px 8px;cursor:pointer;color:var(--quiet);transition:color .2s}li button:hover,li button:focus-visible,li button[aria-pressed=true]{color:var(--ink)}li i{width:7px;height:7px;border-radius:50%;background:hsl(var(--c));box-shadow:0 0 10px 2px hsl(var(--c)/.65)}li small{color:var(--faint);font-size:12px}
+footer{position:fixed;right:32px;bottom:28px;color:var(--faint);font-size:11px;text-align:right}footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:640px){header{left:20px;top:18px}ul{left:12px;bottom:44px}footer{right:20px;bottom:14px;left:20px;text-align:left}}
+</style></head><body><canvas id="m" role="img" aria-label="Map of Mangaluru. Streets built in 3D glow."></canvas>
+<header><h1>Mangalore 3D contributions</h1><dl id="share"></dl></header><ul id="who"></ul>
+<footer>Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const D = JSON.parse(document.querySelector('#data').textContent), cv = document.querySelector('#m'), x = cv.getContext('2d'), q = new URLSearchParams(location.search || location.hash.slice(1)), still = q.has('still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const line = (L, k) => { const o = [L[0] * k, L[1] * k]; for (let i = 2; i < L.length; i++) o[i] = o[i - 2] + L[i] * k; return o; }, path = (L, k, shut) => { const p = new Path2D(), o = line(L, k); p.moveTo(o[0], -o[1]); for (let i = 2; i < o.length; i += 2) p.lineTo(o[i], -o[i + 1]); if (shut) p.closePath(); return p; };
+// the drawing in metres, y down
+const city = D.city.map((g) => { const p = new Path2D(); for (const l of g) p.addPath(path(l, 5)); return p; }), wards = D.wards.reduce((p, l) => (p.addPath(path(l, 5, true)), p), new Path2D());
+const mine = D.people.map((_, i) => { const roads = D.roads.filter((r) => r.by === i), at = (L) => L.filter((r) => r.by === i); return { roads: roads.map((r) => ({ p: path(r.l, 0.5), w: r.w, begun: r.begun, far: Math.hypot(r.l[0], r.l[1]) / 2 })), walks: at(D.walks).map((r) => ({ p: path(r.l, 0.5), far: Math.hypot(r.l[0], r.l[1]) / 2 })), houses: at(D.houses).reduce((p, h) => (p.addPath(path(h.l, 0.1, true)), p), new Path2D()), lamps: at(D.lamps), trees: at(D.trees), points: at(D.points) }; });
+const HOME = D.home, view = { x: HOME.x, y: -HOME.y, s: 1 }; let W, H, R, only = -1, born = performance.now(), asked = false;
+const fit = (m) => Math.min(W / m[0], H / m[1]), near = () => fit([HOME.w, HOME.h]) / (+q.get('wide') || 1), whole = () => fit([13500, 15500]) * 0.94;
+const size = () => { R = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * R; cv.height = H * R; };
+const ease = (t) => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+function draw(now) {
+  asked = false; const t = still ? 99 : (now - born) / 1000; if (!view.held) { const k = ease((t - 0.9) / 3.6), a = Math.log(whole()), b = Math.log(near()); view.s = Math.exp(a + (b - a) * k); }
+  const s = view.s, px = 1 / s, day = ease(t / 1.4); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.fillStyle = 'hsl(220 14% 3%)'; x.fillRect(0, 0, cv.width, cv.height); x.setTransform(R * s, 0, 0, R * s, R * (W / 2 - view.x * s), R * (H / 2 - view.y * s)); x.lineCap = x.lineJoin = 'round';
+  // the city, asleep
+  x.strokeStyle = `hsl(220 8% 70% / ${0.05 * day})`; x.lineWidth = px; x.stroke(wards); const close = ease((Math.log(s) - Math.log(whole())) / 2.4);
+  [[1.5, 0.42, 9], [1, 0.26, 6], [0.6, 0.13, 3.6]].forEach(([w, a, m], i) => { x.strokeStyle = `hsl(220 6% 78% / ${(a + 0.05 * close) * day})`; x.lineWidth = Math.max(w * px, m * Math.min(1, s * 1.6)); x.stroke(city[i]); });
+  // what people built, awake
+  x.globalCompositeOperation = 'lighter'; mine.forEach((M, i) => {
+    const c = D.people[i].colour, on = (only < 0 || only === i ? 1 : 0.12), lit = (far) => on * ease((t - 1.1 - far / 420) / 1.1); if (on * day === 0) return;
+    for (const r of M.roads) { const a = lit(r.far) * (r.begun ? 0.16 : 1), w = Math.max(r.w, 2.2 * px); for (const [k, o] of [[13, 0.035], [7, 0.06], [3.6, 0.12], [1.9, 0.22]]) { x.strokeStyle = `hsl(${c} / ${a * o})`; x.lineWidth = Math.max(w * k * 0.62, k * 1.6 * px); x.stroke(r.p); } x.strokeStyle = `hsl(${c} / ${a * 0.95})`; x.lineWidth = w * 0.55; x.stroke(r.p); }
+    for (const r of M.walks) { const a = lit(r.far), w = Math.max(3.2, 1.9 * px); x.strokeStyle = `hsl(${c} / ${a * 0.1})`; x.lineWidth = w * 4; x.stroke(r.p); x.setLineDash([0.01, w * 2.3]); x.strokeStyle = `hsl(${c} / ${a * 0.95})`; x.lineWidth = w; x.stroke(r.p); x.setLineDash([]); } // on foot: dotted
+    const b = lit(300) * ease((s - 0.12) / 0.35); if (b > 0.01) { x.fillStyle = `hsl(${c} / ${b * 0.13})`; x.fill(M.houses); x.strokeStyle = `hsl(${c} / ${b * 0.5})`; x.lineWidth = 0.8 * px; x.stroke(M.houses); for (const p of M.trees) { x.fillStyle = `hsl(${c} / ${b * 0.16})`; x.beginPath(); x.arc(p.x, -p.y, Math.max(2.4, 1.2 * px), 0, 7); x.fill(); } }
+    for (const p of M.lamps) { const tw = still ? 1 : 0.82 + 0.18 * Math.sin(now / 900 + p.x * 3.1), r = Math.max(5, 3 * px), a = lit(Math.hypot(p.x, p.y)) * tw * (0.3 + 0.7 * close); const g = x.createRadialGradient(p.x, -p.y, 0, p.x, -p.y, r * 2.4); g.addColorStop(0, `hsl(${c} / ${a})`); g.addColorStop(0.2, `hsl(${c} / ${a * 0.45})`); g.addColorStop(1, `hsl(${c} / 0)`); x.fillStyle = g; x.beginPath(); x.arc(p.x, -p.y, r * 2.4, 0, 7); x.fill(); }
+    for (const p of M.points) { const a = lit(200), r = Math.max(9, 7 * px); x.strokeStyle = `hsl(${c} / ${a})`; x.lineWidth = 1.3 * px; x.beginPath(); x.arc(p.x, -p.y, r, 0, 7); x.stroke(); x.fillStyle = `hsl(${c} / ${a})`; x.beginPath(); x.arc(p.x, -p.y, r * 0.35, 0, 7); x.fill(); }
+  });
+  // names of the streets that glow, once one is near enough
+  x.globalCompositeOperation = 'source-over'; x.setTransform(R, 0, 0, R, 0, 0); const a = ease((s - 0.2) / 0.25) * ease((t - 3.4) / 1.2); if (a > 0.01) { x.font = '500 11px Poppins, ui-sans-serif, system-ui, sans-serif'; for (const n of D.names) { x.textAlign = n.side > 0 ? 'left' : n.side < 0 ? 'right' : 'center'; const X = (n.x - view.x) * s + W / 2, Y = (-n.y - view.y) * s + H / 2; if (X < 60 || X > W - 60 || Y < 90 || Y > H - 40) continue; x.lineWidth = 4; x.strokeStyle = `hsl(220 14% 3% / ${a * 0.85})`; x.strokeText(n.t, X, Y); x.fillStyle = `hsl(40 14% 88% / ${a * 0.86})`; x.fillText(n.t, X, Y); } }
+  if (!still && (t < 7 || !document.hidden)) want();
+}
+const want = () => { if (!asked) { asked = true; requestAnimationFrame(draw); } };
+const zoom = (f, X, Y) => { view.held = true; const s = Math.max(whole() * 0.8, Math.min(9, view.s * f)); view.x += (X - W / 2) * (1 / view.s - 1 / s); view.y += (Y - H / 2) * (1 / view.s - 1 / s); view.s = s; want(); };
+cv.addEventListener('wheel', (e) => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0016), e.clientX, e.clientY); }, { passive: false }); const P = new Map();
+cv.addEventListener('pointerdown', (e) => { P.set(e.pointerId, e); cv.setPointerCapture(e.pointerId); }); for (const k of ['pointerup', 'pointercancel']) cv.addEventListener(k, (e) => P.delete(e.pointerId));
+cv.addEventListener('pointermove', (e) => { const o = P.get(e.pointerId); if (!o) return; view.held = true; if (P.size === 2) { const b = [...P.values()].find((p) => p.pointerId !== e.pointerId), d = (p) => Math.hypot(p.clientX - b.clientX, p.clientY - b.clientY); zoom(d(e) / (d(o) || 1), (e.clientX + b.clientX) / 2, (e.clientY + b.clientY) / 2); } else { view.x -= (e.clientX - o.clientX) / view.s; view.y -= (e.clientY - o.clientY) / view.s; } P.set(e.pointerId, e); want(); });
+for (const [n, what, of] of D.share) { const d = document.createElement('div'), t = document.createElement('dt'), w = document.createElement('dd'), m = document.createElement('small'); t.textContent = n; w.textContent = what; m.textContent = of; w.append(m); d.append(t, w); document.querySelector('#share').append(d); } const ul = document.querySelector('#who'); D.people.forEach((p, i) => { const li = document.createElement('li'), b = document.createElement('button'), dot = document.createElement('i'), t = document.createElement('span'), m = document.createElement('small'); b.style.setProperty('--c', p.colour); t.textContent = p.name; m.textContent = p.did; b.append(dot, t, m); b.setAttribute('aria-pressed', 'false'); b.onclick = () => { only = only === i ? -1 : i; ul.querySelectorAll('button').forEach((o, k) => o.setAttribute('aria-pressed', String(k === only))); want(); }; li.append(b); ul.append(li); });
+addEventListener('resize', () => { size(); want(); }); size(); want();
+</script></body></html>

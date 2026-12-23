@@ -18,7 +18,7 @@ export default {
     { id: 'court-apron-in', name: 'Court Road, inside of the bend', pts: [[-253.5, -78.6, 21.5], [-259.5, -78.7, 20.9], [-267, -79, 20.2]], left: 3.4, right: 3.4, surface: 'concrete', verge: 0.2, foot: {}, flatL: 3, flatR: 2, basis: { line: 'measured', width: 'measured', height: 'estimated' } },
     { id: 'court-apron-out', name: 'Court Road, outside of the bend', pts: [[-244.5, -60, 20], [-253, -61.2, 20.5], [-261, -64.6, 20.8], [-269.5, -71.6, 20.2]], left: 3.4, right: 3.4, surface: 'concrete', foot: {}, flatL: 2, flatR: 4, basis: { line: 'measured', width: 'measured', height: 'estimated' } },
     { id: 'courts-lane', name: 'Lane to the District Courts', pts: [[-257.4, -71, 20.95], [-249.6, -75.2, 21.6], [-232, -84.6, 23.1]], left: 4.6, right: 4.9, surface: 'concrete', grey: 0.001, foot: {}, flatL: 5, flatR: 4, basis: { line: 'seen', width: 'measured', height: 'seen' } },
-    { id: 'courts-lane-2', name: 'Lane to the District Courts', pts: [[-232, -84.6, 23.1], [-213, -92.6, 24.3], [-190, -98.2, 25], [-160, -99.2, 25.2], [-139, -98.4, 25.2]], left: 5.6, right: 4.9, surface: 'concrete', foot: {}, flatL: 1.4, blend: 4, flatR: 4, basis: { line: 'seen', width: 'estimated', height: 'seen' } },
+    { id: 'courts-lane-2', name: 'Lane to the District Courts', pts: [[-232, -84.6, 23.1], [-213, -92.6, 24.3], [-190, -98.2, 25], [-175, -102.3, 25.2], [-160, -106.6, 25.2], [-144, -109.8, 25.2]], left: 5.6, right: 4.9, bare: true, surface: 'concrete', foot: {}, flatL: 1.4, blend: 4, flatR: 4, basis: { line: 'seen', width: 'estimated', height: 'seen' } },
   ],
   lamps: [
     { e: -104, n: -11.6, H: 6.5, arm: 5, basis: 'measured' }, // KRR Road in front of the ITI (Street View cuPXbnNA, 215 degrees)
@@ -30,8 +30,8 @@ export default {
     { id: 'itiblock', name: 'ITI classroom block', p: [[-147.8, -65.9], [-98.8, -49], [-102.8, -37.4], [-151.8, -54.3]], custom: true, fl: 1, gh: 3.9, fh: 3.3, basis: 'measured' },
     { id: 'itimain', name: 'St Aloysius ITI', p: [[-100.9, -20.7], [-142.8, -18.2], [-143.6, -31.7], [-101.7, -34.2]], custom: true, fl: 4, gh: 3.25, fh: 3.7, basis: 'measured' },
     { id: 'whiteframe', name: 'White concrete frame across KRR Road', p: [[-132, 10.6], [-107, 22.4], [-87.5, 63], [-100, 69], [-136, 30]], custom: true, fl: 4, gh: 4, fh: 4, basis: 'seen' },
-    { id: 'courtsoffice', name: 'Red court office on the laterite bank', p: [[-224.2, -95.3], [-250, -84.4], [-255.6, -97.6], [-229.6, -108.6]], custom: true, fl: 0, gh: 3.5, basis: 'measured' },
-    { id: 'courts', name: 'District and Sessions Court', p: [[-134.5, -106.5], [-204, -104], [-208, -133], [-137, -143]], custom: true, fl: 6, gh: 4, fh: 3.65, basis: 'seen' },
+    { id: 'courtsoffice', name: 'Site of the old District Court, taken down in autumn 2026', p: [[-224.2, -95.3], [-250, -84.4], [-255.6, -97.6], [-229.6, -108.6]], custom: true, fl: 0, gh: 3.5, basis: 'measured' },
+    { id: 'courts', name: 'District and Sessions Court, new court complex', p: [[-137.6, -116], [-201.5, -109], [-208, -136.8], [-138.5, -152.3]], custom: true, fl: 6, gh: 3.85, fh: 3.85, basis: 'measured' }, // outline in full: OUTLINE in courts.block.js
   ],
   walls: [
     { along: 'court-1', side: 'R', off: 1.5, from: 149.5, to: 174.4, h: 1.6, thick: 0.28, mat: 'plaster', color: '#8b7a66' },
@@ -44,7 +44,7 @@ export default {
   ],
   // Close growth on the banks: [road, side, from, to, nearest and furthest metres from the road edge, metres between trees]
   woods: [['court-2', 'L', 0, 43, 5.5, 26, 4.4], ['court-2', 'R', 0, 43, 3, 24, 4.6], ['court-3', 'L', 0, 38, 3.8, 12, 4.4], ['court-3', 'R', 0, 84, 8, 28, 5]],
-  parked: [['court-2', 'L', 3, 42, 'cars'], ['court-3', 'L', 6, 12, 'cars'], ['court-3', 'L', 27, 35, 'cars'], ['courts-lane-2', 'L', 2, 62, 'cars']],
+  parked: [['court-2', 'L', 3, 42, 'cars'], ['court-3', 'L', 6, 12, 'cars'], ['court-3', 'L', 27, 35, 'cars']],
   standing: [['suv', -263.4, -65.2, 250, { color: '#e4e4e1' }], ['scooter', -257.9, -81.1, 285, { color: '#d9dadb' }]],
   areas: [{ surface: 'concrete', p: [[-271, -84], [-275, -78], [-272.4, -70], [-265.8, -65], [-260.2, -61.6], [-253.6, -57.8], [-246, -56.6], [-238, -56], [-228, -55.4], [-214, -59.4], [-214, -62], [-238, -62], [-252, -70], [-247, -78], [-250, -82.6], [-257, -82.6], [-265.6, -82]] }],
   marks: MARKS,

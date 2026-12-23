@@ -2,6 +2,7 @@
 // Which ones and where: src/game/content/things/*.json. A new kind is one more entry in KINDS: size [across, along] in metres for bumping into it, and its drawing.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { LAMPLIGHT } from '../reveal.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), tint = new THREE.Color();
 /** Collects coloured shapes in one mesh. x across, y up, z along the way the thing faces. Colours a little uneven, as things are that stand outside all year. */
@@ -23,6 +24,9 @@ const posts = (p, h, c) => { for (const x of [-0.44, 0.44]) for (const z of [-0.
 /** Cloth over four posts, sagging between them. */
 const cloth = (p, y, w, l, c, sag) => { const g = new THREE.PlaneGeometry(w, l, 10, 14).rotateX(-Math.PI / 2), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const u = (a.getX(i) / w) * 2, v = (a.getZ(i) / l) * 2, out = Math.max(Math.abs(u) - 0.86, 0) + Math.max(Math.abs(v) - 0.9, 0); a.setY(i, y + (v + 1) * 0.03 - sag * (1 - u * u) * (1 - v * v) - out * 1.1 + 0.008 * Math.sin(v * 9 + u * 5)); } p.put(g, c); };
 
+/** Lit glass of a lantern: pale by day, glowing from the flame outwards when the street lamps burn. Drawn after the solid things and without hiding what is behind it, so that the glow of the flame inside shows through. */
+const glass = (mid) => { const m = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false }); m.onBeforeCompile = (s) => { s.uniforms.lit = LAMPLIGHT.on; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying float up;').replace('#include <begin_vertex>', `#include <begin_vertex>\nup=(position.y-${mid.toFixed(3)})/.15;`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float up; uniform float lit;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat fl=exp(-up*up*1.4); diffuseColor=vec4(mix(vec3(.62,.58,.47),vec3(1.,.6,.24)*(1.3+2.6*fl),lit),mix(.45,.96,lit));'); }; return m; };
+
 export const KINDS = {
   'stall-banana': { name: 'Banana cart', size: [1.1, 2], draw() {
     const p = new Pile(71).cart('#94714a'); posts(p, 1.98, '#a98a56'); cloth(p, 1.98, 1.24, 1.84, '#2c62a8', 0.07); for (const x of [-0.4, 0, 0.4]) p.tube([x, 1.84, -0.76], [x, 1.9, 0.76], 0.012, '#a98a56');
@@ -36,12 +40,17 @@ export const KINDS = {
   crates: { name: 'Crates', size: [1, 1], draw() {
     const p = new Pile(29), crate = (x, y, z, t, c) => { const m = new THREE.Matrix4().makeRotationY(t).setPosition(x, y, z), b = (X, Y, Z, w, h, d) => p.put(new THREE.BoxGeometry(w, h, d).translate(X, Y + h / 2, Z), c, m); b(0, 0, 0, 0.36, 0.015, 0.54); for (const q of [0.03, 0.12, 0.21, 0.28]) { for (const s of [-0.27, 0.27]) b(0, q, s, 0.36, 0.035, 0.012); for (const s of [-0.18, 0.18]) b(s, q, 0, 0.012, 0.035, 0.54); } for (const s of [-0.18, 0.18]) for (const w of [-0.27, 0, 0.27]) b(s, 0, w, 0.018, 0.31, 0.024); };
     crate(-0.24, 0, 0.05, 0.05, '#c23b2c'); crate(-0.25, 0.315, 0.03, -0.04, '#2f62a5'); crate(-0.22, 0.63, 0.06, 0.12, '#c23b2c'); crate(0.24, 0, -0.04, -0.09, '#3d8a4c'); crate(0.23, 0.315, 0, 0.1, '#c23b2c'); return p.done(0.55); } },
+  // light: the lamp's own light. y: height of the flame, out: metres towards the front, k: strength beside a street lamp (1)
+  'lamp-lane': { name: 'Lane lantern', size: [0.3, 0.3], light: { y: 3.6, out: 0.62, k: 0.5, warm: true, shine: 2.6, halo: 1.5 }, draw() {
+    const p = new Pile(311), G = '#23483f', B = '#b98d3a'; p.tube([0, 0, 0], [0, 0.5, 0], 0.13, G, 0.08, 10); p.tube([0, 0.5, 0], [0, 3.95, 0], 0.05, G, 0.035, 9); for (const y of [0.52, 1.5, 3.4]) p.tube([0, y, 0], [0, y + 0.05, 0], 0.07, B, 0.07, 10);
+    const A = [0, 1, 2, 3, 4, 5].map((i) => { const a = (i / 5) * Math.PI * 0.62; return [0, 3.72 + Math.sin(a) * 0.36, 0.62 * (i / 5)]; }); for (let i = 1; i < A.length; i++) p.tube(A[i - 1], A[i], 0.02, G, 0.02, 7); p.tube([0, 3.42, 0.03], A[2], 0.012, B, 0.012, 6);
+    const z = 0.62, y = 3.44; p.tube([0, y + 0.4, z], A[5], 0.012, G, 0.012, 6); p.tube([0, y + 0.3, z], [0, y + 0.44, z], 0.17, G, 0.03, 6); p.tube([0, y - 0.04, z], [0, y, z], 0.07, G, 0.12, 6); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283; p.tube([Math.sin(a) * 0.12, y, z + Math.cos(a) * 0.12], [Math.sin(a) * 0.16, y + 0.31, z + Math.cos(a) * 0.16], 0.008, G, 0.008, 4); } return [...p.done(0.5), new THREE.CylinderGeometry(0.14, 0.092, 0.3, 6, 1, true).translate(0, y + 0.15, z), glass(y + 0.15)]; } },
   cone: { name: 'Traffic cone', size: [0.4, 0.4], draw() { const p = new Pile(5); p.box(0, 0, 0, 0.36, 0.035, 0.36, '#2a2a2b'); p.tube([0, 0.03, 0], [0, 0.72, 0], 0.14, '#e0561f', 0.03, 18); p.tube([0, 0.3, 0], [0, 0.42, 0], 0.103, '#eceae2', 0.085, 18); return p.done(0.6); } },
 };
-/** Every thing of one set in the scene: { group, boxes: [{e, n, h, L, W}] } for boxOf(). height(e, n): the ground. */
+/** Every thing of one set in the scene: { group, boxes: [{e, n, h, L, W}] } for boxOf(), lamps: [{e, n, y, g, k, warm, phase}] for src/env.js. height(e, n): the ground. */
 export function placeThings(set, height) {
-  const G = new THREE.Group(), m = new THREE.Matrix4(), boxes = []; G.name = 'things';
-  for (const k in KINDS) { const L = set.things.filter((t) => t.kind === k); if (!L.length) continue; const [g, mat] = KINDS[k].draw(), I = new THREE.InstancedMesh(g, mat, L.length);
-    L.forEach((t, i) => { const h = (t.heading_deg * Math.PI) / 180; I.setMatrixAt(i, m.makeRotationY(Math.PI - h).setPosition(t.e, height(t.e, t.n), -t.n)); boxes.push({ e: t.e, n: t.n, h, L: KINDS[k].size[1], W: KINDS[k].size[0] }); }); I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); }
-  return { group: G, boxes };
+  const G = new THREE.Group(), m = new THREE.Matrix4(), boxes = [], lamps = []; G.name = 'things';
+  for (const k in KINDS) { const L = set.things.filter((t) => t.kind === k); if (!L.length) continue; const [g, mat, g2, mat2] = KINDS[k].draw(), I = new THREE.InstancedMesh(g, mat, L.length);
+    L.forEach((t, i) => { const h = (t.heading_deg * Math.PI) / 180; I.setMatrixAt(i, m.makeRotationY(Math.PI - h).setPosition(t.e, height(t.e, t.n), -t.n)); boxes.push({ e: t.e, n: t.n, h, L: KINDS[k].size[1], W: KINDS[k].size[0] }); const l = KINDS[k].light, g0 = height(t.e, t.n); if (l) lamps.push({ e: t.e + Math.sin(h) * l.out, n: t.n + Math.cos(h) * l.out, y: g0 + l.y, g: g0, k: l.k, warm: !!l.warm, shine: l.shine, halo: l.halo, phase: (t.e * 7.3 + t.n * 3.1) % 1 }); }); I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); G.add(I); if (g2) { const J = new THREE.InstancedMesh(g2, mat2, L.length); J.instanceMatrix.array.set(I.instanceMatrix.array); J.renderOrder = 4; J.computeBoundingSphere(); G.add(J); } }
+  return { group: G, boxes, lamps };
 }

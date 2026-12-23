@@ -11,7 +11,8 @@ export default {
     { id: 'krr-2', name: 'KRR Road', pts: [[87, 3, 0], [111, 5, 0], [135, 7, 0.05], [160, 10.4, 0.5], [181, 15.2, 1.1], [203, 26, 2], [218.7, 35.4, 2.7], [227, 39.2, 3.1], [250, 51, 3.9], [270, 61.5, 4.5]], left: 6.4, right: 6.9, surface: 'concrete', slab: true, grey: 0.9, verge: 0.25, foot: {}, flatL: 26, flatR: 24, basis: M },
     { id: 'krr-3', name: 'KRR Road', pts: [[270, 61.5, 4.5], [283.5, 68, 4.9], [297.4, 75, 5.3], [311.7, 82.4, 5.8], [320, 87, 6]], left: 8, right: 6.9, surface: 'concrete', slab: true, grey: 0.9, verge: 0.25, foot: {}, flatL: 26, flatR: 24, basis: M },
     { id: 'kadri', name: 'Kadri Road', pts: [[320, 87, 6], [331, 94.2, 5.9], [342.4, 102.2, 5.5], [359.9, 114.7, 4.8], [382.5, 131.6, 4.3], [420, 157.6, 3.9], [452, 175.6, 3.6], [478, 187, 3.3], [520, 205, 2.7], [562, 222, 2.2]], left: 9.4, right: 7.2, surface: 'concrete', slab: true, grey: 0.72, verge: 0.25, median: { w: 0.6, h: 0.42, paint: 'blackyellow', from: 23.2 }, foot: { l: { w: 1.8, mat: 'paver', from: 40 }, r: { w: 1.8, mat: 'paver', from: 78 } }, flatL: 20, flatR: 20, basis: M },
-    { id: 'balmatta', name: 'Balmatta Road', pts: [[320, 87, 6], [328, 79.4, 5.9], [332.9, 71.2, 5.8], [335.5, 63.4, 5.6], [339.2, 55.5, 5.4], [344.8, 37.6, 5], [350.6, 19, 4.6], [358.2, -6, 4.3], [366.4, -32, 4.2], [375.6, -60, 4.4], [385.6, -89, 5], [396.6, -119, 6]], planted: { w: 1.9, from: 16, to: 190 }, left: 8.6, right: 6.8, surface: 'concrete', slab: true, grey: 0.72, verge: 0.25, foot: {}, flatL: 20, flatR: 20, basis: M },
+    { id: 'balmatta', name: 'Balmatta Road', pts: [[320, 87, 6], [328, 79.4, 6], [332.9, 71.2, 6], [335.5, 63.4, 6.05], [339.2, 55.5, 6.35], [344.8, 37.6, 7.5], [350.6, 19, 8.7], [358.2, -6, 10], [366.4, -32, 11.2], [375.6, -60, 12.2], [385.6, -89, 13], [396.6, -119, 14]], planted: { w: 1.9, from: 16, to: 190 }, left: 8.6, right: 6.8, surface: 'concrete', slab: true, grey: 0.72, verge: 0.25, foot: { l: { w: 2.2, mat: 'conc', from: 168, gaps: [[176.4, 183.6]] }, r: { w: 2.5, mat: 'conc', from: 140, gaps: [[172, 197], [212.6, 221.4]] } }, flatL: 20, flatR: 20, basis: M },
+    // its footpaths past the gates: Street View of June 2025, https://www.google.com/maps/@?api=1&map_action=pano&pano=KFkk8TdA3YeYD262KI_gqg&viewpoint=12.8750329,74.8486043&heading=80 (and headings 260, 350), and ...pano=fFNwla3IKndrXchr30vVCg heading 165
   ],
   areas: [
     { p: [[335, 22.5], [341.6, 21], [345.6, 8.6], [350.6, -6.5], [347.6, -7.6], [343.4, 5], [339.8, 11.6], [337.4, 17.6], [335, 19]], surface: 'cobble' }, // old block paving between the road and the flats on Light House Hill Road (Z2)
@@ -60,7 +61,7 @@ export default {
   buildings: [
     // Nearly everything here has its own model: bunts.build.js round the circle, krr.build.js along the road. Outlines are here for the map and the ground.
     { id: 'ramakrishna', name: 'Sri Ramakrishna building', p: [[295.5, 92.8], [316.7, 99], [311, 118.2], [289.8, 112]], custom: true, fl: 5, gh: 4.2, fh: 3.2, basis: 'measured' },
-    { id: 'redframe', name: 'Gopal Krishna building', p: [[276.9, 79.9], [284.5, 83.1], [282.6, 87.7], [275, 84.5]], custom: true, fl: 2, gh: 3.4, fh: 3.3, basis: 'measured' },
+    { id: 'redframe', name: 'Gopal Krishna building', p: [[276.9, 79.9], [284.5, 83.1], [281.6, 89.9], [274, 86.7]], custom: true, fl: 2, gh: 3.4, fh: 3.3, basis: 'measured' },
     { id: 'abhiman', name: 'Abhiman Plaza', p: [[345.2, 86.4], [357.1, 67.9], [366.7, 74.1], [354.8, 92.6]], custom: true, fl: 4, gh: 6.4, fh: 3.2, basis: 'measured' },
     { id: 'residency', name: 'Office tower on Kadri Road', p: [[385, 107.5], [371.8, 97.4], [394.9, 67.2], [408.1, 77.3]], custom: true, fl: 9, gh: 4, fh: 3.4, basis: 'measured' },
     { id: 'alakapur', name: 'Alakapur Apartments', p: [[364, 94.8], [358.2, 90.3], [369.2, 76], [375, 80.5]], custom: true, fl: 5, gh: 3.4, fh: 3.05, basis: 'measured' },
@@ -73,9 +74,8 @@ export default {
     { id: 'whitecream', name: 'Older cream flats behind the white block', p: [[397.4, 7], [388.4, 4], [391.6, -5.6], [400.6, -2.6]], fl: 5, gh: 3.2, fh: 3.2, style: 'balcony', bay: 3, wall: '#c9bd9c', trim: '#7d7360', frame: '#6b5a4c', roof: 'sheet', old: 1, shops: 0, basis: 'seen' },
     { id: 'pinkhouse', name: 'Pink house behind the wall', p: [[381.6, 14.6], [373.4, 12], [375.4, 5.8], [383.6, 8.4]], fl: 0, gh: 3.2, style: 'punched', bay: 3, wall: '#a34a66', trim: '#7c3a4e', frame: '#e0dcd2', roof: 'sheet', old: 0.4, basis: 'seen' },
     { id: 'hillcottage', name: 'Tiled cottage among the palms', p: [[376.4, 35], [369, 32.6], [371.2, 25.6], [378.6, 28]], fl: 0, gh: 3, style: 'verandah', bay: 2.6, wall: '#c9a75c', trim: '#8a5a3c', frame: '#5d3a24', roof: 'tile', old: 1, basis: 'seen' },
-    { id: 'farhotel', name: 'White hotel further down the road', p: [[392.8, -62.6], [398.4, -79], [413, -74], [407.4, -57.6]], fl: 7, gh: 4, fh: 3.4, style: 'punched', bay: 3, wall: '#e6e7e6', trim: '#cfd1d0', frame: '#7d8287', roof: 'flat', old: 0.2, shops: 0, basis: 'seen' },
     { id: 'blueglass', name: 'Essel Towers', p: [[329.8, 29.5], [326.2, 51], [323.8, 56], [309.9, 62.6], [304.4, 59.8], [290.5, 56.2], [295, 38], [313, 27.5]], custom: true, fl: 8, gh: 4.9, fh: 3, basis: 'measured' },
-    { id: 'tiledshops', name: 'Low tiled shops', p: [[262, 71.5], [276.4, 79], [273.1, 85.3], [258.7, 77.8]], custom: true, fl: 1, gh: 3.4, fh: 3, basis: 'measured' },
+    { id: 'tiledshops', name: 'Low tiled shops', p: [[266.8, 74], [276.4, 79], [275.1, 81.4], [264.3, 75.8]], custom: true, fl: 1, gh: 3.7, fh: 3, basis: 'measured' },
     { id: 'curvedbalcony', name: 'Building with a curved brown front and white balconies', p: [[239.5, 67], [270.1, 84], [263.3, 96.2], [232.7, 79.2]], custom: true, fl: 5, gh: 4.9, fh: 3.3, basis: 'measured' },
     { id: 'markethouse', name: 'Low tiled houses of the market', p: [[188, 99], [205, 101], [204, 109], [187, 107]], fl: 1, gh: 3.1, fh: 3, style: 'verandah', bay: 3, wall: '#c9b392', trim: '#8a5a3c', frame: '#5d3a24', roof: 'tile', old: 1, basis: 'seen' },
     { id: 'marketshed', name: 'Market shed with a tiled roof', p: [[209, 72], [222, 75.6], [220, 83], [207, 79.4]], fl: 0, gh: 3, style: 'punched', bay: 3, wall: '#b6a183', trim: '#7d5b44', frame: '#5d3a24', roof: 'tile', old: 1, basis: 'seen' },
@@ -93,6 +93,7 @@ export default {
     { id: 'jplight', name: 'J.P. Lighting Interiors', p: [[244.5, 27.4], [231, 23.9], [235.8, 5.5], [249.3, 9]], custom: true, fl: 4, gh: 3.6, fh: 3.2, basis: 'measured' },
     { id: 'narrow', name: 'Narrow old shop block', p: [[230.2, 22.4], [223.9, 21.5], [225.9, 7.7], [232.2, 8.6]], custom: true, fl: 3, gh: 3.8, fh: 3.8, basis: 'measured' },
     { id: 'gym', name: 'Gym and salon block, Zubeda Kassam Chambers', p: [[223.7, 16.8], [214.2, 14.4], [218.4, -2.1], [227.9, 0.3]], custom: true, fl: 3, gh: 4.3, fh: 3, basis: 'measured' },
+    { id: 'gymlaneflats', name: 'Cream flats with brown bands at the end of the lane beside the gym', p: [[227.6, -29.5], [215.8, -29.8], [216.1, -43.8], [227.9, -43.5]], fl: 5, gh: 3.2, fh: 3, style: 'balcony', bay: 3, wall: '#e2d2b4', trim: '#8f6a50', frame: '#6d4d3c', shops: 0, basis: 'estimated' }, // from (209.2, 31.8), heading 141, May 2025: bearings 163 to 174, 63 m from the height of its storeys
     { id: 'emporium', name: 'Lotus Paradise Centre with its chequered curtain wall', p: [[208.3, 8.3], [193.2, 3.1], [192.1, 2.6], [183, -7.35], [177.4, -34], [196, -36], [214, -11]], custom: true, fl: 4, gh: 5.8, fh: 3.4, basis: 'measured' },
     { id: 'finsblock', name: 'Long cream block with ochre fins', p: [[174.8, -0.5], [141.2, -5.3], [144.7, -30.1], [158.6, -28.1], [156.8, -15.2], [176.5, -12.4]], custom: true, fl: 4, gh: 3.5, fh: 3, basis: 'measured' },
   ],
@@ -105,6 +106,7 @@ export default {
     { a: [323.8, 109.9], b: [331.7, 113.9], h0: 7.5, h: 10.5, art: 'serene', basis: 'measured' }, { a: [332, 113.9], b: [339.2, 117.5], h0: 5.6, h: 11.8, art: 'silk', basis: 'measured' }, { a: [339.7, 117.8], b: [350.4, 123.2], h0: 5.4, h: 11.8, art: 'bankyellow', basis: 'measured' }, { a: [355.8, 125.8], b: [362, 129], h0: 4, h: 5.5, art: 'pink', basis: 'measured' },
   ],
   trees: [
+    { e: 219.1, n: -19.6, kind: 'palm', s: 1.3 }, // in the lane beside the gym, before the cream flats
     { e: 257.6, n: 32.8, kind: 'palm', s: 1.45 }, { e: 254.1, n: 30.8, kind: 'palm', s: 1.3 }, { e: 267.2, n: 30.6, kind: 'palm', s: 1.35 }, // three coconut palms behind the old house (T, U, R); the jackfruit and mango trees are in krr.south.js
     // the two fig trees on platforms and the trees round the shrine are in bunts.yard.js
     { e: 260.4, n: 31, kind: 'palm', s: 1.2 }, { e: 264, n: 25.4, kind: 'palm', s: 1.25 }, { e: 259, n: 21, kind: 'palm', s: 1.3 }, { e: 289, n: 121, kind: 'broad', s: 0.9 },
@@ -114,7 +116,7 @@ export default {
     { e: 379, n: 21, kind: 'broad', s: 1.2 }, { e: 385, n: 28, kind: 'broad', s: 1.5 }, { e: 377, n: 41, kind: 'broad', s: 1.5 }, { e: 392, n: 14, kind: 'broad', s: 1.4 }, { e: 366, n: 45, kind: 'broad', s: 1.3 }, { e: 389, n: 43, kind: 'broad', s: 1.7 }, { e: 337.4, n: 20.6, kind: 'broad', s: 0.75 }, { e: 377.6, n: -42, kind: 'broad', s: 1.3 }, { e: 383, n: -52, kind: 'broad', s: 1.5 }, { e: 354.2, n: -23, kind: 'broad', s: 0.7 },
     { e: 364, n: 34, kind: 'broad', s: 1.1 }, { e: 398, n: 158, kind: 'broad', s: 1.1 }, { e: 410, n: 140, kind: 'fine', s: 1.2 },
   ],
-  poles: [[327, 106.9], [290.5, 91], [268.4, 71.6], [242, 59.2], [236.4, 57.3], [222.1, 51.1], [209.6, 12.6], [231.4, 26.6], [248.6, 38.6], [268, 52.9]],
+  poles: [[327, 106.9], [290.5, 91], [267, 73.2], [242, 59.2], [236.4, 57.3], [222.1, 51.1], [209.6, 12.6], [231.4, 26.6], [248.6, 38.6], [268, 52.9]],
   parked: [],
   // [kind, e, n, compass degrees]: as people leave them, never quite in line
   standing: [

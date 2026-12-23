@@ -26,7 +26,7 @@ export const RECORDS = {
     [A, box(25.6, 39, 14.6, 27), { name: 'Flats behind bushes north of the lane', code_id: 'loboflats', height_m: 17, src: src('L6 L5') }],
     [A, box(5.2, 21, 12.4, 22), { name: 'House with red boards', code_id: 'loboredhouse', height_m: 13, note: 'two gables', src: src('L8 L6') }],
     [A, box(0.9, 5, 11.4, 20), { name: 'Block clad in steel sheets', code_id: 'lobosteel', height_m: 14, src: src('L8') }],
-    [A, box(-16, 0.6, 10.2, 21), { name: 'Offices over an open ground floor', code_id: 'lobooffices', storeys: 3, height_m: 11, src: src('L8') }],
+    [A, box(-11.5, 0.6, 10.7, 21), { name: 'Offices over an open ground floor', code_id: 'lobooffices', storeys: 3, height_m: 11, src: src('L8') }],
   ],
   WALLS: [
     ...D.LANEWALL.map((P) => [A, L(P), { height_m: 1.2, material: 'plaster', basis_position: MEA, note: 'boundary wall with a maroon coping; green chain-link on rusty posts above it', src: src('L2 L4 L5 L6 L8') }]),

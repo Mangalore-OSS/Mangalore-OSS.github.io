@@ -8,7 +8,7 @@ import { height, courtPoint, courtHeight, southBoundary, leftTop, COURT_LEFT_WAL
 const up = new THREE.Vector3(0, 1, 0);
 export function* plantSteps(scene, M) {
   setSeed(77);
-  const { cards, tree, palm, shrub, wood, turf: gr, tuft: grass } = plantKit(scene, M, height);
+  const { cards, tree, palm, shrub, wood, turf: gr, tuft: grass, palms } = plantKit(scene, M, height);
   yield null; // ---- The banyan. Crown size and place come from the aerial view (about 35 x 22 m).
   { const B = tree(-19.5, -11.2, { r: 1.15, fork: 5.2, bark: '#b9ab98', leaf: 'banyan', size: 1.45, density: 4.3, twigs: 11, lean: [0.4, 0.3], crown: [[0, 15.5, 1, 7.5, 5.6], [6.8, 12.4, 2.8, 5.8, 4], [9.6, 9.6, -1.6, 3.8, 2.6], [4.5, 11.4, 7, 4.6, 3.3], [-7.2, 12.6, 1.4, 6, 4.2], [-13, 11.2, -1.5, 5, 3.4], [-3, 11, 7.2, 5, 3.4], [2.5, 12, -6, 5, 3.5], [-6, 11.6, -5.4, 4.8, 3.3], [0.6, 20.5, 0, 5.6, 4.2], [-4.5, 17.5, 3, 3.6, 2.8], [5.2, 17, -2, 3.4, 2.7], [11.5, 7.4, 1.6, 2.2, 1.8], [8.6, 7.6, 6, 2.4, 1.9]] });
     for (let i = 0; i < 120; i++) { const a = rr(0, 6.28), d = rr(0.7, 2.5), x = -19.5 + Math.cos(a) * d, z = 11.2 - Math.sin(a) * d, y0 = height(x, -z) - 0.2, y1 = rr(4.5, 9.5), t = rr(0.025, 0.17); wood.tube('bark', [[x, y0, z], [x + rr(-0.25, 0.25), y1 * 0.5, z + rr(-0.25, 0.25)], [-19.3 + (x + 19.5) * 0.7, y1, 11 + (z - 11.2) * 0.7]], t * 1.2, pick(['#a99b88', '#bdb09c', '#8f8373']), 7, t * 0.7); }
@@ -91,7 +91,7 @@ export function* plantSteps(scene, M) {
     const spots = []; const bed = (a, b, r0, r1, n, z = 1) => { for (let i = 0; i < n; i++) { const s = rr(a, b); if (noise(s * 0.8, 3, 97, 97, 9) < 0.34 && rnd() < 0.8) continue; const p = courtPoint(s, r0 + (r1 - r0) * rnd() ** 1.7); spots.push([p[0], p[1], rr(0.06, 0.15) * z, s, Math.abs(r0) < 5.7 ? 1 : 0]); } };
     bed(27, 59, 3.42, 2.9, 2100, 1.15); bed(70, 116, 3.42, 2.85, 2300, 1.15); bed(70, 107, 5, 4.6, 700); bed(116, 150, 3.42, 3, 260); bed(60, 104, -5.5, -4.8, 900); bed(28, 60, -5.5, -5.1, 160); bed(28, 58, 6, 4.4, 2600, 1.1); bed(70, 108, 6, 3.7, 1000); bed(60, 104, -6.9, -5.8, 500); bed(28, 150, -5, 3.2, 260); bed(19, 27.5, 8.4, 3.9, 1300, 1.1);
     const I = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, envMapIntensity: 0.5 }), spots.length), o = new THREE.Object3D(), c = new THREE.Color(); spots.forEach(([e, n, z], i) => { const { s, r } = courtFrame(e, n), path = (r > EDGE.kerbR && r < EDGE.pathR && (s < 59.5 || s > 69.5)) || r < EDGE.kerbL; o.position.set(e, (path ? courtHeight(s) + 0.16 : height(e, n)) + rr(0.004, 0.035), -n); o.rotation.set(rr(-0.35, 0.35), rr(0, 6.28), rr(-0.35, 0.35), 'YXZ'); o.scale.set(z, z, z); o.updateMatrix(); I.setMatrixAt(i, o.matrix); I.setColorAt(i, c.set(pick(['#8a5a33', '#a8703f', '#6b4a30', '#bb8d58', '#7a4a2a', '#94683f', '#5d4430', '#c49a62'])).multiplyScalar(rr(0.75, 1.1))); }); I.frustumCulled = false; scene.add(place(I, 'street', { cast: false })); }
-  yield* wood.steps(scene, 'trees');
+  palms.draw(scene); yield* wood.steps(scene, 'trees');
 }
 /** All of it at once. plantSteps is the same with places to pause. */
 export function buildPlants(scene, M) { for (const _ of plantSteps(scene, M)) void _; }

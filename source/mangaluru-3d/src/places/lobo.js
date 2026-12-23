@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { rr, rnd, pick } from '../textures.js';
 import { bush } from '../route/shape.js';
+import { road } from '../route/roads.js';
 import { parked } from './aloysius.parked.js';
 import { building } from './lobo.build.js';
 import { neighbours } from './lobo.near.js';
@@ -11,10 +12,12 @@ import { earth, V, H, Hx, W, at, lay, worn, stripe, kerb, stand, every, mesh, po
 import { pot, slope } from './lobo.parts.js';
 
 const PINK = '#c9a08c', COPE = '#8a4a40', OCHRE = '#a39170', ROAD = '#6f6b66', CONC = '#a39c90';
-const paved = (e, n) => { const [x, z] = at(e, n); return [ROADWAY, LANEWAY, YARDS, WALKW, STRIP, WALKE, WYARD, SIDE, NORTHF, FOREC].some((P) => D.inside(P, x, z)); };
+const LANE2 = road('mall-lane'), paved = (e, n) => { const [x, z] = at(e, n); return LANE2.near(e, n).d < 4.7 || [ROADWAY, LANEWAY, CORNER, YARDS, WALKW, STRIP, WALKE, WYARD, SIDE, NORTHF, FOREC].some((P) => D.inside(P, x, z)); };
 // ---- outlines on the ground, all from the kerbs in lobo.data.js
 const rev = (P) => P.slice().reverse(), IN = [[69.9, 0.8], [70.2, -1], [69.3, -2.5], [66.4, -4.6], [61.6, -6.6], [58.6, -9.4], [56.9, -12.6], [55.2, -16.8], [53.6, -21.2], [52.4, -26], [51.6, -31], [50.7, -36.4]];
 const ROADWAY = [...D.EDGE, [73.6, -3.6], [75.6, 12.4], [79.4, 14.7], [84.4, 16.4], [90, 12], [88, -2], ...D.EKERB.slice(0, 1), ...D.EKERB.slice(1), [79.4, -30.4], ...D.EKERB2.slice(1)];
+/** The open corner behind the mall, paved all over from the car park mouth to the lane [City Centre Road C1, May 2025]. */
+const CORNER = [[-11, 4.9], [-11, 1.5], [-21.6, -1.6], [-25.3, 3.3], [-27.3, 5.2], [-32, 3], [-31.2, 13.8], [-28.4, 13.4], [-25, 17.2], [-20, 19.6], [-15, 21], [-11.6, 20.6], [-11.6, 9.9], [-14, 9.4], [-14, 4.6]];
 const LANEWAY = [...D.SLANE.slice(0, 11), [75.6, 12.8], ...rev(D.NLANE).slice(1)], YARDS = [[-0.2, 4.2], [55.6, 4.1], [57, 3.2], [56, -2.4], [51.6, -3], [51.6, -14], [50.6, -24], [49.8, -31.2], [-0.2, -31.2]], WYARD = [[-10.6, 4.9], [-4, 4.4], [-0.2, 4.4], [-0.2, -31], [-10.6, -31]];
 const WALKW = [...D.WKERB.slice(0, 11), [48.7, -46], ...rev(IN).slice(0)], STRIP = [...D.EDGE.slice(0), ...D.WKERB.slice(0, 15)], WALKE = [...D.EKERB, [73.4, -25.6], [76.6, -19.6], [81.4, -13.2], [86, -7.6]], NORTHF = [[-14, 9.4], [24.4, 9.4], [24.4, 13], [40.2, 10], [53.8, 10], [53.8, 16], [-14, 16]], FOREC = [[50.9, -36], [42.2, -36.6], [40.4, -54], [36.6, -57], [45, -71], [44, -78], [45.6, -66], [48.6, -56], [50.9, -46]], SIDE = [[70.6, -26.4], [78.5, -31.6], [90, -22], [84, -16]];
 
@@ -27,7 +30,7 @@ export function* build({ kg, kb, S, P, root }) {
 /** Carriageways, kerbs, footpaths, drains, paint. */
 function* streets(kg, kb) {
   lay(kg, 'conc', ROADWAY, 0.03, worn('#878078', 0.09, 0.5), { cell: 2.4 }); yield null; lay(kg, 'conc', STRIP, 0.026, worn('#b59f8d', 0.13), { cell: 2.4 }); // strip before the kerb: pale concrete with red dust, vehicles stand on it [J5 R7]
-  lay(kg, 'conc', LANEWAY.filter(([x]) => x >= 34).concat([[34, 9.7]]), 0.034, worn(CONC, 0.1, 0.8), { cell: 2.4 }); lay(kg, 'flag', [[-14, 4.6], [1.9, 4.2], [20.7, 4.15], [26.3, 4.05], [34, 4], [34, 9.7], [24.5, 9.7], [21, 10.4], [4, 9.8], [1.2, 9.1], [-14, 9.4]], 0.034, worn('#b3a698', 0.13), { cell: 2.4, deg: 45 }); // concrete near the road, pavers further in [L3 L6 L8]
+  lay(kg, 'conc', LANEWAY.filter(([x]) => x >= 34).concat([[34, 9.7], [34, 4]]), 0.034, worn(CONC, 0.1, 0.8), { cell: 2.4 }); lay(kg, 'flag', [[-14, 4.6], [1.9, 4.2], [20.7, 4.15], [26.3, 4.05], [34, 4], [34, 9.7], [24.5, 9.7], [21, 10.4], [4, 9.8], [1.2, 9.1], [-14, 9.4]], 0.034, worn('#b3a698', 0.13), { cell: 2.4, deg: 45 }); lay(kg, 'flag', CORNER, 0.034, worn('#b3a698', 0.13), { cell: 1.6, deg: 45 }); // concrete near the road, pavers further in [L3 L6 L8]
   stripe(kg, 'conc', [[34, 4], [34, 9.7]], 0.35, 0.046, '#8b8478'); for (const x of [42, 50.4, 58]) stripe(kg, 'dark', [[x, 4.2], [x + rr(-0.3, 0.3), 7], [x + 0.2, 10.2]], 0.03, 0.047, '#5d574e'); for (const q of [[37, 6.3], [47, 7.6], [55, 5.6]]) lay(kg, 'conc', [[q[0], q[1]], [q[0] + 2.6, q[1] + 0.2], [q[0] + 2.4, q[1] + 1.3], [q[0] + 0.1, q[1] + 1.1]], 0.05, '#8d867b'); yield null;
   const white = '#dcd9ce'; stripe(kg, 'paint', D.EDGE, 0.13, 0.05, white); stripe(kg, 'paint', D.EKERB.map(([x, z]) => [x - 0.6, z + 0.3]).slice(0, 5), 0.12, 0.05, white); stripe(kg, 'paint', D.EKERB2.slice(1).map(([x, z]) => [x - 0.7, z]), 0.12, 0.05, white); stripe(kg, 'paint', [[60.9, 5.9], [66.4, 6.1], [69.4, 5.6], [71.4, 4.6], [73.3, 2.6], [74, 0], [73.9, -2.6]], 0.14, 0.05, white); stripe(kg, 'paint', [[-4.6, 4.6], [-4.2, 9.2]], 0.14, 0.05, white); // white line at the corner [L1], across the lane in the west [L8]
   { const M = [[82, 3], [77.2, -6], [72.2, -13.6], [66, -23], [62.6, -30], [60, -37], [57, -47], [54, -58], [50.4, -70], [48, -78]]; stripe(kg, 'paint', M, 0.12, 0.052, white, { dash: 2.6, gap: 3.6 }); } for (const [x, z, a, b] of [[68, -12, 3.4, 1.6], [62, -31, 4.4, 1.5], [57, -49, 3, 1.8], [76, 2, 3.8, 1.4]]) lay(kg, 'conc', [[x, z], [x + a * 0.8, z + b * 1.4], [x + a * 0.8 - 0.8, z + b * 1.4 + 1.2], [x - 0.8, z + 1.2]], 0.045, '#5f5b56'); yield null; // patches
@@ -111,8 +114,8 @@ function* lane(k, S, P) {
   // park wall: cream, its top in waves between round windows [L3 L2 J2]
   { const Q = [[57.2, 12.4], [60.4, 13], [66, 13.7], [71.4, 15.4], [77.2, 18.7], [82, 20.8], [86, 23.4]], [L, a] = walk(line(Q)), C = '#e3dcb8', top = (s) => 1.2 + 0.42 * Math.sqrt(Math.abs(Math.sin(s * 1.05))); wall(k, line(Q), { top: (s, e, n) => H(e, n) + top(s), base: (e, n) => H(e, n) - 0.7, thick: 0.22, mat: 'plaster', color: C, step: 0.14 }); for (let s = 1.5; s < L; s += Math.PI / 1.05) { const p = a(s); k.frame(p[0], H(p[0], p[1]), p[1], Math.atan2(p[3], p[2])); if (s > 9) { const g = new THREE.CylinderGeometry(0.26, 0.26, 0.24, 20); g.rotateX(Math.PI / 2); g.translate(0, 1.1, 0); k.add('dark', g, '#6f7046'); const r = new THREE.TorusGeometry(0.29, 0.035, 6, 20); for (const z of [0.12, -0.12]) { const t = r.clone(); t.translate(0, 1.1, z); k.add('plaster', t, C); } } } k.frame(); }
   { const c = Hx(58, 11.5); void c; lay(k, 'conc', [[53.8, 11.2], [57, 11], [61.6, 12.9], [62, 30], [53.8, 30]], 0.04, worn(CONC, 0.12), { cell: 2 }); } yield null; void S; // ramp beside the club
-  // far west end: red sheet gate, blue and white block down the lane [L8 L6]
-  { const f = Hx(-14, 3); along(k, [-13.6, 4.4], [-10.4, 5]); k.box('sheet', 0, 0.05, 0, 3, 2.4, 0.06, '#a5372e'); for (const x of [-0.1, 3]) k.box('metal', x, -0.2, -0.04, 0.12, 2.8, 0.12, '#7d2c26'); block(k, 'plaster', -40, -27, -1, 14, f - 9, f + 6, '#c3ccd2'); block(k, 'sheet', -40.4, -26.6, -1.4, 14.4, f + 6, f + 6.2, '#6f93b3'); } stand(k, [[-10.8, 4.6], [-10.9, -12], [-10.8, -31.4]], 1.7, 0.35, 'laterite', '#b9836a', { step: 1.4 }); stand(k, [[-10.8, -31.4], [47.6, -31.4]], 1.9, 0.24, 'plaster', '#968a74', { step: 2, cap: '#7a7060' }); yield null; // west yard wall of laterite [L8]; south wall g
+  // far west end
+  { const L = along(k, [-7.9, 4.3], [-6.3, -0.1], 0), f = Hx(-8, 2); S.add(k.m, 0.04, f + 2.24, 0.13, L - 0.08, 5.2, { art: 'loboJewel' }); } // the board on blue posts is printed on both sides [City Centre Road C1] // the blue and white block further on is the mall (ksr.back.js) stand(k, [[-10.8, 4.6], [-10.9, -12], [-10.8, -31.4]], 1.7, 0.35, 'laterite', '#b9836a', { step: 1.4 }); stand(k, [[-10.8, -31.4], [47.6, -31.4]], 1.9, 0.24, 'plaster', '#968a74', { step: 2, cap: '#7a7060' }); yield null; // west yard wall of laterite [L8]; south wall g
 }
 /** Poles, their cables, street lamps, transformer frame. */
 function* poles(k) {

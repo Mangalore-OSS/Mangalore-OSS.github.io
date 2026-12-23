@@ -10,8 +10,13 @@ import { ROUTES_ALL } from '../content/index.js';
 /** Phones only get the routes marked for them (their open roads: src/route/fence.js). */
 export const ROUTES = Object.fromEntries(Object.entries(ROUTES_ALL).filter(([, r]) => !LEAN.on || r.phones));
 
+/** D: a route of src/game/content/routes whose follows is "free". ground(e, n): height of the street. */
+export function freeCourse(id, D) {
+  const marks = D.marks.map(([name, [e, n], x], i) => ({ name, e, n, s: i, h: x.facing || 0, y: x.y, reach: x.reach || 10, foot: x.foot })); let length = 0; for (let i = 1; i < marks.length; i++) length += Math.hypot(marks[i].e - marks[i - 1].e, marks[i].n - marks[i - 1].n);
+  return { id, name: D.name, free: true, wrong: [], P: null, marks, start: marks[0], finish: marks[marks.length - 1], length, modes: D.modes, vehicles: D.vehicles || [] };
+}
 export function course(paths, id = 'court') {
-  const D = ROUTES[id], P = paths[D.path], marks = D.marks.map(([name, at]) => { const s = P.nearest(...at).s, [e, n] = P.at(s); return { name, s, e, n, h: P.heading(s) }; });
+  const D = ROUTES[id]; if (D.path === 'free') return freeCourse(id, D); const P = paths[D.path], marks = D.marks.map(([name, at]) => { const s = P.nearest(...at).s, [e, n] = P.at(s); return { name, s, e, n, h: P.heading(s) }; });
   return { id, name: D.name, wrong: D.wrong, P, marks, start: marks[0], finish: marks[marks.length - 1], length: marks[marks.length - 1].s - marks[0].s };
 }
 /** Barricades across each of them from edge to edge: {name, side: 1 if the right way is to the right of the barricades for whoever comes along, -1 left, e, n, yaw, bars: [{e, n, yaw, w}]}. Vehicles of the ordinary traffic that would drive through them stay away during a race: see closed(). */

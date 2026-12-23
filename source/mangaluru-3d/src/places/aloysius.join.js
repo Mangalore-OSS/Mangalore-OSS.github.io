@@ -9,9 +9,16 @@ import { BOARDS } from '../buildings.js';
 import { CROWNS, plantKit } from '../plantkit.js';
 import { SHINING } from '../lampmap.js';
 import { TAGS } from '../tags.js';
-import { BOXES, EASE, YAW, local, owner, reach, cleared, open, campusHeight, lift } from './aloysius.data.js';
+import { BOXES, EASE, YAW, local, owner, reach, cleared, open, campusHeight, lift as bare } from './aloysius.data.js';
 
-export { lift };
+/** Bare ground of the finished parts, and on it what a part has laid (code.raise): footpaths, slabs. Only while that part stands. */
+const laid = new Map(); export const lift = (e, n) => { const v = bare(e, n); if (v) { for (const f of laid.values()) { const h = f(e, n); if (h) return v + h; } if (e < -76 && e > -116 && n < -494 && n > -530 && inside(WESTPATH, e, n)) return v + 0.17; } return v; };
+/** West end of the footpath on the south side of Light House Hill Road (SK and SB in aloysius.hill.data.js). It is so far from the middle of the hill that people walk here while only the light copy of the hill stands, which draws the paving too. */
+const WESTPATH = [[-116, -528.6], [-100.4, -515], [-76.7, -494.7], [-78, -500.4], [-101.7, -520.7], [-111.6, -529.2]], inside = (P, e, n) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [x, y] = P[j]; if ((b > n) !== (y > n) && e < (x - a) * (n - b) / (y - b) + a) c = !c; } return c; };
+/** Floors above floors for somebody on foot in Xavier Block (code.feet). src/main.js knows one set at a time and asks floors(): with the set that counted before, or null when a part goes. Only there while the inside stands, so that other parts of the campus never put away floors that are not theirs. */
+let flat = null, here = null, before = null; export let floors; const rule = (s) => { if (!s && !here) { floors = undefined; return before; } if (s !== flat) before = s; return flat; };
+/** Street lamps of the part that was finished last, in the form src/env.js reads. src/main.js adds them once for each part, right after it is built. */
+export const LAMPS = [];
 /** A sheet over the campus ground, one square every `cell` metres where keep(e, n) says so. up: metres above the bare ground, tint: colour, z: size of the pattern. */
 export function* sheet(k, BOX, mat, cell, keep, up, tint, z = 1) {
   const W = Math.ceil((BOX.e1 - BOX.e0) / cell) + 1, D = Math.ceil((BOX.n1 - BOX.n0) / cell) + 1, pos = [], uv = [], col = [], id = [], to = new Int32Array(W * D).fill(-1), c = new THREE.Color(), cs = Math.cos(YAW), sn = Math.sin(YAW);
@@ -29,7 +36,7 @@ function* clearFar(scene, part) {
     const p = m.geometry.attributes.position, I = m.geometry.index; if (m.name === 'skyline' || !p) continue;
     if (!m.geometry.attributes.tag) { for (let i = 0; i < p.count; i++) { const e = p.getX(i), n = -p.getZ(i); if (ours(e, n)) p.setY(i, Math.min(p.getY(i), lowest(e, n, [6, 14, 24])) - 0.8); } p.needsUpdate = true; yield null; continue; }
     const count = I ? I.count : p.count, keep = [], g = m.geometry.attributes.tag, gone = new Set(), v = (i) => (I ? I.getX(i) : i); // the second number of a tag is the same for everything on one block, its tanks too
-    for (let i = 0; i < count; i += 3) { const a = v(i), b = v(i + 1), c = v(i + 2), e = (p.getX(a) + p.getX(b) + p.getX(c)) / 3, n = -(p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3; if (blocks.some(({ box: q, p: P }) => e > q[0] && e < q[1] && n > q[2] && n < q[3] && close(P, e, n))) gone.add(g.getY(a)); if (i % 30000 === 0) yield null; }
+    for (let i = 0; i < count; i += 3) { const a = v(i), b = v(i + 1), c = v(i + 2), e = (p.getX(a) + p.getX(b) + p.getX(c)) / 3, n = -(p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3; if (!far.userData.kept?.has(g.getY(a)) && blocks.some(({ box: q, p: P }) => e > q[0] && e < q[1] && n > q[2] && n < q[3] && close(P, e, n))) gone.add(g.getY(a)); if (i % 30000 === 0) yield null; }
     for (let i = 0; i < count; i += 3) { const a = v(i), e = p.getX(a), n = -p.getZ(a); if (gone.has(g.getY(a)) && blocks.some(({ box: q }) => e > q[0] - 1 && e < q[1] + 1 && n > q[2] - 1 && n < q[3] + 1)) continue; keep.push(a, v(i + 1), v(i + 2)); if (i % 30000 === 0) yield null; } if (keep.length < count) m.geometry.setIndex(keep); yield null;
   }
 }
@@ -42,7 +49,8 @@ const LISTS = [CROWNS, SHINING], TAKEN = new Map(), cleared1 = new Set();
 /** The ground of a part and the space over it are ours from now on. Once for each part, whichever version of it comes first. */
 export function* ground(scene, id, ready) { if (cleared1.has(id)) return; cleared1.add(id); yield* clearFar(scene, id); open(id); ready(); }
 /** Takes the full version away with all that only it holds. The crowns and lit boards stay in their lists, for shade and lamplight: the light version still stands there. gone: what release() returned. */
-export function forget(id, mats, gone) {
+export function forget(id, mats, gone) { laid.delete(id);
+  if (id === 'xavierin') here = null;
   const T = TAKEN.get(id); for (let i = BOARDS.length; i--;) if (gone.has(BOARDS[i].m) || T?.boards.has(BOARDS[i])) BOARDS.splice(i, 1); if (!T) return; T.boards.clear();
   for (const k of T.mats) { const m = mats[k]; if (!m) continue; for (const q of Object.values(m)) if (q?.isTexture) q.dispose(); m.dispose(); delete mats[k]; } for (const [k, t] of TAGS) if (t.kit && T.kits.has(t.kit)) TAGS.delete(k); T.kits.clear();
 }
@@ -51,5 +59,5 @@ export function* buildPart(part, code, scene, M, { apart, settleIn, ready }) {
   const had = new Set(Object.keys(M)), long = LISTS.map((l) => l.length), again = TAKEN.has(part.id), lit = BOARDS.length; setSeed(41822); const root = new THREE.Group(); root.name = `aloysius-${part.id}`; root.visible = false; const kg = new Kit(M), kb = new Kit(M), S = new Signs(), P = plantKit(root, M, campusHeight, true), box = BOXES[part.id]; kb.signs = S;
   /** Bare earth over all ground of this part. keep: where it may lie; up: metres above the ground (put it lower where paving covers it); tint: colour. */
   const soil = ({ cell = 1.25, keep = () => true, up = () => 0.03, tint = () => '#b7c79f', mat = 'soil', z = 1 } = {}) => (box ? sheet(kg, box, mat, cell, (e, n) => owner(e, n) === part.id && keep(e, n), (e, n) => up(e, n) - 0.18 * Math.max(0, Math.min(1.5, (reach(e, n, part.id) - EASE + 2) / 2)), tint, z) : []);
-  yield* code.build({ kg, kb, S, P, root, soil, box, height: campusHeight }); yield* kg.steps(root, 'ground'); yield* kb.steps(root, 'buildings'); S.build(root); P.flush(); if (again) LISTS.forEach((l, i) => { l.length = long[i]; }); { const kits = new Set(), all = new Set(); root.traverse((m) => all.add(m)); for (const t of TAGS.values()) if (t.kit === kg || t.kit === kb || t.parts.some((q) => all.has(q.mesh))) kits.add(t.kit); TAKEN.set(part.id, { boards: new Set(BOARDS.slice(lit)), kits, mats: Object.keys(M).filter((k) => !had.has(k)) }); } yield null; yield* apart(root, scene.children.filter((o) => o.name.startsWith('aloysius-'))); yield* ground(scene, part.id, ready); scene.add(root); yield* settleIn(root); yield root;
+  yield* code.build({ kg, kb, S, P, root, soil, box, height: campusHeight }); yield* kg.steps(root, 'ground'); yield* kb.steps(root, 'buildings'); S.build(root); P.flush(); if (again) LISTS.forEach((l, i) => { l.length = long[i]; }); { const kits = new Set(), all = new Set(); root.traverse((m) => all.add(m)); for (const t of TAGS.values()) if (t.kit === kg || t.kit === kb || t.parts.some((q) => all.has(q.mesh))) kits.add(t.kit); TAKEN.set(part.id, { boards: new Set(BOARDS.slice(lit)), kits, mats: Object.keys(M).filter((k) => !had.has(k)) }); } yield null; yield* apart(root, scene.children.filter((o) => o.name.startsWith('aloysius-'))); yield* ground(scene, part.id, ready); scene.add(root); yield* settleIn(root); if (code.feet && !new URLSearchParams(location.search).has('walk')) { here = root; flat ||= yield* code.feet([scene.getObjectByName('aloysius-xavier'), root].filter(Boolean), () => !!here?.visible); floors = rule; } LAMPS.splice(0, LAMPS.length, ...(code.LAMPS || [])); if (code.raise) laid.set(part.id, code.raise); yield root;
 }

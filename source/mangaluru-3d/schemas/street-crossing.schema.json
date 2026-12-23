@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Places to cross a road on foot",
+  "description": "Every painted or raised crossing seen in a picture, also a faded one. One record for each crossing; where a divider cuts it in two, still one record. A stop line or a sign alone is not a crossing.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "road",
+      "what",
+      "lon",
+      "lat",
+      "to",
+      "condition",
+      "state",
+      "found_by",
+      "seen_on",
+      "looked",
+      "source",
+      "basis_position"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "description": "The stretch, then x and a number: jyoti-x1. Never given to another crossing."
+      },
+      "kind": {
+        "enum": [
+          "zebra-crossing",
+          "raised-crossing"
+        ],
+        "description": "raised-crossing: painted on a flat speed table."
+      },
+      "road": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 60,
+        "description": "The road one crosses, named as in dataset/layers/roads.geojson."
+      },
+      "what": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 160,
+        "description": "Where it is and what it looks like, in plain words."
+      },
+      "lon": {
+        "type": "number",
+        "minimum": 74.78,
+        "maximum": 74.93
+      },
+      "lat": {
+        "type": "number",
+        "minimum": 12.8,
+        "maximum": 12.96
+      },
+      "to": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "The other side of the road, longitude then latitude. lon and lat are this side."
+      },
+      "width_m": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 12,
+        "description": "How wide the painted strip is, along the road."
+      },
+      "bars": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 80
+      },
+      "condition": {
+        "enum": [
+          "clear",
+          "worn",
+          "faded",
+          "traces"
+        ],
+        "description": "clear: every bar is easy to see. worn: bars broken in the wheel tracks, still plainly a crossing. faded: a driver could miss it. traces: only scraps are left."
+      },
+      "dropped_kerb": {
+        "enum": [
+          "both",
+          "one",
+          "none",
+          "not-seen"
+        ],
+        "description": "Can a wheelchair get down to the road: at both ends, at one, at none."
+      },
+      "signal": {
+        "enum": [
+          "none",
+          "traffic-light",
+          "not-seen"
+        ]
+      },
+      "state": {
+        "enum": [
+          "seen",
+          "gone"
+        ],
+        "description": "gone: a newer picture shows no crossing any more."
+      },
+      "found_by": {
+        "enum": [
+          "street-view",
+          "video",
+          "photo"
+        ]
+      },
+      "seen_on": {
+        "type": "string",
+        "description": "Date of the picture: 2025-05. Not the day you looked."
+      },
+      "looked": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https://",
+        "description": "Link that opens the picture, with its heading. A video: with the second."
+      },
+      "basis_position": {
+        "enum": [
+          "measured",
+          "estimated"
+        ],
+        "description": "measured: sighted from two places."
+      }
+    }
+  }
+}

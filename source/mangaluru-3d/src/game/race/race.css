@@ -29,3 +29,7 @@
 .race-pick .race-v button:focus-visible{outline:2px solid var(--u-on,hsla(38,92%,66%,1));border-radius:12px}@media(max-width:480px){.race-pick .race-v button{font-size:16px}.race-pick .race-v button span{font-size:13px}}
 .race-pick>.race-v[hidden]{display:none}
 .race-pick>.race-x{display:flex;justify-content:center;gap:8px;margin-top:2px}.race-pick>.race-x[hidden]{display:none}.race-pick .race-x button{display:flex;align-items:baseline;gap:7px;min-width:0;min-height:44px;padding:9px 8px;font-size:15px;font-weight:500;opacity:.74}.race-pick .race-x button[aria-checked=true]{opacity:1;color:var(--u-on,hsla(38,92%,66%,1))}.race-pick .race-x button span{font-size:13px;opacity:.8}
+/* get in, get out: automatic mode */
+.race-get{position:absolute;left:50%;bottom:max(92px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;color:inherit;background:none;border:0;font:600 19px/1.2 inherit;font-family:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto}
+.race-get[hidden]{display:none}.race-get kbd{font:inherit;color:var(--u-on,hsla(38,92%,66%,1))}
+.race-get:focus{outline:none}.race-get:focus-visible{outline:2px solid var(--u-on,hsla(38,92%,66%,1));border-radius:12px}@media(hover:hover){.race-get:hover{color:var(--u-on,hsla(38,92%,66%,1))}}

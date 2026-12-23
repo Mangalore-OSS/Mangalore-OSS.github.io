@@ -1,0 +1,1 @@
+var e={lon:74.8450592,lat:12.87586,perLon:108530,perLat:110620},t=(t,n)=>[+((t-e.lon)*e.perLon).toFixed(3),+((n-e.lat)*e.perLat).toFixed(3)];export{t};

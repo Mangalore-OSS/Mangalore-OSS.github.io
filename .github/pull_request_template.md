@@ -1,17 +1,28 @@
-**What changes, and where in the city?**
+<!-- Title: [place], [data], [game] or [fix], then what and where. Example: [data] 14 street lights on Kadri Road
+     Fill in every line. Write "none" or "not checked" rather than leaving one out. The whole way: AGENTS.md -->
 
+**What and where:**
+**Kind:** place | data | game | fix
+**Made with:** by hand, or the model and its setting (places in 3D: Claude Opus 5.6 or GPT-6.3 Astra, on high)
+**Files:**
 
-**Kind of work:** 3D place / data / racing game / something else
+**Sources** (place, data)
 
-**Made with:** by hand, or the model and its setting (3D places: Claude Opus 5.6 or GPT-6.3 Astra, on high)
+| What it shows | Link | Date of the picture or record | Looked at |
+| --- | --- | --- | --- |
+|  |  |  |  |
 
-**Sources:** a link and a date for each, or "measured on the street on ..."
+**Counts** (place, data):
 
-**What is measured, what is estimated, what is not sure?**
+**Side by side** (place): at least three pairs, the real place beside your model from the same spot
 
+**Phones, cost, clip** (game):
+
+**Not done, not sure, not checked:**
+
+**Checks:** the last line of each check that you ran
 
 - [ ] I checked the values against their sources myself.
 - [ ] No private names, faces, phone numbers or number plates, and no copied pictures.
 - [ ] Invented things are only in the game.
 - [ ] I may give this away under the MIT licence, or I wrote which part has other terms.
-- [ ] For a 3D place: pictures of the place beside the model, from the same spot, are below.

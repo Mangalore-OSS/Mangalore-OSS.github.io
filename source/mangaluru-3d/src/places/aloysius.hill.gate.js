@@ -23,7 +23,7 @@ function arch(k, S) {
 }
 function booth(k, S) { // guard room between the two leaves of the gate [G3]
   const { a, b } = ARCH, L = on(k, a, b, H(...a)), x = 4.95, w = 2.9, z = -2.1; k.box('conc', x, -0.2, z, w, 1.4, 2.1, BRICK); k.box('plaster', x, 1.2, z, w, 1.75, 2.1, TAN); k.box('plaster', x - 0.32, 2.95, z - 0.3, w + 0.64, 0.26, 2.7, '#dcc8a5'); k.box('plaster', x - 0.2, 3.21, z - 0.2, w + 0.4, 0.1, 2.5, '#c8a67c'); lattice(k, x + 0.35, 1.28, 1.5, 1.45, 0.02, '#c9a27a'); k.box('dark', x + 2, 0, 0.005, 0.72, 2.2, 0.03, '#2d2522'); S.add(k.m, x + 1.25, 2.68, 0.05, 1.3, 0.26, { t: 'SECURITY', bg: '#e9e9ec', fg: '#2b3a8c', unlit: true });
-  const at = (s) => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L]; leaf(k, at(1.15), at(3), 2.35, STEEL, { swing: 0 }); leaf(k, at(3.1), at(4.9), 2.35, STEEL, { swing: 1.35 }); leaf(k, at(7.9), at(10.6), 2.35, STEEL, {}); on(k, a, b, H(...a)); for (let i = 0; i < 18; i++) for (const q of [1.2 + i * 0.1, 7.95 + i * 0.145]) k.tube('metal', [[q, 2.3, 0], [q, 2.5, 0]], 0.012, STEEL, 4); }
+  const at = (s) => [a[0] + (b[0] - a[0]) * s / L, a[1] + (b[1] - a[1]) * s / L]; /* both halves on the left stand open, as in May 2025 when cars came out here [G4] */ leaf(k, at(1.15), at(3), 2.35, STEEL, { swing: 1.42 }); leaf(k, at(4.9), at(3.1), 2.35, STEEL, { swing: -1.42 }); leaf(k, at(7.9), at(10.6), 2.35, STEEL, {}); on(k, a, b, H(...a)); for (let i = 0; i < 18; i++) for (const q of [7.95 + i * 0.145]) k.tube('metal', [[q, 2.3, 0], [q, 2.5, 0]], 0.012, STEEL, 4); }
 
 export function* college(k, S, P) {
   brick(k, LOOPWALL); brick(k, GATEWALL, 1.65); arch(k, S); booth(k, S); yield null;
@@ -42,9 +42,6 @@ export function* college(k, S, P) {
   { const h0 = HILL; shell(k, 'plaster', SAHODAYA, h0, 3.7, '#e6cf8d'); pitched(k, 'tile', [SAHODAYA[1], SAHODAYA[2], SAHODAYA[3], SAHODAYA[0]], h0, 3.9, 6.8, tint('#8a3a30'), { hip: 3.4, over: 0.9, edge: '#8c4438' }); const L = on(k, SAHODAYA[3], SAHODAYA[2], h0); // front towards the wall
     k.box('conc', -0.4, -0.2, 0, L + 0.8, 0.5, 2.3, '#a59a88'); k.box('plaster', -0.6, 3.05, 0, L + 1.2, 0.35, 2.5, '#d7a98a'); k.box('plaster', -0.6, 3.4, 2.38, L + 1.2, 0.55, 0.14, '#e6d3b0'); for (let i = 0; i < 26; i++) k.box('plaster', -0.4 + i * (L + 0.6) / 26, 3.42, 2.5, 0.12, 0.45, 0.06, '#cfa98c'); for (let i = 0; i < 5; i++) k.box('plaster', -0.4 + (L + 0.4) * i / 4, 0.3, 2.05, 0.34, 2.8, 0.34, '#e2c07e'); for (const x of [0.8, 6.6]) { k.box('metal', x, 1.35, 0.05, 2.6, 1.15, 0.07, '#2f6d4b'); for (let i = 0; i < 6; i++) k.box('paint', x + 0.15 + i * 0.4, 1.5 + (i % 2) * 0.45, 0.13, 0.32, 0.38, 0.006, pick(['#e5e2d8', '#d9cfae', '#c7d5dd'])); } pane(k, 3.8, 1.1, 1.8, 1.35, { n: 3, frame: '#6d8c5b', bars: 4 }); k.box('wood', 9.9, 0.3, 0.02, 1.1, 2.2, 0.07, '#6d4631'); }
   { const s = SAHODAYA, L = on(k, s[2], s[1], HILL); for (let i = 0; i < 6; i++) pane(k, 1.6 + i * (L - 3) / 6, 1.1, 1.7, 1.35, { n: 3, frame: '#6d8c5b', bars: 4 }); k.box('plaster', 0, 0, 0, L, 0.5, 0.06, '#a86a4d'); } yield null;
-
-  // the road gate towards the chapel: two cream piers, sheet leaves standing open [C9]
-  { const a = [-2.4, -379.7], b = [3.8, -379.7], h = H(0, -380); for (const p of [a, b]) { k.frame(p[0], h, p[1]); k.box('plaster', -0.35, -0.3, -0.35, 0.7, 2.5, 0.7, CREAM); k.box('plaster', -0.44, 2.2, -0.44, 0.88, 0.16, 0.88, '#c9b48e'); } leaf(k, [-2, -379.6], [0.2, -379.6], 1.9, '#4f5457', { swing: 1.4 }); leaf(k, [3.4, -379.6], [1.2, -379.6], 1.9, '#4f5457', { swing: -1.4 }); brick(k, [[3.9, -380.2], [3.4, -386.8], [2.2, -389]], 1.7); } yield null;
 
   yield* brio(k, S, P); yield null;
   yield* greyBlock(k); // lane side

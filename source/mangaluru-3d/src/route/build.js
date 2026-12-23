@@ -9,6 +9,7 @@ import { rr, setSeed } from '../textures.js';
 import { groundHeight, floorOf, SITE } from '../terrain.js';
 import { PLACES, BUILDINGS } from '../places/index.js';
 import { roads, around, road } from './roads.js';
+import { onDrive, onRow } from '../places/courts.line.js';
 import { Signs } from './signs.js';
 import { raise } from './facade.js';
 import { edges, lamp, line, hoarding, gate, rail, plotWall, shelter, clutter } from './props.js';
@@ -26,10 +27,14 @@ import { barriers } from './fence.js';
 import { barrier } from './barrier.js';
 import { makePaths } from '../traffic.js';
 import * as PVS from '../places/pvs.build.js';
+import { MODELS as MGROAD } from '../places/mgroad.build.js';
+import { MODELS as HAMPAN } from '../places/hampan.build.js';
 import * as ORNATE from '../places/ornate.build.js';
+import * as JYOTI from '../places/jyoti.build.js';
+import { own as JYTREE } from '../places/jyoti.trees.js';
 import { ADDED_MODELS } from '../places/added.models.js';
 
-const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE, ...ADDED_MODELS };
+const CELL = 120, CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE, ...JYOTI, ...MGROAD, ...HAMPAN, ...ADDED_MODELS };
 const mid = (P) => [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length);
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Everything that has to be drawn, sorted into squares. */
@@ -41,8 +46,8 @@ export function squares() {
   }
   // Woods: trees strewn over a bank, never on a road, a building, a wall or each other.
   setSeed(3307); const T = PLACES.flatMap((p) => p.trees || []).map((t) => [t.e, t.n]), W = PLACES.flatMap((p) => p.woods || []);
-  for (const [id, side, a, b, near, far, gap] of W) { const R = road(id), sg = side === 'L' ? -1 : 1, w = sg < 0 ? R.left : R.right, n = (b - a) * (far - near) / gap ** 2 * 1.5; for (let i = 0; i < n; i++) { const [e, q] = R.at(rr(a, b), sg * (w + rr(near, far))), g = around(e, q)[0]; if (g.gap < 2.6 || (e > SITE.e0 && e < SITE.e1 && q > SITE.n0 && q < SITE.n1) || T.some((t) => Math.hypot(t[0] - e, t[1] - q) < gap) || BUILDINGS.some((o) => inPoly(o.p, e, q) || o.p.some((p, j) => { const z = o.p[(j + 1) % o.p.length], L = Math.hypot(z[0] - p[0], z[1] - p[1]), t = Math.max(0, Math.min(1, ((e - p[0]) * (z[0] - p[0]) + (q - p[1]) * (z[1] - p[1])) / L / L)); return Math.hypot(p[0] + (z[0] - p[0]) * t - e, p[1] + (z[1] - p[1]) * t - q) < 2.4; }))) continue; T.push([e, q]); add([e, q], 'tree', { e, n: q, kind: ['broad', 'fine', 'banyan', 'broad', 'palm', 'rain'][Math.floor(rr(0, 5.4))], s: rr(0.78, 1.25), wild: g.gap > 9 }); } }
-  for (const R of roads) if (R.id !== 'court-1' && R.id !== 'krr-1') for (let s = 0; s < R.length; s += 40) add(R.at(Math.min(R.length, s + 20)), 'edge', [R, s, Math.min(R.length, s + 40)]);
+  for (const [id, side, a, b, near, far, gap] of W) { const R = road(id), sg = side === 'L' ? -1 : 1, w = sg < 0 ? R.left : R.right, n = (b - a) * (far - near) / gap ** 2 * 1.5; for (let i = 0; i < n; i++) { const [e, q] = R.at(rr(a, b), sg * (w + rr(near, far))), g = around(e, q)[0]; if (g.gap < 2.6 || (e > SITE.e0 && e < SITE.e1 && q > SITE.n0 && q < SITE.n1) || T.some((t) => Math.hypot(t[0] - e, t[1] - q) < gap) || BUILDINGS.some((o) => inPoly(o.p, e, q) || o.p.some((p, j) => { const z = o.p[(j + 1) % o.p.length], L = Math.hypot(z[0] - p[0], z[1] - p[1]), t = Math.max(0, Math.min(1, ((e - p[0]) * (z[0] - p[0]) + (q - p[1]) * (z[1] - p[1])) / L / L)); return Math.hypot(p[0] + (z[0] - p[0]) * t - e, p[1] + (z[1] - p[1]) * t - q) < 2.4; }))) continue; T.push([e, q]); const o = { e, n: q, kind: ['broad', 'fine', 'banyan', 'broad', 'palm', 'rain'][Math.floor(rr(0, 5.4))], s: rr(0.78, 1.25), wild: g.gap > 9 }; if (!onDrive(e, q) && !onRow(e, q)) add([e, q], 'tree', o); } } // the drive to the courts stays free; the numbers are drawn all the same, so no other tree moves
+  for (const R of roads) if (R.id !== 'court-1' && R.id !== 'krr-1' && (R.foot.l || R.foot.r || R.median || /^court/.test(R.id))) /* a road without footpath or divider has no edge to draw */ for (let s = 0; s < R.length; s += 40) add(R.at(Math.min(R.length, s + 20)), 'edge', [R, s, Math.min(R.length, s + 40)]);
   for (const b of barriers(makePaths())) add([b.e, b.n], 'barrier', b);
   return [...M.values()];
 }
@@ -66,9 +71,9 @@ export function* buildRoute(scene, M, { off = (q) => Math.hypot(q.e, q.n), befor
     yield null;
     for (const l of of('lamp')) { const a = around(l.e, l.n)[0]; lamp(ks, l, a?.R.median && a.d < 0.6 ? a.R.median.h : 0); }
     for (const { place: p, i } of of('pole')) { const run = strung.get(p.id + i); if (run && !done.has(run)) { done.add(run); line(kp, run, p.buildings || []); } }
-    for (const t of of('tree')) { P.grow(t.kind, t.e, t.n, t.s, detail > 0.5 && !t.wild); if (t.ring) { const g = new THREE.CylinderGeometry(1.7 * t.s, 1.8 * t.s, 0.9, 20, 1, true), h = groundHeight(t.e, t.n); g.translate(t.e, h + 0.35, -t.n); ks.frame(); ks.add('plaster', g, t.ring); const c = new THREE.CircleGeometry(1.7 * t.s, 20); c.rotateX(-Math.PI / 2); c.translate(t.e, h + 0.78, -t.n); ks.add('conc', c, '#7a5a42'); } }
+    for (const t of of('tree')) { if (t.palm && detail > 0.5) P.palm(t.e, t.n, t.H, t.lean || [0, 0], undefined, undefined, t.palm); else if ((t.shape || t.plant) && detail > 0.5) JYTREE(P, t); else P.grow(t.kind, t.e, t.n, t.s, detail > 0.5 && !t.wild); if (t.ring) { const g = new THREE.CylinderGeometry(1.7 * t.s, 1.8 * t.s, 0.9, 20, 1, true), h = groundHeight(t.e, t.n); g.translate(t.e, h + 0.35, -t.n); ks.frame(); ks.add('plaster', g, t.ring); const c = new THREE.CircleGeometry(1.7 * t.s, 20); c.rotateX(-Math.PI / 2); c.translate(t.e, h + 0.78, -t.n); ks.add('conc', c, '#7a5a42'); } }
     // rough green at wall feet and on bare ground beside Court Road
-    for (const [R, a, b] of of('edge')) if (/^court/.test(R.id)) for (let s = a; s < b; s += rr(0.5, 1.4)) { const sd = rr(0, 1) < 0.5 ? -1 : 1, w = sd < 0 ? R.left : R.right, d = w + rr(1.7, 9) , [e, n] = R.at(s, sd * d); if (around(e, n)[0].gap < 1.5 || BUILDINGS.some((o) => inPoly(o.p, e, n))) continue; if (rr(0, 1) < 0.34) P.shrub(e, n, rr(0.5, 1.5), ['broad', 'vine', 'banyan', 'flower'][Math.floor(rr(0, 3.3))], 22, rr(0.8, 1.2)); else P.tuft(e, n, rr(0.18, 0.5)); }
+    for (const [R, a, b] of of('edge')) if (/^court/.test(R.id) && !R.bare) for (let s = a; s < b; s += rr(0.5, 1.4)) { const sd = rr(0, 1) < 0.5 ? -1 : 1, w = sd < 0 ? R.left : R.right, d = w + rr(1.7, 9) , [e, n] = R.at(s, sd * d); if (around(e, n)[0].gap < 1.5 || onDrive(e, n, 4.6) || BUILDINGS.some((o) => inPoly(o.p, e, n))) continue; if (rr(0, 1) < 0.34) P.shrub(e, n, rr(0.5, 1.5), ['broad', 'vine', 'banyan', 'flower'][Math.floor(rr(0, 3.3))], 22, rr(0.8, 1.2)); else P.tuft(e, n, rr(0.18, 0.5)); }
     yield null; yield* kw.steps(root, 'walls'); yield* kb.steps(root, 'buildings'); yield* ks.steps(root, 'street'); S.build(root); yield null; P.flush(); yield null; if (kp !== ks) { const R = new THREE.Group(); R.name = 'strings'; yield* kp.steps(R, 'street'); if (R.children.length) { scene.add(R); yield { root: R, strings: true, off: nearest()[1] }; } }
     if (!root.children.length) continue; scene.add(root); yield { root, square: q, e: q.e, n: q.n, off: nearest()[1] };
   }

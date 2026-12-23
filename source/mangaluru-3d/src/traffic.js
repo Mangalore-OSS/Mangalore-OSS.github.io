@@ -45,10 +45,10 @@ export function makePaths() {
 // KRR Road on to PVS Circle, MG Road, and KS Rao Road past Inland Ornate: round the poet's circle clockwise. On the left of the dividers, as measured.
   const over1 = (e, x, y) => { const w = Math.max(0, Math.min(1, (-88 - e) / 62)), u = w * w * (3 - 2 * w); return [e, (krrCentre(e) + x) * (1 - u) + (0.5 - (e + 150) * 0.095 + y) * u]; }; // from the junction's own lanes over to the measured road, too gently to notice
   const ring = (a, b, R) => { const o = []; for (let d = a; d <= b; d += 12) o.push([-532 + Math.sin(d * Math.PI / 180) * R, -131.4 + Math.cos(d * Math.PI / 180) * R]); return o; };
-  const west = ['pvs-krr-1', 'pvs-krr-2', 'pvs-krr-3', 'pvs-krr-4'], mgIn = lane('pvs-mg', 3.4, true, 0, 14), mgOut = lane('pvs-mg', 5.4, false, 16), kIn = west.flatMap((id, i) => lane(id, 3.7, true, i ? 0 : 4, i === 3 ? 6 : 2)), kOut = [...west].reverse().flatMap((id, i) => lane(id, 3.5, false, i ? 0 : 14, i === 3 ? 4 : 2));
-  const out0 = [...lane('pvs-mg', 5, true, 0, 32), [-320.4, 36], [-316.2, 28.8], [-311.4, 23.6], [-306, 19.6], ...kOut], in0 = turn(kIn, mgOut); // between the kerb and the triangle with the camera mast
+  const west = ['pvs-krr-1', 'pvs-krr-2', 'pvs-krr-3', 'pvs-krr-4'], mgr = ['pvs-mg-2', 'pvs-mg-3', 'pvs-mg-4', 'pvs-mg-5', 'pvs-mg-6', 'pvs-mg-7', 'pvs-mg-8'], last = mgr.length - 1, fromLalbagh = (r) => [...mgr].reverse().flatMap((id, i) => lane(id, r, true, i ? 0 : 24, i === last ? 10 : 0)), /* MG Road: they come and go beyond the barricades */ mgIn = [...fromLalbagh(2.6), ...lane('pvs-mg', 3.4, true, 6, 14)], mgOut = [...lane('pvs-mg', 5.4, false, 16, 6), ...mgr.flatMap((id, i) => lane(id, 4.2, false, i ? 0 : 10, i === last ? 24 : 0))], kIn = west.flatMap((id, i) => lane(id, 3.7, true, i ? 0 : 4, i === 3 ? 6 : 2)), kOut = [...west].reverse().flatMap((id, i) => lane(id, 3.5, false, i ? 0 : 14, i === 3 ? 4 : 2));
+  const out0 = [...fromLalbagh(4.9), ...lane('pvs-mg', 5, true, 6, 32), [-320.4, 36], [-316.2, 28.8], [-311.4, 23.6], [-306, 19.6], ...kOut], in0 = turn(kIn, mgOut); // between the kerb and the triangle with the camera mast
   const past = [...turn([...lane('pvs-ksr', 4.2, false, 12), ...lane('orn-1', 4, false, 3, 14)], lane('orn-3', 4, false, 20, 2)), ...lane('orn-4', 4, false, 2, 8)], home = [...lane('orn-4', 4, true, 0, 2), ...lane('orn-3', 4, true, 2, 20), ...ring(192, 384, 12.2), ...lane('orn-1', 4, true, 14, 3), ...lane('pvs-ksr', 4.2, true, 0, 12)];
-  const down1 = [...mgIn, [-322.8, 21], [-326, 12.6], [-332.4, 6.2], ...past], up1 = [...home, [-341.6, 8.2], [-335.6, 10], [-331.6, 14.2], [-330.4, 20.6], ...mgOut]; // round the paid booth on its triangle
+  const round1 = [[-322.8, 21], [-326, 12.6], [-332.4, 6.2], ...past], north1 = [...home, [-341.6, 8.2], [-335.6, 10], [-331.6, 14.2], [-330.4, 20.6]], down1 = [...mgIn, ...round1], up1 = [...north1, ...mgOut]; // round the paid booth on its triangle
   const eastEnd = lane('krr-2', 2.9, false, 12, 6).concat(lane('krr-3', 4.2, false, 8, 6)), westStart = lane('krr-3', 4.2, true, 6, 8).concat(lane('krr-2', 3.2, true, 6, 12));
   const kadriOut = lane('kadri', 3.5, false, 14), kadriIn = lane('kadri', 3.5, true, 0, 14);
   // Court Road from the junction over the top, and down to KS Rao Road
@@ -67,6 +67,8 @@ export function makePaths() {
     west: [...kadriIn, ...westStart, ...kW(80, -82), ...span(-88, -148, -6).map((e) => over1(e, WEST, -3.7)), ...in0], balm: [...turn(lane('balmatta', 3.4, true, 0, 22), [...lane('krr-3', 4.2, true, 20, 8), ...lane('krr-2', 3.2, true, 6, 12)]), ...kW(80, -82), ...span(-88, -148, -6).map((e) => over1(e, WEST, -3.7)), ...in0],
     climb: [...kadriIn, ...westStart, ...kW(80, 16), ...turnUp, ...up, ...south], down: [...north, ...toCourt, ...back, ...turnOut, ...kE(22, 80), ...eastEnd, ...kadriOut],
     ks: [...down1, ...ksIn, ...south], kn: [...north, ...ksOut, ...up1],
+    // out of Jail Road to the left, and into it across the gap in the divider
+    jin: [...turn(lane('pvs-jail', 2.4, true, 4, 10), lane('pvs-mg-2', 4.6, true, 11, 0)), ...lane('pvs-mg', 3.4, true, 6, 14), ...round1, ...ksIn, ...south], jout: turn([...north, ...ksOut, ...north1, ...lane('pvs-mg', 5.4, false, 16, 6), ...lane('pvs-mg-2', 2.6, false, 24, 8)], lane('pvs-jail', 2.3, false, 10, 4)),
     // the long way between Bunts Hostel and City Centre, straight on at PVS Circle: thru goes there, back comes home
     thru: [...kadriIn, ...westStart, ...kW(80, -82), ...span(-88, -148, -6).map((e) => over1(e, WEST, -3.7)), ...turn(kIn, past), ...ksIn, ...south], back: [...north, ...ksOut, ...turn(home, kOut), ...span(-148, -88, 6).map((e) => over1(e, EAST, 3.5)), ...kE(-82, 80), ...eastEnd, ...kadriOut],
   }).reduce((o, [k, v]) => ((o[k] = new Path(k, v)), o), {});
@@ -77,6 +79,7 @@ export const GIVE = [
   { P: 'out', with: ['west', 'climb', 'thru'], at: [320, 89], r: 26 }, { P: 'balm', with: ['west', 'climb', 'thru'], at: [312, 80], r: 30 },
   { P: 'west', with: ['ks', 'kn', 'back'], at: [-326, 12], r: 19 }, { P: 'balm', with: ['ks', 'kn', 'back'], at: [-326, 12], r: 19 }, // out of KRR Road into MG Road
   { P: 'ks', with: ['back'], at: [-326, 12], r: 14 }, { P: 'thru', with: ['ks'], at: [-338, 3], r: 13 }, { P: 'back', with: ['east', 'out'], at: [-304, 17], r: 13 }, // PVS Circle: whoever goes straight on
+  { P: 'jin', with: ['ks', 'east', 'out'], at: [-383, 231.5], r: 11 }, { P: 'jout', with: ['ks', 'east', 'out'], at: [-387.6, 241.4], r: 12 }, // Jail Road
   { P: 'climb', with: ['ks', 'thru'], at: [-337, -274], r: 24, back: 9 }, { P: 'down', with: ['ks', 'thru'], at: road('ksr-1').at(65, -2).slice(0, 2), r: 8.5 },
 ];
 
@@ -260,7 +263,7 @@ export const FLEET = [
 
 // ---- more of it
 /** Which kinds come how often, per path. No bus on Court Road: none was seen there in Street View (May 2025). Shares by eye from Street View and the drives in data/sources.js. */
-const MIX = [['bike', 24], ['scooter', 22], ['auto', 19], ['hatch', 10], ['suv', 6], ['sedan', 5], ['tall', 4], ['bigsuv', 3], ['ace', 2], ['ape', 1], ['gas', 1], ['truck', 1], ['bus', 3], ['busRose', 1], ['busNight', 1]], ROUTES = [['east', 18], ['west', 18], ['climb', 16], ['down', 16], ['ks', 8], ['kn', 8], ['out', 9], ['balm', 9], ['thru', 9], ['back', 9]];
+const MIX = [['bike', 24], ['scooter', 22], ['auto', 19], ['hatch', 10], ['suv', 6], ['sedan', 5], ['tall', 4], ['bigsuv', 3], ['ace', 2], ['ape', 1], ['gas', 1], ['truck', 1], ['bus', 3], ['busRose', 1], ['busNight', 1]], ROUTES = [['east', 18], ['west', 18], ['climb', 16], ['down', 16], ['ks', 8], ['kn', 8], ['out', 9], ['balm', 9], ['thru', 9], ['back', 9], ['jin', 4], ['jout', 4]];
 /** How busy, against the 55 vehicles of FLEET: a day in Mangaluru by the hour. Estimated; evenings worst (as people who know the city say). */
 const DAY = [0.4, 0.3, 0.25, 0.25, 0.3, 0.5, 1, 2.2, 3.5, 3.9, 3.6, 3.4, 3.5, 3.5, 3.3, 3.5, 4, 4.7, 5.1, 5, 4.1, 2.9, 1.5, 0.7];
 export const LEVELS = { auto: null, light: [1, 0], normal: [3.2, 0.05], heavy: [4.4, 0.45], jam: [5.4, 1] };
@@ -271,7 +274,7 @@ export function busy(level, hour = 12) { const L = LEVELS[level]; if (L) return 
 export const AROUND = 1.35, MOST = 470;
 /** The basic fleet and more behind it, always the same ones in the same order. */
 export function crowdFleet(n) {
-  const keep = seed; seed = 977; const pick = (T) => { let x = rnd() * T.reduce((a, t) => a + t[1], 0); for (const t of T) if ((x -= t[1]) < 0) return t[0]; return T[0][0]; }, len = { east: 1050, out: 1000, west: 1060, balm: 990, climb: 1625, down: 1720, ks: 1160, kn: 1250, thru: 1925, back: 1955 }, out = [];
+  const keep = seed; seed = 977; const pick = (T) => { let x = rnd() * T.reduce((a, t) => a + t[1], 0); for (const t of T) if ((x -= t[1]) < 0) return t[0]; return T[0][0]; }, len = { east: 1050, out: 1000, west: 1060, balm: 990, climb: 1625, down: 1720, ks: 1160, kn: 1250, thru: 1925, back: 1955, jin: 1000, jout: 1050 }, out = [];
   const add = (f, i) => { const home = f.two ? (rnd() < 0.3 ? rr(0.3, 1) : rr(-1, -0.1)) : f.L > 6 ? rr(-0.25, 0.1) : rnd() < 0.42 ? rr(0.35, 1) : rr(-0.8, 0.1); out.push({ ...f, off: 0, lane: home, home, i }); };
   for (let i = 0; i < n; i++) { if (i < FLEET.length) { add(FLEET[i], i); continue; } const path = pick(ROUTES); let kind = pick(MIX); if (kind.startsWith('bus') && (path === 'climb' || path === 'down')) kind = 'auto'; const [L, W, wb, v0] = SIZE[kind]; add({ kind, path, s: rnd() * len[path], off: 0, v0: v0 * rr(0.78, 1.02), L, W, wb, two: kind === 'bike' || kind === 'scooter' }, i); }
   seed = keep; return out;

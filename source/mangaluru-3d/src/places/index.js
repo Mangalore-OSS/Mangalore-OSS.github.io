@@ -8,8 +8,10 @@ import * as bishop from './bishop.data.js';
 import * as ksr from './ksr.data.js';
 import * as pvs from './pvs.data.js';
 import * as ornate from './ornate.data.js';
+import * as jyoti from './jyoti.data.js';
+import * as mgroad from './mgroad.data.js';
 import { ADDED } from './added.js'; // places written as map files
 
-export const PLACES = [junction, bunts, krrwest, court, bishop, ksr, pvs, ornate].map((m) => m.default).concat(ADDED);
+export const PLACES = [junction, bunts, krrwest, court, bishop, ksr, pvs, ornate, jyoti, mgroad].map((m) => m.default).concat(ADDED);
 const all = (k) => PLACES.flatMap((p) => (p[k] || []).map((x) => ({ ...x, place: p.id })));
 export const ROADS = all('roads'), LAMPS_ALL = all('lamps'), BUILDINGS = all('buildings'), PADS = all('pads'), REPLACES = PLACES.flatMap((p) => p.replaces || []);

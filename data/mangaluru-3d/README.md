@@ -30,6 +30,7 @@ data/mangaluru-3d/
     road-widths.geojson           places where the width of KS Rao Road was read
     footpaths.geojson
     crossings-and-dividers.geojson
+    road-damage.geojson            potholes, broken or missing footpaths; seen or reported, with the date
     street-lights.geojson         one line is one pole; "heads" is the number of lamps on it
     poles.geojson                 power poles, transformers, traffic signals
     buildings.geojson
