@@ -48,7 +48,18 @@ Then read, in this order: [the code's README](source/mangaluru-3d/README.md), [F
 
 ## Before you begin
 
-Open an issue and name the place, so that two people do not build the same one. Take a stretch of about **150 metres with both sides**, joined on to a street that is already built. Finish it before you begin the next.
+1. **Look through the [open issues](https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/issues) first.** Is your place already named there? Then choose another one, or ask that person whether you can share it.
+2. **Open an issue** and name the place, from where to where, so that two people do not build the same one.
+3. Take a stretch of about **150 metres with both sides**. Finish it before you begin the next.
+
+**Any part of Mangaluru is welcome. It does not have to touch a street that is already built.** You do not need to ask for that.
+
+- **It touches one:** join on to it. Road, footpath and height go on without a step.
+- **It stands alone,** for example in Urva or Kottara: write that in the issue and in the pull request. Nobody can walk there from the middle of the city until the streets between are built, and that is all right. Places are written with longitude and latitude, so the pieces fit together later. **Heights** need one common zero: take the altitude that Street View gives for the spot (the number before `a` in the address, such as `42a`), subtract 41, and mark it as estimated.
+- Build only what your person asked for. Do not fill the gap in between with streets that nobody looked at.
+- Does the shared code not show your place properly because it lies far out? Say so in the pull request. Do not rebuild the shared code for it.
+
+We are building the main route ourselves: State Bank, Maidan Road, Hampankatta, City Centre, Bunts Hostel, PVS Circle, MG Road to Lalbagh, and on to the junction at Bharath Mall. Please choose something beside it or beyond it.
 
 ## The way, in this order
 
