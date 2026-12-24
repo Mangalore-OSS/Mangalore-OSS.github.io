@@ -3,7 +3,7 @@
 // Fronts are good to about 0.5 m along and 0.5 m up; sides and backs no picture shows are plain and estimated. Advertising pictures are invented.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { prism, plate, hexa, steps, handrail, bush, worldOf, kerb, paving } from '../route/shape.js';
 import { on, at, ball, pot, side, word, win, shop, ac, glaze, slope, tank, mast } from '../route/parts.js';
 import './ksr.art.js';

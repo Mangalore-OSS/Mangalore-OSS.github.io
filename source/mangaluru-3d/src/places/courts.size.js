@@ -7,6 +7,6 @@ export const G = [-205.4, -123.8], S1 = [-208, -136.8], SE = [-138.5, -152.3]; /
 const SL = Math.hypot(SE[0] - S1[0], SE[1] - S1[1]), SU = [(SE[0] - S1[0]) / SL, (SE[1] - S1[1]) / SL];
 /** Point of the south front: x metres east of the south-west corner, p metres out to the south. */
 export const SP = (x, p = 0) => [S1[0] + SU[0] * x + SU[1] * p, S1[1] + SU[1] * x - SU[0] * p];
-export const FRONT = [22.2, 64.2], OUT = 2.5, WINGS = [[0, 16], [21.7, 43.5], [52.6, SL]], DEEP = 3, PORCH = { s: [46.4, 53.4], p: 7.6, h: [31.2, 33.8] }; // porch m (its west side), rest a
+export const FRONT = [22.2, 64.2], OUT = 2.5, WINGS = [[0, 16], [21.7, 43.5], [52.6, SL]], DEEP = 3, PORCH = { s: [45.9, 57.4], p: 10.96, h: [31.2, 33.25] }; // porch worked out from the picture of The Hindu of 15 February 2026 (camera fitted to the front, about 0.3 m either way); its west side also m
 export const OUTLINE = [A, G, S1, SP(16), SP(16, -DEEP), SP(21.7, -DEEP), SP(21.7), SP(43.5), SP(43.5, -DEEP), SP(52.6, -DEEP), SP(52.6), SE, NP(64.2, OUT), NP(22.2, OUT), NP(22.2)];
 export { U };

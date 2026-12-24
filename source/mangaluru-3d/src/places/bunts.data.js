@@ -5,7 +5,14 @@ const M = { line: 'measured', width: 'measured', height: 'measured' };
 // Worn zebra bars from a to b, each lying along the road (deg = compass heading of the road).
 const zebra = (a, b, deg, len = 2.6, wear = 0.4) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), h = deg * Math.PI / 180, o = []; for (let s = 0.3; s < L; s += 1.05) { const e = a[0] + (b[0] - a[0]) * s / L, n = a[1] + (b[1] - a[1]) * s / L, q = len / 2 * (0.9 + 0.1 * Math.sin(s * 7)); o.push({ k: 'paint', pts: [[e - Math.sin(h) * q, n - Math.cos(h) * q], [e + Math.sin(h) * q, n + Math.cos(h) * q]], w: 0.42, a: wear * (0.6 + 0.4 * Math.sin(s * 3.1)) }); } return o; };
 
+/** Pavements that are laid stone by stone in the drawing, beside or over the strip a road calls its footpath: a = kerb line, b = back line, h = metres above the bare ground, rim = metres its kerb stands outside a (the pavement lies to the left of a). One list for the drawing and for the ground that feet and wheels rest on (src/terrain.js). */
+export const PAVED = {
+  south: { a: [[249.6, 41.9], [253.4, 43.9], [257.6, 46.2], [260.6, 47.9]], b: [[250.4, 38.8], [254.2, 40.9], [258.7, 43.4], [261, 44.9]], h: 0.1 }, // KRR Road, south side
+  shops: { a: [[205.4, 56.6], [213, 52.6], [217.4, 49.4], [220.4, 48.2], [223.6, 47.8], [227.6, 49.4], [232.6, 52.6], [236.6, 55.4], [241.2, 57.6]], b: [[205.6, 58], [213, 55.4], [219, 53.3], [221.6, 52.4], [224, 53.4], [228, 55.3], [233, 57.6], [237.6, 59.8], [240.8, 61.2]], h: 0.17 }, // KRR Road, before the shops
+  janvi: { a: [[241.2, 57.6], [244.7, 58.3], [250.5, 62.2], [256.2, 66.4], [260.6, 69.6]], b: [[240.8, 59.7], [243.9, 61], [251.4, 65.4], [256.6, 69], [260, 71.2]], h: 0.12 }, // KRR Road, on to Bunts Hostel
+};
 export default {
+  paves: Object.values(PAVED),
   id: 'bunts', label: 'Bunts Hostel circle', source: 'bunts',
   roads: [
     { id: 'krr-2', name: 'KRR Road', pts: [[87, 3, 0], [111, 5, 0], [135, 7, 0.05], [160, 10.4, 0.5], [181, 15.2, 1.1], [203, 26, 2], [218.7, 35.4, 2.7], [227, 39.2, 3.1], [250, 51, 3.9], [270, 61.5, 4.5]], left: 6.4, right: 6.9, surface: 'concrete', slab: true, grey: 0.9, verge: 0.25, foot: {}, flatL: 26, flatR: 24, basis: M },

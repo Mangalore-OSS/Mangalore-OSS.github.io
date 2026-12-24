@@ -4,7 +4,7 @@
 // Names of buildings are real; shop boards, advertising pictures and all small print are invented.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { hexa, bush, kerb, steps, handrail } from '../route/shape.js';
 import { on, at, side, word, win, shop, ac, slope, tank, lattice } from '../route/parts.js';
 

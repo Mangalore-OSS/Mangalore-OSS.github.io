@@ -4,7 +4,9 @@ import DATA from './data/around.json' with { type: 'json' };
 import { height as siteHeight, meshHeight as siteMesh } from './site.js';
 import { beyond } from './data/north.js';
 import { roadGround } from './route/roads.js';
-import { PADS, DIPS, BUILDINGS } from './places/index.js';
+import { rise } from './route/rises.js';
+import { aside } from './route/aside.js';
+import { PADS, DIPS, BUILDINGS, PAVES } from './places/index.js';
 
 export const SITE = { e0: -152, e1: 112, n0: -98, n1: 74 }; // inside this box src/site.js decides
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -33,7 +35,18 @@ function open(e, n, slab) {
   for (const q of pads) if (e >= q.b[0] && e <= q.b[1] && n >= q.b[2] && n <= q.b[3] && inPoly(q.p, e, n)) return q.h;
   const k = ss(0, 60, d), base = (k < 1 ? siteMesh(ce, cn) * (1 - k) : 0) + survey(e, n) * k, r = roadGround(e, n, slab), w = r.w * ss(0, 5, d + (r.near && r.near.gap < 2 ? 5 : 0)); return base * (1 - w) + r.h * w - sunk(e, n);
 }
-/** Where feet and wheels rest. */
-export const groundHeight = (e, n) => level(e, n, true);
-/** The bare ground mesh: footpaths are separate slabs that lie on it. */
-export const terrainHeight = (e, n) => level(e, n, false);
+
+// Pavements that a place lays itself, stone by stone, beside or over the strip a road calls its footpath (`paves` in the place's data; the drawing reads the same lines). Kept in 32 m cells.
+const PAVE = 32, laid = new Map(); for (const q of PAVES) { const p = [...(q.rim ? aside(q.a, q.rim) : q.a), ...[...q.b].reverse()], E = p.map((v) => v[0]), N = p.map((v) => v[1]), o = { p, h: q.h }; for (let i = Math.floor(Math.min(...E) / PAVE); i <= Math.floor(Math.max(...E) / PAVE); i++) for (let j = Math.floor(Math.min(...N) / PAVE); j <= Math.floor(Math.max(...N) / PAVE); j++) { const k = i * 4096 + j; (laid.get(k) || laid.set(k, []).get(k)).push(o); } }
+const paved = (e, n) => { const L = laid.get(Math.floor(e / PAVE) * 4096 + Math.floor(n / PAVE)); let h = 0; if (L) for (const q of L) if (q.h > h && inPoly(q.p, e, n)) h = q.h; return h; };
+/** Ground with the footpaths that roads.js knows, but without the pavements a place lays itself and without humps. For the code that lays such a pavement: what it puts there carries the height of the paving already. */
+export const belowPaving = (e, n) => level(e, n, true);
+
+let flat = false;
+/** The same height without humps and raised crossings: for the ground meshes, which are too coarse for them (src/route/raise.js cuts the rise in), and for whoever adds rise(e, n) at the end. */
+export const without = (height) => (e, n) => { const was = flat; flat = true; try { return height(e, n); } finally { flat = was; } };
+export { rise };
+/** Where feet and wheels rest: the ground, the footpaths, the humps. */
+export const groundHeight = (e, n) => { const p = paved(e, n); return (p ? level(e, n, false) + p : level(e, n, true)) + (flat ? 0 : rise(e, n)); };
+/** The bare ground: footpaths are separate slabs that lie on it. */
+export const terrainHeight = (e, n) => level(e, n, false) + (flat ? 0 : rise(e, n));

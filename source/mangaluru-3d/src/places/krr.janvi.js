@@ -4,7 +4,8 @@
 import * as THREE from 'three';
 import { ART } from '../route/art.js';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight as G } from '../terrain.js';
+import { belowPaving as G } from '../terrain.js';
+import { PAVED } from './bunts.data.js';
 import { prism, plate, hexa, steps, handrail, tiles, stones, paving } from '../route/shape.js';
 import { on, at, word, win, shop, ac, glaze } from '../route/parts.js';
 
@@ -83,8 +84,8 @@ function hoarding(k, S) {
 
 /** Footpath with broken lids along the kerb, a low grey wall by the hoarding, and red brick up to the shop steps. */
 function court(k, S, P) {
-  const K = [[241.2, 57.6], [244.7, 58.3], [250.5, 62.2], [256.2, 66.4], [260.6, 69.6]], F = [[240.8, 59.7], [243.9, 61], [251.4, 65.4], [256.6, 69], [260, 71.2]], W = [[239.8, 66.9], [243.4, 68.4], [250.4, 72.4], [258.3, 75.4], [262.2, 78.2]];
-  tiles(k, K, F, { lift: 0.12, bands: 2.9, holes: [[246.6, 60.3, 0.62], [255.9, 67.3, 0.6]], weak: [[246.4, 60, 1.5, 0.07], [255.6, 67, 1.6, 0.08], [259.6, 69.8, 2.2, 0.12], [242, 58.6, 1.6, 0.08]] }); stones(k, K, { h: 0.12, lost: 0.12, w: 0.18, gaps: [[245.6, 58.8, 0.5], [255.2, 65.7, 0.5], [260, 69.2, 1.4]] });
+  const { a: K, b: F } = PAVED.janvi, W = [[239.8, 66.9], [243.4, 68.4], [250.4, 72.4], [258.3, 75.4], [262.2, 78.2]];
+  tiles(k, K, F, { lift: PAVED.janvi.h, bands: 2.9, holes: [[246.6, 60.3, 0.62], [255.9, 67.3, 0.6]], weak: [[246.4, 60, 1.5, 0.07], [255.6, 67, 1.6, 0.08], [259.6, 69.8, 2.2, 0.12], [242, 58.6, 1.6, 0.08]] }); stones(k, K, { h: 0.12, lost: 0.12, w: 0.18, gaps: [[245.6, 58.8, 0.5], [255.2, 65.7, 0.5], [260, 69.2, 1.4]] });
   paving(k, 'paver', [[241.6, 62.4], [243.9, 61], [251.4, 65.4], [256.6, 69], [260, 71.2]], W, 0.1, '#8d5c4d', 61, 0.9);
   for (const [e, n, r, p] of [[246.6, 60.3, 0.55, 0.05], [255.9, 67.3, 0.62, -0.09]]) { k.frame(e, G(e, n), n, r); k.box('dark', -0.66, -0.3, -0.5, 1.32, 0.38, 1, '#12100d'); k.box('conc', -0.6, 0.1, -0.46, 1.16, 0.05, p < 0 ? 0.6 : 0.9, '#2b2b2b', [p, 0.05, p * 0.6]); }
   { const l = on(k, [241.7, 60.6], [244.3, 62], G(243, 61.4)); k.box('plaster', 0, -0.4, -0.12, l, 0.92, 0.2, '#8e8a80'); k.box('conc', -0.02, 0.52, -0.15, l + 0.04, 0.05, 0.26, '#7d796f'); }

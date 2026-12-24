@@ -1,4 +1,4 @@
-// Canara Bank, Circle Office: two wings along Light House Hill Road and Balmatta Road that meet in a round end.
+// Bank, circle office: two wings along Light House Hill Road and Balmatta Road that meet in a round end.
 // Street View of May 2025, positions A10, A14 and N4 (links: src/data/sources.js, `hampan`). Read off two sight lines: height of the boards, bands, windows and the eave (good to about 0.5 m),
 // pilasters on the hill side and the lower side (about 1 m). Estimated: radius of the round end, everything behind, the roof.
 import * as THREE from 'three';
@@ -41,8 +41,8 @@ export function hpcanara(k, S, b, h0, P) {
 
   // ---- round end: the board and the bands go round it, windows on two floors, the low blue shed with the big box board at its foot
   { const q = grown(ring, 0); for (let i = 1; i <= N; i++) { const L = on(k, q[i], q[i + 1] || q[i], 0); if (i > N - 1) continue; const t = i / N, y = t < 0.5 ? Y.hill : Y.hill; k.box('acp', -0.06, y, 0.02, L + 0.12, 1.35, 0.44, BLUE); if (i % 4 === 2) window4(k, L / 2 - 0.55, 24.1, 1.1, 1.5); if (i % 4 === 2) window4(k, L / 2 - 0.55, 18.9, 1.1, 1.5); }
-    const f = on(k, arc[5], arc[8], 0); board(S, k, 0.1, Y.hill + 0.15, 0.5, f - 0.2, 1.15, 'Canara Bank', { bg: BLUE, fg: '#fff', lit: true }); }
-  { const g = groundHeight(-153.6, -731), a = [-155.6, -729.4], c = [-151.2, -733.2], L = on(k, a, c, g); k.box('plaster', 0, -0.4, -2.2, L, 2.9, 2.2, '#dfdfd8'); k.box('sheet', -0.35, 2.5, -2.5, L + 0.7, 0.07, 3.1, '#2d62a5', [0.05, 0, 0]); board(S, k, 0.2, 2.62, 0.62, L - 0.4, 1.35, 'Canara Bank', { word2: 'ಕೆನರಾ ಬ್ಯಾಂಕ್', bg: BLUE, bg2: '#e9c53c', fg: '#fff', fg2: '#1c3f7a', split: 0.64, lit: true }); win(k, 0.6, 0.8, 1.5, 1.2, { frame: BLUE, nx: 2, z: 0.02 }); k.box('dark', L - 1.7, 0, 0.01, 0.95, 2.05, 0.05, '#26364a'); }
+    const f = on(k, arc[5], arc[8], 0); board(S, k, 0.1, Y.hill + 0.15, 0.5, f - 0.2, 1.15, 'BANK', { bg: BLUE, fg: '#fff', lit: true }); }
+  { const g = groundHeight(-153.6, -731), a = [-155.6, -729.4], c = [-151.2, -733.2], L = on(k, a, c, g); k.box('plaster', 0, -0.4, -2.2, L, 2.9, 2.2, '#dfdfd8'); k.box('sheet', -0.35, 2.5, -2.5, L + 0.7, 0.07, 3.1, '#2d62a5', [0.05, 0, 0]); board(S, k, 0.2, 2.62, 0.62, L - 0.4, 1.35, 'BANK', { word2: 'ಬ್ಯಾಂಕ್', bg: BLUE, bg2: '#e9c53c', fg: '#fff', fg2: '#1c3f7a', split: 0.64, lit: true }); win(k, 0.6, 0.8, 1.5, 1.2, { frame: BLUE, nx: 2, z: 0.02 }); k.box('dark', L - 1.7, 0, 0.01, 0.95, 2.05, 0.05, '#26364a'); }
 
   // ---- lower side: three storeys over Balmatta Road; pilasters about 4.7 m apart, glass door under a curved sheet, a gateway passage
   { const a = arc[N], L = on(k, a, p[4], 0), first = 5.5 - (len(p[3], p[4]) - L), w = 4.75, X = []; for (let x = first; x < L; x += w) X.push(x); for (const x of [0, ...X, L - 0.42]) k.box('paint', x < 0 ? 0 : Math.min(x, L - 0.8), 13, 0, 0.8, TOP - 13.5, 0.38, BLUE);
@@ -55,13 +55,13 @@ export function hpcanara(k, S, b, h0, P) {
   { const L = on(k, p[4], p[0], 0); for (let i = 0; i < Math.floor(L / 5); i++) for (const y of [18.95, 23.3]) window4(k, 2 + i * 5, y, 1.2, 1.5); }
 }
 /** The board that runs along the wall: light blue, the name again and again in three scripts, a line of small words below. */
-const names = (S, k, L, y, h, z) => { k.box('acp', 0.2, y, 0.05, L - 0.2, h, z - 0.05, BLUE); const T = [['ಕೆನರಾ ಬ್ಯಾಂಕ್', 'ವೃತ್ತ ಕಚೇರಿ, ಮಂಗಳೂರು'], ['केनरा बैंक', 'अंचल कार्यालय'], ['Canara Bank', 'Circle Office, Mangaluru']]; for (let x = 0.5, i = 0; x < L - 4; x += 4.25, i++) S.add(k.m, x, y + 0.08, z + 0.02, 4.1, h - 0.16, { word: T[i % 3][0], word2: T[i % 3][1], art: 'word', bg: BLUE, bg2: BLUE, fg: '#f4f6f4', fg2: '#e6eef2', split: 0.7, lit: true }); };
+const names = (S, k, L, y, h, z) => { k.box('acp', 0.2, y, 0.05, L - 0.2, h, z - 0.05, BLUE); const T = [['ಬ್ಯಾಂಕ್', 'ಕಚೇರಿ'], ['बैंक', 'कार्यालय'], ['BANK', 'OFFICE']]; for (let x = 0.5, i = 0; x < L - 4; x += 4.25, i++) S.add(k.m, x, y + 0.08, z + 0.02, 4.1, h - 0.16, { word: T[i % 3][0], word2: T[i % 3][1], art: 'word', bg: BLUE, bg2: BLUE, fg: '#f4f6f4', fg2: '#e6eef2', split: 0.7, lit: true }); };
 /** Struts under the overhanging roof, a spotlight on an arm at every second one. */
 const struts = (k, L, y) => { for (let x = 1, i = 0; x < L - 0.5; x += 2.4, i++) { k.tube('metal', [[x, y - 1.2, 0.08], [x, y - 0.06, 1.4]], 0.028, '#8f9294', 5); if (i % 4 === 1) { k.tube('metal', [[x, y - 1.5, 0.1], [x, y - 1.3, 1.1]], 0.022, '#5c5f61', 5); k.box('metal', x - 0.16, y - 1.5, 1, 0.32, 0.24, 0.12, '#33363a', [0.5, 0, 0]); } } };
-/** Porch: four square columns clad in brown stone, arches that step in, a blue box board on top, three steps. */
+/** Porch: four square columns clad in brown stone, arches that step in, a blue box board on top, three steps. As deep as the footpath before it allows (estimated). */
 function porch(k, S, m) {
-  const y = 17.4, H = 3; for (const x of [-2.6, -0.95, 0.5, 2.15]) for (const z of [0.1, 2.2]) { k.box('coursed', m + x, y - 0.8, z, 0.5, H + 0.4, 0.5, '#8b6a52'); for (const [i, a] of [0.12, 0.24].entries()) k.box('coursed', m + x - a, y + H - 0.4 + i * 0.2, z - (z > 1 ? 0 : 0), 0.5 + a * 2, 0.2, 0.5, '#94735a'); }
-  k.box('plaster', m - 2.9, y + H, 0, 5.9, 0.35, 3, '#d9d8d1'); board(S, k, m - 2.8, y + H + 0.4, 2.95, 5.7, 0.9, 'Canara Bank', { word2: 'ವೃತ್ತ ಕಚೇರಿ · Circle Office', bg: BLUE, fg: '#fff', lit: true }); k.box('dark', m - 1, y + 0.3, 0.03, 2, 2.4, 0.05, '#23272b'); k.box('glass', m - 0.95, y + 0.3, 0.09, 1.9, 2.3, 0.03, '#77898f'); steps(k, 'conc', m - 2, 4, 3.6, y - 0.55, 2.6, y, '#9a7a68'); k.box('conc', m - 2.7, y - 0.9, 0, 5.6, 0.95, 2.7, '#97897c');
+  const y = 17.4, H = 3; for (const x of [-2.6, -0.95, 0.5, 2.15]) for (const z of [0.1, 1.5]) { k.box('coursed', m + x, y - 0.8, z, 0.5, H + 0.4, 0.5, '#8b6a52'); for (const [i, a] of [0.12, 0.24].entries()) k.box('coursed', m + x - a, y + H - 0.4 + i * 0.2, z - (z > 1 ? 0 : 0), 0.5 + a * 2, 0.2, 0.5, '#94735a'); }
+  k.box('plaster', m - 2.9, y + H, 0, 5.9, 0.35, 2.3, '#d9d8d1'); board(S, k, m - 2.8, y + H + 0.4, 2.25, 5.7, 0.9, 'BANK', { word2: 'ಕಚೇರಿ · OFFICE', bg: BLUE, fg: '#fff', lit: true }); k.box('dark', m - 1, y + 0.3, 0.03, 2, 2.4, 0.05, '#23272b'); k.box('glass', m - 0.95, y + 0.3, 0.09, 1.9, 2.3, 0.03, '#77898f'); steps(k, 'conc', m - 2, 4, 2.7, y - 0.55, 1.9, y, '#9a7a68'); k.box('conc', m - 2.7, y - 0.9, 0, 5.6, 0.95, 2, '#97897c');
 }
 /** Black spike fence on an ochre dado, plants behind it. `gaps` in metres from a. */
 function fence(k, P, a, b, off, gaps = []) {

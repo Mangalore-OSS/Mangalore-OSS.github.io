@@ -41,10 +41,27 @@ A place that is only roughly right is not done. Fewer metres, finished, are bett
 - `tiles(k, A, B, { holes, weak, bands, tone, red, lift })` lays single 0.3 m footpath tiles between kerb line A and shop line B (walkway on the left of A); `weak: [[e, n, radius, depth]]` is where they have sunk, `holes: [[e, n, r]]` where they are cut away. `stones(k, pts, { gaps, lost })` is a worn cement kerb, road on its right. `paving` for plain concrete aprons, `kerb` for painted blocks. All in `shape.js`.
 - `shop(k, x, y, w, h, trade)` with trade = stores, nuts, bakery, chips, wine, juice, auto, paint, cloth, medical, mobile; `false` is a shutter. New trades go in `TRADE` in `route/goods.js` (say so in your report). The building's own wall must leave the shop 2.4 m of depth. `crate`, `freezer` from `goods.js`; sign art `bill` for handbills.
 
+## Pieces for a market
+Ready-made stalls with their goods, `src/places/market.*.js`: numbers first, drawn all together as at most twenty repeated shapes. Computers and phones (shorter distances on phones). How to call each part stands at the top of its file.
+
+| To get | Call | Choices | File |
+|---|---|---|---|
+| one stall | `stall(kind, seed, { w, d, roof, month })` | fruitcart, bananacart, fruitcrates, vegground, vegcrates, onions, greens, gourds, coconuts, maize, nuts, flowers, betel, fishslab, fishbasket, dryfish, spices, clothestable, clothesrail, bags, shoes, plastic, melons | `market.kinds.js`, called in `market.stalls.js` |
+| what stands between them | the same `stall` | fencecloth, cratestack, sacks, rubbish, netfence, scaffold | `market.kinds.js` |
+| a row of stalls | `row(kinds, seeds, { R: road(id), side, from, to, off }, { gap, miss, depth, walk, others, keep })` or `{ pts, side }` as the line | side -1 left, 1 right | `market.stalls.js` |
+| a cart, table, sheet, umbrella, scale, bulb, stool, bin of its own | `cart`, `table`, `crateTable`, `canopy`, `sheetRoof`, `umbrella`, `scale`, `balance`, `bulb`, `stool`, `waterCan`, `bin`, `litter`, `wet`, `mat` | | `market.things.js` |
+| goods | `heap`, `crateOf`, `cartonOf`, `basketOf`, `sackOf`, `tubOf`, `lay`, `bananas`, `greens`, `garland`, `rail`, `pile`, `satchel`, `shoes`, `wares` ... | the names in `GOODS` | `market.goods.js` |
+| all of it on the screen | `const M = new Market({ height }); M.add(row(...)); for (const _ of M.build()) yield null; root.add(M.root)` | `M.people()`, `M.bulbs()`, `M.blocks()`, `M.dispose()` | `market.draw.js` |
+
+- One `Market` for the whole area, not one for each house or square: each has its own set of up to twenty shapes.
+- `seen` in `KINDS` says what a picture showed. Which goods lay where, prices and sizes are estimated; do not write them into the records as seen.
+- `node scripts/check-market.mjs` checks that stalls keep to their place and what a row costs.
+
 ## Data fields (metres; points are [east, north])
 - **roads** `{id, name, pts:[[e,n,h]], left, right, surface:'worn'|'concrete'|'asphalt', slab, grey, verge, edge, median:{w,h,paint,from,to,gaps}, foot:{l:{w,mat,from,to,gaps,h}, r}, flatL, flatR, blend, basis}`. left and right are half widths seen along the line. The divider sits on the line itself. Heights come from Street View camera altitudes: 41 m is height 0, whole metres only.
+- **paves** `{a, b, h, rim}` pavements the drawing lays itself (`tiles`, `squares`, `chequer`, slabs), beside or over a road's own footpath strip: a = kerb line with the pavement on its left, b = back line, h = metres above the bare ground, rim = how far the kerb stands outside a. Keep the lines in `PAVED` in the data file and let the drawing read them from there: a pavement that is only drawn is not there for feet, who then stand in it. The file that draws it takes its heights from `belowPaving` (`src/terrain.js`).
 - **buildings** `{id, name, p:[outline], ...}`. `p[0]` to `p[1]` is the front, left to right as seen from the street. `custom: true` means the model comes from CUSTOM; give `fl, gh, fh` (floors, ground and floor height) anyway for the counts. General builder: `faces` (main, side, blank per edge), `fl, gh, fh, dh, style, bay, wall, trim, frame, glass, roof, roofc, old, curve, step, clad, band, net, shops, signs, hoard, mast, porch`. Styles: punched, highwindow, ribbon, balcony, fins, grid, glass, chequer, panels, arch, pilaster, blank, verandah. Roofs: tile, gable, overhang, flat, sheet. Anything near the road should get its own model.
-- **lamps** `{e, n, H, arm, double, warm, basis}` (arm = compass direction). Only real ones: they will be counted. **poles** `[[e,n]]`, strung with wires in order.
+- **lamps** `{e, n, H, arm, double, warm, basis}` (arm = compass direction). Only real ones: they will be counted. `heads: [[f, r, y], ...]` says where its light really hangs, metres along the arm, to its right and over H: one entry for each head, each as bright as `k`. **poles** `[[e,n]]`, strung with wires in order.
 - **walls** `{pts | along, side, from, to, off; h, thick, mat, color, cap, hedge, fence}`, **rails** `{pts,h,color}`, **gates** `{a,b,h,t,k,post}`, **hoardings** `{a,b,h0,h,art,...}`, **areas** `{p, surface}` (paved ground), **pads** `{p,h}` (level ground at a set height), **trees** `{e,n,kind,s,ring}` (broad, fine, banyan, rain, palm, royal), **woods** `[road,side,from,to,near,far,gap]`, **stands**, **zebras** `{road,s,w}`.
 - **standing** `[kind,e,n,compass,{color}]` single parked vehicles (auto, eauto, hatch, sedan, suv, mpv, bike, scooter, van, truck): uneven, never overlapping. **parked** `[road,side,from,to,kind]` fills a kerb.
 - **replaces** centres of mapped outlines to leave out, in the map's own coordinates (without the 4.5, 7 shift). **views** start points.

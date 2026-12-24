@@ -7,12 +7,19 @@
 //   car:  Maruti K10C engine, 49 kW: https://marutisuzuki.com/engage/technology/next-generation-powersystem/k10-series.html ; Alto K10 740 to 790 kg empty
 //   bus:  Tata LPO 1512 city bus chassis, 135 hp, 16.2 t when full: https://www.trucksbuses.com/buses/chassis/inter-city/tata-lpo-1512-tc-bsiv/specifications (a listing, not Tata's own page)
 //         Here about three quarters full, 13 t. No bus was seen on Court Road in Street View; you may still take one up there.
+// Looked up on 2026-12-24 (read in search results, the pages themselves were not opened):
+//   truck: small lorry, 74.5 kW, 4995 kg when full: https://trucks.tractorjunction.com/en/tata-truck/407-gold-sfc-rj-3305hdlb/specifications ; https://www.drivespark.com/trucks/tata/407-gold-sfc/ . Here nearly full
+//   ape:   goods three-wheeler, 599 cc diesel of 9.4 hp, 5 gears, 60 km/h, 432 to 479 kg empty: https://www.timesdrive.in/piaggio/ape-xtra-ldx/specification . Here with 250 kg of goods
+//   ace:   mini lorry, 30 hp, 5 gears, 865 kg empty, turning circle 8.6 m, 70 km/h: https://trucksbuses.com/scv/pickups-and-mini-trucks/tata-ace-gold-petrol-cab/specifications
+//   bike:  motorbike of 100 cc, 5.9 kW, 4 gears, 112 kg, 87 km/h: https://www.autocarindia.com/bikes/hero-motocorp/splendor-plus/specifications
+//   scooter: 110 cc, 5.7 kW, no gears to change, 106 kg, 85 km/h: https://www.zigwheels.com/honda-bikes/activa-6g/specifications
 // ESTIMATED: how fast each gear goes, how long a change takes, losses, drag, grip in bends. No source found for the gear ratios.
 import { VEHICLE_NUMBERS } from './content/index.js';
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), damp = (k, dt) => 1 - Math.exp(-k * dt), G = 9.81;
 
 /** L, W, wb: metres. kg: with the people in it. watts: at the wheels. gears: m/s at full revs in each gear. shift: seconds without pull. max: m/s in town.
+ *  two: on two wheels, it leans. smooth: a scooter's belt instead of gears.
  *  side: sideways pull in a bend, m/s2 (an auto on three wheels tips early). ax: how far the middle between the axles lies ahead of the middle of the vehicle. quick: how fast the bars or the wheel come round, full turns a second. */
 export const VEHICLES = VEHICLE_NUMBERS; // the numbers: src/game/content/vehicles.json
 /** Newtons at the wheels at full gas in gear g. Weak at very low revs, strongest a little above the middle, fading at the top. */
@@ -34,7 +41,7 @@ function step(me, i, dt, S, w) {
   const back = drag(S, Math.max(v, 0.1), me.slope), g = me.gear, up = S.gears[g + 1] && pull(S, g + 1, v) - back;
   if (S.kick && g && me.shifting <= 0 && me.gas > 0.85 && v < S.gears[g - 1] * 0.74 && pull(S, g - 1, v) > pull(S, g, v) * 1.2) { me.gear--; me.shifting = S.shift * 0.75; } // full gas in a race: down a gear for more pull
   else if (me.shifting <= 0 && v > 0) { if (up && v > S.gears[g] * 0.9 && (up > 0.12 * S.kg || v > S.gears[g] * 1.03)) { me.gear++; me.shifting = S.shift; } else if (g && v < S.gears[g] * (me.gas > 0.5 && pull(S, g, v) < back ? 0.6 : 0.4) && v < S.gears[g - 1] * 0.86) { me.gear--; me.shifting = S.shift * 0.75; } } if (v < 0.4) me.gear = 0;
-  me.revs = clamp(Math.abs(v) / S.gears[me.gear], me.shifting > 0 ? 0.35 : 0.12, 1);
+  me.revs = clamp(Math.abs(v) / S.gears[me.gear], me.shifting > 0 ? 0.35 : 0.12, 1); if (S.smooth) me.revs = Math.abs(v) < 0.4 && me.gas < 0.1 ? 0.12 : clamp(0.38 + 0.34 * me.gas + 0.28 * Math.abs(v) / S.max, 0.12, 1); me.brake = brake;
   let a = 0; const held = !go && !reverse && Math.abs(v) < 0.25; // a foot on the brake: it never rolls back down the hill by itself
   if (held) v = 0; else {
     const push = me.shifting > 0 ? 0 : Math.min(pull(S, me.gear, v) * me.gas, S.grip * S.kg); if (go) a = (push * Math.max(0, 1 - Math.max(0, v / S.max - 0.93) / 0.07)) / S.kg; else if (reverse) a = v > -2.6 ? -1.7 * -i.y : 0; else if (!brake) a = -Math.sign(v) * (0.5 + 0.035 * Math.abs(v)); // engine braking

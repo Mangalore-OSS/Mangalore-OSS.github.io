@@ -4,7 +4,7 @@
 // the known front; its shop signs, like all signs on the mall, follow a video posted 21 Dec 2026, which is newer. The back was not seen.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight, terrainHeight } from '../terrain.js';
+import { belowPaving as groundHeight, terrainHeight } from '../terrain.js';
 import { prism, plate, arch, trim, hexa, steps, handrail, paving, kerb, bush, worldOf } from '../route/shape.js';
 import { on, at, ball, pot, len, yaw } from '../route/parts.js';
 import { Signs } from '../route/signs.js';

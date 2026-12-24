@@ -3,7 +3,8 @@
 // Measured 2026-12-22 from Street View T, U and R (May 2025); surfaces and the footpath from the walk video rEX8xyATBHQ 0:51 to 1:24 (Nov 2025). See sources.js 'bunts'.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight as G } from '../terrain.js';
+import { belowPaving as G } from '../terrain.js';
+import { PAVED } from './bunts.data.js';
 import { prism, plate, hexa, steps, handrail, bush, worldOf, tiles, stones, paving } from '../route/shape.js';
 import { on, at, word, shop, slope, win, pot } from '../route/parts.js';
 
@@ -43,7 +44,7 @@ export function zari(k, S, b, h0, P) {
     P.tree(261.8, 43.2, { r: 0.24, fork: 2.2, leaf: 'broad', size: 0.85, density: 7.6, twigs: 8, tone: 0.52, crown: [[0, 4.6, 0, 3.1, 2.6], [0.3, 7.6, 0, 3, 2.6], [-1.2, 6, 0.8, 2.5, 2.4], [1.4, 5.8, -0.7, 2.5, 2.3], [0, 9.8, 0.1, 1.9, 1.7]] });
     for (const [e, n, r, q] of [[262.6, 44.9, 0.9, 1.5], [261.2, 44.4, 0.8, 1.3], [260.4, 44, 0.6, 1], [264.2, 45.6, 0.5, 0.8]]) bush(P, e, G(e, n), n, r, { h: q, N: 34, size: 0.4, tone: 0.95 }); }
   // ---- footpath in front of the old house: grey slabs over the drain, some tipped or gone, a patch of red pavers, the kerb worn into the road
-  { const K = [[249.6, 41.9], [253.4, 43.9], [257.6, 46.2], [260.6, 47.9]], W = [[250.4, 38.8], [254.2, 40.9], [258.7, 43.4], [261, 44.9]]; const rev = (q) => [...q].reverse(); tiles(k, rev(K), rev(W), { lift: 0.1, bands: 0, holes: [[252, 42, 0.5], [256.4, 44.9, 0.42]], weak: [[252.2, 41.9, 1.6, 0.08], [256.2, 44.7, 1.5, 0.09], [259.8, 46.7, 1.7, 0.08], [254.6, 43, 0.8, 0.05]], tone: ['#7d786f', '#726c63', '#888277', '#69645c'] }); stones(k, rev(K), { h: 0.13, lost: 0.2, gaps: [[256.6, 45.7, 0.6]] });
+  { const { a: K, b: W } = PAVED.south; const rev = (q) => [...q].reverse(); tiles(k, rev(K), rev(W), { lift: PAVED.south.h, bands: 0, holes: [[252, 42, 0.5], [256.4, 44.9, 0.42]], weak: [[252.2, 41.9, 1.6, 0.08], [256.2, 44.7, 1.5, 0.09], [259.8, 46.7, 1.7, 0.08], [254.6, 43, 0.8, 0.05]], tone: ['#7d786f', '#726c63', '#888277', '#69645c'] }); stones(k, rev(K), { h: 0.13, lost: 0.2, gaps: [[256.6, 45.7, 0.6]] });
     for (const [e, n, w, d, r, p] of [[252, 42, 1.0, 0.8, 0.5, 0.09], [256.4, 44.9, 0.86, 0.7, 0.42, -0.07], [262.2, 47.6, 1.5, 0.62, 0.55, 0.05], [263.4, 48.3, 1.4, 0.6, 0.62, -0.04]]) { k.frame(e, G(e, n), n, r); k.box('dark', -w / 2, -0.2, -d / 2, w, 0.24, d, '#181410'); k.box('conc', -w / 2 - 0.05, 0.08, -d / 2 - 0.04, w + 0.1, 0.07, d + 0.08, pick(['#6d675d', '#7b7468']), [p, 0.03, p * 0.7]); }
     paving(k, 'paver', [[254.4, 44.3], [256, 45.2]], [[254.9, 43.2], [256.4, 44.1]], 0.125, '#8a5648', 30, 0.6);
     for (const [e, n, y, c] of [[250.9, 41.2, 0.5, '#a59b84'], [251.3, 41.5, 0.4, '#8f836a'], [250.6, 40.9, 0.36, '#9d937e']]) { const g = new THREE.SphereGeometry(0.3, 8, 6); { const v = g.attributes.position; for (let i = 0; i < v.count; i++) { const [a, d, f] = [v.getX(i), v.getY(i), v.getZ(i)]; v.setXYZ(i, a * (1.05 + 0.14 * Math.sin(d * 17 + e)), Math.max(-0.16, d * (d > 0.2 ? 1.25 : 0.9)), f * (0.72 + 0.12 * Math.sin(a * 19 + n))); } g.computeVertexNormals(); } g.scale(1, y / 0.42, 1); g.translate(0, y * 0.4, 0); k.frame(e, G(e, n) + 0.08, n, rr(0, 3)); k.add('paint', g, c); } } // sacks

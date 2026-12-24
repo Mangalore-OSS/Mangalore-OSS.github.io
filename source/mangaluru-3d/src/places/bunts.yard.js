@@ -3,7 +3,7 @@
 // a marble shrine under a pipe canopy, the rickshaw stand, police barricades, a spare-parts shop beside a transformer pole.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { hexa, steps, handrail, bush, prism, plate, arch, trim } from '../route/shape.js';
 import { on, at, word, shop, slope, win } from '../route/parts.js';
 

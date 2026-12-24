@@ -4,7 +4,7 @@
 // (links in src/data/sources.js, `bunts`). Fronts and heights good to about 0.7 m; backs and depths estimated. Advertising pictures and personal names are invented.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { plate, hexa, steps, handrail, bush, worldOf, paving, arch } from '../route/shape.js';
 import { on, at, ball, pot, side, word, win, shop, ac, glaze, slope, tank } from '../route/parts.js';
 

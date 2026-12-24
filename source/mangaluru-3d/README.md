@@ -1,6 +1,6 @@
 # Mangaluru in 3D: the code
 
-A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, Balmatta Road by Jyoti Circle, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. On a computer you can also walk through the City Centre mall by its escalators, stairs and lifts, out at the back up to Light House Hill, and on past the chapel and the high school down to Court Road. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.23 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
+A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle past City Centre to Hampankatta Junction, Balmatta Road from Jyoti Circle over Light House Hill down to the clock tower, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. On a computer you can also walk through the City Centre mall by its escalators, stairs and lifts, out at the back up to Light House Hill, and on past the chapel and the high school down to Court Road. You can walk, race to City Centre, or get into almost any vehicle: auto-rickshaws, cars, buses, lorries, goods autos, motorbikes and scooters, parked or in traffic. It is a **work in progress**: about 0.27 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
 
 - The page: `visualization/mangaluru-3d/` (built from this folder, do not edit it by hand)
 - The dataset, kept apart from the game: `data/mangaluru-3d/`. Its README says how to correct something without programming.
@@ -37,7 +37,7 @@ pnpm build     # writes visualization/mangaluru-3d
 | `?view=krrwest`, `pvs`, `xavier`, `hill` | a free look at the city |
 | `&hour=20`, `&sky=3`, `&detail=light` | time of day, weather 0 to 3, amount of detail |
 
-Keys: W A S D or arrows, C for inside and outside, R to be put back on the road. On foot, F gets you into a vehicle nearby: a parked car, auto or bus, or one that stands in the traffic. F again to get out. Two-wheelers and lorries cannot be driven yet, and every car drives like the small hatchback for now. At the edge of the open streets you run back by yourself and get into something if it stands close by.
+Keys: W A S D or arrows, C for inside and outside, R to be put back on the road. On foot, F gets you into a vehicle nearby: a parked car, auto or bus, or one that stands in the traffic. F again to get out. At the edge of the open streets you run back by yourself and get into something if it stands close by.
 
 Vehicles dent and people bounce only while you play. That is part of the game, not of the record of the street: when you leave the game everything is whole again, and none of it is in the dataset.
 

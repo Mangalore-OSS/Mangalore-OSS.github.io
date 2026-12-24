@@ -28,14 +28,14 @@ import { barrier } from './barrier.js';
 import { makePaths } from '../traffic.js';
 import * as PVS from '../places/pvs.build.js';
 import { MODELS as MGROAD } from '../places/mgroad.build.js';
-import { MODELS as HAMPAN } from '../places/hampan.build.js';
 import * as ORNATE from '../places/ornate.build.js';
 import * as JYOTI from '../places/jyoti.build.js';
 import { own as JYTREE } from '../places/jyoti.trees.js';
 import { ADDED_MODELS } from '../places/added.models.js';
 
 /** Side of a square, metres. */ export const CELL = 120;
-const CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE, ...JYOTI, ...MGROAD, ...HAMPAN, ...ADDED_MODELS };
+const CUSTOM = { ...KSR, ...KSR_NORTH, ...BUNTS, ...TOWERS, ...HILL, ...KRR, ...WEST, ...COURT, ...BISHOP, ...JUNCTION, ...PVS, ...ORNATE, ...JYOTI, ...MGROAD, ...ADDED_MODELS };
+/** Models that are fetched later, for squares nobody builds before (src/places/south.js). */ export const addModels = (m) => { Object.assign(CUSTOM, m); };
 const mid = (P) => [0, 1].map((i) => P.reduce((s, v) => s + v[i], 0) / P.length);
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Everything that has to be drawn, sorted into squares. */

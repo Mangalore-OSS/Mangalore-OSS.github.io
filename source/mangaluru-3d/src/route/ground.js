@@ -5,11 +5,13 @@ import * as THREE from 'three';
 import { canvas, rr, rnd, setSeed } from '../textures.js';
 import { place } from '../reveal.js';
 import { groundMaterial, waterFieldSteps } from '../water.js';
-import { terrainHeight } from '../terrain.js';
+import { terrainHeight as withHumps, without } from '../terrain.js';
+import { raise } from './raise.js';
 import { AREA } from '../ground.js';
 import { roads, around } from './roads.js';
 import { PLACES, BUILDINGS } from '../places/index.js';
 
+const terrainHeight = without(withHumps);
 export const TILE = 80, REACH = 24; const key = (i, j) => i + ',' + j, tiles = new Map();
 const need = (i, j) => { const k = key(i, j); if (!tiles.has(k)) tiles.set(k, { i, j, e0: i * TILE, n0: j * TILE, marks: [] }); };
 for (let i = -2; i < 2; i++) for (let j = -2; j < 1; j++) need(i, j); // all round the first junction
@@ -34,6 +36,8 @@ function scatter() {
   for (const p of PLACES) for (const t of p.trees || []) for (let i = 0; i < 46 * (t.s || 1); i++) { const a = rr(0, 6.283), d = Math.sqrt(rnd()) * 6.5 * (t.s || 1); if (t.kind !== 'palm' && t.kind !== 'royal') put({ k: 'leaf', e: t.e + Math.cos(a) * d, n: t.n + Math.sin(a) * d, a: rr(0, 6.3), c: `hsla(${rr(18, 48)},${rr(28, 55)}%,${rr(22, 50)}%,.9)`, z: rr(0.8, 1.3) }, 0.2); }
 }
 
+/** How grey a road is s metres along. fade {to, over}: it goes over into the grey of the next road on its last metres, so that two stretches surveyed one after the other do not meet in a line. */
+const greyAt = (R, s) => { const f = R.fade; if (!f || !R.grey) return R.grey; const t = Math.max(0, Math.min(1, (s - R.length + f.over) / f.over)); return R.grey + (f.to - R.grey) * t * t * (3 - 2 * t); };
 const COL = { concrete: 'rgb(255,0,0)', asphalt: 'rgb(0,255,0)', worn: 'rgb(70,185,0)', cobble: 'rgb(255,0,255)' }, SOIL = 'rgb(0,0,255)';
 /** A line between points, wandering a little: rough = how far, in metres. */
 const wander = (P, rough, step = 0.25) => { const out = [P[0]]; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = Math.max(1, Math.round(L / step)), u = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; let d = 0; for (let q = 1; q <= n; q++) { d = q === n ? 0 : (d + rr(-rough, rough)) * 0.86; out.push([a[0] + (b[0] - a[0]) * q / n + u[0] * d, a[1] + (b[1] - a[1]) * q / n + u[1] * d]); } } return out; };
@@ -85,13 +89,13 @@ export function* tileSteps(scene, S, T, sharp = 1) {
   const at = (i, j) => ((j + m) * B + i + m) * 3 + 1, side = (free, ix) => { if (!free) return; for (let a = 0; a < TILE; a += 10) { const p = pos[ix(a)], q = pos[ix(a + 10)]; for (let u = 1; u < 10; u++) pos[ix(a + u)] = p + (q - p) * u / 10; } };
   const out = (di, dj) => !tiles.has(key(T.i + di, T.j + dj)); side(out(-1, 0), (a) => at(0, a)); side(out(1, 0), (a) => at(TILE, a)); side(out(0, 1), (a) => at(a, 0)); side(out(0, -1), (a) => at(a, TILE));
   const big = new THREE.BufferGeometry(); big.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  yield* waterFieldSteps(big, B, B, 1, (e, n) => { const q = around(e, n)[0]; if (!q) return { s: e, r: n, heading: 0, edge: -20, tone: 1, joint: 0, line: 0 }; const R = q.R, h = R.at(q.s, 0)[3]; return { s: R.base + q.s, r: q.r, heading: h, edge: q.over > 0.5 ? -q.over : -q.gap, tone: R.grey && q.gap < 16 ? 0.5 - 0.5 * R.grey : 0.86, joint: q.over > 0.5 ? 0 : R.slab ? 2 : R.surface === 'concrete' ? 1 : 0, line: R.edge ? 1 : 0 }; });
+  yield* waterFieldSteps(big, B, B, 1, (e, n) => { const Q = around(e, n), q = Q.find((c) => c.gap < 0 && c.over <= 0.5) || Q[0]; if (!q) return { s: e, r: n, heading: 0, edge: -20, tone: 1, joint: 0, line: 0 }; const R = q.R, h = R.at(q.s, 0)[3]; return { s: R.base + q.s, r: q.r, heading: h, edge: q.over > 0.5 ? -q.over : -q.gap, tone: R.grey && q.gap < 16 ? 0.5 - 0.5 * greyAt(R, q.s) : 0.86, joint: q.over > 0.5 ? 0 : R.slab ? 2 : R.surface === 'concrete' ? 1 : 0, line: R.edge ? 1 : 0 }; });
   yield null; const g = new THREE.BufferGeometry(), N = W * W, nor = new Float32Array(N * 3), H = (i, j) => pos[at(i, j)];
   for (const name of ['position', 'run', 'flo', 'way', 'edg']) { const a = big.attributes[name], z = a.itemSize, o = new Float32Array(N * z); for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) for (let q = 0; q < z; q++) o[(j * W + i) * z + q] = a.array[((j + m) * B + i + m) * z + q]; g.setAttribute(name, new THREE.BufferAttribute(o, z)); }
   for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) { const x = (H(i - 1, j) - H(i + 1, j)) / 2, z = (H(i, j - 1) - H(i, j + 1)) / 2, l = Math.hypot(x, 1, z); nor.set([x / l, 1 / l, z / l], (j * W + i) * 3); } g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  let idx = []; if (LEAN.on) idx = flatten(W, W, H, (i, j) => (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5) ? false : Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1)) ? 2 : true)); else for (let j = 0; j < TILE; j++) for (let i = 0; i < TILE; i++) { if (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5)) continue; const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1))) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); } if (!idx.length) return null; g.setIndex(idx);
+  let idx = []; if (LEAN.on) idx = flatten(W, W, H, (i, j) => (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5) ? false : Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1)) ? 2 : true)); else for (let j = 0; j < TILE; j++) for (let i = 0; i < TILE; i++) { if (inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5)) continue; const a = j * W + i, b = a + 1, c = a + W, d = c + 1; if (Math.abs(H(i, j) - H(i + 1, j + 1)) <= Math.abs(H(i + 1, j) - H(i, j + 1))) idx.push(a, c, d, a, d, b); else idx.push(a, c, b, b, c, d); } if (!idx.length) return null; g.setIndex(idx); raise(g, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE });
   const z = []; for (const p of PLACES) for (const c of p.zebras || []) { const R = roads.find((q) => q.id === c.road), [e, n] = R.at(c.s, 0); if (e > T.e0 - 14 && e < T.e0 + TILE + 14 && n > T.n0 - 14 && n < T.n0 + TILE + 14) z.push([R.base + c.s - c.w / 2, R.base + c.s + c.w / 2, ...(c.r || [0.4 - R.left, R.right - 0.4])]); }
-  yield null; const [sc, dc] = pictures(T, sharp); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE }, sc, dc, z)), 'ground', { cast: false }); mesh.name = 'groundtile'; scene.add(mesh); return mesh;
+  yield null; const [sc, dc] = pictures(T, sharp); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, { e0: T.e0, e1: T.e0 + TILE, n0: T.n0, n1: T.n0 + TILE }, sc, dc, z)), 'ground', { cast: false }); mesh.name = 'groundtile'; if (!LEAN.on) mesh.userData.grid = { W, D: W, box: [T.e0, T.e0 + TILE, T.n0, T.n0 + TILE], hole: (i, j) => inArea(T.e0 + i + 0.5, T.n0 + TILE - j - 0.5) }; /* for src/faraway.js */ scene.add(mesh); return mesh;
 }
 /** One whole tile at once. tileSteps is the same with places to pause. */
 export function groundTile(scene, S, T, sharp = 1) { for (const _ of tileSteps(scene, S, T, sharp)) void _; }

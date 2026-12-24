@@ -5,6 +5,7 @@ import { canvas, rr, rnd, setSeed } from './textures.js';
 import { LEAN, flatten, half } from './lean.js';
 import { place, AIR } from './reveal.js';
 import { groundMaterial, waterFieldSteps } from './water.js';
+import { raise } from './route/raise.js';
 import JUNCTION from './places/junction.data.js'; // marks and paved patches read off the photographs
 
 export const AREA = { e0: -112, e1: 60, n0: -98, n1: 74 };
@@ -30,8 +31,8 @@ function splat() { // red = concrete, green = asphalt, blue = soil, black = verg
   soft(x, lane((EDGE.kerbR + EDGE.kerbL) / 2), EDGE.kerbR - EDGE.kerbL + 0.5, C, 0.2);
   soft(x, lane(4.15, 20, 60), 1.25, C, 0.25); soft(x, lane(4.1, 68), 1, C, 0.4); soft(x, lane(-6.25, 22), 1.3, C, 0.2); // concrete footpaths, thin and broken at the back
   for (const s of [27, 33, 38.5, 47, 51, 56, 76, 81, 90, 104, 112]) blob(x, ...courtPoint(s, rr(4.6, 4.95)).slice(0, 2), rr(0.35, 0.7), S, 0.85);
-  x.fillStyle = A; x.beginPath();                                // asphalt mouth, up to the crossing
-  const mouth = [[13, -8.4], [6, -13.6], [1.8, -18.4], [-4, -22.6], courtPoint(23.3, -5.6), courtPoint(23.5, 3.4), courtPoint(16, 5.6), [-12.6, -11.4], [-22, -8.2], [-22, -3], [13, -3]];
+  x.fillStyle = A; x.beginPath();                                // asphalt mouth, up to the end of the crossing's ramp (src/route/rises.js)
+  const mouth = [[13, -8.4], [6, -13.6], [1.8, -18.4], [-4, -22.6], courtPoint(23.85, -5.6), courtPoint(23.85, 3.4), courtPoint(16, 5.6), [-12.6, -11.4], [-22, -8.2], [-22, -3], [13, -3]];
   mouth.forEach(([e, n], i) => (i ? x.lineTo(X(e), Y(n)) : x.moveTo(X(e), Y(n)))); x.fill();
   soft(x, RAMP, 7.4, 'rgb(255,0,255)', 0.1); // cobbled ramp: red and blue together
   blob(x, -19, -13, 6.5, S, 0.95); blob(x, -15.5, -9.6, 3.6, S, 0.9); // island under the banyan
@@ -111,8 +112,8 @@ export function* groundSteps(scene, S) {
   k = 0; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const a = j * (W + 1) + i, b = a + 1, c = a + W + 1, d = c + 1; idx.set([a, c, b, b, c, d], k); k += 6; }
   yield null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setIndex(new THREE.BufferAttribute(idx, 1)); g.computeVertexNormals(); if (LEAN.on) g.setIndex(flatten(W + 1, D + 1, (i, j) => pos[(j * (W + 1) + i) * 3 + 1], () => true));
   yield null; // For the water: metres along and across the nearer road, the way that road points, and how far its edge is.
-  yield* waterFieldSteps(g, W + 1, D + 1, st, (e, n) => { const c = courtFrame(e, n), on = n < -14, [, , h] = on ? courtPoint(c.s) : [0, 0, Math.PI / 2], r = on ? c.r : krrCentre(e) - n; return { s: on ? c.s : e, r, heading: h, edge: (on ? EDGE.kerbR : 7) - Math.abs(r), tone: 0.74 + 0.26 * ss(8, 17, -n), joint: 0, line: 0 }; });
-  yield null; const sp = half(splat()); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground', { cast: !LEAN.on }); scene.add(mesh);
+  yield* waterFieldSteps(g, W + 1, D + 1, st, (e, n) => { const c = courtFrame(e, n), on = n < -14, [, , h] = on ? courtPoint(c.s) : [0, 0, Math.PI / 2], r = on ? c.r : krrCentre(e) - n; return { s: on ? c.s : e, r, heading: h, edge: (on ? EDGE.kerbR : 7) - Math.abs(r), tone: 0.74 + 0.26 * ss(8, 17, -n), joint: 0, line: 0 }; }); raise(g, AREA);
+  yield null; const sp = half(splat()); yield null; const dc = yield* decalSteps(); yield null; const mesh = place(new THREE.Mesh(g, groundMaterial(S, AREA, sp, dc)), 'ground', { cast: !LEAN.on }); if (!LEAN.on) mesh.userData.grid = { W: W + 1, D: D + 1, box: [AREA.e0, AREA.e1, AREA.n0, AREA.n1], hole: () => false }; /* for src/faraway.js */ scene.add(mesh);
 }
 /** All of it at once. groundSteps is the same with places to pause. */
 export function buildGround(scene, S) { for (const _ of groundSteps(scene, S)) void _; }

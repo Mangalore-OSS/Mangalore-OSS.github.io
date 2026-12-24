@@ -21,9 +21,6 @@ export const ROAD = [[-17, -79, 18.9], [-11.5, -70.4, 19.2], [-2.8, -65, 19.5], 
 export const COURTLEVEL = YARD - 12;
 export const PAVED = [[19, -126.3], [100, -126.3], [104, -119], [104, -103.4], [19, -103.4]];
 export const FORECOURT = [[54, -192], [60, -176], [61, -157.5], [84.2, -157.5], [77.8, -161.4], [68.6, -173], [83.8, -191.2], [76, -200], [64, -200]], GROUND = [[3, -192.7], [14.3, -166.9], [44.8, -162.8], [52.7, -168.7], [48.6, -189.3], [32.8, -200.7], [17.8, -202.9]];
-/** The paved yard on the east side of the court building, in e, n ([sat] 12.87482,74.84393, seen, 1 to 2 m; Google calls it Court Rd as well), level with the lane to the District Courts. */
-export const COURTYARD = [[-140.5, -95.6], [-131.6, -96.2], [-127, -101], [-125, -112], [-124.8, -124], [-126, -133], [-130, -142.4], [-136.8, -142.6], [-134.4, -106.6], [-140.5, -103.4]];
-export const COURTPATH = [[-101, -135.7, 26.8], [-107.6, -135.2, 26.45], [-113.4, -133, 26.1], [-119.4, -130.6, 25.6], [-125.6, -127, 25.2]]; // goes as soon as courts.js draws the road
 const en = (P) => P.map(([e, n]) => { const x = e + 24.97, y = n + 108.23; return [x * Math.sin(148 * Math.PI / 180) + y * Math.cos(148 * Math.PI / 180), -x * Math.cos(148 * Math.PI / 180) + y * Math.sin(148 * Math.PI / 180)]; });
 const WOODTOP = en([[-141, -95], [-130, -95], [-117, -112], [-100, -124], [-90, -130], [-90, -141], [-106, -142], [-126, -144], [-138, -144]]), COURTROAD = en([[-190, -73.2], [-157, -79.8], [-112, -64], [-60, -40]]).map((p) => [...p, 0]), woodoff = off(WOODTOP, 22);
 /** The wood keeps clear of Court Road: within 8 m of its middle nothing is raised, from 18 m on all of it. */

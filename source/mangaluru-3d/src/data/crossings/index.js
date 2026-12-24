@@ -5,8 +5,9 @@ import route from './route.json' with { type: 'json' };
 import jyoti from './jyoti.json' with { type: 'json' };
 import hill from './hill.json' with { type: 'json' };
 import mgroad from './mgroad.json' with { type: 'json' };
+import maidan from './statebank-maidan.json' with { type: 'json' };
 import hampankatta from './hampankatta.json' with { type: 'json' };
 import clocktower from './clocktower.json' with { type: 'json' };
 import campus from './campus.json' with { type: 'json' };
 /** All records; e, n: this side of the road in metres, to: the other side. */
-export const CROSSINGS = [route, jyoti, hill, mgroad, hampankatta, clocktower, campus].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, to: toMetres(...d.to) }; });
+export const CROSSINGS = [route, jyoti, hill, mgroad, maidan, hampankatta, clocktower, campus].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, to: toMetres(...d.to) }; });

@@ -1,7 +1,8 @@
 // Where the clock tower was read from: Street View of May 2025, looked at on 24 December 2026. More positions, 7 to 15 m apart, stand in film-out/survey-statebank/ (s4, s6, s7).
+// After dark: held against the lines of a night film (`newer` below). In rain: ESTIMATED, no picture was compared.
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const CLOCKTOWER = {
-  file: 'src/places/clocktower.data.js, clocktower.build.js, clocktower.street.js, clocktower.records.js', what: 'Clock tower junction with Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road by Gandhi Park', imagery: '2025-05', looked: '2026-12-24',
+  file: 'src/places/clocktower.data.js, clocktower.build.js, clocktower.street.js, clocktower.kerb.js, clocktower.fronts.js, clocktower.things.js, clocktower.art.js, clocktower.shapes.js, clocktower.light.js, clocktower.records.js', what: 'Clock tower junction with Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road by Gandhi Park', imagery: '2025-05', looked: '2026-12-24',
   views: [
     { at: 'E6: Balmatta Road, by the ochre shop house', link: pano('lRUmQAmmFWPJdpbuvNagkg', 12.8672286, 74.8415978, 310), headings: [310] },
     { at: 'E7: Balmatta Road, by the festival hoarding', link: pano('iCcDZnR_SNWHUHxXMjMXEg', 12.8671673, 74.8415294, 130), headings: [130] },
@@ -21,5 +22,5 @@ export const CLOCKTOWER = {
     { at: 'W1: Bunder Road, by Gandhi Park', link: pano('iYM-eGTpxGeYvLMD8CjisQ', 12.8652095, 74.8396342, 245), headings: [245] },
     { at: 'W2: Bunder Road, by the underpass', link: pano('XzZav8lR-0jyW-RizDjMlA', 12.8651562, 74.839557, 330), headings: [330, 160] },
     { at: 'the junction from the air (map data 2026)', link: 'https://www.google.com/maps/@12.8654470,74.8402458,19z/data=!3m1!1e3', headings: [] },
-  ], newer: [],
+  ], newer: [{ kind: 'video', at: 'the road from the bus stop to the clock tower after dark: lamps, lit boards, buses, how dark walls and trees are; festival lights left out', title: 'MANGALORE CITY FESTIVE NIGHT WALK | PVS Circle to Clock Tower | Beautiful Street Decorations | 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=v--gZPzMwf0', posted: null, looked: '2026-12-24', times: ['14:20', '14:55', '15:30', '16:05', '16:35'] }],
 };

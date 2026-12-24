@@ -4,7 +4,8 @@
 // Pictures on the boards are invented. Backs and the depth of the buildings were not seen and are estimated.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight, terrainHeight } from '../terrain.js';
+import { belowPaving as groundHeight, terrainHeight } from '../terrain.js';
+import { PAVED } from './ksr.data.js';
 import { prism, plate, arch, hexa, steps, handrail, bush, paving, kerb, tiles, stones } from '../route/shape.js';
 import { road } from '../route/roads.js';
 import { on, at, ball, pot, win, shop, ac, glaze, slope, tank, mast } from '../route/parts.js';
@@ -204,8 +205,8 @@ function chequers(k, A, B, { lift = 0.1, holes = [], weak = [], T = 0.3 } = {}) 
 }
 /** Footpaths, kerbs and yards. East: small cement tiles, many loose or gone; west: a red step, cement, cobbles. */
 function paths(k, S, P) {
-  setSeed(5167); const EK = [[-328.4, -548.4], [-330, -551.7], [-330.6, -556.5], [-331.2, -559.8], [-331.9, -563.9], [-332.4, -567], [-332.9, -570.3], [-334.2, -576.6], [-334.6, -581], [-334.8, -585], [-335.4, -591.8], [-334.8, -598.6], [-334.8, -611]], EB = [[-323.4, -547.6], [-324.2, -551.7], [-325.3, -556.5], [-326.1, -559.8], [-327.1, -563.9], [-328, -567], [-329, -570.3], [-331.3, -576.6], [-332.7, -580.6], [-333, -585], [-331.6, -592.2], [-332, -598.6], [-333.6, -611]];
-  chequers(k, EK, EB, { holes: [[-331.4, -558.9, 0.5], [-329.4, -561.4, 0.4], [-333.8, -588.6, 0.45], [-333.4, -574.2, 0.3], [-334, -604.4, 0.35], [-333.9, -592.1, 0.5], [-334.4, -585.4, 0.45]], weak: [[-330.4, -553.6, 1.3, 0.05], [-331.2, -562.6, 1.4, 0.07], [-333.2, -573.6, 1.5, 0.06], [-334, -583, 1.3, 0.05], [-334.4, -590, 1.6, 0.07], [-334, -603.6, 1.5, 0.06], [-327, -553.4, 1.1, 0.03]] });
+  setSeed(5167); const { a: EK, b: EB } = PAVED.east;
+  chequers(k, EK, EB, { lift: PAVED.east.h, holes: [[-331.4, -558.9, 0.5], [-329.4, -561.4, 0.4], [-333.8, -588.6, 0.45], [-333.4, -574.2, 0.3], [-334, -604.4, 0.35], [-333.9, -592.1, 0.5], [-334.4, -585.4, 0.45]], weak: [[-330.4, -553.6, 1.3, 0.05], [-331.2, -562.6, 1.4, 0.07], [-333.2, -573.6, 1.5, 0.06], [-334, -583, 1.3, 0.05], [-334.4, -590, 1.6, 0.07], [-334, -603.6, 1.5, 0.06], [-327, -553.4, 1.1, 0.03]] });
   stones(k, EK, { h: 0.17, len: 0.7, tone: ['#8d8275', '#80766a', '#94855f', '#867b6d', '#776e63', '#a08c5a'], gaps: [[-331.3, -559, 0.4], [-335, -587.6, 0.5], [-334.8, -606, 0.4]], lost: 0.05 }); // black and yellow once, mostly worn off
   for (const [e, n, w, r] of [[-331.45, -558.9, 0.8, 1.38], [-335, -587.4, 0.9, 1.6]]) { k.frame(e, terrainHeight(e, n), n, r); k.box('dark', -w / 2, -0.06, -0.25, w, 0.05, 0.5, '#15130f'); for (let i = 0; i < 8; i++) k.box('metal', -w / 2 + i * w / 8 + 0.02, -0.01, -0.25, 0.035, 0.03, 0.5, '#5b4a3e'); k.box('metal', -w / 2 - 0.03, -0.01, -0.28, w + 0.06, 0.028, 0.05, '#5b4a3e'); k.box('metal', -w / 2 - 0.03, -0.01, 0.23, w + 0.06, 0.028, 0.05, '#5b4a3e'); }
   for (const [e, n, r] of [[-333.8, -588.6, 0.2], [-329.4, -561.4, -0.2], [-333.9, -592.1, 0.15], [-334.4, -585.4, 0.1]]) { k.frame(e, terrainHeight(e, n) + 0.09, n, r); k.box('conc', -0.42, -0.1, -0.42, 0.84, 0.13, 0.84, '#7b776f', [0.02, 0, 0.015]); k.box('dark', -0.05, 0.035, -0.02, 0.1, 0.008, 0.04, '#2a2725'); }
@@ -213,7 +214,7 @@ function paths(k, S, P) {
   paving(k, 'cobble', [[-333, -581], [-333.2, -585], [-331.8, -592]], [[-320.4, -585], [-326, -588], [-328, -592]], 0.05, '#a59c92', 15, 1.4); // yard of the grey house
   { const h = groundHeight(-338.5, -526) + 0.3, R = '#8d4a3c', o = [[-335.7, -516.8], [-335.9, -519.5], [-338.5, -528.1], [-339.5, -532.8], [-341, -538], [-343, -537.6], [-337.6, -516]]; k.frame(); prism(k, 'conc', o.map(([e, n]) => [e, -n]), h - 1, h, R); for (let i = 1; i < 5; i++) { const L = on(k, o[i - 1], o[i], h); for (let x = 0.3; x < L; x += rr(0.7, 1.9)) k.box('conc', x, -0.5, -0.04, rr(0.2, 0.7), 0.5 - rr(0, 0.06), 0.05, pick(['#7c4135', '#a0594a', '#6c5a50'])); }
     for (const [e, n] of [[-339.1, -530.2], [-336.9, -522.2]]) { k.frame(e, h, n, 1.3); k.box('conc', -0.7, -0.6, 0.0, 1.4, 0.44, 0.42, '#7f6a5e'); } }
-  const WK = [[-349, -571.4], [-346.4, -561.6], [-344.4, -554.2], [-342.2, -541.4]], WB = [[-349.7, -571], [-347.9, -561.4], [-346.7, -554.2], [-344.8, -541.6]]; tiles(k, WK, WB, { lift: 0.1, bands: 0, weak: [[-347.6, -564.6, 1.2, 0.06], [-345.2, -556, 1.3, 0.05], [-343.4, -545.4, 1.4, 0.06]], holes: [[-346, -559.4, 0.35]], tone: ['#77716b', '#807a72', '#6c6660'] }); stones(k, WK, { h: 0.15, len: 0.6, lost: 0.08 });
+  const { a: WK, b: WB } = PAVED.west; tiles(k, WK, WB, { lift: PAVED.west.h, bands: 0, weak: [[-347.6, -564.6, 1.2, 0.06], [-345.2, -556, 1.3, 0.05], [-343.4, -545.4, 1.4, 0.06]], holes: [[-346, -559.4, 0.35]], tone: ['#77716b', '#807a72', '#6c6660'] }); stones(k, WK, { h: 0.15, len: 0.6, lost: 0.08 });
   paving(k, 'cobble', [[-341.8, -538.2], [-350, -536.4], [-358, -534]], [[-343.8, -545.8], [-350.6, -545], [-359.4, -543.2]], 0.045, '#8f867d', 10, 1.4);
   paving(k, 'cobble', [[-349.3, -571.8], [-348.6, -580], [-348.7, -586.8], [-350, -594.3]], [[-353, -572.6], [-354, -580], [-355.2, -588], [-359, -594]], 0.045, '#9a928a', 8, 1.3); for (const n of [-575, -578.3, -583.6, -586.4, -589.4]) { const e = -351.4 - (-575 - n) * 0.06; k.frame(e, terrainHeight(e, n) + 0.05, n, 0.14 + rr(-0.03, 0.03)); k.box('paint', -2, -0.01, -0.05, 4, 0.022, 0.1, '#b8973c'); }
   paving(k, 'conc', [[-350.1, -594.6], [-351.6, -601.6], [-352, -611], [-352.6, -626]], [[-359.4, -594.4], [-360, -602], [-355, -611], [-356.8, -626]], 0.05, '#877f76', 5, 1.4); stones(k, [[-352.6, -626], [-352, -611], [-351.6, -601.6], [-350.1, -594.6]], { h: 0.14, len: 0.6, lost: 0.1 });
@@ -221,7 +222,7 @@ function paths(k, S, P) {
 }
 /** Wear on the painted divider of ksr-2: a line of dirt along its foot, paint knocked off in flakes on both faces and on top. */
 function scuffs(k) {
-  setSeed(5171); const R = road('ksr-2'), W = R.median.w / 2, cut = R.median.gaps, off = (s) => cut.some(([a, b]) => s > a - 0.4 && s < b + 0.4); const put = (s, r) => { const [e, n, , a] = R.at(s, r); k.frame(e, terrainHeight(...R.at(s, r)), n, Math.PI / 2 - a); };
+  setSeed(5171); const R = road('ksr-2'), W = R.median.w / 2, cut = R.median.gaps, off = (s) => s > (R.median.to ?? R.length) - 2 || cut.some(([a, b]) => s > a - 0.4 && s < b + 0.4); const put = (s, r) => { const [e, n, , a] = R.at(s, r); k.frame(e, terrainHeight(...R.at(s, r)), n, Math.PI / 2 - a); };
   for (let s = 3.4; s < R.length - 1; s += rr(0.45, 1.05)) { if (off(s)) continue; const sd = rnd() < 0.5 ? -1 : 1, y = rr(0.04, 0.34), l = rr(0.05, 0.36), H = Math.min(rr(0.03, 0.13), 0.4 - y); put(s, sd * (W - 0.09 * (y + 0.3) / 0.72)); k.box('conc', -l / 2, y, -0.012, l, H, 0.024, pick(['#8f887c', '#6f675c', '#554d44', '#a39a8a', '#7d6a4a']), [0, 0, rr(-0.12, 0.12)]); }
   for (let s = 4; s < R.length - 1; s += rr(0.6, 2.2)) { if (off(s)) continue; put(s, rr(-0.12, 0.12)); k.box('conc', -rr(0.05, 0.15), 0.41, -0.04, rr(0.08, 0.26), 0.012, rr(0.04, 0.09), pick(['#a39d91', '#8f897d', '#7d776c'])); }
   for (const sd of [-1, 1]) for (let s = 3.4; s < R.length - 2;) { const l = rr(0.7, 1.9); if (!off(s) && !off(s + l) && rnd() < 0.86) { put(s + l / 2, sd * (W - 0.04)); k.box('conc', -l / 2, -0.02, -0.014, l, rr(0.05, 0.13), 0.028, pick(['#5f564b', '#6b6154', '#544c42'])); } s += l + rr(0, 0.25); }

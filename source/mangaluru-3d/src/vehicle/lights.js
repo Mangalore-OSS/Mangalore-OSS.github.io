@@ -16,13 +16,13 @@ function skin(g, x, y, dir) {
 const pair = (x, y, hx, hy) => [[x, y, hx, hy], [-x, y, hx, hy]];
 function tails(v) {
   const W = v.W / 2, d = v.def; if (v.type === 'bus') return [...pair(W - 0.13, 0.83, 0.07, 0.09), ...pair(W - 0.13, 1.43, 0.07, 0.09)]; if (v.type === 'auto') return pair(0.52, 0.81, 0.055, 0.05);
-  if (v.two) return v.type === 'bike' ? [[0, 0.72, 0.1, 0.045]] : [[0, 0.825, 0.065, 0.035]]; if (v.tail) return pair(...v.tail); if (!d) return [];
+  if (v.two) return v.type === 'bike' ? [[0, 0.818, 0.06, 0.034]] : [[0, 0.72, 0.1, 0.045]]; if (v.tail) return pair(...v.tail); if (!d) return [];
   if (d.tail === 'van') return pair(0.59, 0.825, 0.065, 0.075); if (d.tail === 'tall') return pair(W - 0.1, 1.15, 0.1, 0.29); const w = d.tail === 'suv' ? 0.36 : 0.32; return pair(W - w / 2, v.fn.T(v.L - 0.12) - 0.13, w / 2, 0.11);
 }
 /** {head: [[x, y, z, r]], tail: [[x, y, z, hx, hy]]} in the model's own metres (nose at z = 0). */
 export function lampsOf(v) {
-  if (v.lamps) return v.lamps; let H = v.two ? [v.type === 'bike' ? [0, 0.995, 0.07] : [0, 0.903, 0.08]] : v.atlas.bulbs || []; const top = Math.max(0, ...H.map((h) => h[2])); H = H.filter((h) => h[2] > top * 0.97);
-  const head = [], tail = []; for (const [x, y, r] of H) { const s = skin(v.body, x, y, -1); if (s) head.push([s[0], y, s[1], r]); } for (const [x, y, a, b] of tails(v)) { const s = skin(v.body, x, y, 1); if (s) tail.push([s[0], y, s[1], a, b]); } return (v.lamps = { head: head.slice(0, 4), tail: tail.slice(0, 4) });
+  if (v.lamps) return v.lamps; let H = v.two ? [v.type === 'bike' ? [0, 0.915, 0.07] : [0, 0.995, 0.07]] : v.atlas.bulbs || []; const top = Math.max(0, ...H.map((h) => h[2])); H = H.filter((h) => h[2] > top * 0.97);
+  const head = [], tail = []; for (const [x, y, r] of H) { const s = skin(v.fork || v.body, x, y, -1); if (s) head.push([s[0], y, s[1], r]); } for (const [x, y, a, b] of tails(v)) { const s = skin(v.body, x, y, 1); if (s) tail.push([s[0], y, s[1], a, b]); } return (v.lamps = { head: head.slice(0, 4), tail: tail.slice(0, 4) });
 }
 // Inside: [floor, ceiling, half width, front, back, strength, warmth]. Buses run with the lights on; an auto has one small lamp; cars and trucks are normally dark but for the dashboard.
 export const INSIDE = { bus: [0.84, 3.0, 1.1, 0.5, 10.1, 1, 0], auto: [0.36, 1.72, 0.56, 0.62, 2.5, 0.6, 1], ape: [0.5, 1.66, 0.52, 0.4, 1.38, 0.1, 1], ace: [0.5, 1.78, 0.62, 0.4, 1.4, 0.09, 1], truck: [0.75, 2.2, 0.84, 0.5, 1.85, 0.12, 1] };
@@ -33,7 +33,7 @@ export function litBody(v) {
 export function lampShader(sh, U) {
   Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vLP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLP=position;');
   sh.fragmentShader = 'varying vec3 vLP; uniform vec4 uHL[4],uTL[4],uIn; uniform vec3 uInZ; uniform float uTZ,uHead,uTail,uCab,uDay;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-   if(uHead>.01&&gl_FrontFacing){ float e=0.; for(int i=0;i<4;i++) if(abs(vLP.z-uHL[i].z)<.22){ float d=length(vLP.xy-uHL[i].xy)/uHL[i].w; e+=smoothstep(1.05,.55,d)*.55+smoothstep(.5,.05,d)*3.; } totalEmissiveRadiance+=vec3(1.,.93,.79)*e*uHead*2.2; }
+   if(uHead>.01&&gl_FrontFacing){ float e=0.; for(int i=0;i<4;i++) if(abs(vLP.z-uHL[i].z)<min(.22,uHL[i].w*2.)){ float d=length(vLP.xy-uHL[i].xy)/uHL[i].w; e+=smoothstep(1.05,.55,d)*.55+smoothstep(.5,.05,d)*3.; } totalEmissiveRadiance+=vec3(1.,.93,.79)*e*uHead*2.2; }
    if(uTail>.01&&vLP.z>uTZ){ float e=0.; for(int i=0;i<4;i++){ vec2 q=abs(vLP.xy-uTL[i].xy)-uTL[i].zw; e=max(e,smoothstep(.012,-.02,max(q.x,q.y))); } e*=smoothstep(1.4,2.4,diffuseColor.r/(diffuseColor.g+.01)); totalEmissiveRadiance+=vec3(diffuseColor.r+.05,.045*diffuseColor.r,.03*diffuseColor.r)*e*uTail*1.7; /* a red lens lets only red through; more green than this and it turns orange when bright */ }
    if(uIn.w>.5&&gl_FrontFacing&&vLP.y>uIn.x+.7&&vLP.y<uIn.y-.08&&vLP.z>uInZ.x&&vLP.z<uInZ.y&&abs(vLP.x)<uIn.z-.06) totalEmissiveRadiance+=diffuseColor.rgb*uDay*.36*uIn.w; // daylight from all the windows on the people inside
    if(uCab*uIn.w>.004&&vLP.y>uIn.x&&vLP.z>uInZ.x&&vLP.z<uInZ.y&&(!gl_FrontFacing||(abs(vLP.x)<uIn.z&&vLP.y<uIn.y-.08))){

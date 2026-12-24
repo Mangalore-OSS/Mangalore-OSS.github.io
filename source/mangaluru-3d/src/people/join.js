@@ -6,14 +6,15 @@
 //     grid = play3.grid saves working out the walls twice; player() -> {e, n} while the player is on foot, else null
 import { OPEN } from '../route/fence.js';
 import { road } from '../route/roads.js';
-import { BUILDINGS } from '../places/index.js';
+import { BUILDINGS, PLACES } from '../places/index.js';
 import { Obstacles } from '../game/play.js';
 import { crowdSteps } from './crowd.js';
 import { Crossing, reach } from './cross.js';
 import { stream, clamp } from './mesh.js';
 
 // [e, n, how far it reaches, how much busier than an ordinary stretch]
-const BUSY = [[312, 86, 34, 6], [204, 50, 24, 2.4], [262, 62, 26, 2], [126, 2, 34, 1.4], [10, 4, 30, 1.2], [-346, -262, 30, 3], [-408, -248, 40, 1.6], [-318, -345, 40, 2.2], [-314, -400, 36, 2.4], [-318, -478, 44, 7], [-345, -590, 34, 2], [416, -232, 24, 2.6], [386, -252, 24, 2.6], [434, -342, 30, 3.2], [386, -344, 28, 2], /* MG Road: the corner of Jail Road, by the PVS building, Lalithakala Arts Road, before Empire Mall */ [-410, 262, 30, 5], [-388, 258, 24, 3], [-362, 136, 30, 2.2], [-428, 322, 26, 2], [-470, 440, 34, 2.4]];
+const BUSY = [[312, 86, 34, 6], [204, 50, 24, 2.4], [262, 62, 26, 2], [126, 2, 34, 1.4], [10, 4, 30, 1.2], [-346, -262, 30, 3], [-408, -248, 40, 1.6], [-318, -345, 40, 2.2], [-314, -400, 36, 2.4], [-318, -478, 44, 7], [-345, -590, 34, 2], [416, -232, 24, 2.6], [386, -252, 24, 2.6], [434, -342, 30, 3.2], [386, -344, 28, 2], /* MG Road: the corner of Jail Road, by the PVS building, Lalithakala Arts Road, before Empire Mall */ [-410, 262, 30, 5], [-388, 258, 24, 3], [-362, 136, 30, 2.2], [-428, 322, 26, 2], [-470, 440, 34, 2.4], /* Hampankatta: both crossings of Balmatta Road, the corner shops, the hotel and the flower market */ [-284, -848, 34, 1.2], [-205, -776, 28, 0.8], [-330, -896, 26, 1], [-318, -834, 26, 0.8]];
+for (const p of PLACES) if (p.busy && OPEN.some((o) => p.roads.some((r) => r.id === o.id))) BUSY.push(...p.busy); // a place can bring its own
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 
 /** Where a pair of feet can stand. Everything that never moves is worked out once per 20 cm. */
@@ -40,10 +41,12 @@ export function footing(height) {
 }
 
 /** The best line along one side of a road, in pieces where something blocks the way. o = metres out from the edge of the road. */
+/** Where a lane runs along the very edge and there is no kerb, people keep this many metres off the road instead of 0.7: the bus down Light House Hill Road swings wide before the flower bed. */
+const ASIDE = { 'hampan-hill3': 2.2, 'hampan-hill4': 2.2 };
 function* sideLines(R, a, b, side, G) {
   const f = side > 0 ? R.foot.r : R.foot.l, edge = side > 0 ? R.right : R.left, offs = []; for (let o = -1.6; o <= 3.4; o += 0.2) offs.push(o); const pt = (s, o) => R.at(s, side * (edge + o)), has = (s) => f && s >= (f.from || 0) && s <= (f.to ?? 1e9) && !(f.gaps || []).some(([p, q]) => s > p && s < q);
   const out = []; let prev = null, rows = []; const finish = () => { if (rows.length > 9) { const p = []; let j = rows[rows.length - 1].cost.reduce((m, v, i, A) => (v < A[m] ? i : m), 0); for (let i = rows.length - 1; i >= 0; i--) { p.push([rows[i].s, offs[j]]); j = rows[i].from[j]; } p.reverse(); const q = p.map(([s, o], i) => [s, (p[Math.max(0, i - 1)][1] + 2 * o + p[Math.min(p.length - 1, i + 1)][1]) / 4]), keep = []; q.forEach(([s, o], i) => { let e = pt(s, o); { const w = pt(s, p[i][1]); if (G.look(e[0], e[1]) || Math.abs(G.height(e[0], e[1]) - G.height(w[0], w[1])) > 0.15) e = w; } if (i % 2 === 0 || i === q.length - 1) keep.push([e[0], e[1], s]); }); out.push({ R, side, pts: keep, foot: !!has(p[p.length >> 1][0]) }); } rows = []; prev = null; };
-  for (let s = a + 1; s <= b - 1; s += 1) { if (Math.round(s - a) % 12 === 0) yield null; const ideal = has(s) ? f.w * 0.5 : 0.7, cost = offs.map(() => 1e9), from = offs.map(() => 0); let any = false;
+  for (let s = a + 1; s <= b - 1; s += 1) { if (Math.round(s - a) % 12 === 0) yield null; const ideal = has(s) ? f.w * 0.5 : ASIDE[R.id] || 0.7, cost = offs.map(() => 1e9), from = offs.map(() => 0); let any = false;
     offs.forEach((o, j) => { const p = pt(s, o); if (G.look(p[0], p[1])) return; const h1 = G.height(p[0], p[1]), own = Math.abs(o - ideal) * (o < 0 ? 1.6 : 0.7); if (!prev) { cost[j] = own; any = true; return; } for (let k = Math.max(0, j - 3); k <= Math.min(offs.length - 1, j + 3); k++) { if (prev.cost[k] > 1e8) continue; const q = pt(prev.s, offs[k]), c = prev.cost[k] + own + Math.abs(k - j) * 0.5 + 25 * Math.max(0, Math.abs(h1 - G.height(q[0], q[1])) - 0.18); /* nobody climbs a bank where there is a way round it */ if (c < cost[j] && G.step(q, p)) { cost[j] = c; from[j] = k; any = true; } } });
     if (!any) { finish(); continue; } prev = { s, cost, from }; rows.push(prev); } finish(); return out;
 }
@@ -53,7 +56,7 @@ function beside(pts, G) { const free = pts.map((p, i) => { const a = pts[Math.ma
 function chain(list, G) { const L = list.map((o) => ({ ...o })); for (let again = true; again;) { again = false; for (let i = 0; i < L.length && !again; i++) for (let j = 0; j < L.length && !again; j++) { if (i === j) continue; for (const [ra, rb] of [[0, 0], [0, 1], [1, 0]]) { const A = ra ? [...L[i].pts].reverse() : L[i].pts, B = rb ? [...L[j].pts].reverse() : L[j].pts, p = A[A.length - 1], q = B[0]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 5 && G.line(p, q) && G.even(p, q)) { L[i] = { ...L[i], pts: [...A, ...B] }; L.splice(j, 1); again = true; break; } } } } return L; }
 
 // ---- where people cross: road, metres along it, how many go over and back. Kept away from the points where turning vehicles wait.
-const CROSS = [['kadri', 22, 5, 'Kadri Road, worn zebra before the divider begins'], ['krr-3', 18, 5, 'KRR Road at Bunts Hostel, worn zebra'], ['krr-2', 118, 4, 'KRR Road by the rickshaw stand'], ['krr-2', 80, 2, 'KRR Road between the shops'], ['krr-2', 38, 3, 'KRR Road by AJ Grand'], ['krr-1', 178, 2, 'KRR Road by the junction'], ['jyoti-n4', 42, 4, 'Balmatta Road at Jyoti Circle, worn zebra'], ['court-4', 100, 2, 'Court Road going down'], ['ksr-1', 55.5, 4, 'KS Rao Road by the church, end of the gap in the divider'] /* vehicles turn round in the gap at 60 to 72 m */, ['ksr-2', 94, 5, 'KS Rao Road by Hotel Manorama, gap in the divider'], ['ksr-2', 179, 7, 'KS Rao Road at City Centre, gap in the divider'], ['pvs-mg-3', 20, 6, 'MG Road at Jail Road, gap in the divider']];
+const CROSS = [['kadri', 22, 5, 'Kadri Road, worn zebra before the divider begins'], ['krr-3', 18, 5, 'KRR Road at Bunts Hostel, worn zebra'], ['krr-2', 118, 4, 'KRR Road by the rickshaw stand'], ['krr-2', 80, 2, 'KRR Road between the shops'], ['krr-2', 38, 3, 'KRR Road by AJ Grand'], ['krr-1', 178, 2, 'KRR Road by the junction'], ['jyoti-n4', 42, 4, 'Balmatta Road at Jyoti Circle, worn zebra'], ['court-4', 100, 2, 'Court Road going down'], ['ksr-1', 55.5, 4, 'KS Rao Road by the church, end of the gap in the divider'] /* vehicles turn round in the gap at 60 to 72 m */, ['ksr-2', 94, 5, 'KS Rao Road by Hotel Manorama, gap in the divider'], ['ksr-2', 179, 7, 'KS Rao Road at City Centre, gap in the divider'], ['pvs-mg-3', 20, 6, 'MG Road at Jail Road, gap in the divider'], ['hampan-bal', 125, 4, 'Balmatta Road at Hampankatta Junction, worn zebra']];
 function crossings(lines, G, T) {
   const out = []; for (const [id, s0, count, name] of CROSS) { const R = road(id), pick = (side, s) => { let best = null; for (const l of lines) if (l.R === R && l.side === side) l.pts.forEach((p, i) => { const d = Math.abs(p[2] - s); if (d < 1.6 && (!best || d < best.d)) best = { l, i, p, d }; }); return best; }; let done = null;
     for (const d of [0, 2, -2, 4, -4, 6, -6, 8, -8, 11, -11, 14, -14]) { const A = pick(-1, s0 + d), B = pick(1, s0 + d); if (!A || !B || !G.line(A.p, B.p, (v) => v < 2)) continue; done = { A, B, s: s0 + d }; break; } if (!done) { out.push({ name, road: id, s: s0, missing: true }); continue; }
@@ -117,13 +120,23 @@ function standing(G, height) {
     // drivers of the rickshaws in Kalakunj Road, people at the coconut stall, at the mouth of the lane to Narayan
     knot(-419.6, 239.6, 3, driver); put(-427.4, 239.4, 'phone', driver); knot(-431.8, 247.8, 2, driver); put(-437, 239.8, 'stand', driver); put(-421.8, 326.6, 'counter', { h: 1.2 }); put(-422.9, 328.4, 'stand', { h: 1.4 }); put(-420.4, 323.2, 'stand', { h: 2 }); knot(-352.4, 168.6, 2, driver); put(-372.8, 171.4, 'phone', { h: 1.2 }); put(-375.6, 227.2, 'stand', { h: 4.4 });
   }
+  for (const p of PLACES) if (p.people && OPEN.some((o) => p.roads.some((r) => r.id === o.id))) p.people({ front, knot, put, driver, OUT }); // a place can bring the people who stand there; only where its street is open, so not on phones
+  // Hampankatta (Street View of May 2025; not on phones): shoppers before the corner shops and the hotel, drivers by their rickshaws, somebody with the newspapers under the ficus. How many is estimated, and kept small: everybody in the city costs a little in every picture, wherever one stands
+  if (OPEN.some((o) => o.id === 'hampan-bal')) {
+    front('hpkala', [[0.45, 1.8, 'knot', 2]]); front('hpdhanya', [[0.3, 1.7, 'knot', 2]]); front('hpmegha', [[0.3, 1.6, 'stand']]); front('hpajantha', [[0.4, 1.7, 'knot', 2]]); front('hpjos', [[0.3, 1.8, 'stand', OUT]]); front('hpsalmon', [[0.55, 1.6, 'knot', 2]]); front('hpmayuri', [[0.4, 1.5, 'counter']]);
+    knot(-342, -908.8, 2, driver); put(-258.9, -860, 'squat', { h: 5.2, reach: 1.4 }); knot(-321, -878.4, 2, { reach: 1.4 });
+  }
   return S;
 }
+
+/** Round Hampankatta people keep to the footpaths and the strips before the shops: beside the islands, the wall between the two roads and over the open junction there is nothing to walk on. */
+const STRIPS = { 'hampan-hill3': 1, 'hampan-hill4': 1, 'hampan-market': 0 };
+function beaten(R, s, a, b) { if (/^ct-/.test(R.id)) return [0, 0]; /* the clock tower's road has walkers of its own on lines tried on foot: src/places/clocktower.people.js */ if (!/^hampan/.test(R.id)) return [a, b]; const f = s > 0 ? R.foot.r : R.foot.l, open = STRIPS[R.id]; if (open === 0 || open === s) return [a, b]; if (!f || (R.id === 'hampan-east' && s > 0)) return [0, 0]; return [Math.max(a, f.from || 0), Math.min(b, f.to ?? b)]; }
 
 /** In steps, for the background: everything that is worked out before anybody is drawn: lines to walk on, crossings, places to stand. */
 export function* planSteps(scene, { height, fleet, grid }) {
   const t0 = performance.now(); yield* grid.fill(scene); const T = fleet.T, G = ground(height, fleet, grid), t1 = performance.now(), raw = []; yield null;
-  for (const o of OPEN) { const R = road(o.id), a = (o.from ?? 0) + (o.shut?.includes('from') ? 1.5 : 0), b = (o.to ?? R.length) - (o.shut?.includes('to') ? 1.5 : 0); for (const s of [-1, 1]) { raw.push(...(yield* sideLines(R, a, b, s, G))); yield null; } }
+  for (const o of OPEN) { const R = road(o.id), a = (o.from ?? 0) + (o.shut?.includes('from') ? 1.5 : 0), b = (o.to ?? R.length) - (o.shut?.includes('to') ? 1.5 : 0); for (const s of [-1, 1]) { const [p, q] = beaten(R, s, a, b); if (q - p > 8) raw.push(...(yield* sideLines(R, p, q, s, G))); yield null; } }
   const lines = chain(raw, G).filter((l) => l.pts.some((p) => Math.hypot(p[0] - 380, p[1] + 370) > 16)); /* a stroll wholly inside Jyoti Circle would be in the traffic */ yield null; const over = crossings(raw, G, T); yield null;
   const busier = (e, n) => BUSY.reduce((m, [x, y, r, k]) => Math.max(m, 1 + k * Math.exp(-((x - e) ** 2 + (y - n) ** 2) / (2 * r * r))), 1), r = stream(977), walks = []; for (const l of lines) { let c = 0; for (let i = 1; i < l.pts.length; i++) { const [p, q] = [l.pts[i - 1], l.pts[i]]; c += Math.hypot(q[0] - p[0], q[1] - p[1]) * 0.024 * busier(p[0], p[1]) * (l.foot ? 1.25 : 1); } const pts = l.pts.map((p) => [p[0], p[1]]); const w = { pts, side: beside(pts, G), count: Math.floor(c + r()), width: l.foot ? 1.4 : 1.1 }; if (w.count > 0) walks.push(w); yield null; }
   for (const c of over) if (c.X) walks.push({ pts: c.pts, count: c.count, width: 0.9, cross: c.X, blocked: (e, n) => G.look(e, n) === 2, speed: 1.3 });

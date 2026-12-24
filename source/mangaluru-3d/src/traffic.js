@@ -7,12 +7,15 @@ import { PLACES, LAMPS_ALL } from './places/index.js';
 import { LEAN } from './lean.js';
 import { OPEN } from './route/fence.js';
 import { TRAFFIC as HK } from './places/hampan.data.js';
+const SB = {}, SHARE = {}, HALTS = [], YIELD = []; // the lanes round the bus stand are not there yet
 
 /** Balmatta Road goes on to Jyoti Circle, for computers. Phones do not load that stretch: there both ways end below Bunts Hostel as before. */
 const FAR = !LEAN.on && !!road('jyoti-n1');
-/** Hampankatta Junction: KS Rao Road goes on to it, and Balmatta Road runs over it. Only once it is open in src/route/fence.js; globalThis.openSouth = true tries it before that. On KS Rao Road the ways hksr and hksrn are the ends of these: */
+/** Hampankatta Junction: KS Rao Road goes on to it, and Balmatta Road runs over it. Only once it is open in src/route/fence.js; globalThis.openSouth = true tries it before that. On KS Rao Road the ways hksr, hksrh and hksrn are the ends of these: */
 export const SOUTH = FAR && (globalThis.openSouth ?? OPEN.some((o) => o.id === 'hampan-bal'));
-const JOINS = { hksr: ['climb', 'ks', 'thru', 'jin'], hksrn: ['down', 'kn', 'back', 'jout'] }, named = (L) => L.flatMap((k) => JOINS[k] || [k]);
+/** State Bank: the lanes round the maidan and the bus stand (src/places/statebank.stand.traffic.js). */
+export const WEST_SIDE = SOUTH && !!road('sb-bunder');
+const JOINS = { hksr: ['climb'], hksrh: ['ks', 'thru', 'jin'], hksrn: ['down', 'kn', 'back', 'jout'] }, named = (L) => L.flatMap((k) => JOINS[k] || [k]);
 
 // ---- boxes
 export const boxOf = (e, n, heading, L, W, pad = 0) => ({ e, n, c: Math.sin(heading), s: Math.cos(heading), l: L / 2 + pad, w: W / 2 + pad }); // forward = (c, s), right = (s, -c)
@@ -54,7 +57,7 @@ export function makePaths() {
 // KRR Road on to PVS Circle, MG Road, and KS Rao Road past Inland Ornate: round the poet's circle clockwise. On the left of the dividers, as measured.
   const over1 = (e, x, y) => { const w = Math.max(0, Math.min(1, (-88 - e) / 62)), u = w * w * (3 - 2 * w); return [e, (krrCentre(e) + x) * (1 - u) + (0.5 - (e + 150) * 0.095 + y) * u]; }; // from the junction's own lanes over to the measured road, too gently to notice
   const ring = (a, b, R) => { const o = []; for (let d = a; d <= b; d += 12) o.push([-532 + Math.sin(d * Math.PI / 180) * R, -131.4 + Math.cos(d * Math.PI / 180) * R]); return o; };
-  const west = ['pvs-krr-1', 'pvs-krr-2', 'pvs-krr-3', 'pvs-krr-4'], mgr = ['pvs-mg-2', 'pvs-mg-3', 'pvs-mg-4', 'pvs-mg-5', 'pvs-mg-6', 'pvs-mg-7', 'pvs-mg-8'], last = mgr.length - 1, fromLalbagh = (r) => [...mgr].reverse().flatMap((id, i) => lane(id, r, true, i ? 0 : 24, i === last ? 10 : 0)), /* MG Road: they come and go beyond the barricades */ mgIn = [...fromLalbagh(2.6), ...lane('pvs-mg', 3.4, true, 6, 14)], mgOut = [...lane('pvs-mg', 5.4, false, 16, 6), ...mgr.flatMap((id, i) => lane(id, 4.2, false, i ? 0 : 10, i === last ? 24 : 0))], kIn = west.flatMap((id, i) => lane(id, 3.7, true, i ? 0 : 4, i === 3 ? 6 : 2)), kOut = [...west].reverse().flatMap((id, i) => lane(id, 3.5, false, i ? 0 : 14, i === 3 ? 4 : 2));
+  const west = ['pvs-krr-1', 'pvs-krr-2', 'pvs-krr-3', 'pvs-krr-4'], mgr = ['pvs-mg-2', 'pvs-mg-3', 'pvs-mg-4', 'pvs-mg-5', 'pvs-mg-6', 'pvs-mg-7', 'pvs-mg-8', 'pvs-mg-9', 'pvs-mg-10', 'pvs-mg-11', 'pvs-mg-12', 'pvs-mg-13', 'pvs-mg-14'], last = mgr.length - 1, fromLalbagh = (r) => [...mgr].reverse().flatMap((id, i) => lane(id, r, true, i ? 0 : 24, i === last ? 10 : 0)), /* MG Road: they come and go beyond the barricades */ mgIn = [...fromLalbagh(2.6), ...lane('pvs-mg', 3.4, true, 6, 14)], mgOut = [...lane('pvs-mg', 5.4, false, 16, 6), ...mgr.flatMap((id, i) => lane(id, 4.2, false, i ? 0 : 10, i === last ? 24 : 0))], kIn = west.flatMap((id, i) => lane(id, 3.7, true, i ? 0 : 4, i === 3 ? 6 : 2)), kOut = [...west].reverse().flatMap((id, i) => lane(id, 3.5, false, i ? 0 : 14, i === 3 ? 4 : 2));
   const out0 = [...fromLalbagh(4.9), ...lane('pvs-mg', 5, true, 6, 32), [-320.4, 36], [-316.2, 28.8], [-311.4, 23.6], [-306, 19.6], ...kOut], in0 = turn(kIn, mgOut); // between the kerb and the triangle with the camera mast
   const past = [...turn([...lane('pvs-ksr', 4.2, false, 12), ...lane('orn-1', 4, false, 3, 14)], lane('orn-3', 4, false, 20, 2)), ...lane('orn-4', 4, false, 2, 8)], home = [...lane('orn-4', 4, true, 0, 2), ...lane('orn-3', 4, true, 2, 20), ...ring(192, 384, 12.2), ...lane('orn-1', 4, true, 14, 3), ...lane('pvs-ksr', 4.2, true, 0, 12)];
   const round1 = [[-322.8, 21], [-326, 12.6], [-332.4, 6.2], ...past], north1 = [...home, [-341.6, 8.2], [-335.6, 10], [-331.6, 14.2], [-330.4, 20.6]], down1 = [...mgIn, ...round1], up1 = [...north1, ...mgOut]; // round the paid booth on its triangle
@@ -67,7 +70,7 @@ export function makePaths() {
   const swing = (s, by) => by * Math.max(0, 1 - Math.abs(s - 57) / 21) ** 0.7, c3at = (s, x, by) => c3.at(s, x + swing(s, by)).slice(0, 2), over = span(6, c3.length - 20, 5).map((s) => c3at(s, -2.4, 1.75)), under = span(c3.length - 4, 6, -5).map((s) => c3at(s, 2.6, 1.1));
   const up = span(16, 164, 5).map((s) => courtPoint(s, UP).slice(0, 2)).concat(lane('court-2', 2.4, false, 4), over, top, lane('court-4', 1.4, false, 22, 24), foot), back = lane('court-4', 1.6, true, 16, 6).concat(under, lane('court-2', 2.6, true, 0, 4), span(164, 16, -5).map((s) => courtPoint(s, DOWN).slice(0, 2)));
   const hk = (k) => (SOUTH ? HK.ways[k].parts.flatMap((q) => (typeof q[0] === 'string' ? lane(...q) : [q])) : []);
-  const south = lane('ksr-2', 4.2, false, 20, 3).concat(lane('ksr-3', 4.2, false, 3, SOUTH ? 2 : 0), hk('hksr')), north = hk('hksrn').concat(lane('ksr-3', 4.2, true, SOUTH ? 2 : 0, 3), lane('ksr-2', 4.2, true, 3, 16)), // they run on beyond the barricades, so nobody vanishes in plain sight
+  const tail = (k) => lane('ksr-2', 4.2, false, 20, 3).concat(lane('ksr-3', 4.2, false, 3, SOUTH ? 2 : 0), hk(k)), round2 = tail('hksr'), south = tail('hksrh'), north = hk('hksrn').concat(lane('ksr-3', 4.2, true, SOUTH ? 2 : 0, 3), lane('ksr-2', 4.2, true, 3, 16)), // they run on beyond the barricades, so nobody vanishes in plain sight
     ksIn = lane('ksr-1', 4.2, false, 8, 8), ksOut = lane('ksr-1', 4.2, true, 14);
   // To Court Road from the south: past its mouth on the far carriageway, round the end of the divider where it is open (52.5 to 75.5 m), and back.
   const K = road('ksr-1'), round = [15, 45, 75, 105, 135, 165].map((a) => K.at(67 - 4.7 * Math.sin(a * Math.PI / 180), 4.7 * Math.cos(a * Math.PI / 180)).slice(0, 2)), toCourt = [...lane('ksr-1', 4.2, true, 14, 70), ...round, ...lane('ksr-1', 4.3, false, 70, K.length - 99), [-352.6, -265.4], [-346.8, -264.6], [-342.6, -261.2], [-340.9, -256]];
@@ -78,10 +81,10 @@ export function makePaths() {
   const JO = FAR ? [...['jyoti-n1', 'jyoti-n2', 'jyoti-n3'].flatMap((id) => lane(id, 3.7, false, 4, 2)), ...lane('jyoti-n4', 3.9, false, 3, 14), [386.2, -350.4], [390.4, -355.2], [397.6, -357.6], [405.6, -357], ...toE] : [], JI = FAR ? [...fromSW, [369.6, -370.4], [374.6, -361.4], [377, -352.6], ...['jyoti-n4', 'jyoti-n3', 'jyoti-n2', 'jyoti-n1'].flatMap((id, i) => lane(id, 3.8, true, i ? 2 : 20, 4))] : [];
   const across = !FAR ? {} : { jya: [...fromSW, [370, -371.4], [378, -364.6], [387, -360.2], [397.6, -357.8], [405.6, -357], ...toE], jyb: [...beside([...E1].reverse(), 5), ...lane('jyoti-e', 5, true, 6, 30), [404, -367.6], [394.6, -371.2], [386, -374.8], [378.6, -377.4], ...lane('jyoti-sw', 2.6, false, 28, 8), ...beside(S1, 2.6)] };
   const hampan = SOUTH ? Object.fromEntries(Object.keys(HK.ways).filter((k) => !JOINS[k]).map((k) => [k, hk(k)])) : {};
-  return Object.entries({ ...across, ...hampan,
+  return Object.entries({ ...across, ...hampan, ...(WEST_SIDE ? SB : {}),
     east: [...out0, ...span(-148, -88, 6).map((e) => over1(e, EAST, 3.5)), ...kE(-82, 80), ...eastEnd, ...kadriOut], out: turn([...out0, ...span(-148, -88, 6).map((e) => over1(e, EAST, 3.5)), ...kE(-82, 80), ...lane('krr-2', 2.9, false, 12, 6), ...lane('krr-3', 4.2, false, 8, 14)], [...lane('balmatta', 3.4, false, 22), ...JO]),
     west: [...kadriIn, ...westStart, ...kW(80, -82), ...span(-88, -148, -6).map((e) => over1(e, WEST, -3.7)), ...in0], balm: [...turn([...JI, ...lane('balmatta', 3.4, true, 0, 22)], [...lane('krr-3', 4.2, true, 20, 8), ...lane('krr-2', 3.2, true, 6, 12)]), ...kW(80, -82), ...span(-88, -148, -6).map((e) => over1(e, WEST, -3.7)), ...in0],
-    climb: [...kadriIn, ...westStart, ...kW(80, 16), ...turnUp, ...up, ...south], down: [...north, ...toCourt, ...back, ...turnOut, ...kE(22, 80), ...eastEnd, ...kadriOut],
+    climb: [...kadriIn, ...westStart, ...kW(80, 16), ...turnUp, ...up, ...round2], down: [...north, ...toCourt, ...back, ...turnOut, ...kE(22, 80), ...eastEnd, ...kadriOut],
     ks: [...down1, ...ksIn, ...south], kn: [...north, ...ksOut, ...up1],
     // out of Jail Road to the left, and into it across the gap in the divider
     jin: [...turn(lane('pvs-jail', 2.4, true, 4, 10), lane('pvs-mg-2', 4.6, true, 11, 0)), ...lane('pvs-mg', 3.4, true, 6, 14), ...round1, ...ksIn, ...south], jout: turn([...north, ...ksOut, ...north1, ...lane('pvs-mg', 5.4, false, 16, 6), ...lane('pvs-mg-2', 2.6, false, 24, 8)], lane('pvs-jail', 2.3, false, 10, 4)),
@@ -92,10 +95,11 @@ export function makePaths() {
 /** Who waits for whom. P waits before the place where its way first meets one of the others, within r metres of at. */
 export const GIVE = [
   ...(SOUTH ? HK.give.flatMap((G) => named([G.P]).map((P) => ({ ...G, P, with: named(G.with) }))) : []),
+  ...(WEST_SIDE ? YIELD : []), ...(WEST_SIDE ? ['sbloop', 'sbdown'].map((P) => ({ P, with: named(['hdown', 'heast', 'hksr']), at: [-522, -1169], r: 13 })) : []), // at the clock tower whoever comes round from Bunder Road lets in those who come down from Hampankatta
   ...(FAR ? [{ P: 'jya', with: ['out'], at: [399, -357.6], r: 9 }] : []), // Jyoti Circle: whoever goes straight on lets in those who come down from Bunts Hostel
   { P: 'down', with: ['west', 'balm', 'thru', 'east', 'out', 'back'], at: [-3, -6], r: 13, box: [-14, 8], merge: ['east', 'out', 'back'] },
   { P: 'out', with: ['west', 'climb', 'thru'], at: [320, 89], r: 26 }, { P: 'balm', with: ['west', 'climb', 'thru'], at: [312, 80], r: 30 },
-  { P: 'west', with: ['ks', 'kn', 'back'], at: [-326, 12], r: 19 }, { P: 'balm', with: ['ks', 'kn', 'back'], at: [-326, 12], r: 19 }, // out of KRR Road into MG Road
+  { P: 'west', with: ['ks', 'jin', 'kn', 'back'], at: [-326, 12], r: 19 }, { P: 'balm', with: ['ks', 'jin', 'kn', 'back'], at: [-326, 12], r: 19 }, // out of KRR Road into MG Road. jin comes round the booth in the same lane as ks: left out here, it met west nose to nose in the middle, kn stopped behind west, and the three blocked each other for good
   { P: 'ks', with: ['back'], at: [-326, 12], r: 14 }, { P: 'thru', with: ['ks'], at: [-338, 3], r: 13 }, { P: 'back', with: ['east', 'out'], at: [-304, 17], r: 13 }, // PVS Circle: whoever goes straight on
   { P: 'jin', with: ['ks', 'east', 'out'], at: [-383, 231.5], r: 11 }, { P: 'jout', with: ['ks', 'east', 'out'], at: [-387.6, 241.4], r: 12 }, // Jail Road
   { P: 'climb', with: ['ks', 'thru'], at: [-337, -274], r: 24, back: 9 }, { P: 'down', with: ['ks', 'thru'], at: road('ksr-1').at(65, -2).slice(0, 2), r: 8.5 },
@@ -105,7 +109,7 @@ export const GIVE = [
 const IN_ROAD = [{ ...boxOf(-320.4, -465.7, 0.03, 0.9, 0.7), kind: 'pole' },
   { ...boxOf(-316.4, 21.7, Math.PI / 2, 5.6, 2.4), kind: 'island' }, { ...boxOf(-335.3, 18, 0.2, 4.4, 3.6), kind: 'island' }, { ...boxOf(-335.7, 14.7, 0, 2.8, 2.8), kind: 'booth' }]; // PVS Circle
 /** Bus stops of the Jyoti stretch: [path, where a bus stands]. Every bus pulls in there and goes on after a while. */
-const STOPS = FAR ? [['out', [412.7, -230.6]], ['out', [425, -350]], ['jya', [425, -350]], ['balm', [388.6, -254]]] : [];
+const STOPS = FAR ? [['out', [412.7, -230.6]], ['out', [425, -350]], ['jya', [425, -350]], ['balm', [388.6, -254]], ...(WEST_SIDE ? HALTS : [])] : [];
 /** Bends where two abreast do not fit: whoever is behind falls back until there is room. */
 const NARROW = [{ at: [-346, -279], r: 15 }];
 const turnOf = (a, b) => { let d = Math.abs(a - b) % (2 * Math.PI); return d > Math.PI ? 2 * Math.PI - d : d; };
@@ -127,7 +131,7 @@ function rooms(P, all, still) {
 const HOLD = [[['east', 'out', 'down', 'back'], [297, 79], 0], [['west', 'climb', 'balm', 'thru'], [344, 107], 1], [['west', 'balm', 'thru'], [-52, -5], 0], [['climb', 'ks', 'thru'], [-326, -565], 1], [['kn', 'down', 'back'], [-316, -418], 0], [['kn', 'back'], [-392, -254], 1]];
 /** The signals of Hampankatta Junction, one round in seconds: Balmatta Road both ways, then KS Rao Road, then a while for people on foot. Lengths estimated. [way, where it waits, green from, green to] */
 export const ROUND = 84;
-export const SIGNALS = SOUTH ? HK.stops.flatMap(([k, e, n]) => named([k]).map((w) => [w, [e, n], ...(k === 'hksr' ? [49, 70] : [0, 44])])) : [];
+export const SIGNALS = SOUTH ? HK.stops.flatMap(([k, e, n, side]) => named([k]).map((w) => [w, [e, n], ...(side === 'ksr' ? [49, 70] : [0, 44])])) : [];
 const STRIP = new Float64Array(4 * 104), LANES = [-1, -0.5, 0, 0.5, 1], SLANT = 0.13; // SLANT: metres sideways per metre forward
 /** Whoever keeps far right of the path (a street laid out anew) meets the ones who cross it that much earlier. */
 const early = (k, c) => (k.merge ? 0 : Math.max(0, c.off - 1) * 1.6);
@@ -191,7 +195,8 @@ export class Traffic {
       this.cars.push(c); }
   }
   /** Someone who has waited long at a crossing is let in. */
-  letIn(dt) {
+  letIn(dt1) {
+    const dt = this.due = (this.due || 0) + dt1; if (dt < 0.1) return; this.due = 0; // looked at ten times a second
     const best = this.give.map((G) => { G.since += dt; const L = G.let === null ? null : this.cars.find((c) => c.id === G.let); if (L && (L.out || L.P !== G.P || L.s - L.L / 2 > G.end + 1 || G.since > 14)) { G.let = null; G.since = 0; } if (G.let !== null || G.since <= 3) return null; let b = null; for (const c of this.cars) { const n = c.s + c.L / 2; if (!c.out && c.P === G.P && n > G.stop - 3 && n < G.stop + 0.6 && c.held > 6 && (!b || c.held > b.held)) b = c; } return b; });
     this.give.forEach((G, i) => { const b = best[i]; if (!b || this.give.some((H, j) => j !== i && Math.hypot(H.spot[0] - G.spot[0], H.spot[1] - G.spot[1]) < 45 && (H.let !== null || best[j]?.held > b.held))) return; G.let = b.id; G.since = 0; }); // one at a time at each crossing, whoever has waited longest: let in together at PVS Circle, three of them blocked each other for good
   }
@@ -303,14 +308,24 @@ export const LEVELS = { auto: null, light: [1, 0], normal: [3.2, 0.05], heavy: [
 /** {k, jam}: how many times the basic fleet, and how full the road beyond is. */
 const LONGER = 1.2, /* the ways got longer with PVS Circle and Inland Ornate: that many more vehicles keep the street as full as before */ BASE = { east: 1050, out: 1000, west: 1060, balm: 990, climb: 1625, down: 1720, ks: 1160, kn: 1250, thru: 1925, back: 1955, jin: 1000, jout: 1050 };
 /** Shares and lengths of the ways, worked out from the ways themselves on computers; the stream over Jyoti Circle has its own share (dense in Street View, share by eye). The number of vehicles stays the same: a fifth more of them brought people under vehicles at the gap on MG Road (check-people heavy). QUICK: how much a way that has grown since BASE adds to its share. Phones keep BASE. */
-const QUICK = 0.25; let grown = null; const ways = () => (grown ||= !FAR ? { routes: ROUTES, len: BASE } : (() => { const P = makePaths(), len = Object.fromEntries(Object.entries(P).map(([k, q]) => [k, q.L - 12])), routes = [...ROUTES.map(([k, w]) => [k, w * (1 + Math.max(0, len[k] / BASE[k] - 1) * QUICK)]), ['jya', 9], ['jyb', 9], ...(SOUTH ? [['hdown', 7], ['hup', 7], ['heast', 4], ['hlink', 2], ['htheresa', 3]] : [])]; return { routes, len }; })());
-export function busy(level, hour = 12) { const L = LEVELS[level]; if (L) return { k: L[0] * LONGER, jam: L[1] }; const h = ((hour % 24) + 24) % 24, i = Math.floor(h), f = h - i, k = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * f; return { k: k * LONGER, jam: Math.max(0, Math.min(0.9, (k - 3.3) * 0.48)) }; }
+const QUICK = 0.25; let grown = null; const ways = () => (grown ||= !FAR ? { routes: ROUTES, len: BASE, more: 1 } : (() => { const P = makePaths(), len = Object.fromEntries(Object.entries(P).map(([k, q]) => [k, q.L - 12])), sum = (R) => R.reduce((a, [, w]) => a + w, 0);
+  // Hampankatta: every way that goes on to it gets as many more vehicles as it got longer since WAS, and the whole fleet grows by the same (`more`), so the older streets stay exactly as full as they were
+  const old = [...ROUTES.map(([k, w]) => [k, w * (1 + Math.max(0, (SOUTH ? WAS[k] : len[k]) / BASE[k] - 1) * QUICK)]), ['jya', 9], ['jyb', 9]]; if (!SOUTH) return { routes: old, len, more: 1 };
+  const routes = [...old.map(([k, w]) => [k, WAS[k] && len[k] > WAS[k] + 9 ? w * len[k] / WAS[k] * FEWER[k === 'climb' || k === 'down' ? 0 : 1] : w]), ['hdown', 6], ['hup', 3], ['heast', 4], ['hlink', 1], ['htheresa', 2]]; return { routes, len, more: sum(routes) / sum(old) / (1 - PART) }; })());
+/** Share of all vehicles that drive round State Bank. They are put between the others, so the older streets keep exactly theirs. */
+const PART = WEST_SIDE ? 0.22 : 0, HERE = Object.entries(SHARE).map(([k, [, w]]) => [k, w]);
+/** On a longer way fewer vehicles are waiting to set out again, so more of them are on the road at once: these shares, Court Road's ways and the others, keep the older streets about as full as before (counted at Bunts Hostel, City Centre and PVS Circle, before and after). */
+const FEWER = [0.9, 0.66];
+/** Lengths of the ways before they went on to Hampankatta. */
+const WAS = { east: 1662, out: 2083, west: 1682, balm: 2124, climb: 1620, down: 1717, ks: 1733, kn: 1755, jin: 1358, jout: 1391, thru: 1922, back: 1954 };
+export function busy(level, hour = 12) { const L = LEVELS[level]; const more = LONGER * ways().more; if (L) return { k: L[0] * more, jam: L[1] }; const h = ((hour % 24) + 24) % 24, i = Math.floor(h), f = h - i, k = DAY[i] + (DAY[(i + 1) % 24] - DAY[i]) * f; return { k: k * more, jam: Math.max(0, Math.min(0.9, (k - 3.3) * 0.48)) }; }
 /** Where only the vehicles near the viewer really drive, the queues further on that hold them up are missing. That many times more vehicles keep the street as full as with everybody driving (scripts/check-near.mjs). MOST: vehicles there can be at once. */
-export const AROUND = 1.35, MOST = FAR ? 620 : 470;
+export const AROUND = 1.35, MOST = WEST_SIDE ? 800 : FAR ? 620 : 470; // a good fifth drives round State Bank
 /** The basic fleet and more behind it, always the same ones in the same order. */
 export function crowdFleet(n) {
-  const keep = seed; seed = 977; const pick = (T) => { let x = rnd() * T.reduce((a, t) => a + t[1], 0); for (const t of T) if ((x -= t[1]) < 0) return t[0]; return T[0][0]; }, { len, routes } = ways(), out = [];
+  const keep = seed; seed = 977; const pick = (T) => { let x = rnd() * T.reduce((a, t) => a + t[1], 0); for (const t of T) if ((x -= t[1]) < 0) return t[0]; return T[0][0]; }, { len, routes } = ways(), out = []; let west = 0, own = 7331; const other = (f) => { const was = seed; seed = own; const v = f(); own = seed; seed = was; return v; };
   const add = (f, i) => { const home = f.two ? (rnd() < 0.3 ? rr(0.3, 1) : rr(-1, -0.1)) : f.L > 6 ? rr(-0.25, 0.1) : rnd() < 0.42 ? rr(0.35, 1) : rr(-0.8, 0.1); out.push({ ...f, off: 0, lane: home, home, i }); };
-  for (let i = 0; i < n; i++) { if (i < FLEET.length) { add(FLEET[i], i); continue; } const path = pick(routes); let kind = pick(MIX); if (kind.startsWith('bus') && (path === 'climb' || path === 'down')) kind = 'auto'; const [L, W, wb, v0] = SIZE[kind]; add({ kind, path, s: rnd() * len[path], off: 0, v0: v0 * rr(0.78, 1.02), L, W, wb, two: kind === 'bike' || kind === 'scooter' }, i); }
+  for (let i = 0; i < n; i++) { if (i >= FLEET.length && Math.floor(i * PART) > west) { west++; other(() => { const path = pick(HERE), kind = SHARE[path][0] === 'bus' ? pick([['bus', 3], ['busRose', 1], ['busNight', 1]]) : pick(SHARE[path][0] === 'small' ? MIX.filter(([q]) => !q.startsWith('bus')) : MIX), [L, W, wb, v0] = SIZE[kind]; add({ kind, path, s: rnd() * len[path], off: 0, v0: v0 * rr(0.78, 1.02), L, W, wb, two: kind === 'bike' || kind === 'scooter' }, i); }); continue; }
+    if (i < FLEET.length) { add(FLEET[i], i); continue; } const path = pick(routes); let kind = pick(MIX); if (kind.startsWith('bus') && (path === 'climb' || path === 'down')) kind = 'auto'; const [L, W, wb, v0] = SIZE[kind]; add({ kind, path, s: rnd() * len[path], off: 0, v0: v0 * rr(0.78, 1.02), L, W, wb, two: kind === 'bike' || kind === 'scooter' }, i); }
   seed = keep; return out;
 }

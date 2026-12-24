@@ -6,7 +6,7 @@ import { TOWN as DATA, SHIFT } from './data/town.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvas, rr, rnd, pick, setSeed, leafCard } from './textures.js';
 import { place, clock, AIR } from './reveal.js';
-import { terrainHeight } from './terrain.js';
+import { terrainHeight as withHumps, without } from './terrain.js';
 import { covered } from './route/ground.js';
 import { LEAN } from './lean.js';
 import { around } from './route/roads.js';
@@ -16,6 +16,7 @@ import { BUILDINGS, PLACES, REPLACES } from './places/index.js';
 /** Tags of the blocks marked keep in rough.js: the parts of the town that clear guessed blocks from their ground leave these alone, also where another block stands on or in them. */
 const KEPT = new Set();
 
+const terrainHeight = without(withHumps); // squares of 10 m: a hump would become a hill
 const SPAN = 800; export const farHeight = terrainHeight;
 const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 /** Is this spot free of roads and modelled buildings, with some room around it? */

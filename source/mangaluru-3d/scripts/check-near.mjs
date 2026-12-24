@@ -2,7 +2,7 @@
 // same viewer riding along the streets and jumping between places, and compares: vehicles within 200 m, their speed, overlaps, anyone appearing in plain sight, and the time it takes.
 // node scripts/check-near.mjs            three side by side
 import { spawn } from 'node:child_process';
-import { Traffic, AROUND, MOST, crowdFleet, busy, FLEET, parking, boxOf } from '../src/traffic.js';
+import { Traffic, AROUND, MOST, WEST_SIDE, crowdFleet, busy, FLEET, parking, boxOf } from '../src/traffic.js';
 import { EDGE } from '../src/site.js';
 import { LAMPS_ALL as LAMPS } from '../src/places/index.js';
 if (process.argv.length < 3) { const codes = await Promise.all([['normal', 300], ['jam', 300], ['normal', 240]].map((a) => new Promise((ok) => spawn(process.execPath, [process.argv[1], ...a], { stdio: 'inherit' }).on('exit', ok)))); process.exit(codes.some(Boolean) ? 1 : 0); }
@@ -11,7 +11,7 @@ const corners = (b) => { const o = []; for (const x of [-1, 1]) for (const y of 
 const apart = (a, b, x, y) => { const s = (B) => { const q = corners(B).map(([e, n]) => e * x + n * y); return [Math.min(...q), Math.max(...q)]; }, [p, q] = s(a), [r, t] = s(b); return q <= r + 0.02 || t <= p + 0.02; }, hit = (a, b) => ![[a.c, a.s], [a.s, -a.c], [b.c, b.s], [b.s, -b.c]].some(([x, y]) => apart(a, b, x, y));
 /** The viewer: rides along Court Road and the way round by PVS Circle at 15 m/s, standing still for a while in between, then jumps from place to place. */
 function run(near) {
-  const T = new Traffic(crowdFleet(Math.min(near ? MOST : 350, Math.round(FLEET.length * k * (near ? AROUND : 1)))), parked, { jam }), ways = [T.paths.climb, T.paths.thru]; for (let i = 0; i < 240; i++) T.step(1 / 30); T.eye = { e: 0, n: 0 }; if (near) T.reach = reach;
+  const T = new Traffic(crowdFleet(Math.min(near ? MOST : WEST_SIDE ? 450 : 350 /* with State Bank a good fifth drives there: the older streets keep the 350 they were compared with */, Math.round(FLEET.length * k * (near ? AROUND : 1)))), parked, { jam }), ways = [T.paths.climb, T.paths.thru]; for (let i = 0; i < 240; i++) T.step(1 / 30); T.eye = { e: 0, n: 0 }; if (near) T.reach = reach;
   const legs = [[ways[0], 0, 1500, 15], [ways[0], 900, 900, 40], [ways[1], 100, 1000, 15], ...[0, 700, 1500].map((s) => [ways[1], s, s, 15])], got = []; let ms = 0, steps = 0, over = 0, popped = 0, held = 0; const was = new Map();
   for (const [P, a, b, v] of legs) { const sec = a === b ? v : (b - a) / v; let jump = true, sum = 0, speed = 0, n = 0, m = 0;
     for (let t = 0; t < sec; t += dt) { [T.eye.e, T.eye.n] = P.at(a + (b > a ? v * t : 0)); const q = performance.now(); T.step(dt); ms += performance.now() - q; steps++;

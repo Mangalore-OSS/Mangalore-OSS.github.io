@@ -23,6 +23,27 @@ A place is not finished before its plants have been compared, just like its fron
 | Areca palm, *Areca catechu* | `areca` | very thin straight stem with white rings, smooth green sheath, small crown of about ten leaves, nuts below the sheath |
 | Royal palm, *Roystonea regia* | `royal` | thick pale stem like a column, long green sheath |
 | Golden cane palm, *Dypsis lutescens* | `cane` | many thin yellowish stems from one foot, in beds and pots. Sold as "areca", but another plant |
+| Brush palm on the divider of Balmatta Road, **species not settled** | `brush`, `brush2` (`src/places/clocktower.palm.js`) | about 5 m, smooth grey stem, leaves full like a brush because the leaflets stand out all round the stalk. Foxtail palm, *Wodyetia bifurcata*, is possible; it is not areca. Needs a near picture of one leaf and of the fruit (Street View `vUR5OoydQYd07JlPLheK_w`, heading 300, May 2025) |
+| Sealing-wax palm, *Cyrtostachys renda* | `sealing` (in `src/places/mgroad.palm.js`) | scarlet sleeves under the crowns, a clump of thin ringed stems, stiff upright leaves. In the planter of the hotel on MG Road |
+
+**Kinds to look for along these streets.** General knowledge, to help naming from a picture; it is not a record that they stand here.
+
+| Kind | Tell it by |
+| --- | --- |
+| Rain tree, *Samanea saman* | very wide flat umbrella crown, wider than high, over half a road; fine divided leaves that fold in the evening; thick low branches |
+| Peepal, *Ficus religiosa* | heart-shaped leaves with a long drawn tip that tremble; pale trunk with ribs; often a platform round its foot |
+| Banyan, *Ficus benghalensis* | roots hanging from the branches down to pillars; big oval leathery leaves |
+| Mango, *Mangifera indica* | dense dark round dome; long narrow leaves in bunches, new ones reddish or yellow-green |
+| Jackfruit, *Artocarpus heterophyllus* | dark glossy dense crown; large fruit straight from the trunk |
+| Indian almond (badam), *Terminalia catappa* | branches in flat storeys; big leaves, some turning red |
+| Gulmohar, *Delonix regia* | flat light crown, feathery leaves, red flowers from about April to June, long woody pods |
+| Copperpod, *Peltophorum pterocarpum* | feathery leaves, upright yellow flowers, flat copper-brown pods |
+| Mast tree (false ashoka), *Monoon longifolium* | narrow column, long hanging leaves with waved edges |
+| Pongam, *Pongamia pinnata* | round crown, shining leaves in fives to sevens, small flat pods |
+| Neem, *Azadirachta indica* | leaves divided into toothed sickle-shaped leaflets, light airy crown |
+| Tamarind, *Tamarindus indica* | dense round crown of very small leaflets, brown curved pods |
+| Frangipani, *Plumeria* | thick blunt branches, leaves in tufts at their ends |
+| Banana, *Musa* | no wood; very large leaves torn in strips |
 
 In a place: `P.palm(e, n, height, [lean e, lean n], leafLength, leaves, 'areca')`, or `P.grow('areca', e, n, size)`. For a clump use `P.palms.add('cane', ...)` several times.
 

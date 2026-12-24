@@ -16,6 +16,7 @@ Racing, driving, crashing, and everything else that is made up. It stands on top
 | `things.js` | Drawings of the things in the way (`KINDS`) |
 | `race/` | Menu, countdown, clock, checkpoints, best times |
 | `handling.js` | How a vehicle speeds up, turns, climbs and brakes |
+| `spill.js` | Falling off a motorbike or a scooter, harmlessly, and getting up again |
 | `play.js` | Steering, walking, cameras |
 | `crash/` | Dents, glass, loose parts, people who bounce and get up again |
 
@@ -55,3 +56,12 @@ node scripts/check-crash.mjs
 ```
 
 The form of every file is in `schemas/game-*.schema.json`, and explained in `docs/FILE-GUIDE.md`.
+
+## A new vehicle to drive
+
+1. Its numbers in `content/vehicles.json`, and where they come from at the top of `handling.js`.
+2. How far it may go: `LIMITS` in `src/route/fence.js`.
+3. Its outside in `src/vehicle/`. Its inside is one more line in `src/vehicle/insides.js`, which phones never fetch, or for a car in `src/vehicle/carinsides.js`, where phones keep one at a time.
+4. Which kind of the traffic it is: `DRIVES`, `KIND` and `WORD` in `swap.js`. Its weight in a knock: `HEAVY` in `crash/index.js`.
+5. Its engine and horn in `src/sound/`, its icon in `src/ui/icons.js`, its line in `MODES` of `src/ui/index.js` and in `KINDS` of `src/ui/controls.js`.
+6. `node scripts/check-handling.mjs` and `node scripts/check-fence.mjs` try every vehicle in the file.

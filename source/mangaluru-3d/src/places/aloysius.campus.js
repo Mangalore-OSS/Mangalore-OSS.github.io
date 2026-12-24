@@ -9,6 +9,7 @@ import { inside, along, burns } from './aloysius.area.js';
 import { MID, EAST, WEST, WALL, RAIL, BED, FIELD, GOALS, TREES, PALMS, NORTHCOURT, SOUTHCOURT, STAR, COURTMAST, onCourt, edge } from './aloysius.campus.data.js';
 import { H, lay, line, litter, walk, shift, turned, every } from './aloysius.hill.kit.js';
 import { courts } from './aloysius.campus.courts.js';
+import { RISES, rise } from '../route/rises.js';
 
 const GREY = '#93a2a8', PALE = '#a7b4b8', FOOT = '#76858a', CREAM = '#e2d3a4', COPE = '#d3c08a', IRON = '#d9dcda', GREEN = '#1f6a55', EARTH = '#b9654a';
 Object.assign(ART, {
@@ -60,18 +61,24 @@ function* walls(k, S) {
   { const [e, n] = walk(shift(EAST, -1))[1](walk(EAST)[0] * 0.64), y = H(e, n); k.frame(e, y, n, 0.5); k.tube('bark', [[0, -0.6, 0], [0.05, 7.4, 0.02]], 0.12, '#6f5d4c', 8, 0.085); k.tube('paint', [[0.12, 0, -0.05], [0.13, 3.1, -0.05]], 0.05, '#9c3a30', 7); k.box('metal', -0.22, 2.7, -0.32, 0.46, 0.6, 0.22, '#a8adab'); k.box('wood', -0.9, 6.9, -0.05, 1.8, 0.09, 0.09, '#5d4c3d'); for (const x of [-0.75, 0.75]) turned(k, 'paint', x, 6.99, 0, [[0.05, 0], [0.06, 0.05], [0.03, 0.12], [0.001, 0.13]], '#e4ded2', 7); }
 }
 
-/** Dark worn tar from wall to wall, paler where the wheels run, a drain along the wall, the flat bump behind the gate. */
+/** Dark worn tar from wall to wall, paler where the wheels run, a drain along the wall, the bump behind the gate. */
 /** The tar goes on over the whole mouth before Gate 1, about ten metres [drive] 2:08, up to the edge line of the hill road, and to the yard of the chapel; in between lay bare earth. */
 const MOUTHS = [[[-2.6, -383.6], [-1.8, -383.2], [1.2, -384.9], [0.3, -386], [-0.3, -387.4], [-0.6, -389.3], [1.7, -391.9], [-1.5, -391.4], [-4.6, -390.9], [-5.6, -390.7], [-5.4, -390], [-4.6, -387], [-3.9, -385]], [[9.7, -264.9], [14.6, -264.3], [14.2, -261], [13.3, -260], [11.3, -260], [10.3, -262.4]]], atMouth = (e, n) => MOUTHS.some((Q) => inside(Q, e, n) || Q.some((p) => Math.hypot(p[0] - e, p[1] - n) < 1.3));
+const HUMP = RISES.find((r) => r.id === 'campus-h1'), onHump = (x, y) => [HUMP.at[0] + HUMP.u[0] * x + HUMP.v[0] * y, HUMP.at[1] + HUMP.u[1] * x + HUMP.v[1] * y];
+/** The round back of the bump as one sheet with a corner at every corner of its record: x across the road, y along it. */
+function hump(k) {
+  const X = [0, 0.3, ...Array.from({ length: 5 }, (_, i) => 0.3 + (HUMP.L - 0.6) * (i + 1) / 6), HUMP.L - 0.3, HUMP.L], Y = HUMP.Y.map((q) => q[0]), pos = [], uv = [], id = [], w = Y.length;
+  for (const x of X) for (const y of Y) { const [e, n] = onHump(x, y); pos.push(e, H(e, n) + rise(e, n) + 0.068, -n); uv.push(e, n); } for (let i = 0; i < X.length - 1; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j; id.push(a, a + 1, a + w, a + 1, a + w + 1, a + w); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(id); g.computeVertexNormals(); if (g.attributes.normal.getY(0) < 0) { g.setIndex(id.map((_, i) => id[i - i % 3 + [0, 2, 1][i % 3]])); g.computeVertexNormals(); } k.frame(); k.add('conc', g, '#6a645c');
+}
 function* tar(k) {
   const W = edge(1, 0.02), E = edge(-1, 0.02); lay(k, 'conc', [...W, ...[...E].reverse()], 0.046, '#5d5753', { cell: 1.7 }); for (const [i, Q] of MOUTHS.entries()) lay(k, 'conc', Q, 0.034, i ? '#665f59' : '#716a63', { cell: 1.2 }); yield null;
   for (const d of [1.05, -0.95]) line(k, 'conc', shift(MID, d), 0.75, 0.06, '#615b56', { step: 2 }); for (const [d, w, c] of [[-0.18, 0.34, '#4a4642'], [-0.42, 0.1, '#3a3835']]) line(k, 'conc', shift(E, d < -0.3 ? 0.46 : 0.17), w, c === '#3a3835' ? 0.072 : 0.066, c, { step: 1.8 }); line(k, 'conc', shift(W, -0.2), 0.36, 0.066, '#554d44', { step: 1.8 }); yield null;
   // patches and cracks: small, as far as the film shows them [drive] 2:23
   const [L, a] = walk(MID), at = (s, x, y) => { const p = a(s); return [p[0] + p[2] * x - p[3] * y, p[1] + p[3] * x + p[2] * y]; }; for (const [s, y, w, l] of [[26, 1.4, 1.2, 1.7], [61, -1.6, 0.9, 2.6], [88, 0.7, 1.5, 1.2]]) lay(k, 'conc', [at(s, 0, y - w / 2), at(s, l, y - w / 2 + 0.12), at(s, l - 0.15, y + w / 2), at(s, 0.1, y + w / 2 - 0.1)], 0.076, pick(['#4f4a46', '#6b645d']), { cell: 1.5 });
   for (const s of [19, 47, 74, 96]) { const Q = []; let y = rr(-2.6, -1); for (let x = 0; x < 5; x += 0.8) Q.push(at(s + x * 0.5, x * 0.2, y += rr(0.4, 0.95))); line(k, 'dark', Q, 0.02, 0.078, '#37332f', { step: 0.8 }); } yield null;
-  // the bump: 1.1 m along the road, slanting blocks of yellow and white, half worn off [drive] 2:13
-  const s0 = 5.2, w = 2.35, up = [0.075, 0.1, 0.1, 0.075]; for (let j = 0; j < 3; j++) lay(k, 'conc', [at(s0 + j * 0.37, 0, -w), at(s0 + j * 0.37 + 0.37, 0, -w), at(s0 + j * 0.37 + 0.37, 0, w), at(s0 + j * 0.37, 0, w)], up[j] - 0.012, '#6a645c', { cell: 0.9 });
-  for (let i = 0; i < 9; i++) for (const j of [0, 1]) { const y0 = -w + 0.06 + i * 0.52, q = j ? 0.1 : 0; if (rnd() < 0.08) continue; lay(k, 'paint', [at(s0 + 0.06 + j * 0.52, 0, y0 + q), at(s0 + 0.5 + j * 0.52, 0, y0 + 0.14 + q), at(s0 + 0.5 + j * 0.52, 0, y0 + 0.44 + q), at(s0 + 0.06 + j * 0.52, 0, y0 + 0.32 + q)], 0.104, (i + j) % 2 ? pick(['#c9c4b4', '#b5afa0']) : pick(['#c79a34', '#b58b32']), { cell: 0.6 }); } yield null; void L;
+  // the bump behind the gate: its shape comes from the record (src/data/humps/campus.json), so what is drawn is what feet and wheels go over (src/route/rises.js). Slanting blocks of yellow and white, half worn off [drive] 2:13
+  hump(k); for (let i = 0; i < 9; i++) for (const j of [0, 1]) { const x = 0.05 + i * 0.51 + (j ? 0.08 : 0), y = j ? 0.03 : -0.49; if (rnd() < 0.08) continue; lay(k, 'paint', [onHump(x, y), onHump(x + 0.12, y + 0.46), onHump(x + 0.42, y + 0.46), onHump(x + 0.3, y)].map((p) => p.slice(0, 2)), (e, n) => 0.082 + rise(e, n), (i + j) % 2 ? pick(['#c9c4b4', '#b5afa0']) : pick(['#c79a34', '#b58b32']), { cell: 0.09 }); } yield null; void L;
 }
 
 /** Patala Ground: beaten red earth, paler and darker where people play, its two goals. */

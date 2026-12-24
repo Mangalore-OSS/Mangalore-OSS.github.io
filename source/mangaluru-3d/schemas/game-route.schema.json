@@ -167,16 +167,21 @@
   },
   "modes": {
    "type": "array",
-   "description": "Ways of going, if not all four. any: automatic, on foot and with every vehicle that is marked with an arrow. Only for free routes.",
+   "description": "Ways of going, if not all of them. any: automatic, on foot and with every vehicle that is marked with an arrow. Only for free routes.",
    "minItems": 1,
-   "maxItems": 5,
+   "maxItems": 10,
    "items": {
     "enum": [
      "any",
      "walk",
      "auto",
      "car",
-     "bus"
+     "bus",
+     "ape",
+     "scooter",
+     "bike",
+     "ace",
+     "truck"
     ]
    }
   },

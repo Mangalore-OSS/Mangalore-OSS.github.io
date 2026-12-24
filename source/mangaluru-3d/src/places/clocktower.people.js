@@ -1,0 +1,65 @@
+// People between Hampankatta and the clock tower: on both pavements, before the shops, at the buses and rickshaws, round the tower. Bodies, clothes and walking: src/people, the same crowd as in the other streets.
+// Lines s15 and s16: on every picture there are people on both sides, walking and waiting. How many, where exactly and what they do is ESTIMATED; nobody is a picture of a real person.
+// The walkers on the footpaths of the ct- roads are these; src/people/join.js leaves those roads out, or there would be two crowds on one pavement.
+// Made after the first picture, a little at a time, and only when somebody is near. Phones load none of it.
+import * as THREE from 'three';
+import { place } from '../reveal.js';
+import { crowdSteps } from '../people/crowd.js';
+import { LEAN } from '../lean.js';
+import { groundHeight } from '../terrain.js';
+import DATA from './clocktower.data.js';
+import { along } from './clocktower.standing.js';
+
+const SIZE = { bus: [11, 2.6], busRose: [11, 2.6], busNight: [11, 2.6], truck: [7.5, 2.4], ace: [3.8, 1.5], auto: [2.7, 1.3], eauto: [2.7, 1.3], scooter: [1.9, 0.75], bike: [2, 0.8] }, inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
+/** Nobody stands in a vehicle, a house or a pole. */
+const taken = (e, n, m = 0.3) => DATA.standing.some(([k, x, y, deg]) => { const [L, W] = SIZE[k] || [4.4, 1.8], h = deg * Math.PI / 180, a = e - x, b = n - y; return Math.abs(a * Math.sin(h) + b * Math.cos(h)) < L / 2 + m && Math.abs(a * Math.cos(h) - b * Math.sin(h)) < W / 2 + m; }) || DATA.buildings.some((b) => b.p && Math.hypot(b.p[0][0] - e, b.p[0][1] - n) < 90 && inPoly(b.p, e, n)) || DATA.lamps.some((l) => Math.hypot(l.e - e, l.n - n) < 0.45) || DATA.trees.some((t) => Math.hypot(t.e - e, t.n - n) < 0.6);
+const random = (seed) => { let a = seed; return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; }; };
+
+/** Everybody who stands: s along the road, off to the side, what he or she does; a number makes a group of so many who talk. */
+function spots() {
+  const r = random(9187), out = [], auto = { role: 'auto' }; let gid = 0;
+  const put = (e, n, pose, o = {}) => { for (let d = 0; d < 1.6; d += 0.3) for (let k = 0; k < (d ? 8 : 1); k++) { const x = e + Math.sin(k * 0.785 + d) * d, y = n + Math.cos(k * 0.785 + d) * d; if (taken(x, y) || out.some((q) => Math.hypot(q.e - x, q.n - y) < 0.62)) continue; out.push({ e: x, n: y, pose, ...o }); return true; } return false; };
+  const knot = (e, n, c, o = {}) => { const group = 'ct' + gid++, a0 = r() * 6; for (let i = 0; i < c; i++) { const a = a0 + i * 6.283 / c + (r() - 0.5) * 0.8, d = c < 3 ? 0.45 : 0.55 + r() * 0.25; put(e + Math.sin(a) * d, n + Math.cos(a) * d, r() < 0.62 ? 'talk' : r() < 0.6 ? 'stand' : 'phone', { group, ...o }); } };
+  /** On the road's own measure. look: degrees from straight across, 0 = at the road, 180 = at the shops. */
+  const at = (s, off, pose, look = 0, o = {}) => { const [e, n, h] = along(s, off); if (typeof pose === 'number') knot(e, n, pose, o); else put(e, n, pose, { h: (h + (off > 0 ? -90 : 90) + look + (r() - 0.5) * 40) * Math.PI / 180, ...o }); };
+  // west side: before the low shops, the gold shop, the stepped shop
+  for (const [s, off, pose, look] of [[14, 14.6, 'stand', 180], [19, 14.4, 2], [27, 15, 'phone', 0], [33, 14.7, 'stand', 180], [36, 14.2, 2], [44, 14.6, 'call', 20], [50, 14.6, 'stand', 180], [66, 14.4, 'stand', 0]]) at(s, off, pose, look);
+  // where the buses stand: a loose crowd that waits, some at the doors
+  for (let i = 0; i < 15; i++) at(88 + i * 1.65 + r(), 13.2 + r() * 1.9, r() < 0.45 ? 'stand' : r() < 0.6 ? 'phone' : 'talk', -50 + r() * 70); at(98.8, 12.7, 'stand', 0); at(99.4, 13.2, 'stand', 0); at(97.6, 12.7, 'talk', 160, { opts: { role: 'conductor' } });
+  // shops further down, clothes sellers, the hotel
+  for (const [s, off, pose, look] of [[114, 14.7, 2], [118, 14.9, 'stand', 180], [126, 14.6, 'phone', 0], [131, 14.8, 3], [137, 15, 'stand', 180], [144, 14.6, 2], [149, 14.8, 'stand', 180], [154, 14.4, 'call', 30], [160, 14.2, 'stand', 0], [164, 14.8, 2], [168, 14.5, 'stand', 180], [172, 15, 'stand', 180], [177, 14.6, 3], [182, 14.8, 'stand', 180], [188, 14.3, 2], [193, 14.7, 'phone', 0], [199, 14.6, 'stand', 180], [204, 14.4, 2], [209, 14.8, 'stand', 180], [213, 14.2, 'stand', 0]]) at(s, off, pose, look);
+  // drivers by their rickshaws
+  for (const [s, off, pose] of [[57, 14, 2], [62.5, 14, 'phone'], [67, 13.9, 'stand'], [124, 12.8, 2], [141, 12.8, 3], [146.5, 12.7, 'squat']]) at(s, off, pose, 0, { opts: auto }); knot(-548.4, -1141, 3, { opts: auto }); knot(-571.8, -1151, 2, { opts: auto }); knot(-495.2, -1151, 3, { opts: auto }); put(-494.6, -1147.4, 'phone', { opts: auto });
+  // side of the painted wall: few who stand, most at the gate of the college and at its crossing
+  for (const [s, off, pose, look] of [[24, -12.2, 'stand', 0], [58, -12.6, 2], [83, -12.4, 'phone', 0], [112, -13.6, 2], [118, -13.4, 3], [124, -13.8, 'stand', 0], [129, -14, 'phone', 0], [152, -15.8, 2], [170, -16, 'stand', 0], [196, -16.2, 2]]) at(s, off, pose, look, { opts: s > 105 && s < 156 ? { role: 'student' } : undefined });
+  // corner shops, both sides of the tower, the way under the road, stalls
+  for (const [e, n, c] of [[-513.4, -1112.6, 2], [-521.6, -1118.4, 3], [-531.4, -1124.4, 2], [-540.2, -1129.6, 2], [-552.4, -1141.6, 3], [-562.6, -1146.6, 2], [-578.4, -1156, 2], [-589.6, -1163.8, 3], [-595.6, -1167.4, 2], [-603.4, -1172.6, 2], [-492.6, -1143, 2], [-494.4, -1159.6, 3], [-499.6, -1166.4, 2], [-538.8, -1181.8, 2], [-547.4, -1174, 2], [-560.4, -1174.2, 2], [-571.4, -1182, 3], [-583, -1190.6, 2], [-537.6, -1206, 2], [-540.6, -1221, 2]]) knot(e, n, c);
+  for (const [e, n, h, pose] of [[-509.8, -1110, 330, 'stand'], [-517.6, -1115.8, 320, 'stand'], [-527, -1121.4, 150, 'phone'], [-535.4, -1126.8, 320, 'stand'], [-547, -1135, 300, 'stand'], [-557.6, -1143.8, 140, 'call'], [-568, -1152.6, 330, 'stand'], [-584.6, -1160.4, 150, 'stand'], [-599.6, -1170, 320, 'stand'], [-606.4, -1173.8, 60, 'phone'], [-552.6, -1174.6, 330, 'stand'], [-566, -1178, 320, 'stand'], [-577, -1186.6, 330, 'squat'], [-590, -1195.6, 320, 'stand'], [-497.6, -1162.6, 300, 'stand'], [-534.8, -1192, 100, 'stand']]) put(e, n, pose, { h: h * Math.PI / 180 });
+  return out;
+}
+const side = (off, a, b) => { const o = []; for (let s = a; s <= b; s += 6) o.push(along(s, typeof off === 'function' ? off(s) : off).slice(0, 2)); return o; };
+/** Ways tested by feet (docs/CLOCKTOWER-REPORT.md). */
+const WALKS = [
+  { pts: [[-366.6, -935], [-371.8, -933.6], [-385.6, -948.7], [-398, -962.4], [-403.6, -968.8]], count: 7, width: 1.4 }, { pts: side(14.4, 54, 214), count: 34, width: 1.8 },
+  { pts: [[-508.4, -1108.6], [-514.4, -1114.6], [-524, -1121.6], [-533.6, -1126.4], [-543.8, -1131.6], [-550.6, -1140], [-561.2, -1144.4], [-569.6, -1152.4], [-578, -1155.6], [-586.4, -1161.8], [-596, -1168.4]], count: 18, width: 1.8 },
+  { pts: side((s) => (s < 20 ? -12 : s < 100 ? -12.3 : -13.9), 16, 118), count: 13, width: 1.4 }, { pts: [[-449.4, -1064.8], ...side(-16.4, 156, 214), [-486.4, -1131.6], [-490, -1141], [-494.2, -1147], [-494.3, -1152.6], [-494.2, -1158.8], [-497.6, -1161.9], [-500.9, -1167.8], [-504.4, -1179]], count: 15, width: 1.2 },
+  { pts: [[-539.2, -1220], [-536, -1200], [-534.4, -1186.2], [-537.6, -1184.8], [-540.8, -1178.5], [-545.3, -1174.4], [-556.4, -1173.6], [-571, -1181.4], [-586, -1191.8]], count: 14, width: 1.5 },
+];
+/** A point far too small to be seen is drawn last; after it the next moment is worked out, so nothing moves while this place is not shown. */
+export function town(root, name, seed, mid, reach, list, walks, { height = groundHeight, blocked = (e, n) => taken(e, n, 0.1), far = 105, midAt = 22, get } = {}) { // get(): walks that are only known once the traffic runs
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); g.userData.trim = true; const tick = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false })); tick.name = `${name} life`; tick.frustumCulled = false; tick.renderOrder = 998;
+  let steps = null, all = null, last = 0, more = null, asked = 0; const eye = new THREE.Vector3(), me = { e: 1e6, n: 1e6 };
+  tick.onAfterRender = (renderer, scene, camera) => {
+    if (!camera.isPerspectiveCamera || renderer.getRenderTarget()?.isWebGLCubeRenderTarget) return; const now = performance.now(); if (now - last < 6) return; const dt = last ? Math.min(0.08, (now - last) / 1000) : 0, share = Math.min(120, Math.max(4, (now - last) / 5)); last = now; camera.getWorldPosition(eye); if (Math.hypot(eye.x - mid[0], -eye.z - mid[1]) > reach) { if (all) all.root.visible = false; return; }
+    if (!all) { if (get && !more) { more = get(); if (!more) { asked ||= now; if (now - asked < 60000) return; more = []; } } steps ||= crowdSteps(root, { seed, height, spots: list, walks: get ? walks.concat(more) : walks, blocked, others: () => [me], night: 0.5, near: 3, nearAt: 6, midAt, far }); for (const t = performance.now(); performance.now() - t < share;) { const q = steps.next(); if (q.done) { all = q.value; steps = null; all.root.name = `people ${name}`; tick.userData.stats = all.stats; break; } } return; }
+    const low = eye.y - groundHeight(eye.x, -eye.z) < 2.4; me.e = low ? eye.x : 1e6; me.n = low ? -eye.z : 1e6; all.root.visible = true; all.update(dt, camera);
+  };
+  root.add(place(tick, 'buildings', { cast: false, receive: false }));
+}
+/** Two crowds, so that only the one near by costs anything. Called at the end of buildSouth (hampan.far.js). */
+export function buildPeople(far) {
+  if (LEAN.on) return; const root = far.parent; /* beside the far things, not among them: the joining files expect nothing but meshes there */ const all = spots(), up = ([, n]) => n > -1068;
+  town(root, 'clocktower road', 4711, [-415, -1005], 190, all.filter((p) => up([p.e, p.n])), WALKS.flatMap((w) => cut(w, up))); town(root, 'clocktower', 5813, [-535, -1145], 190, all.filter((p) => !up([p.e, p.n])), WALKS.flatMap((w) => cut(w, (p) => !up(p))));
+}
+/** The part of a walk in one of the two halves, with its share of the walkers. */
+function cut(w, ok) { const pts = w.pts.filter(ok); return pts.length < 2 ? [] : [{ ...w, pts, count: Math.max(1, Math.round(w.count * pts.length / w.pts.length)) }]; }

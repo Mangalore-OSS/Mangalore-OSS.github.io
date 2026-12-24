@@ -79,7 +79,7 @@
         "type": "number",
         "minimum": 1,
         "maximum": 30,
-        "description": "Always estimated: a picture does not show it well."
+        "description": "Always estimated: a picture does not show it well. The 3D street is raised by it; left out, it takes 10 for a speed-hump, 8 for a table, 6 for a bump, 1.5 for rumble strips."
       },
       "material": {
         "enum": [
@@ -142,6 +142,18 @@
           "estimated"
         ],
         "description": "measured: sighted from two places."
+      },
+      "ramp_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 6,
+        "description": "Only for a speed-table: length of each slope, inside along_m."
+      },
+      "note": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 240,
+        "description": "What else one has to know, above all which sizes are estimated."
       }
     }
   }

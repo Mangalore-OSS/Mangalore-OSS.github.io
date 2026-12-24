@@ -5,11 +5,20 @@ import { terrainHeight } from '../terrain.js';
 
 /** Signal poles: [e, n, compass direction the lamps look to, side: 'bal' Balmatta Road both ways, 'ksr' KS Rao Road, form]. */
 export const POLES = [[-278.6, -858.1, 42, 'bal', { arm: -5, sign: true }], [-285, -849, 42, 'bal', { arm: 0.6, H: 4.6, panels: 0 }], [-293.7, -891.3, 285, 'ksr', { arm: -5 }], [-311.1, -910.8, 222, 'bal', { arm: 0.5, H: 5.8, panels: 0 }]];
+/** The traffic of this street, for those who cross it on foot (hampan.people.js); nothing before the page runs. */
+export const ROADS = { traffic: null };
 const AMBER = 4, COLORS = { red: '#ff2a1c', amber: '#ffb01f', green: '#1fe07a' };
 /** Which lamp is on at second x of the round, and how many seconds it stays. */
 export function lampAt(x, from, to, round) { if (x >= from && x < to - AMBER) return ['green', to - AMBER - x]; if (x >= to - AMBER && x < to) return ['amber', to - x]; return ['red', x < from ? from - x : round - x + from]; }
 /** phases: { bal: [from, to], ksr: [from, to] }, taken from SIGNALS by `phasesOf`. */
 export const phasesOf = (SIGNALS) => ({ bal: SIGNALS.find((q) => !(q[2] === 49))?.slice(2, 4) || [0, 44], ksr: SIGNALS.find((q) => q[2] === 49)?.slice(2, 4) || [49, 70] });
+/** The lamps in the scene, only while the street round them stands in full. o: {scene, traffic: the Traffic object, SIGNALS, ROUND, stands(e, n): does the street there stand in full?}. Returns what to call once a picture. */
+export function signalsHere({ scene, traffic, SIGNALS, ROUND, stands }) {
+  let L = null, wait = 0, on = false; ROADS.traffic = traffic;
+  return () => { if (wait-- <= 0) { wait = 12; on = HOMES.every((p) => stands(...p)); if (on && !L) { L = signalLamps(SIGNALS, ROUND); scene.add(L.object); } if (L) L.object.visible = on; } if (on) L.update(traffic.t); };
+}
+/** The houses whose squares carry the poles: the vegetarian hotel and Wenlock Hospital (GROUPS in hampan.street.js). */
+const HOMES = [[-235, -872], [-298, -915]];
 /** Give the returned object to the scene, then call update(t) every frame with the time of the Traffic object. It only works when a lamp or a figure changes. */
 export function signalLamps(SIGNALS, ROUND) {
   const object = new THREE.Group(), phases = phasesOf(SIGNALS), ball = new THREE.SphereGeometry(0.113, 12, 8), plate = new THREE.PlaneGeometry(0.4, 0.32), M = Object.fromEntries(Object.entries(COLORS).map(([c, v]) => [c, new THREE.MeshBasicMaterial({ color: v })])), sides = {}; object.name = 'signals-hampankatta';

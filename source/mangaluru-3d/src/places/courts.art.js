@@ -7,7 +7,7 @@ const box = (x, c, X, Y, w, h) => { x.fillStyle = c; x.fillRect(X, Y, w, h); };
 const small = (x, X, Y, w, h, n, c) => { for (let i = 0; i < n; i++) { let u = 0; const L = w * rr(0.6, 1), t = h / n * 0.42; while (u < L) { const d = t * rr(1.2, 4.5); box(x, c, X + u, Y + h * i / n, Math.min(d, L - u), t); u += d + t * 0.7; } } };
 Object.assign(ART, {
   /** Blue board on the porch. */
-  courtsName(x, W, H) { box(x, '#1f3f86', 0, 0, W, H); T(x, 'ನ್ಯಾಯಾಲಯಗಳ ಸಂಕೀರ್ಣ', W * 0.5, H * 0.3, H * 0.27, '#eef1f6', KN); T(x, 'Court Complex', W * 0.5, H * 0.68, H * 0.3, '#eef1f6'); },
+  courtsName(x, W, H) { box(x, '#2a5fc4', 0, 0, W, H); T(x, 'ನ್ಯಾಯಾಲಯಗಳ ಸಂಕೀರ್ಣ', W * 0.5, H * 0.32, H * 0.23, '#eef1f6', KN); T(x, 'COURT COMPLEX', W * 0.5, H * 0.66, H * 0.25, '#eef1f6'); small(x, W * 0.2, H * 0.86, W * 0.6, H * 0.1, 1, '#c6d0e4'); },
   /** Blue board on the west side, long. */
   courtsWest(x, W, H) { box(x, '#2a5fa6', 0, 0, W, H); T(x, 'ನ್ಯಾಯಾಲಯಗಳ ಸಂಕೀರ್ಣ, ಮಂಗಳೂರು', W * 0.5, H * 0.32, H * 0.28, '#eef1f6', KN); T(x, 'COURT COMPLEX, MANGALURU', W * 0.5, H * 0.72, H * 0.24, '#eef1f6'); },
   courtsPost(x, W, H) { box(x, '#b3231f', 0, 0, W, H); T(x, 'ಅಂಚೆ ಕಚೇರಿ', W * 0.5, H * 0.28, H * 0.26, '#f6e7b8', KN); T(x, 'POST OFFICE', W * 0.5, H * 0.6, H * 0.26, '#f6e7b8'); T(x, 'District Court', W * 0.5, H * 0.86, H * 0.14, '#f6e7b8', 'Poppins', 500); },

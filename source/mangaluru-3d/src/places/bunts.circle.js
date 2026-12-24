@@ -4,7 +4,7 @@
 // (links in src/data/sources.js, `bunts`). The column agrees from all three to 0.1 m. The same things stand there in the November 2025 walk video, 0:00 to 0:28.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { plate, hexa, bush, stones } from '../route/shape.js';
 import { on, at, ball } from '../route/parts.js';
 import { hill } from './bunts.hill.js';

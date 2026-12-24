@@ -5,7 +5,7 @@
 // except the names of the buildings and the big shop chains that make the corner what it is.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { prism, hexa, steps, handrail, paving } from '../route/shape.js';
 import { on, at, side, word, win, shop, ac, glaze, slope, tank, mast } from '../route/parts.js';
 

@@ -20,7 +20,7 @@
 //   move straight away       look around. Another finger can do this while the first one steers
 //   the Stop button          always in the same corner while moving. Nothing else stops you by surprise
 // A finger is undecided until it has moved SLOP px (look) or rested HOLD ms (steer). So a look never sets you off, and a stray drag never steers.
-const SLOP = 10, HOLD = 170, TAP = 350, SIDE = 0.24, /* m/s: easy = a first tap, fast = a second tap, top = the most the button can ask for. The vehicle itself decides how quickly it gets there (DRIVE in src/play.js). */ KINDS = { walk: { go: 1, easy: 1.45, fast: 4.2, top: 4.2 }, car: { go: 1, wheels: 1, easy: 6, fast: 11, top: 25 }, bus: { go: 1, wheels: 1, easy: 5, fast: 9, top: 20 }, auto: { go: 1, wheels: 1, easy: 6, fast: 10, top: 14 }, ride: {} }, JOG = 1.45;
+const SLOP = 10, HOLD = 170, TAP = 350, SIDE = 0.24, /* m/s: easy = a first tap, fast = a second tap, top = the most the button can ask for. The vehicle itself decides how quickly it gets there (DRIVE in src/play.js). */ KINDS = { walk: { go: 1, easy: 1.45, fast: 4.2, top: 4.2 }, car: { go: 1, wheels: 1, easy: 6, fast: 11, top: 25 }, bus: { go: 1, wheels: 1, easy: 5, fast: 9, top: 20 }, auto: { go: 1, wheels: 1, easy: 6, fast: 10, top: 14 }, truck: { go: 1, wheels: 1, easy: 5, fast: 9, top: 20 }, ace: { go: 1, wheels: 1, easy: 6, fast: 10, top: 16 }, ape: { go: 1, wheels: 1, easy: 5.5, fast: 9, top: 13 }, bike: { go: 1, wheels: 1, easy: 6, fast: 11, top: 17 }, scooter: { go: 1, wheels: 1, easy: 6, fast: 10, top: 16 }, ride: {} }, JOG = 1.45;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), damp = (k, dt) => 1 - Math.exp(-k * dt);
 
 /** Keep following a finger that leaves the element. It may already be gone. */

@@ -6,7 +6,7 @@ import { burns } from './aloysius.area.js';
 import { school, hall, konkani, edges } from './aloysius.school.js';
 import { science, general, courtyard, loyola, collegeRoad } from './aloysius.pu.js';
 import { parked } from './aloysius.parked.js';
-import { courtway, courtBare } from './aloysius.pu.way.js';
+import { courtBare, courtOwn, banks, grass } from './aloysius.pu.way.js';
 import { TREES as TREES2, PALMS as PALMS2, WOOD, AREAS, WIDE, road } from './aloysius.pu.data.js';
 
 /** The mast with two floodlights before the Pre-University College (aloysius.pu.js). */
@@ -35,9 +35,10 @@ const CARS = ['hatch', 'suv', 'hatch', 'sedan', 'tall', 'suv', 'mpv'], BAYS = [.
 const DUST = new THREE.Color('#b3a598'), clear = (e, n, d = 3.7) => road(...local(e, n))[0] > d; // nothing grows on the road
 export function* build({ kg, kb, S, P, soil, root }) {
   const wave = (e, n) => Math.sin(e * 0.7 + n * 0.31) * 0.5 + Math.sin(n * 0.53 - e * 0.2) * 0.5; // earth on the flat top, grass on the slopes, with a wandering border
-  yield* soil({ keep: (e, n) => !onStep(e, n), up: (e, n) => (bare(e, n) ? -0.07 : 0.03 + 0.05 * wave(e, n) * Math.max(0, Math.min(1, 3 - beyond(e, n) / 3)) + Math.max(-0.12, Math.min(0.03, (beyond(e, n) - 3) * 0.04))), tint: (e, n) => new THREE.Color('#9fdcb0').lerp(new THREE.Color('#c9d3a2'), 0.5 + 0.5 * wave(e * 0.6 + 9, n * 0.7)).lerp(DUST, Math.max(0, Math.min(1, 1.6 - beyond(e, n) / 6))) }); // the colour runs over into that of the yard's earth, else the two sheets meet in hard edges
-  yield* soil({ cell: 1.5, keep: (e, n) => beyond(e, n) < 5 && road(...local(e, n))[0] > WIDE / 2 + 3.4, up: (e, n) => 0.02 - 0.05 * Math.max(0, beyond(e, n) - 2), tint: () => DUST }); yard(kg); leaves(kg); yield null; yield* parked(root, BAYS, () => YARD + 0.045);
-  collegeRoad(kg); yield* courtway(kg, P); yield* science(kb, S, P); yield* general(kb, S, P); yield* courtyard(kb, S, P); yield* loyola(kb, S, P);
+  const base = (e, n) => (bare(e, n) ? -0.07 : 0.03 + 0.05 * wave(e, n) * Math.max(0, Math.min(1, 3 - beyond(e, n) / 3)) + Math.max(-0.12, Math.min(0.03, (beyond(e, n) - 3) * 0.04)));
+  yield* soil({ keep: (e, n) => !onStep(e, n) && !courtOwn(e, n), up: base, tint: (e, n) => new THREE.Color('#9fdcb0').lerp(new THREE.Color('#c9d3a2'), 0.5 + 0.5 * wave(e * 0.6 + 9, n * 0.7)).lerp(DUST, Math.max(0, Math.min(1, 1.6 - beyond(e, n) / 6))) }); // the colour runs over into that of the yard's earth, else the two sheets meet in hard edges
+  yield* soil({ cell: 1.5, keep: (e, n) => beyond(e, n) < 5 && !(e < -92 && n > -143) && road(...local(e, n))[0] > WIDE / 2 + 3.4, up: (e, n) => 0.02 - 0.05 * Math.max(0, beyond(e, n) - 2), tint: () => DUST }); yard(kg); leaves(kg); yield null; yield* soil({ mat: 'verge', keep: grass.keep, up: (e, n) => grass.over(e, n, base(e, n)), tint: grass.tint }); yield* banks(kg, kb, P); yield* parked(root, BAYS, () => YARD + 0.045);
+  collegeRoad(kg); yield* science(kb, S, P); yield* general(kb, S, P); yield* courtyard(kb, S, P); yield* loyola(kb, S, P);
   yield* school(kb, S, P); hall(kb); yield null; yield* konkani(kb, S); yield* edges(kb, S, P);
   for (const [s, t, kind, z] of [...TREES2, ...WOOD]) { P.grow(kind, ...world(s, t), z); yield null; } for (const [s, t, h] of PALMS2) P.grow('palm', ...world(s, t), h / 9);
   for (let i = 0; i < 150; i++) { const [e, n] = world(rr(20, 120), rr(-97.5, -86)); P.shrub(e, n, rr(0.4, 1), ['broad', 'fine', 'vine'][i % 3], 16); if (i % 10 === 0) yield null; }

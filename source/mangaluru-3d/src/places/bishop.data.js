@@ -1,6 +1,11 @@
 // Court Road from the hilltop down to KS Rao Road, Bishop's House, and KS Rao Road in front of it.
 const M = { line: 'measured', width: 'estimated', height: 'measured' };
+/** Pavements that are laid stone by stone in the drawing, beside or over the strip a road calls its footpath: a = kerb line, b = back line, h = metres above the bare ground, rim = metres its kerb stands outside a (the pavement lies to the left of a). One list for the drawing and for the ground that feet and wheels rest on (src/terrain.js). */
+export const PAVED = {
+  corner: { a: [[-332.4, -274.9], [-331.4, -276.2], [-330.4, -277.4], [-329, -279.5], [-327.4, -282.9], [-325.4, -286], [-324.4, -287.8], [-323.3, -290.4], [-322.2, -292.2], [-321.55, -293.4]], b: [[-329.8, -272.8], [-328, -273.8], [-327, -278], [-325.3, -282.2], [-323.6, -286.4], [-323, -288], [-321.6, -290], [-320.2, -291.6], [-319.4, -292.6]], h: 0.13 }, // KS Rao Road, corner at the foot of Court Road
+};
 export default {
+  paves: Object.values(PAVED),
   id: 'bishop', label: "Bishop's House", source: 'bishop',
   roads: [
     { id: 'court-4', name: 'Court Road', pts: [[-272, -84, 19.8], [-288.4, -104.7, 17.6], [-305.6, -119.6, 15.2], [-323.1, -134, 12.6], [-331, -147, 11], [-336.8, -163, 9.6], [-339.8, -182, 8.2], [-340.1, -205, 6.8], [-339.2, -232, 5.1], [-338.9, -250, 4], [-338.4, -270, 2.95]], left: 3, right: 3, surface: 'asphalt', edge: true, verge: 2.4, foot: {}, flatL: 6, flatR: 5, basis: M },
@@ -63,7 +68,8 @@ export default {
     { id: 'balconies', name: 'Five-storey flats at the bend', p: [[-320.4, -139.9], [-320.5, -155.3], [-303, -156], [-302.4, -135.4], [-314.3, -134.3], [-318.8, -136.6]], custom: true, fl: 4, gh: 3.25, fh: 3.25, basis: 'seen' },
     { id: 'yellowhouse', name: 'Yellow lime-washed house', p: [[-274.8, -93.8], [-283.7, -103.3], [-278.6, -108.1], [-269.7, -98.6]], custom: true, fl: 0, gh: 3.3, basis: 'seen' },
     { id: 'orangehouse', name: 'Orange house behind the brick pillars', p: [[-291, -122], [-299.4, -129.4], [-294.8, -134.6], [-286.4, -127.2]], custom: true, fl: 0, gh: 3.3, basis: 'seen' },
-    { id: 'gonzaga', name: 'St Aloysius Gonzaga School', p: [[-297, -236], [-297.4, -253.4], [-236, -258], [-233, -240]], faces: ['blank', 'main', 'side', 'side'], fl: 3, gh: 4, fh: 3.6, style: 'ribbon', bay: 3.4, wall: '#d6c8a6', trim: '#a94c37', glass: '#3e4a50', roof: 'flat', shops: 0, basis: 'estimated' },
+    // white, five storeys, a long low strip of dark louvres in each: Street View xeiVPBVZns247wYodWI3uA, January 2023, 60 degrees. Its other sides are drawn the same: estimated
+    { id: 'gonzaga', name: 'St Aloysius Gonzaga School', p: [[-297, -236], [-297.4, -253.4], [-236, -258], [-233, -240]], faces: ['main', 'main', 'side', 'side'], fl: 4, gh: 3.7, fh: 3.6, style: 'ribbon', bay: 3.4, wall: '#e9e8e4', trim: '#c9c6bd', glass: '#45484a', roof: 'flat', shops: 0, basis: 'seen' },
   ],
   walls: [
     { pts: [[-342.3, -248.8], [-342.6, -240], [-343, -215], [-343.2, -190], [-342.6, -181], [-343.8, -167]], h: 0.85, thick: 0.5, mat: 'laterite', color: '#a9afa6', note: 'low laterite wall above the lower plot' },

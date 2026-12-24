@@ -17,8 +17,8 @@
 @media(prefers-reduced-motion:reduce){.race-big{transition:opacity .2s;transform:none}}
 
 /* How do you want to race: three plain choices, the auto first. */
-.race-pick{position:absolute;left:0;right:0;top:30%;padding:0 16px}.race-h{font-size:clamp(26px,4.6vw,44px);font-weight:600;line-height:1.15}
-.race-pick>.race-w{display:flex;justify-content:center;gap:clamp(18px,6vw,64px);margin:22px 0}.race-pick button{display:grid;justify-items:center;gap:4px;min-width:84px;padding:8px 4px;color:inherit;background:none;border:0;font:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:color .2s}
+.race-pick{position:absolute;left:0;right:0;top:20%;padding:0 16px;isolation:isolate}/* two rows of names over a bright street: the picture behind them is dimmed, softly, without an edge */.race-pick::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 62% at 50% 46%,hsla(220,16%,8%,.62),hsla(220,16%,8%,.44) 55%,hsla(220,16%,8%,0))}.race-h{font-size:clamp(26px,4.6vw,44px);font-weight:600;line-height:1.15}
+.race-pick>.race-w{display:flex;flex-wrap:wrap;justify-content:center;gap:14px clamp(18px,4vw,48px);max-width:760px;margin:22px auto}.race-pick button{display:grid;justify-items:center;gap:4px;min-width:84px;padding:8px 4px;color:inherit;background:none;border:0;font:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation;transition:color .2s}
 .race-pick button svg.ic{width:52px;height:52px;stroke-width:1.5}.race-pick button b{font-size:17px;font-weight:600}.race-pick button span{font-size:13px;opacity:.85;font-variant-numeric:tabular-nums}.race-pick button:focus{outline:none}.race-pick button:focus{color:var(--u-on,hsla(38,92%,66%,1))}
 @media(hover:hover){.race-pick button:hover{color:var(--u-on,hsla(38,92%,66%,1))}}.race-k{font-size:13px;max-width:440px;margin-inline:auto!important;text-wrap:balance}
 @media(max-height:480px){.race-pick{top:8%}.race-pick>.race-w{margin:8px 0}}

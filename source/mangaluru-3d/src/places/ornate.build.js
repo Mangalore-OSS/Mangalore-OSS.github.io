@@ -3,12 +3,12 @@
 // All advertising pictures are invented; no phone numbers and no private persons' names are copied.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight, terrainHeight } from '../terrain.js';
+import { belowPaving as groundHeight, terrainHeight } from '../terrain.js';
 import { ART } from '../route/art.js';
 import { text } from '../buildings.js';
 import { prism, plate, hexa, steps, handrail, paving, kerb, bush, worldOf } from '../route/shape.js';
 import { on, at, ball, pot, side, word, win, shop, ac, glaze, slope, tank, lattice } from '../route/parts.js';
-import { LINES, CIRCLE } from './ornate.data.js';
+import { LINES, CIRCLE, PAVED, ALONG, shift, cut } from './ornate.data.js';
 import './ksr.art.js';
 
 const D = Math.PI / 180, G = terrainHeight, KN = 'Poppins, "Noto Sans Kannada", "Kannada Sangam MN", sans-serif', SC = '"Snell Roundhand", "Brush Script MT", cursive', SE = 'Georgia, "Times New Roman", serif', FL = 'Copperplate, "Copperplate Gothic Light", "Trajan Pro", Georgia, serif';
@@ -79,7 +79,6 @@ const letters = (S, k, x, y, z, w, h, t, o = {}) => S.add(k.m, x, y, z, w, h, { 
 const cyl = (k, mat, x, y, z, r, h, c, r2 = r, n = 18) => { const g = new THREE.CylinderGeometry(r2, r, h, n); g.translate(x, y + h / 2, z); k.add(mat, g, c); };
 
 // ---------------------------------------------------------------- the street: footpaths, kerbs, bollards, drains
-const ALONG = (P) => { const c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); return [c[c.length - 1], (s) => { let i = 1; while (i < P.length - 1 && c[i] < s) i++; const L = c[i] - c[i - 1] || 1, u = (s - c[i - 1]) / L, d = [(P[i][0] - P[i - 1][0]) / L, (P[i][1] - P[i - 1][1]) / L]; return [P[i - 1][0] + d[0] * u * L, P[i - 1][1] + d[1] * u * L, ...d]; }]; };
 const REDS = ['#b07468', '#b97e71', '#a86c60', '#bd877a', '#b2786b'], DARKS = ['#75736d', '#7f7c75', '#6b6963', '#858179', '#77746c'];
 /** Footpath of red and dark grey squares, 0.33 m, each pressed with fine grooves. fade(e, n) 0..1 = how far moss and dirt have eaten the colours. holes as in tiles(); weak [e, n, r, depth]. */
 function squares(k, A, B, { lift = 0.165, holes = [], weak = [], fade = () => 0, TS = 0.333, WD = TS, bond = 0, reds = REDS, darks = DARKS } = {}) {
@@ -100,8 +99,6 @@ const bollard = (k, e, n, lean = 0) => { k.frame(e, G(e, n) + 0.15, n, rr(0, 6))
 /** Rubbish that has blown against a kerb or a wall: paper, wrappers, a crushed cup, leaves. */
 function litter(k, e, n, r, N, base = 0.175) { for (let i = 0; i < N; i++) { const x = e + rr(-r, r), y = n + rr(-r, r), s = rr(0.03, 0.11); k.frame(x, G(x, y) + base + 0.006, y, rr(0, 6)); k.box('paint', -s, 0, -s * 0.6, s * 2, 0.008, s * 1.2, pick(['#e6e3da', '#cfd6da', '#3f6fb0', '#d9d2bd', '#b9402f', '#8a6a44', '#7a5c3a', '#a98a55']), [rr(-0.15, 0.15), 0, rr(-0.15, 0.15)]); } }
 const weeds = (P, L, gap, s0 = 0.1, s1 = 0.26) => { const [Len, a] = ALONG(L); for (let s = rr(0, gap); s < Len; s += rr(gap * 0.3, gap * 1.7)) { const p = a(s); for (let i = 0; i < 1 + rnd() * 3; i++) P.tuft(p[0] + rr(-0.12, 0.12), p[1] + rr(-0.12, 0.12), rr(s0, s1)); } };
-const shift = (L, d) => L.map(([e, n], i) => { const a = L[Math.max(0, i - 1)], b = L[Math.min(L.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [e - (b[1] - a[1]) / l * d, n + (b[0] - a[0]) / l * d]; }); // d metres to the left
-const cut = (P, a, b) => { const [L, f] = ALONG(P), o = [f(Math.max(0, a)).slice(0, 2)], c = [0]; for (let i = 1; i < P.length; i++) c.push(c[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); for (let i = 0; i < P.length; i++) if (c[i] > a + 0.3 && c[i] < b - 0.3) o.push(P[i]); o.push(f(Math.min(L, b)).slice(0, 2)); return o; };
 const YB = ['#2b2a26', '#a88c50'], PALE = ['#2b2a26', '#a89a78'];
 /** Junction box of the electricity board: two doors with louvres, stickers, on a block foot. */
 function cabinet(k, S, e, n, a, w = 1.1, h = 1.25, c = '#77797a') { k.frame(e, G(e, n) + 0.16, n, Math.PI - a * D); k.box('conc', -w / 2 - 0.04, -0.2, -0.24, w + 0.08, 0.5, 0.48, '#8b8175'); k.box('metal', -w / 2, 0.3, -0.21, w, h, 0.42, c); k.box('metal', -w / 2 - 0.04, 0.3 + h, -0.26, w + 0.08, 0.05, 0.54, '#5f6162'); const n2 = w > 0.8 ? 2 : 1; for (let i = 0; i < n2; i++) { const x = -w / 2 + i * w / n2; k.box('metal', x + 0.02, 0.33, 0.21, w / n2 - 0.04, h - 0.06, 0.02, '#808385'); for (let q = 0; q < 5; q++) k.box('dark', x + w / n2 * 0.25, 0.3 + h * (0.72 + q * 0.035), 0.232, w / n2 * 0.5, 0.012, 0.006, '#2c2d2e'); k.box('dark', x + w / n2 - 0.12, 0.3 + h * 0.48, 0.23, 0.03, 0.12, 0.02, '#1c1c1d'); S.add(k.m, x + w / n2 * 0.2, 0.3 + h * rr(0.2, 0.3), 0.236, w / n2 * 0.55, h * 0.18, { art: 'bill', unlit: true }); } }
@@ -442,7 +439,7 @@ function lantern(k, e, n, y) { k.frame(e, y, n, 0.4); const c = '#1c1a17', g2 = 
 
 /** Footpath, kerb, poles and things in front of City Point and along the west road. */
 function northwest(k, S, P) {
-  setSeed(4403); const { cityK, cityB } = LINES, K2 = shift(cut(cityB, 6, 40), 3.4); squares(k, cityK, cityB, { holes: [[-531, -110.6, 0.3]], fade: () => 0.12, weak: [[-541, -112.4, 1.2, 0.05], [-552, -113.4, 1, 0.05]] }); squares(k, cut(cityB, 3, 40), K2, { lift: 0.16, fade: () => 0.16 }); kerb(k, cityK, { colors: YB, len: 0.6 });
+  setSeed(4403); const { cityK, cityB } = LINES, { a: K1, b: K2 } = PAVED.citySide; squares(k, cityK, cityB, { holes: [[-531, -110.6, 0.3]], fade: () => 0.12, weak: [[-541, -112.4, 1.2, 0.05], [-552, -113.4, 1, 0.05]] }); squares(k, K1, K2, { lift: PAVED.citySide.h, fade: () => 0.16 }); kerb(k, cityK, { colors: YB, len: 0.6 });
   for (const [e, n] of [[-528.4, -108], [-529.2, -108.5], [-530, -109], [-530.9, -109.6], [-525.6, -101.8], [-525.8, -100.9]]) bollard(k, e, n); for (let i = 0; i < 26; i++) P.tuft(-531.1 + rr(-0.5, 0.5), -111.2 + rr(-0.35, 0.35), rr(0.12, 0.34)); grating(k, -523, -108.8, 262, 1.5, 0.55, 8); litter(k, -531, -111, 0.7, 5, 0.17); weeds(P, shift(cityK, 0.2), 2.6);
   // lane beside City Point: rough edge, wires low over it, boards of the lodge, scooters
   k.frame(-524.4, G(-524.4, -100.6), -100.6, 0); k.tube('metal', [[0, 0, 0], [0.06, 7.8, 0]], 0.075, '#6b625a', 8);
@@ -571,7 +568,7 @@ Object.assign(ART, {
 export function paradise(k, S, b, h0, P) {
   setSeed(4601); void b; void h0; const { westK, westB } = LINES, A = [-480.7, -224.7], B = [-511.9, -192.3];
   // footpath and kerb first: brick-red and dark squares, raised a little, the kerb painted but scraped
-  squares(k, cut(westK, 5, 90), cut(westB, 5, 90), { reds: RED2, darks: DK2, fade: () => 0.14, holes: [[-497.4, -208, 0.6], [-476.6, -224.4, 0.6]], weak: [[-486, -217, 1.2, 0.05], [-466, -230, 1, 0.05]] }); for (const [e, n] of [[-497.4, -208], [-476.6, -224.4]]) lid(k, e, n, 128, 1.1, 0.85, 0.168, '#8b877f'); kerb(k, cut(westK, 5, 90), { colors: YB, len: 0.6 }); kerb(k, [[-521.6, -182.6], [-526, -179.6], [-538.6, -170.2]], { colors: YB, len: 0.6 }); litter(k, -492, -212, 1.6, 9); litter(k, -506, -200.4, 1.4, 7); weeds(P, shift(cut(westK, 10, 85), 0.22), 3.2);
+  squares(k, PAVED.west.a, PAVED.west.b, { reds: RED2, darks: DK2, fade: () => 0.14, holes: [[-497.4, -208, 0.6], [-476.6, -224.4, 0.6]], weak: [[-486, -217, 1.2, 0.05], [-466, -230, 1, 0.05]] }); for (const [e, n] of [[-497.4, -208], [-476.6, -224.4]]) lid(k, e, n, 128, 1.1, 0.85, 0.168, '#8b877f'); kerb(k, cut(westK, 5, 90), { colors: YB, len: 0.6 }); kerb(k, [[-521.6, -182.6], [-526, -179.6], [-538.6, -170.2]], { colors: YB, len: 0.6 }); litter(k, -492, -212, 1.6, 9); litter(k, -506, -200.4, 1.4, 7); weeds(P, shift(cut(westK, 10, 85), 0.22), 3.2);
   let L = on(k, A, B, 0.02); const g0 = (x) => G(A[0] + (B[0] - A[0]) * x / L, A[1] + (B[1] - A[1]) * x / L) - 0.02; // floor of each shop follows the road downhill
   slab(k, 'plaster', [[-481, -225.4], [-511.6, -193.6], [-520.9, -203.4], [-489.6, -236]], -2.4, 4.6, '#6e6557'); slab(k, 'plaster', [[-483.6, -227.8], [-513.8, -196.4], [-520.9, -203.4], [-489.6, -236]], 4.6, 7.3, '#a5823f'); slab(k, 'conc', [[-479.6, -225.4], [-512.4, -191.2], [-521.8, -203.6], [-489.4, -237]], 7.3, 7.6, '#8b8a84');
   // upper gallery: grey panel parapet, ochre wall behind with doors, windows and office boards, thin steel railing

@@ -6,7 +6,23 @@ const M = { line: 'measured', width: 'estimated', height: 'measured' };
 const DIV = [[-605, -343.3], [-622.6, -342.3], [-639, -341.3], [-650, -339.6], [-664, -337.2], [-674.5, -336.3], [-692, -334.1], [-699, -333.2], [-720, -332.2], [-765, -331.6]], divE = (n) => { let i = 1; while (i < DIV.length - 1 && DIV[i][0] > n) i++; const [a, b] = [DIV[i - 1], DIV[i]]; return a[1] + (b[1] - a[1]) * (n - a[0]) / (b[0] - a[0]); };
 const FAR = []; for (let i = 0; i < 33; i++) { const n = -612.4 - i * 4.55 - ((i * 37) % 7) * 0.05; for (const [s, w] of [[1, 8], [-1, 8]]) FAR.push({ k: 'joint', pts: [[divE(n) + s * 0.4, n + 0.05], [divE(n) + s * w, n - s * 0.8]] }); } for (const o of [4.1, -4]) FAR.push({ k: 'joint', pts: DIV.slice(o > 0 ? 0 : 1).map(([n, e]) => [e + o, n]) });
 for (const [s, w] of [[1, 0.62], [-1, 0.62], [1, 7.8]]) FAR.push({ k: 'silt', pts: DIV.map(([n, e]) => [e + s * w, n]), w: 0.5 });
+/** Pavements that are laid stone by stone in the drawing, beside or over the strip a road calls its footpath: a = kerb line, b = back line, h = metres above the bare ground, rim = metres its kerb stands outside a (the pavement lies to the left of a). One list for the drawing and for the ground that feet and wheels rest on (src/terrain.js). */
+export const PAVED = {
+  bank: { a: [[-319.7, -301], [-320.1, -305.1], [-319.6, -306.6], [-318.68, -309.7], [-315.95, -318.6], [-314.75, -322.9], [-313.85, -327.2], [-312.85, -332.1], [-311.95, -335.8], [-310.9, -341.9], [-310.57, -345.5], [-309.2, -353.6]], b: [[-317.7, -300.6], [-318.1, -302.5], [-317.7, -305], [-317.06, -307.8], [-314.14, -316.5], [-312.95, -322.3], [-311.95, -327.2], [-310.95, -332.2], [-310.15, -336], [-308.99, -341.8], [-308.83, -345.2], [-307.7, -353.2]], h: 0.16, rim: [0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.11, 0.24, 0.24, 0.24, 0.24] }, // before the bank, red and grey squares
+  gateSouth: { a: [[-309.95, -336.2], [-308.97, -341.6]], b: [[-301.75, -333.8], [-300.45, -339.4]], h: 0.13 }, // south gate mouth of the bank
+  gateNorth: { a: [[-317.6, -293], [-317.8, -301]], b: [[-307, -295.6], [-307.4, -303]], h: 0.1 }, // north gate mouth of the bank
+  apron: { a: [[-309.2, -345.2], [-307.7, -353.2], [-306.2, -359.2], [-305.6, -362.8]], b: [[-306.3, -346.1], [-305, -352.8], [-303.9, -358.9], [-303.2, -362.8]], h: 0.27, rim: 0.08 }, // pale tiled apron of the showroom
+  drain: { a: [[-309, -353.6], [-307.7, -359.2], [-306.9, -363.6], [-305.8, -369], [-304.7, -374.8]], b: [[-307.6, -353.4], [-306.3, -359], [-305.7, -362.8], [-304.4, -368.6], [-303.6, -374]], h: 0.17, rim: 0.16 }, // bare slabs over the drain
+  corner: { a: [[-302, -384.6], [-301.9, -388.4], [-301.5, -393], [-301.2, -395.6]], b: [[-296.2, -383.4], [-297.2, -388], [-298, -392], [-298.8, -395]], h: 0.07, rim: 0.12 }, // red squares at the brown corner
+  juice: { a: [[-302.9, -400.2], [-303.75, -402.2], [-303.9, -406.1], [-304, -410.8], [-303.9, -412.8]], b: [[-300.9, -400], [-301.2, -402.2], [-301.9, -406.3], [-302.5, -410.8], [-302.8, -413]], h: 0.17, rim: 0.2 }, // grey squares by the juice shop
+  lane: { a: [[-304, -414.4], [-304.2, -418.2], [-303, -421], [-299.6, -423.7], [-293.8, -426.9]], b: [[-293.4, -411.6], [-289, -415], [-290.2, -419], [-291, -423], [-291.8, -426.8]], h: 0.14, rim: 0.19 }, // mouth of the hospital lane
+  east: { a: [[-328.4, -548.4], [-330, -551.7], [-330.6, -556.5], [-331.2, -559.8], [-331.9, -563.9], [-332.4, -567], [-332.9, -570.3], [-334.2, -576.6], [-334.6, -581], [-334.8, -585], [-335.4, -591.8], [-334.8, -598.6], [-334.8, -611]], b: [[-323.4, -547.6], [-324.2, -551.7], [-325.3, -556.5], [-326.1, -559.8], [-327.1, -563.9], [-328, -567], [-329, -570.3], [-331.3, -576.6], [-332.7, -580.6], [-333, -585], [-331.6, -592.2], [-332, -598.6], [-333.6, -611]], h: 0.1 }, // east side south of the mall
+  west: { a: [[-349, -571.4], [-346.4, -561.6], [-344.4, -554.2], [-342.2, -541.4]], b: [[-349.7, -571], [-347.9, -561.4], [-346.7, -554.2], [-344.8, -541.6]], h: 0.1 }, // west side by the yellow wall
+  court: { a: [[-352.8, -642], [-349.2, -662], [-345, -668.4], [-342.9, -677], [-341, -688], [-341.6, -697.4]], b: [[-353.9, -642.4], [-351.2, -660], [-350, -667], [-348.4, -676], [-346.6, -687], [-345, -697.4]], h: 0.07 }, // cobbled forecourt
+  eastEnd: { a: [[-334.8, -611], [-334.9, -618], [-333.9, -624.8], [-332.6, -632], [-330.6, -645.3], [-330, -652]], b: [[-333.4, -611.4], [-332.7, -615], [-332.2, -622], [-331.4, -632], [-328.7, -645.3], [-327.2, -652]], h: 0.1 }, // east side, last piece
+};
 export default {
+  paves: Object.values(PAVED),
   id: 'ksr', label: 'City Centre', source: 'ksr',
   roads: [
     // The line is the black and yellow divider. Traffic keeps left, so the east half runs south.
@@ -175,7 +191,7 @@ export default {
     { id: 'bareframe', custom: true, name: 'Unfinished concrete building', p: [[-344.5, -732], [-344.5, -713], [-357.5, -713], [-357.5, -732]], fl: 3, gh: 4.4, fh: 4.1, basis: 'measured' },
     { id: 'lowwhite', custom: true, name: 'Long white house with a planted roof', p: [[-341.8, -764], [-343.4, -736], [-352, -736.5], [-350.4, -764.5]], fl: 2, gh: 3.8, fh: 3.8, basis: 'measured' },
     { id: 'whitetower', custom: true, name: 'White tower', p: [[-352.6, -763], [-352.2, -735], [-369.2, -734.8], [-369.6, -762.8]], fl: 12, gh: 3.5, fh: 3.15, basis: 'measured' },
-    { id: 'farend', custom: true, name: 'Houses where the road bends away', p: [[-340.2, -767.4], [-347.6, -767.4], [-347.6, -771], [-340.2, -771]], fl: 3, gh: 3, fh: 3, basis: 'estimated' },
+    { id: 'farend', phones: true /* only where the road still ends there: index.js */, custom: true, name: 'Houses where the road bends away', p: [[-340.2, -767.4], [-347.6, -767.4], [-347.6, -771], [-340.2, -771]], fl: 3, gh: 3, fh: 3, basis: 'estimated' },
     { id: 'suchitra', name: 'Suchitra cinema', p: [[-357.2, -418], [-355.6, -407], [-375.4, -404.1], [-377, -415.1]], custom: true, fl: 3, gh: 3.5, fh: 3.4, basis: 'measured' },
     { id: 'smalltiled', name: 'Small tiled house with a tea stall', p: [[-327.2, -441.4], [-326.4, -435.6], [-332.2, -434.8], [-333, -440.6]], fl: 0, gh: 3.1, style: 'blank', wall: '#d9c8a4', roof: 'tile', shops: [{ t: 'TENDER COCONUT', k: 'ಎಳನೀರು', bg: '#d8622c', fg: '#fff', open: true, awning: '#3b7f4a' }], basis: 'measured' },
     { id: 'saipalace', name: 'Hotel Sai Palace', p: [[-337.2, -475.3], [-332.8, -449.5], [-361.4, -444.6], [-365.8, -470.4]], custom: true, fl: 5, gh: 6, fh: 3.4, basis: 'measured' },

@@ -2,7 +2,7 @@ layer,field,type,unit,required,allowed_values,meaning
 *,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
 *,code_id,text,,no,,The id the app code uses for the same thing; only roads, buildings, floors, rooms and ways have one.
 *,name,text,,no,,Name on the sign or a plain description. No names of private persons.
-*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|hampan|clocktower|elsewhere,Part of the route: hampan = Hampankatta junction (being built); junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|hampan|clocktower|statebank|elsewhere,Part of the route: hampan = Hampankatta junction (being built); statebank = State Bank with bus stand and market streets (being built); junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
 *,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
 *,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
 *,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
@@ -43,6 +43,8 @@ crossings-and-dividers,put_up,date,,no,,"When it was put up, as far as known."
 crossings-and-dividers,condition,text,,no,clear|worn|faded|traces,How well a driver sees the crossing. clear = every bar is easy to see; worn = bars broken in the wheel tracks; faded = could be missed; traces = only scraps are left.
 crossings-and-dividers,dropped_kerb,text,,no,both|one|none|not-seen,"Whether the kerb is lowered for a wheelchair: at both ends of the crossing, at one, at none."
 crossings-and-dividers,raised,text,,no,yes|no|not-seen,Whether the crossing is painted on a hump or a flat table.
+crossings-and-dividers,height_cm,number,cm,no,1 to 30,Height of a raised crossing above the road. Always estimated.
+crossings-and-dividers,ramp_m,number,m,no,0.1 to 6,"Length of each slope of a raised crossing, along the road. Estimated unless the note says otherwise."
 crossings-and-dividers,signal,text,,no,none|traffic-light|not-seen,Whether a traffic light stands at the crossing. It says nothing about the light being on.
 crossings-and-dividers,bars,integer,,no,2 to 40,"White bars counted in the picture, from one side of the road to the other."
 crossings-and-dividers,seen_on,text,,no,,"Date of the picture the crossing was read from: year and month, 2025-05. Not the day of looking."
@@ -67,6 +69,7 @@ road-humps,what,text,,yes,,"Where it is and what it looks like, in plain words."
 road-humps,length_m,number,m,yes,0.5 to 45,"Length of the line: across the road, from one end of the hump to the other."
 road-humps,along_m,number,m,no,0.1 to 15,"Along the road, the way one drives. For rumble strips the whole group."
 road-humps,height_cm,number,cm,no,1 to 30,Always estimated: a picture does not show it well.
+road-humps,ramp_m,number,m,no,0.1 to 6,"Length of each slope of a speed table, along the road."
 road-humps,material,text,,no,asphalt|concrete|pavers|rubber|not-seen,What it is made of.
 road-humps,paint,text,,yes,clear|worn|traces|none|not-seen,"How well a driver sees it. none: it was never painted, or nothing is left."
 road-humps,warning_sign,text,,yes,yes|fallen|none|not-seen,Is there a hump sign before it. none only if you looked from both sides.
@@ -129,6 +132,7 @@ trees,species,text,,no,,"Scientific name, for example Cocos nucifera. Empty when
 trees,basis_species,text,,no,seen|estimated,How the species is known. seen = leaf, bark, outline or fruit in a picture settle it; estimated = likely for this kind of plant at this place, but no picture settles it.
 trees,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 trees,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
+trees,source,text,,no,,"Link that opens the picture, with its heading."
 woods,kind,text,,yes,wooded-patch,What sort of thing it is.
 woods,road,text,,no,,Road beside which it lies. Empty for a wood inside a compound.
 woods,side,text,,no,left|right,Side of the road.
@@ -176,7 +180,7 @@ monuments,basis_height,text,,no,measured|mapped|estimated,How the height is know
 walls,kind,text,,yes,wall|fence|rail|gate,What sort of thing it is.
 walls,height_m,number,m,no,0.1 to 20,Height.
 walls,thickness_m,number,m,no,0.02 to 3,Thickness.
-walls,material,text,,no,laterite|rubble|coursed stone|plaster|steel|brick|concrete,What it is made of.
+walls,material,text,,no,laterite|rubble|coursed stone|stone|plaster|steel|brick|concrete,What it is made of.
 walls,length_m,number,m,yes,0.3 to 3000,Length along the line.
 walls,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 walls,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.

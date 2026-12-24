@@ -143,6 +143,24 @@
           "not-seen"
         ],
         "description": "Is it painted on a hump or a flat table. Look from low down along the road: the kerb line or the edge of the paint shows a rise. yes: use the kind raised-crossing."
+      },
+      "height_cm": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Only for a raised one: how high the top stands above the road. Always estimated: a picture does not show it well. Left out, the 3D street takes 8."
+      },
+      "ramp_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 6,
+        "description": "Only for a raised one: length of each slope, along the road, before and after the painted strip (width_m), which is taken to lie on the flat top. Left out, the 3D street takes 0.8."
+      },
+      "note": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 240,
+        "description": "What else one has to know, above all which sizes are estimated."
       }
     }
   }

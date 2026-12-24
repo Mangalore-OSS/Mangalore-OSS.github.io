@@ -1,4 +1,4 @@
-// Which part of the city is finished and open to walk and drive in. One route, Bunts Hostel, KRR Road, Court Road, Bishop's House, City Centre, and the way round it: KRR Road on to PVS Circle and KS Rao Road past Inland Ornate.
+// Which part of the city is finished and open to walk and drive in. One route, Bunts Hostel, KRR Road, Court Road, Bishop's House, City Centre, and the way round it: KRR Road on to PVS Circle and KS Rao Road past Inland Ornate. From City Centre it goes on to Hampankatta Junction and over Light House Hill back to Jyoti Circle.
 // Pure numbers. To open more, add a road here or move its end. from / to = metres along the road; shut = this end is closed by police barricades.
 import { road } from './roads.js';
 import { LAMPS_ALL } from '../places/index.js';
@@ -7,24 +7,33 @@ import { LEAN } from '../lean.js';
 const ALL = [
   { id: 'krr-1' }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri', to: 46, shut: ['to'] }, { id: 'balmatta' },
   { id: 'court-1' }, { id: 'court-2' }, { id: 'court-3' }, { id: 'courts-lane', to: 22, shut: ['to'] }, { id: 'court-4' },
-  { id: 'ksr-1' }, { id: 'ksr-2', to: 348, shut: ['to'] },
+  { id: 'ksr-1' }, { id: 'ksr-2' },
   { id: 'pvs-krr-1' }, { id: 'pvs-krr-2' }, { id: 'pvs-krr-3' }, { id: 'pvs-krr-4' }, { id: 'pvs-mg', to: 42, shut: ['to'] }, { id: 'pvs-ksr' },
   { id: 'orn-1' }, { id: 'orn-2' }, { id: 'orn-3' }, { id: 'orn-4' }, { id: 'orn-n', to: 20, shut: ['to'] }, { id: 'orn-w', to: 13, shut: ['to'] }, { id: 'orn-sw', to: 20, shut: ['to'] },
   // up to Light House Hill: Balmatta Road over Jyoti Circle, for computers
   { id: 'jyoti-n1' }, { id: 'jyoti-n2' }, { id: 'jyoti-n3' }, { id: 'jyoti-n4' }, { id: 'jyoti-hill3' }, { id: 'jyoti-hill2' }, { id: 'jyoti-hill1' }, { id: 'jyoti-link' }, { id: 'jyoti-sw', to: 86, shut: ['to'] }, { id: 'jyoti-e', to: 58, shut: ['to'] }, { id: 'jyoti-bridge', to: 24, shut: ['to'] },
+  // KS Rao Road on to Hampankatta Junction, and from there up to Light House Hill; shut in Mother Theresa Road, Market Road and the lower Balmatta Road. For computers
+  { id: 'ksr-3' }, { id: 'hampan-ksr' }, { id: 'hampan-ksr2' }, { id: 'hampan-mid' }, { id: 'hampan-bal' }, { id: 'hampan-hill4' }, { id: 'hampan-hill3' }, { id: 'hampan-hill2' }, { id: 'hampan-hill' }, { id: 'hampan-link' },
+  { id: 'hampan-east', from: 9, shut: ['from'] }, { id: 'hampan-mallya' }, { id: 'hampan-theresa', to: 104, shut: ['to'] }, { id: 'hampan-market', to: 52, shut: ['to'] },
+  // on to the clock tower, as far as the corner of Gandhi Park, a piece of Maidan Road, of Bunder Road and of Maidan 1st Cross Road. For computers
+  { id: 'ct-bal0' }, { id: 'ct-bal' }, { id: 'ct-bal2' }, { id: 'ct-bal3' }, { id: 'ct-mid' }, { id: 'ct-maidan', to: 66, shut: ['to'] }, { id: 'ct-bunder', to: 118, shut: ['to'] }, { id: 'ct-cross', to: 34, shut: ['to'] },
 ];
 /** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
-const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] } }, PHONES = (o) => !/^(pvs|orn|jyoti|hampan|clock)/.test(o.id), ONE = LEAN.on ? ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
+const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(pvs|orn|jyoti|hampan|ct-|ksr-3)/.test(o.id), ONE = LEAN.on ? ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
 export const OPEN = ONE || ALL;
 /** Is this place left out on phones? */
 export const beyond = (e, n) => !!ONE && room(e, n, true) < -25;
-const R = OPEN.map((o) => { const r = road(o.id), a = o.from ?? 0, b = o.to ?? r.length; return { r, a, b, sa: !!o.shut?.includes('from'), sb: !!o.shut?.includes('to') }; });
+const R = OPEN.map((o) => { const r = road(o.id), a = o.from ?? 0, b = o.to ?? r.length, x = r.line.map((p) => p[0]), y = r.line.map((p) => p[1]); return { r, a, b, sa: !!o.shut?.includes('from'), sb: !!o.shut?.includes('to'), w: Math.max(r.left, r.right), box: [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)] }; });
+/** At least this far is a point from the middle of a road whose line lies inside this box. */
+const off = (B, e, n) => Math.hypot(Math.max(B[0] - e, 0, e - B[1]), Math.max(B[2] - n, 0, n - B[3]));
 /** Ways for feet only, besides the open roads: the loop from City Centre up to Light House Hill, along St Aloysius College Road and down past the courts to Court Road. w = width in metres. Wheels have a list of their own (WHEELS), the barricades know nothing of them, and phones, which do not have the hill, have none.
  *  Checked by scripts/check-loop.mjs. The upper half of College Road lies inside the college's Gate 1, and the last 20 m to the yard of the courts are in no picture: see the records of the hill and of the PU college. */
 const flat = (id) => (road(id)?.pts || []).map((p) => [p[0], p[1]]);
 export const WALKS = LEAN.on ? [] : [
+  { id: 'clocktower-corner', w: 26, pts: [[-508, -1110], [-522, -1119], [-538, -1127.5], [-550, -1137], [-560, -1146], [-574, -1155]] },
   { id: 'citycentre-road', w: 9, pts: [...flat('mall-drive'), ...flat('mall-lane'), [-192.7, -543.5], [-183, -540.4], [-163.8, -533.7], [-145.1, -525.8], [-128.2, -520.5], [-114, -521]] },
   { id: 'hill-road', w: 26, pts: [[-125.4, -564], [-122.1, -544.4], [-119, -534.6], [-114.8, -525], [-101, -508], [-80, -490], [-64, -475.5], [-50, -468], [-20, -466], [10, -468.5], [40, -473], [66, -476], [88, -477]] },
+  { id: 'hill-road-down', w: 24, pts: [[-119, -534.6], [-124.6, -548], [-127, -564], [-126.4, -582], [-125.2, -600], [-123, -616]] }, // on to where the open roads of Hampankatta begin
   { id: 'college-road', w: 20, pts: [[-50, -462], [-36, -443], [-20, -421], [-7, -404], [-3, -388]] },
   { id: 'gate-loop', w: 20, pts: [[-7, -404], [16, -406], [33, -410], [46, -415], [57, -429], [63, -445], [70, -460], [78, -474]] },
   { id: 'gate-lot', w: 38, pts: [[39, -410], [40, -396], [46, -384], [66, -388]] },
@@ -40,22 +49,31 @@ export const WALKS = LEAN.on ? [] : [
  *  City Centre Road behind the mall, College Road above Gate 1 and Tagore Park stay for feet. w = the paved width and a little of the verge; kerbs and walls stop a vehicle before that. */
 export const WHEELS = LEAN.on ? [] : [
   { id: 'hill-road', w: 17, pts: [[-129, -520.6], [-114, -517], [-101, -506.5], [-80, -489], [-64, -475.5], [-50, -468], [-20, -466], [10, -468.5], [40, -473], [66, -476], [88, -477], [100, -474.5]] },
+  { id: 'hill-road-down', w: 15, pts: [[-101, -506.5], [-111, -519], [-117.6, -529], [-123.6, -543], [-127, -556], [-127.6, -570], [-126.6, -590], [-124.6, -607], [-121.3, -623]] },
   { id: 'college-road', w: 14, pts: [[-52, -466], [-36, -443], [-20, -421], [-7, -402]] },
   { id: 'gate-loop', w: 15, pts: [[-14, -411], [-6, -404], [16, -406], [33, -410], [46, -415], [57, -429], [63, -445], [70, -460], [78, -474]] },
   { id: 'gate-lot', w: 26, pts: [[39, -410], [42, -400]] },
 ];
 const wide = (list) => list.map(({ pts, w }) => ({ P: pts, w: w / 2 + 2, E: Math.min(...pts.map((p) => p[0])) - 60, F: Math.max(...pts.map((p) => p[0])) + 60, N: Math.min(...pts.map((p) => p[1])) - 60, O: Math.max(...pts.map((p) => p[1])) + 60 })), W = wide(WALKS), V = wide(WHEELS);
+/** What belongs to Hampankatta alone is fetched only when somebody comes near: a page that starts at Bunts Hostel and goes as far as City Centre has nothing to do with it. e, n = middle of a 120 m square of houses, of an 80 m tile of ground. */
+export const southSquare = (e, n) => n < -840 || (n < -600 && e > -240), southTile = (e, n) => n < -700 || (n < -600 && e > -240), nearSouth = (n) => n < -505;
+/** The code for the houses and the life of the south (src/places/south.js): which squares need it, j = row of 120 m squares, and from where on it is fetched. A square there is not built before it has come. */
+export const southRow = (j) => j <= -6, southSoon = (n) => n < -240;
+/** The same for the far view of MG Road beyond the jail: from Bunts Hostel, Court Road and City Centre nobody sees it. */
+export const northSquare = (e, n) => n > 330 || (n > 110 && e < -230), nearNorth = (e, n) => n > -190 && e < -130;
 /** Which 32 m squares of walls a page needs (scripts/bake-walls.mjs): 1 on the route of the phones, 2 only on computers, 0 nobody gets there. e, n = middle of the square. */
-export function wallsFor(e, n) { const D = 75, near = (o) => { const r = road(o.id), q = r.near(e, n); return q.d < D + Math.max(r.left, r.right) && q.s > (o.from ?? 0) - D && q.s < (o.to ?? r.length) + D; }; if (ALL.some((o) => PHONES(o) && near(o))) return 1; return ALL.some(near) || onWay(e, n) > -D || onWay(e, n, V) > -D ? 2 : 0; }
+export function wallsFor(e, n) { const D = 75, near = (o) => { const r = road(o.id), q = r.near(e, n); return q.d < D + Math.max(r.left, r.right) && q.s > (o.from ?? 0) - D && q.s < (o.to ?? r.length) + D; }; if (ALL.some((o) => PHONES(o) && near(o.id === 'ksr-2' ? { ...o, ...ENDS['ksr-2'] } : o))) return 1; /* the phones' part ends where it did before Hampankatta was opened */ return ALL.some(near) || onWay(e, n) > -D || onWay(e, n, V) > -D ? 2 : 0; }
 /** Metres left on the ways for feet; two metres more than their width, so that nobody sticks to the edge. */
 function onWay(e, n, ways = W) { let best = -1e9; for (const { P, w, E, F, N, O } of ways) { if (e < E || e > F || n < N || n > O) continue; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], x = P[i][0] - a, y = P[i][1] - b, t = Math.max(0, Math.min(1, ((e - a) * x + (n - b) * y) / (x * x + y * y))), d = w - Math.hypot(a + x * t - e, b + y * t - n); if (d > best) best = d; } } return best; }
 /** The limits of each way of going. side = how far off the edge of a road one may be, short = how long before a closed end the middle of it stops (half its length and a little more).
  *  All of WHEELS is open to everything on wheels: a bus may drive the loop by the college gate, but is too long for the corner at the foot of College Road (-46, -455) and has to shunt there. Everything here follows ALL above, so a street that is opened there is open to every way of going that fits. */
-export const LIMITS = { walk: { side: 14, short: 1, feet: true }, car: { side: 8, short: 3.5 }, auto: { side: 8, short: 3 }, bus: { side: 6, short: 6.5 } };
-/** Metres left before the edge of the open area: above 0 inside, below 0 outside. how: 'walk', 'car', 'auto', 'bus' (or true for feet, false for any wheels). walks: count the ways for feet as well. */
+export const LIMITS = { walk: { side: 14, short: 1, feet: true }, car: { side: 8, short: 3.5 }, auto: { side: 8, short: 3 }, bus: { side: 6, short: 6.5 },
+  truck: { side: 6, short: 4.5 }, ape: { side: 8, short: 3 }, ace: { side: 8, short: 3.5 }, bike: { side: 8, short: 3 }, scooter: { side: 8, short: 3 } };
+for (const k of ['sedan', 'tall', 'suv', 'bigsuv', 'mpv', 'van']) LIMITS[k] = LIMITS.car; // the longest of them is 4.4 m: 3.5 m from the middle still keeps its nose off the barricades
+/** Metres left before the edge of the open area: above 0 inside, below 0 outside. how: 'walk' or a vehicle of LIMITS (or true for feet, false for any wheels). walks: count the ways for feet as well. */
 export function room(e, n, how = 'car', walks = null) {
   const M = LIMITS[how === true ? 'walk' : how || 'car'] || LIMITS.car, feet = !!M.feet, { side, short } = M; let best = feet ? ((walks ?? true) ? onWay(e, n) : -1e9) : onWay(e, n, V); if (!feet && walks) best = Math.max(best, onWay(e, n));
-  for (const { r, a, b, sa, sb } of R) { const q = r.near(e, n), w = (q.r > 0 ? r.right : r.left) + side; let d = w - q.d; if (d <= best) continue;
+  for (const { r, a, b, sa, sb, w: half, box } of R) { if (half + side - off(box, e, n) <= best) continue; /* asked many times in every picture: a road that cannot be the nearest is not measured */ const q = r.near(e, n), w = (q.r > 0 ? r.right : r.left) + side; let d = w - q.d; if (d <= best) continue;
     if (sa) d = Math.min(d, q.s - a - short - (q.s <= 0 ? q.over || 0 : 0)); if (sb) d = Math.min(d, b - short - q.s - (q.s >= r.length - 1e-6 ? q.over || 0 : 0)); if (d > best) best = d; }
   return best;
 }

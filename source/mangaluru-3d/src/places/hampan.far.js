@@ -8,6 +8,10 @@ import { covered } from '../route/ground.js';
 import { around } from '../route/roads.js';
 import { BUILDINGS, PLACES } from './index.js';
 import { PARK } from './clocktower.data.js';
+import { BEYOND } from './beyond.js';
+import { buildPeople } from './clocktower.people.js';
+import { junctionPeople } from './hampan.people.js';
+import { buildBelt } from './hampan.belt.js';
 
 const E0 = -1200, N0 = -1560, W = 1440, D = 800, OLD = 800, ST = 20;
 // streets off the plain map, [width, e, n ...]: U.P. Mallya Road, Mother Theresa Road, Market Road
@@ -44,12 +48,13 @@ export function buildSouth(root, cards, blocks) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const M = new THREE.MeshStandardMaterial({ map: picture(), roughness: 0.96 }); M.userData = { macro: 0.7 }; root.add(place(new THREE.Mesh(g, M), 'far', { cast: false })); }
   const taken = [];
   { const B = BUILDINGS.filter((b) => b.p[0][1] < -600).map((b) => b.p), own = [];
-    for (const [l, tile, ...p] of HOUSES) { const v = []; for (let i = 0; i < p.length; i += 2) v.push([p[i], p[i + 1]]); const c = [0, 1].map((k) => v.reduce((s, q) => s + q[k], 0) / v.length); if (B.some((b) => within(b, ...c) || v.some((q) => within(b, ...q)) || b.some((q) => within(v, ...q))) || v.some((q) => { const r = around(...q)[0]; return r && r.gap < 1; })) continue; taken.push(v); own.push({ p, l, tile, src: 1, near: Math.hypot(c[0] + 300, c[1] + 880) < 170 }); }
+    for (const [l, tile, ...p] of [...HOUSES, ...BEYOND.houses.map((h) => h.slice(1))]) { const v = []; for (let i = 0; i < p.length; i += 2) v.push([p[i], p[i + 1]]); const c = [0, 1].map((k) => v.reduce((s, q) => s + q[k], 0) / v.length); if (B.some((b) => within(b, ...c) || v.some((q) => within(b, ...q)) || b.some((q) => within(v, ...q))) || v.some((q) => { const r = around(...q)[0]; return r && r.gap < 1; })) continue; taken.push(v); own.push({ p, l, tile, src: 1, wall: BEYOND.houses.find((h) => h[3] === p[0] && h[4] === p[1])?.[0], near: Math.hypot(c[0] + 300, c[1] + 880) < 170 }); }
     // the white church at the end of Mother Theresa Road, only its shape: long roof and two square towers, 23 m high (T4 and T7, heading 95, May 2025); before it on the right the white school block, about 15 m
     for (const [p, l, tile, wall] of [[[-87, -924, -38, -920, -35, -937, -84, -941], 4, 1, '#f4f4f0'], [[-91, -918.6, -86, -918.2, -85.6, -923.2, -90.6, -923.6], 7, 0, '#f6f6f2'], [[-89.6, -936.6, -84.6, -936.2, -84.2, -941.2, -89.2, -941.6], 7, 0, '#f6f6f2'], [[-218, -921, -196, -911, -169, -970, -201, -984], 4, 0, '#eeeee8']]) { own.push({ p, l, tile, src: 1, wall, near: false }); taken.push([0, 2, 4, 6].map((i) => [p[i], p[i + 1]])); } blocks?.(own); }
-  { const T = { broad: [], fine: [], banyan: [], palm: [] }, B = BUILDINGS.filter((b) => b.p[0][1] < -600).map((b) => b.p), yards = PLACES.flatMap((p) => (p.areas || []).map((a) => a.p)).filter((p) => p[0][1] < -600).concat([PARK, [[-580, -1222], [-628, -1230], [-640, -1262], [-612, -1300], [-585, -1262]]]), hit = (e, n) => [...B, ...yards, ...taken].some((p) => within(p, e, n) || p.some((v) => Math.hypot(v[0] - e, v[1] - n) < 3.5));
-    for (let q = 0; q < 420; q++) { const ce = rr(-1050, 180), cn = rr(-1500, -800); for (let i = 0, m = Math.floor(rr(1, 6)); i < m; i++) { const e = ce + rr(-13, 13), n = cn + rr(-13, 13); if (inside(e, n) || hit(e, n) || street(e, n, 5)) continue; const r = around(e, n)[0]; if (r && r.gap < 7) continue; const kind = ['broad', 'fine', 'broad', 'palm', 'banyan'][Math.floor(rnd() * 5)]; T[kind].push({ e, n, h: terrainHeight(e, n) - 0.3, s: rr(7, 14), c: rr(0.72, 1) }); } }
+  { const T = { broad: [], fine: [], banyan: [], palm: [] }, B = BUILDINGS.filter((b) => b.p[0][1] < -600).map((b) => b.p), yards = PLACES.flatMap((p) => [...(p.areas || []), ...(p.pads || [])].map((a) => a.p)).filter((p) => p[0][1] < -600).concat([PARK, [[-580, -1222], [-628, -1230], [-648, -1262], [-640, -1306], [-606, -1306], [-585, -1262]]]), hit = (e, n) => [...B, ...yards, ...taken].some((p) => within(p, e, n) || p.some((v) => Math.hypot(v[0] - e, v[1] - n) < 3.5));
+    for (let q = 0; q < 620; q++) { const ce = rr(-1050, 180), cn = rr(-1500, -800); for (let i = 0, m = Math.floor(rr(1, 6)); i < m; i++) { const e = ce + rr(-13, 13), n = cn + rr(-13, 13); if (inside(e, n) || hit(e, n) || street(e, n, 5)) continue; const r = around(e, n)[0]; if (r && r.gap < 75) continue; /* near the road the trees have records or stand in the belt */ const kind = ['broad', 'fine', 'broad', 'palm', 'banyan'][Math.floor(rnd() * 5)]; T[kind].push({ e, n, h: terrainHeight(e, n) - 0.3, s: rr(8, 15), c: rr(0.2, 0.31) }); } }
     for (const k in T) if (T[k].length) cards(root, k, T[k], k === 'palm' ? 0.95 : 1.02).name = 'fartrees'; }
+  buildBelt(root); buildPeople(root); junctionPeople(root);
   // the hazy band of treetops goes along to the south as well, so that nobody walks through it
   const ring = root.getObjectByName('skyline'); if (ring) { const before = ring.onBeforeRender; ring.frustumCulled = false; ring.onBeforeRender = (a, b, cam) => { before?.(a, b, cam); const s = Math.min(0, -cam.matrixWorld.elements[14] + 300); if (s < 0) { ring.matrixWorld.elements[12] = 0.3 * s; ring.matrixWorld.elements[14] = -s; } }; }
 }

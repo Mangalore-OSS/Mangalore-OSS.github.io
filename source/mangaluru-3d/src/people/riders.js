@@ -7,7 +7,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Q, PSW } from '../vehicle/hull.js';
 import { lampsOf, INSIDE } from '../vehicle/lights.js';
-import { person, figureFor, material } from './index.js';
+import { person, figureFor, material, postureOf } from './index.js';
+import { skeleton, solve, app } from './pose.js';
 import { stream, hex } from './mesh.js';
 
 export const seedOf = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) % 99991; };
@@ -42,12 +43,30 @@ export function inAuto(o, seed) {
   const q = stream(seed), L = []; if (o.driver !== false) L.push({ rec: person(seed + 1, { role: 'auto' }), level: 'near', pose: { pose: 'auto', hip: [0, 0.86, 1.2], hands: [[-0.29, 1.037, 0.745], [0.29, 1.037, 0.745]], feet: [[-0.17, 0.41, 0.86], [0.18, 0.41, 0.84]], ...(o.look && { head: { turn: o.look } }) } });
   const n = o.back || 0, X = n === 1 ? [q() < 0.5 ? 0.27 : -0.26] : n === 2 ? [-0.28, 0.25] : [-0.37, 0.01, 0.38]; for (let i = 0; i < n; i++) { const kid = n === 3 && i === 1, rec = person(seed + 11 + i * 7, { cap: null, ...(kid ? { group: 'child' } : {}) }), x = X[i] + 0.03 * (q() - 0.5), ph = q() < 0.3, hip = [x, 0.915, 2.03 + 0.03 * q()]; L.push({ rec, pose: { pose: ph ? 'sitphone' : 'busseat', hip, lean: -0.1 + 0.08 * q(), feet: [[x - 0.09, 0.41, 1.6 + 0.05 * q()], [x + 0.1, 0.41, 1.63]] } }); } return L;
 }
-/** Two-wheelers. helmet: colour, or false for a bare head. */
+/** Who rides in the traffic, one line for each look; src/fleet.js deals them out in turn. Mostly shirts for men and churidars for women, some kurtas and kurtis, few hoodies; about half with a helmet, as the pictures of the streets show (the shares are by eye).
+ *  wear: an outfit of record.js, or 'kurta' (long shirt for men); top, legs: colours; helmet: colour, bare: none; back: the same for who sits behind, side: sideways. */
+export const RIDERS = {
+  bike: [{ wear: 'office', top: '#b9c9dc', helmet: '#1c1d21' }, { wear: 'shirt', top: '#6f2f35', pat: 'check', bare: true }, { wear: 'kurta', top: '#e3d9c2', helmet: '#8c1b1b' }, { wear: 'shirt', top: '#dfe3e6', helmet: '#3c3f44', back: { woman: true, side: true, hair: 'plait', top: '#a8324a' } }, { wear: 'casual', top: '#b98a2c', bare: true }, { wear: 'shirt', top: '#5f6f63', helmet: '#d0d0cc', back: { wear: 'shirt', top: '#d8cdb8' } }, { wear: 'college', helmet: '#26334d', bag: true }, { wear: 'shirt', top: '#d8cdb8', pat: 'stripe', tuck: true, bare: true, back: { woman: true, top: '#1f5f6b', helmet: '#1c1d21' } }, { wear: 'hoodie', helmet: '#d0d0cc' }, { wear: 'shirt', top: '#8d9aa8', group: 'older', helmet: '#1c1d21' }],
+  scooter: [{ woman: true, top: '#c7566b', helmet: '#d0d0cc' }, { wear: 'shirt', top: '#a9b7a4', helmet: '#1c1d21' }, { woman: true, wear: 'kurti', top: '#2f4f86', bare: true }, { wear: 'kurta', top: '#7a8fa6', bare: true }, { woman: true, top: '#3f6b4a', helmet: '#8c1b1b', back: { woman: true, group: 'teen', top: '#d08a2c' } }, { wear: 'shirt', top: '#dfe3e6', pat: 'check', tuck: true, helmet: '#26334d', back: { woman: true, side: true, hair: 'pony', top: '#6a2f63' } }, { woman: true, top: '#e3d3b5', helmet: '#3c3f44' }, { wear: 'casual', top: '#38404e', tuck: true, bare: true, back: { wear: 'shirt', top: '#8fa9c7', group: 'teen' } }],
+};
+/** Their colours, dealt out alongside. */
+export const TONES = { bike: ['#17181b', '#8b1518', '#23407a', '#3b3d40', '#101114'], scooter: ['#6e7378', '#1f3f8c', '#d3d3cf', '#7c1a2a'] };
+/** The person behind one of those lines. */
+function rider(seed, o, extra = {}) {
+  const f = !!o.woman, long = o.wear === 'kurta', rec = person(seed, { role: 'rider', sex: f ? 'f' : 'm', group: o.group || (f ? 'woman' : 'man'), outfit: long ? 'shirt' : o.wear || (f ? 'churidar' : 'shirt'), bag: o.bag ? 'backpack' : null, scarf: null, helmet: o.bare ? null : o.helmet || null, ...extra });
+  if (long) { rec.top = { kind: 'kurti', color: o.top, color2: o.top, pat: 'plain', sleeve: 'full', len: 0.5, flare: 0.05, slit: 0.72, full: 0, vee: false }; rec.bottom = { kind: 'trouser', color: '#e4dfd0' }; } else if (o.top) { rec.top.color = o.top; if (rec.top.kind === 'shirt') { rec.top.pat = o.pat || 'plain'; if (!o.pat) rec.top.color2 = o.top; } }
+  if (rec.bottom.kind === 'mundu') rec.bottom = { kind: 'trouser', color: '#33302c' }; if (rec.bag && !o.bag) rec.bag = null; rec.drape = null; /* a loose end would get into the wheel: it is tied or left at home */ rec.over = null; if (o.hair) { rec.tail = o.hair; rec.style = 'tied'; rec.fwd = 0; } if (o.tuck) rec.top.tuck = true; if (rec.top.len) { rec.top.len = Math.max(rec.top.len, long ? 0.55 : 0.53); rec.top.flare = Math.max(rec.top.flare || 0, 0.05); } /* long ones are gathered up to ride: hanging to the shin they would be stretched across the knees */ return rec;
+}
+/** Where a hand and a foot go, metres from the nose: the middle of the grip, the top of the rest. check-clothes.mjs holds the drawn hands and feet against these. */
+export const HOLDS = { bike: { grip: [0.293, 1.035, 0.697], rest: [0.2, 0.376, 1.19], back: [0.205, 0.419, 1.42], side: [-0.3, 0.408, 1.5] }, scooter: { grip: [0.267, 1.035, 0.607], rest: [0.12, 0.34, 0.74], back: [0.245, 0.379, 1.35], side: [-0.31, 0.379, 1.4] } };
+/** Two-wheelers. o: a line of RIDERS; or who: somebody in particular (you), with helmet: colour. */
 export function onTwo(kind, o, seed) {
-  if (!o.rider) return []; const q = stream(seed), sc = kind === 'scooter', y = sc ? 0.9 : 0.925, z = sc ? 1.17 : 1.26, gx = (sc ? 0.31 : 0.34) * 0.88, gz = (sc ? 0.63 : 0.72) + 0.035, HC = ['#1c1d21', '#1c1d21', '#8c1b1b', '#d0d0cc', '#26334d', '#3c3f44'];
-  const rec = person(seed + 1, { role: 'rider', sex: o.woman ? 'f' : 'm', group: o.woman ? 'woman' : undefined, outfit: o.woman ? (q() < 0.6 ? 'kurti' : 'churidar') : undefined, bag: q() < 0.25 && !o.pillion ? 'backpack' : null, scarf: null, helmet: o.bare ? null : o.helmet || q.pick(HC) }); if (rec.bottom.kind === 'mundu') rec.bottom = { kind: 'trouser', color: '#33302c' }; if (o.woman) rec.drape = null;
-  const L = [{ rec, level: 'near', pose: { pose: 'ride', hip: [0, y, z], lean: sc ? 0.05 : 0.2, hands: [[-gx, 1.058, gz], [gx, 1.058, gz]], feet: sc ? [[-0.12, 0.34, 0.74], [0.12, 0.34, 0.72]] : [[-0.2, 0.36, 1.12], [0.2, 0.36, 1.12]] } }];
-  if (o.pillion) { const s = o.pillion === 'side', p = person(seed + 5, { role: 'rider', sex: s || q() < 0.5 ? 'f' : 'm', outfit: s ? 'churidar' : undefined, helmet: s || q() < 0.45 ? null : q.pick(HC) }); if (p.outfit === 'mundu') p.bottom = { kind: 'trouser', color: '#2b2a2c' }; if (p.bag === 'handbag') p.bag = null; if (p.helmet) p.scarf = null; const c = [0, y + 0.055, z + 0.37]; L.push({ rec: p, pose: s || p.bottom.kind === 'saree' || p.top.kind === 'abaya' ? { pose: 'sidesaddle', hip: c } : { pose: 'pillion', hip: c, feet: [[-0.21, 0.42, z + 0.12], [0.21, 0.42, z + 0.12]] } }); } return L;
+  if (!o.rider) return []; const sc = kind === 'scooter', y = sc ? 0.9 : 0.925, z = sc ? 1.17 : 1.26, F = HOLDS[kind], [gx, gy, gz] = F.grip, pair = ([x, h, d], w = 0) => [[-x, h, d + w], [x, h, d]], rec = o.who ? { ...o.who, helmet: o.helmet } : rider(seed + 1, o);
+  const L = [{ rec, level: 'near', pose: { pose: 'ride', hip: [0, y, z], lean: sc ? 0.05 : 0.2, hands: [[-gx, gy + 0.032, gz + 0.012], [gx, gy + 0.032, gz + 0.012]], feet: pair(F.rest, sc ? 0.02 : 0) } }];
+  if (o.back) { const p = rider(seed + 5, { ...o.back, bare: !o.back.helmet }), c = [0, y + 0.055, z + 0.37], bones = (who, pose) => { const J = skeleton(who); return { J, ...solve(J, postureOf(J, who, pose)) }; }, plus = (a, b) => a.map((v, i) => v + b[i]);
+    if (o.back.side) { // both feet on the step at the left, one hand on the shoulder in front, the other in the lap
+      const q = bones(rec, L[0].pose), s = plus(q.chest, app(q.chestR, plus(q.J.side[0].shoulder, q.J.chest.map((v) => -v)))), [fx, fy, fz] = F.side; L.push({ rec: p, pose: { pose: 'sidesaddle', hip: c, feet: [[fx - 0.02, fy, fz + 0.075], [fx, fy, fz - 0.055]], twist: -0.5, hands: [[-0.3, c[1] + 0.088, c[2] + 0.03], plus(s, [-0.02, 0.042, 0.04])], palm: [[0, -1, 0], [0, -1, 0]], handDir: [[-0.85, -0.12, -0.55], [-0.05, -0.2, -1]], elbow: [[-0.95, -0.5, 0.45], [-0.9, -0.35, -0.2]], curl: ['flat', 'easy'] } }); }
+    else { const pose = { pose: 'pillion', hip: c, feet: pair(F.back) }, K = bones(p, pose).knees, on = K.map((k, i) => [0.62 * k[0] + 0.38 * (i ? 0.09 : -0.09), 0.62 * k[1] + 0.38 * (c[1] - 0.03) + 0.1, 0.62 * k[2] + 0.38 * c[2]]); L.push({ rec: p, pose: { ...pose, hands: on, palm: [[0, -1, 0], [0, -1, 0]], handDir: [[0.12, -0.12, -1], [-0.12, -0.12, -1]], curl: ['flat', 'flat'] } }); } } return L; // hands on the thighs
 }
 const wheelHands = ([x, y, z], tilt = -0.42, r = 0.18) => [-1, 1].map((s) => { const a = s < 0 ? 2.75 : 0.35, u = Math.cos(a) * r, v = Math.sin(a) * r; return [x + u, y + v * Math.cos(tilt) + 0.012, z + v * Math.sin(tilt) + 0.03]; });
 /** Cars and vans: someone at the wheel, often someone beside, sometimes a family behind. roof(z) limits how tall one sits. */

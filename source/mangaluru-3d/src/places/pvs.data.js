@@ -11,7 +11,14 @@ const J = (...pts) => ({ k: 'joint', pts }), C = (...pts) => ({ k: 'crack', pts 
 const zebra = (a, b, n, dir, l, w = 0.5, keep = 0.9) => Array.from({ length: n }, (_, i) => { const t = n > 1 ? i / (n - 1) : 0, e = a[0] + (b[0] - a[0]) * t, m = a[1] + (b[1] - a[1]) * t, q = dir * Math.PI / 180, u = [Math.sin(q) * l / 2, Math.cos(q) * l / 2]; return { k: 'paint', pts: [[e - u[0], m - u[1]], [e + u[0], m + u[1]]], w, a: keep - (i * 37 % 10) * 0.03, c: 'rgba(222,220,211,.72)' }; });
 /** Bands of saw cuts across the road that show as a rough strip. */
 const grooves = (e, n0, n1, w = 1.6) => Array.from({ length: 7 }, (_, i) => ({ k: 'joint', pts: [[e + i * w / 6, n0], [e + i * w / 6 - 0.1, n1]], w: 0.035 }));
+/** Pavements that are laid stone by stone in the drawing, beside or over the strip a road calls its footpath: a = kerb line, b = back line, h = metres above the bare ground, rim = metres its kerb stands outside a (the pavement lies to the left of a). One list for the drawing and for the ground that feet and wheels rest on (src/terrain.js). */
+export const PAVED = {
+  south: { a: [[-300, 3.1], [-306, 3], [-312, 2.6], [-318, 2.3], [-321, 2.3], [-324, 2], [-327.5, 0.9], [-333, -0.7], [-336.6, -2.4], [-338.3, -3.6], [-339.4, -5.6], [-339.8, -7.2]], b: [[-299.4, 0.2], [-310, 0.4], [-311.6, 1.95], [-323, 0.55], [-331, -0.2], [-335.4, -1.1], [-335.9, -5], [-336.3, -8]], h: 0.15, rim: 0.1 }, // mouth of KS Rao Road, south side
+  krr: { a: [[-280, 2.9], [-272, 2.5], [-260, 1.8], [-256, 1.6], [-252, 0.9], [-244, 1.9], [-235, 1.3], [-229, 1.7]], b: [[-280, 0.95], [-271.5, 0.95], [-258.6, 0.4], [-240.7, 0.25], [-229, -0.6]], h: 0.17 }, // KRR Road, south side
+  north: { a: [[-257.6, 20.7], [-250, 20.6], [-242, 20.8], [-236, 21.2]], b: [[-257.6, 22.9], [-250, 22.7], [-242, 22.6], [-236, 22.4]], h: 0.13 }, // KRR Road, north side
+};
 export default {
+  paves: Object.values(PAVED),
   id: 'pvs', label: 'PVS Circle', source: 'pvs',
   roads: [
     { id: 'pvs-krr-1', name: 'KRR Road', pts: [[-190, 5.6, -2.56], [-175, 3.6, -2.35], [-162, 1.7, -2.17], [-150, 0.5, -2]], left: 6.6, right: 7.6, ...K },

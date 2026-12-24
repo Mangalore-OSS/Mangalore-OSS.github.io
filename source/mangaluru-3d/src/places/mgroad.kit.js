@@ -36,8 +36,8 @@ export const lit = (S, k, x, y, z, w, h, c) => S.add(k.m, x, y, z, w, h, { word:
 /** Rain streaks and dirt below a ledge. */
 export const streak = (k, x0, x1, top, len, z, n, c = ['#6f685b', '#5d574c', '#857b69']) => { if (full) for (let i = 0; i < n * 0.6; i++) { const l = len * rr(0.12, 0.8); k.box('conc', rr(x0, x1), top - l, z + (i % 5) * 0.0012, rr(0.02, 0.09), l, 0.005, pick(c)); } };
 /** A window kept light: dark opening, glass, bars, sill. */
-export function pane(k, S, x, y, w, h, { frame = '#8f8a80', glass, nx = 2, sill, glow = 0.3 } = {}, z = 0) {
-  k.box('dark', x - 0.05, y - 0.05, z, w + 0.1, h + 0.1, 0.035, frame); k.box('glass', x, y, z + 0.02, w, h, 0.03, glass || pick(['#39444a', '#46525a', '#2f393f'])); for (let i = 1; i < nx; i++) k.box('paint', x + w * i / nx - 0.025, y, z + 0.055, 0.05, h, 0.02, frame);
+export function pane(k, S, x, y, w, h, { frame = '#8f8a80', glass, nx = 2, sill, glow = 0.3, office } = {}, z = 0) { // office: nobody is there in the evening, so the panes do not light up by themselves
+  k.box('dark', x - 0.05, y - 0.05, z, w + 0.1, h + 0.1, 0.035, frame); k.box(office ? 'panel' : 'glass', x, y, z + 0.02, w, h, 0.03, glass || pick(['#39444a', '#46525a', '#2f393f'])); for (let i = 1; i < nx; i++) k.box('paint', x + w * i / nx - 0.025, y, z + 0.055, 0.05, h, 0.02, frame);
   if (rnd() < glow) lit(S, k, x + (rnd() < 0.5 || nx < 2 ? 0 : w / nx) + 0.03, y + 0.03, z + 0.066, w / (nx < 2 ? 1 : nx) - 0.07, h - 0.06); if (sill) k.box('plaster', x - 0.12, y - 0.13, z, w + 0.24, 0.08, 0.14, sill);
 }
 const every = (L, o, bay, f) => { const n = o.n || Math.max(1, Math.round(L / (o.bay || bay))), w = L / n; for (let i = 0; i < n; i++) f(i * w, w, i, n); };
@@ -53,7 +53,7 @@ export const ROW = {
     if (o.awn) { const g = new THREE.BoxGeometry(L, 0.04, 1.6); g.rotateX(0.3); g.translate(L / 2, y + st + H + 0.02, 0.72); k.add('sheet', g, o.awn); for (let x = 0.3; x < L; x += 3.4) k.tube('metal', [[x, y + st + H + 0.15, 0], [x, y + st + H - 0.18, 1.42]], 0.025, '#6f6a62', 5); }
   },
   win(k, S, L, y, h, o, b) {
-    const ht = o.ht ?? Math.min(1.45, h - 1.3), sill = o.sill ?? 0.95; every(L, o, 3.2, (x, w, i) => { if (o.skip?.includes(i)) return; const W = o.w ?? Math.min(2, w * 0.56), a = x + (w - W) / 2; pane(k, S, a, y + sill, W, ht, { frame: o.frame || '#6b655c', glass: o.glass, nx: o.nx ?? Math.max(1, Math.round(W / 0.75)), sill: o.sillc || shade(b.trim || b.wall, 0.95), glow: o.glow });
+    const ht = o.ht ?? Math.min(1.45, h - 1.3), sill = o.sill ?? 0.95; every(L, o, 3.2, (x, w, i) => { if (o.skip?.includes(i)) return; const W = o.w ?? Math.min(2, w * 0.56), a = x + (w - W) / 2; pane(k, S, a, y + sill, W, ht, { frame: o.frame || '#6b655c', glass: o.glass, nx: o.nx ?? Math.max(1, Math.round(W / 0.75)), sill: o.sillc || shade(b.trim || b.wall, 0.95), glow: o.glow, office: o.office });
       if (o.hood) k.box('plaster', a - 0.22, y + sill + ht + 0.1, 0, W + 0.44, 0.1, o.dep ?? 0.5, o.hood); if (o.box) for (const [X, Y, A, B] of [[a - 0.2, y + sill - 0.2, W + 0.4, 0.14], [a - 0.2, y + sill + ht + 0.06, W + 0.4, 0.14], [a - 0.2, y + sill - 0.2, 0.14, ht + 0.4], [a + W + 0.06, y + sill - 0.2, 0.14, ht + 0.4]]) k.box('plaster', X, Y, 0, A, B, o.dep ?? 0.4, o.box);
       if (rnd() < (o.ac ?? 0.16) && full) ac(k, a + W * 0.5, y + 0.16, 0.05); if (full && rnd() < 0.5) streak(k, a - 0.1, a + W + 0.1, y + sill - 0.12, 0.8, 0.012, 5); });
     if (o.shade) k.box('plaster', 0, y + sill + ht + 0.1, 0, L, 0.1, o.dep ?? 0.6, o.shade);
@@ -96,6 +96,8 @@ export function raised(k, S, b, h0, P, more) {
   for (const [x, by, w, h, t, q = {}] of o.boards || []) if (q.art && q.art !== 'word') art(S, k, x, by, q.z ?? 0.2, w, h, q.art, q); else board(S, k, x, by, q.z ?? 0.2, w, h, t, q);
   // steps down to the footpath where the floor lies higher than the ground before it
   if (o.steps) { const [x, w, d = 1.4, c = '#a59c8e'] = o.steps, g = Math.min(...[x, x + w].map((q) => { const v = new THREE.Vector3(q, 0, d + 0.4).applyMatrix4(k.m); return lvl(v.x, -v.z); })) - h0, up = o.rows[0][2]?.step ?? 0.3; steps(k, 'conc', x, w, 0.12 + d, g, 0.12, up, c); }
+  // a few short steps before a shop whose floor lies high: that there is a way up is certain, its place and size are estimated
+  else if (o.rows[0]?.[0] === 'shops' && o.doorsteps !== false) { const q = o.rows[0][2] || {}, n = (q.list || []).length, up = q.step ?? 0.3, w = L / Math.max(1, n); for (let i = 0; i < n; i++) if (q.list[i] && (i + (o.seed || 0)) % 2 === 0) { const x = i * w + w / 2 - 0.65, v = new THREE.Vector3(x + 0.65, 0, 0.7).applyMatrix4(k.m), g = lvl(v.x, -v.z) - h0, H2 = up - g; if (H2 < 0.36 || H2 > 1.6) continue; const d = Math.min(1.1, Math.max(1, Math.round(H2 / 0.19)) * 0.24); steps(k, 'conc', x, 1.3, 0.1 + d, g, 0.1, up, pick(['#a59c8e', '#968e81', '#8f8172'])); } }
   more?.(k, S, L, H, o, P); return { L, H };
 }
 void plate; void handrail; void cyl;

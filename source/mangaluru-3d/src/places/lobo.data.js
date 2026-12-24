@@ -13,7 +13,7 @@ export const O = [-195.6, -550.9], U = [0.9432, 0.3322], N = [-0.3322, 0.9432], 
 export const W = (x, z) => [O[0] + U[0] * x + N[0] * z, O[1] + U[1] * x + N[1] * z], at = (e, n) => { const a = e - O[0], b = n - O[1]; return [a * U[0] + b * U[1], a * N[0] + b * N[1]]; }, line = (P) => P.map(([x, z]) => W(x, z));
 
 // ---- ground: heights are what Street View gives for its own car, less 41 m, as everywhere in this project
-const ROAD = [[-109.9, -516.5, 31.3], [-114.8, -525, 31], [-119, -534.6, 30.6], [-122.1, -544.4, 30.1], [-124.6, -554.8, 29.65], [-125.4, -564.3, 29], [-125, -572.8, 28.3], [-124.4, -582.5, 27.8], [-123.9, -592.5, 26.5], [-123.4, -602.8, 25.9], [-122.6, -622, 24.6], [-121.6, -646, 23]]; // m, last two g
+const ROAD = [[-109.9, -516.5, 31.3], [-114.8, -525, 31], [-119, -534.6, 30.6], [-122.1, -544.4, 30.1], [-124.6, -554.8, 29.65], [-125.4, -564.3, 29], [-125, -572.8, 28.3], [-124.4, -582.5, 27.8], [-123.9, -592.5, 26.5], [-123.4, -602.8, 25.9], [-122.4, -613, 25], [-121.3, -623, 24]]; // m; from A2 and A3 on hampan.data.js, `hampan-hill`, has the road
 const LANE = [[-128.2, -520.5, 30.9], [-136.6, -522.3, 30.9], [-145.1, -525.8, 30.6], [-154.5, -529.6, 30.5], [-163.8, -533.7, 30.3], [-173.4, -537.1, 30.2], [-183, -540.4, 30.1], [-192.7, -543.5, 29.9], [-202.5, -546.4, 29.85], [-212.5, -549.2, 29.5], [-219.6, -546, 29.1], [-219.4, -538.8, 28.6], [-214.8, -532, 27.9], [-207.7, -526.7, 26.9], [-199.4, -521, 25.4], [-191.1, -515.1, 23.8], [-182.6, -508.8, 22.4]]; // m; from the second bend on it is City Centre Road (ksr.data.js, mall-lane), the same points
 const FORE = [[44.6, -36.5, 29.1], [43.6, -45, 28.3], [42, -53, 27.7], [44, -66, 26.2], [47, -80, 25.3]].map(([x, z, h]) => [...W(x, z), h]); // forecourt of the houses down the road, a step above the kerb. s
 export const FLOOR = 30.35, YARD = [[-7, -31], [50.4, -31], [51.6, -24], [53, -18.6], [54.2, -14.6], [55.4, 3.4], [-7, 3.4]]; // level of the paved yard, m at the gate and at the north front
@@ -27,8 +27,10 @@ const ease = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t
 const own = (e, n) => { const [a, ha] = strand(ROAD, e, n), [b, hb] = strand(LANE, e, n), [f, hf] = strand(FORE, e, n), [x, z] = at(e, n), c = inside(YARD, x, z) ? 0 : ring(YARD, x, z), s = near(Math.max(0, f - 1.5)), p = near(Math.max(0, a - 5)), q = near(Math.max(0, b - 2.6)), r = near(c) * 1.6; return (ha * p + hb * q + FLOOR * r + hf * s) / (p + q + r + s); };
 const toHill = (e, n) => { let d = 1e9, at1 = null; for (let i = 0; i < HILL.length; i++) { const a = HILL[i], b = HILL[(i + 1) % HILL.length], [q, t] = seg([e, n], a, b); if (q < d) { d = q; at1 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; } } return [d, at1]; };
 const MALL = [A, B, W4, W3, [-260, -480], M3, M2, M1]; // under the mall there is no hill: its rooms are there
+/** Down the road Hampankatta begins (hampan.data.js, `hampan-hill`): what lies there is not ours. */
+const DOWN = [W(8, -78), W(116, -78), [-60, -660], [-165, -660]];
 /** Metres outside our own ground, 0 inside it; the level hilltop itself belongs to the hill, the mall to itself. */
-export const beyond = (e, n) => { if (inside(HILL, e, n) || inside(MALL, e, n)) return 1e3; const [x, z] = at(e, n); return inside(OURS, x, z) ? 0 : ring(OURS, x, z); };
+export const beyond = (e, n) => { if (inside(HILL, e, n) || inside(MALL, e, n) || inside(DOWN, e, n)) return 1e3; const [x, z] = at(e, n); return inside(OURS, x, z) ? 0 : ring(OURS, x, z); };
 export const mine = (e, n) => beyond(e, n) < EASE;
 const over = (e, n, base) => { const d = beyond(e, n); if (d > 900) return base + (inside(OURS, ...at(e, n)) && inside(HILL, e, n) ? 0.08 : 0); if (d >= EASE) return base; const [q, p] = toHill(e, n), rise = q < 26 ? (campusHeight(...p) - own(...p)) * (1 - ease(q / 26)) : 0, h = own(e, n) + rise; return Math.max(h + (base - h) * ease(d / EASE), q < 20 ? base + 0.08 + 0.1 * Math.min(1, q / 2) : -1e9); };
 /** Ground as drawn, and as felt under feet and wheels. */

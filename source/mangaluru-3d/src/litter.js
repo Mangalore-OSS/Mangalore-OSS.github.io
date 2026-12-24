@@ -27,7 +27,7 @@ function pictures(map, count, curl, layer) {
 
 /** o: {scene, height, edges, trees:[{e,n,r,h}], movers(), focus} */
 export function buildLitter(o) {
-  sd = 9; const { scene, height } = o, G = new THREE.Group(), O = new THREE.Object3D(), col = new THREE.Color(), map = sheet(); G.name = 'litter'; scene.add(G);
+  sd = 9; const { scene, height } = o, G = new THREE.Group(), O = new THREE.Object3D(), col = new THREE.Color(), map = sheet(); G.name = 'litter'; G.userData.within = 160; /* src/faraway.js */ scene.add(G);
   const total = o.edges.reduce((s, e) => s + e.n, 0), spot = () => { let q = rnd() * total, k = 0; while (q > o.edges[k].n) q -= o.edges[k++].n; const E = o.edges[k], P = E.pts, i = Math.floor(rnd() * (P.length - 1)), t = rnd(), a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, g = (rnd() + rnd() - 1) * E.spread; return [a[0] + (b[0] - a[0]) * t + (b[1] - a[1]) / L * g, a[1] + (b[1] - a[1]) * t - (b[0] - a[0]) / L * g]; };
   const lie = (e, n, h, s, yaw, tilt = 0.1) => { const d = 0.12, hx = (height(e + d, n) - height(e - d, n)) / (2 * d), hz = (height(e, n + d) - height(e, n - d)) / (2 * d); O.position.set(e, height(e, n) + h, -n); O.rotation.set(-Math.max(-0.4, Math.min(0.4, hz)) * -1 + rr(-tilt, tilt), yaw, Math.max(-0.4, Math.min(0.4, hx)) + rr(-tilt, tilt), 'XZY'); O.scale.set(...(Array.isArray(s) ? s : [s, s, s])); O.updateMatrix(); return O.matrix; };
   const inst = (geo, mat, n, fn, opt) => { const I = new THREE.InstancedMesh(geo, mat, n); for (let i = 0; i < n; i++) { I.setMatrixAt(i, fn(i)); I.setColorAt(i, col); } I.frustumCulled = false; place(I, 'street', { cast: false, ...opt }); G.add(I); return I; };

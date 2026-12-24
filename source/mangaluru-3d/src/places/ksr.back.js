@@ -4,7 +4,7 @@
 // Night: no picture of this lane at night was found. That the canopy, the doors and the mouth of the car park are lit is ESTIMATED.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight } from '../terrain.js';
+import { belowPaving as groundHeight } from '../terrain.js';
 import { hexa, bush, handrail } from '../route/shape.js';
 import { road } from '../route/roads.js';
 import { on, at, len } from '../route/parts.js';

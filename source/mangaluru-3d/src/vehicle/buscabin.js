@@ -211,3 +211,4 @@ export function heroBus() {
   G.userData.cabin = { seats: { front: { eye: [DX, 2.1, 1.44], pitch: -0.12, yaw: 0 }, back: { eye: [0.7, 2.1, 4.4], yaw: 0 } }, whole: all, self: me, group: C,
     update({ v: sv, steer, revs }) { const a = Math.max(-0.6, Math.min(0.6, steer)), h = Math.max(-1, Math.min(1, a * 2)), q = AIR.screen.value; wheel.rotation.z = -a * 4; steerTo(me, h); steerTo(all, h); glass.update(); wings.rotation.z = clock.uTime.value * 31; down.visible = q > 0.03; down.scale.y = Math.max(0.03, q); sp.set(Math.abs(sv) * 3.6, AIR.night.value); rp.set(0.6 + 1.9 * (revs ?? Math.min(1, Math.abs(sv) / 12)), AIR.night.value); } }; return G;
 }
+export { pipe, sheet, pad, bead, bar, garland }; // shapes the other cabins use too (cabparts.js)

@@ -4,7 +4,9 @@
 // painted white, the bare concrete building shuttered. Links: src/data/sources.js, `ksr`. Pictures on the boards are invented; backs were not seen.
 import * as THREE from 'three';
 import { rr, rnd, pick, setSeed } from '../textures.js';
-import { groundHeight, terrainHeight } from '../terrain.js';
+import { LEAN } from '../lean.js';
+import { belowPaving as groundHeight, terrainHeight } from '../terrain.js';
+import { PAVED } from './ksr.data.js';
 import { prism, plate, arch, hexa, steps, handrail, paving, stones, bush, worldOf } from '../route/shape.js';
 import { on, at, pot, win, shop, ac, glaze, slope, tank } from '../route/parts.js';
 import { sign, letters, shutter, streaks, side, left, board, lampSpot } from './ksr.south.js';
@@ -38,6 +40,7 @@ export function lichouse(k, S, b, h0, P) {
     side(k, T, () => { for (const y of [5.6, 9, 12.4]) for (const x of [1.4, 4.6, 7.8]) { bars(x, y, 0.95, 1.9); k.box('conc', x - 0.3, y + 1.95, 0, 1.6, 0.14, 0.75, '#8a7d70'); } streaks(k, 0, 11, 16, 0.006, 16, '#94836f', 5); }); }
   // the gap to the north: dark way in, a red junction box, a blue board with a trader's name
   { const G = on(k, [-333.7, -611.3], A, h); k.box('conc', 0, 0, -9, G, 9, 0.3, '#6f685f'); k.box('dark', 0, 0, -8.6, G, 2.6, 0.1, '#1c1b1a'); sign(S, k, -2.2, 3.1, -0.1, 4.4, 0.75, 'BROTHERS', { word2: 'ಸಹೋದರರು', bg: '#2b57a0', fg: '#eef1f6', split: 0.55 }); k.box('metal', 1.9, 0, 0.4, 1.1, 1.75, 0.6, '#8d2f28'); k.box('dark', 2.44, 0.1, 1.004, 0.02, 1.55, 0.004, '#4a1512'); }
+  if (!LEAN.on) { setSeed(5248); streetend(k, S); }
 }
 /** Hotel of dark blue glass set back a little: silver panel with the name, lime board over the phone shop, black board on a post, a yellow snack counter at its side. */
 export function laxmicity(k, S, b, h0, P) {
@@ -99,7 +102,7 @@ export function excelmall(k, S, b, h0, P) {
     k.box('dark', 2.6, 0, -0.6, 27, 16.3, 0.1, '#33363a'); for (const y of [3.4, 6.9, 10.2, 13.4]) { k.box('acp', 0.6, y, -0.3, 29, 1.1, 0.35, STR); handrail(k, [[0.8, y + 1.1, 0], [29.4, y + 1.1, 0]], 0.7, { gap: 2.6, color: '#c4c8c9' }); } k.box('acp', 0, 16.3, -0.6, 13, 1.3, 1, G); hexa(k, 'acp', [[0, -0.6, -0.6], [3.4, -0.6, -0.6], [3.4, -0.6, 0.4], [0, -0.6, 0.4]], [[0, 17.6, -0.6], [1.5, 17.6, -0.6], [1.5, 17.6, 0.4], [0, 17.6, 0.4]], G); for (const x of [13, 17.6, 22.2, 26.8]) k.box('panel', x, 2, -0.3, 1.1, 13.4, 1.2, '#a5282c'); k.box('panel', 13, 14.6, -0.3, 14.9, 1.1, 1.2, '#a5282c'); for (let i = 0; i < 8; i++) if (rnd() < 0.7) ac(k, 4 + i * 2.6, 3.9 + (i % 3) * 3.4, 0.02); k.box('panel', 5, 14, 0.05, 6.4, 1.6, 0.2, '#d9dad8'); });
   left(k, 20, () => { k.box('conc', 0, 0, -0.02, 20, 16.4, 0.06, '#a3a19b'); }); slope(k, 'sheet', 4, L - 3, 18.6, -5, 21.4, -13, 0.1, '#6f5c48'); slope(k, 'sheet', 4, L - 3, 18.6, -19.6, 21.4, -13, 0.1, '#665442'); k.box('dark', 5, 16.4, -12, L - 9, 3, 6, '#57503f'); for (let i = 0; i < 3; i++) tank(k, 8 + i * 1.7, 17.4, -3.4);
   // cobbled forecourt down to the kerb
-  paving(k, 'cobble', [[-352.8, -642], [-349.2, -662], [-345, -668.4], [-342.9, -677], [-341, -688], [-341.6, -697.4]], [[-353.9, -642.4], [-351.2, -660], [-350, -667], [-348.4, -676], [-346.6, -687], [-345, -697.4]], 0.07, '#a39a8f', 9, 1.4); stones(k, [[-341.6, -697.4], [-341, -688], [-342.9, -677], [-345, -668.4], [-349.2, -662], [-352.8, -642], [-352.6, -626]], { h: 0.16, len: 0.7, tone: ['#b08a3a', '#2f2c28', '#a37f36', '#3a362f'], gaps: [[-347, -665.4, 2.4]], lost: 0.06 });
+  paving(k, 'cobble', PAVED.court.a, PAVED.court.b, PAVED.court.h, '#a39a8f', 9, 1.4); stones(k, [[-341.6, -697.4], [-341, -688], [-342.9, -677], [-345, -668.4], [-349.2, -662], [-352.8, -642], [-352.6, -626]], { h: 0.16, len: 0.7, tone: ['#b08a3a', '#2f2c28', '#a37f36', '#3a362f'], gaps: [[-347, -665.4, 2.4]], lost: 0.06 });
   void P;
 }
 /** Unfinished three-storey concrete house at the corner of the lane, shuttered below, open holes above. */
@@ -120,12 +123,15 @@ export function whitetower(k, S, b, h0, P) {
   for (let f = 1; f < 11; f++) { const y = 3 + f * 3.15; k.box('plaster', 0.4, y - 0.3, 0, L - 0.8, 0.25, 1.1, '#c9cccd'); for (let i = 0; i < 7; i++) { const x = 0.8 + i * 3.95; k.box('glass', x, y + 0.75, 0.02, 2.9, 1.5, 0.05, BL); k.box('paint', x + 1.42, y + 0.75, 0.08, 0.07, 1.5, 0.03, '#d3d6d7'); k.box('plaster', x - 0.3, y, 0.9, 3.4, 0.85, 0.12, '#e6e7e7'); } }
   side(k, L, () => { for (let f = 1; f < 11; f++) for (const x of [2.4, 7.6, 12.8]) { if (rnd() < 0.12) continue; const y = 3.7 + f * 3.15; k.box('dark', x, y, 0.01, 1.35, 1.35, 0.03, '#2f3a48'); k.box('plaster', x - 0.15, y - 0.14, 0, 1.65, 0.12, 0.2, '#b9bcbd'); } streaks(k, 0, 17, 37.6, 0.006, 20, '#b5b6b4', 9); });
 }
-/** What closes the view. The road bends away behind n = -765; these stand nearer than the real houses and are drawn smaller by as much. */
+/** What closes the view on phones, where the road ends by City Centre. The road bends away behind n = -765; these stand nearer than the real houses and are drawn smaller by as much. Computers have the real street there (hampan.data.js). */
 export function farend(k, S, b, h0, P) {
   setSeed(5247); void h0; void P; const h = groundHeight(-340, -766); k.frame(-340.2, h, -763.6, Math.PI); k.box('plaster', 0, 0, -3.5, 7.4, 9.6, 3.5, '#cbbd9c'); for (const y of [2.7, 5, 7.3]) for (let i = 0; i < 12; i++) k.box('plaster', 0.3 + i * 0.58, y, 0, 0.14, 1.9, 0.25, '#b3a27f'); k.box('dark', 0.2, 0, 0.01, 7, 2.2, 0.02, '#3a332c'); slope(k, 'sheet', -0.6, 8, 10.2, 1, 11.4, -3.5, 0.1, '#5c4a3c'); k.box('metal', 1.2, 9.4, 1.1, 6, 11, 0.2, '#2c2622'); S.add(k.m, 1.25, 9.45, 1.33, 5.9, 10.9, W('Agaram', '#6a4a36', '#efdcb8', 'BRIDAL JEWELLERY', { bg2: '#2e1c14', font: 'script', split: 0.3 })); for (const x of [1.6, 6.6]) k.box('metal', x, 0, 0.9, 0.16, 12, 0.16, '#4a4038');
   const far = [[-339.6, 3.2, 5.2, '#d8d2c4', 1], [-336.2, 2.7, 3.8, '#b9aa92', 0], [-333.4, 3, 6.4, '#c9cfd0', 1], [-330.2, 2.6, 4.4, '#d9c9a6', 0], [-327.4, 3.6, 7.6, '#a8b8a4', 1], [-323.6, 4, 6, '#c9a88c', 0], [-319.4, 5, 8.2, '#cfcabc', 1]]; for (const [e, w, H, c, flat] of far) { k.frame(e + w, h, -764.6 + rr(-0.7, 0.5), Math.PI); k.box('plaster', 0, 0, -2.5, w, H, 2.5, c); for (let y = 1.1; y < H - 0.8; y += 1.35) for (let x = 0.3; x < w - 0.6; x += 0.85) k.box('dark', x, y, 0.01, 0.45, 0.65, 0.02, '#4a5154'); if (flat) k.box('plaster', -0.1, H, -2.6, w + 0.2, 0.2, 2.8, '#a59f92'); else slope(k, 'tile', -0.2, w + 0.2, H - 0.1, 0.4, H + 1, -1.3, 0.08, '#8a4634'); S.add(k.m, 0.2, 0.7, 0.05, w - 0.4, 0.5, W(pick(['STORES', 'HOTEL', 'BAKERY', 'TRAVELS']), pick(['#a8322c', '#2b57a0', '#d8b02c', '#2f7d4c']), '#f2eee4')); }
-  // the walk on the east side, and things that stand on the divider
-  { const EK = [[-334.8, -611], [-334.9, -618], [-333.9, -624.8], [-332.6, -632], [-330.6, -645.3], [-330, -652]], EB = [[-333.4, -611.4], [-332.7, -615], [-332.2, -622], [-331.4, -632], [-328.7, -645.3], [-327.2, -652]]; paving(k, 'chequer', EK, EB, 0.1, '#a89e97', 5, 1.4); stones(k, EK, { h: 0.17, len: 0.7, tone: ['#8d8275', '#80766a', '#94855f', '#3a362f', '#a08c5a'], gaps: [[-334.4, -621.4, 0.5]], lost: 0.05 }); }
+  streetend(k, S);
+}
+/** The walk on the east side, and things that stand on the divider. On computers, where the row above is not there, it hangs on `lichouse`. */
+function streetend(k, S) {
+  { const { a: EK, b: EB } = PAVED.eastEnd; paving(k, 'chequer', EK, EB, PAVED.eastEnd.h, '#a89e97', 5, 1.4); stones(k, EK, { h: 0.17, len: 0.7, tone: ['#8d8275', '#80766a', '#94855f', '#3a362f', '#a08c5a'], gaps: [[-334.4, -621.4, 0.5]], lost: 0.05 }); }
   for (const [e, n, t, bg, fg, t2] of [[-342.1, -627, 'Diamond', '#25282b', '#e9d9a8', 'MAKING CHARGES OFF'], [-337.4, -664.6, 'LUCKY DRAW', '#1b1b1d', '#e6e2d6', 'WIN A CAR'], [-334.6, -689, 'BRIDAL', '#6a1f2b', '#ecd6a6', 'WEEK']]) { const g = groundHeight(e, n) + 0.42; k.frame(e, g, n, 0.05); k.box('dark', -0.36, 0.25, -0.04, 0.72, 1.7, 0.08, '#17181a'); for (const x of [-0.22, 0.22]) k.box('metal', x - 0.03, -0.05, -0.03, 0.06, 0.34, 0.06, '#26282a'); for (const s of [0, Math.PI]) S.add(at(k, 0, 0, 0, s), -0.32, 0.32, 0.055, 0.64, 1.55, W(t, bg, fg, t2, { font: 'script', sharp: 1.3 })); }
   { const [e, n] = [-341.9, -631.4], g = groundHeight(e, n) + 0.42; k.frame(e, g, n, 0); k.tube('paint', [[0, -0.05, 0], [0, 0.95, 0]], 0.05, '#c9552a', 8); const q = new THREE.SphereGeometry(0.11, 10, 8); q.translate(0, 1.05, 0); k.add('paint', q, '#d8641f'); }
   for (const [e, n, i] of [[-342.4, -621, 0], [-340.3, -646.5, 1], [-336.4, -673.5, 0], [-333.1, -702, 1], [-331.9, -731, 0]]) { const g = groundHeight(e, n) + 0.42; for (const s of [0, Math.PI]) { k.frame(e, g, n, -0.05 + s); S.add(k.m, -0.6, 4.3, 0.13, 1.2, 1.75, W('SULTHAN', i ? '#8f968e' : '#a3272b', i ? '#3b3f3c' : '#f0dfb8', 'DIAMONDS & GOLD', { font: 'flare', bg2: i ? '#e4e3de' : '#5d1519', big: 0.4 })); } k.box('metal', -0.65, 4.25, -0.1, 1.3, 1.85, 0.2, '#2a2c2b'); }

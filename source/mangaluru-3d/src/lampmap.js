@@ -6,8 +6,11 @@ import { LAMPLIGHT } from './reveal.js';
 
 /** Boards that shine: {e, n, y, nx, nn, area}. Filled by whoever builds them; y is absolute, nx, nn = where the board faces. */
 export const SHINING = [];
-const N0 = new THREE.Vector3(), P0 = new THREE.Vector3();
-export function shining(matrix, x, y, z, w, h, part = 1) { if (w * h < 0.5) return; P0.set(x + w / 2, y + h / 2, z).applyMatrix4(matrix); N0.set(0, 0, 1).transformDirection(matrix); SHINING.push({ e: P0.x, n: -P0.z, y: P0.y, nx: N0.x, nn: -N0.z, area: w * h * part }); }
+const N0 = new THREE.Vector3(), P0 = new THREE.Vector3(), KNOWN = new Set();
+export function shining(matrix, x, y, z, w, h, part = 1) {
+  if (w * h < 0.5) return; P0.set(x + w / 2, y + h / 2, z).applyMatrix4(matrix); N0.set(0, 0, 1).transformDirection(matrix); const k = [P0.x, P0.y, P0.z, N0.x, N0.z].map((v) => v.toFixed(2)).join(); if (KNOWN.has(k)) return; KNOWN.add(k); // a square of the street that comes back brings its boards again: they are lit once
+  SHINING.push({ e: P0.x, n: -P0.z, y: P0.y, nx: N0.x, nn: -N0.z, area: w * h * part });
+}
 
 export class LampMap {
   /** box: [e0, e1, n0, n1] in metres; ground(e, n); walls: [{p: [[e, n] ...]}] what stops light. */

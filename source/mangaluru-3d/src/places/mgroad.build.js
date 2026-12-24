@@ -7,9 +7,13 @@ import { on, at, side, pot, tank } from '../route/parts.js';
 import DATA from './mgroad.data.js';
 import { raised, near, cyl, board, art, lit, lvl, shade, streak, pane } from './mgroad.kit.js';
 import { EXTRA as MID } from './mgroad.mid.js';
-import { EXTRA as JUNC, things } from './mgroad.junc.js';
+import { EXTRA as JUNC, KIND, things } from './mgroad.junc.js';
 import { EXTRA as NORTH } from './mgroad.lal.js';
+import { GREEN } from './mgroad.green.js';
+import { EXTRA as LALBAGH, NKIND } from './mgroad.north.build.js';
 import './mgroad.art.js';
+
+Object.assign(KIND, GREEN, NKIND);
 
 const MURALS = DATA.walls.filter((w) => w.mural);
 const left = (k, f) => { const m = k.m; k.m = at(k, 0, 0, 0, -Math.PI / 2); f(); k.m = m; }; // the wall that faces left: x from -depth at the back to 0 at the front
@@ -43,9 +47,9 @@ const EXTRA = {
   mgbesant(k, S, L, H) {
     const w = L / 12; // the blue telephone shop is two storeys of board
     k.box('acp', w * 2, 3.2, 0.1, w * 3, 0.9, 0.3, '#2d62ad'); board(S, k, w * 2 + 0.1, 3.25, 0.46, w * 3 - 0.2, 0.8, 'NAMMA PHONE STORE', { bg: '#2456a4', fg: '#fff', lit: true }); board(S, k, w * 2 + 0.1, 4.75, 0.4, w * 3 - 0.2, 2.5, 'NAMMA PHONES', { word2: 'ನಮ್ಮ ಫೋನ್ ಸ್ಟೋರ್', bg: '#1d56a8', bg2: '#194c97', fg: '#fff', split: 0.6, lit: true }); board(S, k, w * 5 + 0.2, 4.55, 0.32, w * 1.9, 1.3, 'SAREE SAGARA', { word2: 'ಸೀರೆ ಸಾಗರ', bg: '#4f2a62', fg: '#f3e6f2', lit: true }); // the corner of the junction: a high white and maroon board, the college's cream one, below it the ice-cream shop in pink over both walls, bright at night
-    board(S, k, -2.4, 7.3, 0.9, 9.4, 4.7, 'ಆಭರಣ ABHARANA', { word2: 'gold · silver · since 1951', bg: '#e6e4df', bg2: '#6f1f2b', fg: '#6f1f2b', fg2: '#f1e2c4', split: 0.72, lit: true }); for (const x of [-1.6, 2.2, 6]) k.box('metal', x, 7, 0.1, 0.09, 5.2, 0.7, '#55524c'); board(S, k, -2.6, 5, 0.5, 9.6, 2, "WOMEN'S COLLEGE", { word2: 'ಮಹಿಳಾ ಕಾಲೇಜು · ADMISSIONS OPEN', bg: '#e9e1b4', bg2: '#cfe0dc', fg: '#8a2f2a', fg2: '#20605a', split: 0.6 });
+    board(S, k, -2.4, 7.3, 0.9, 9.4, 4.7, 'ಚಿನ್ನ GOLD', { word2: 'gold · silver · since 1951', bg: '#e6e4df', bg2: '#6f1f2b', fg: '#6f1f2b', fg2: '#f1e2c4', split: 0.72, lit: true }); for (const x of [-1.6, 2.2, 6]) k.box('metal', x, 7, 0.1, 0.09, 5.2, 0.7, '#55524c'); board(S, k, -2.6, 5, 0.5, 9.6, 2, "WOMEN'S COLLEGE", { word2: 'ಮಹಿಳಾ ಕಾಲೇಜು · ADMISSIONS OPEN', bg: '#e9e1b4', bg2: '#cfe0dc', fg: '#8a2f2a', fg2: '#20605a', split: 0.6 });
     board(S, k, -2.4, 2.75, 0.75, 6.2, 1.9, 'KULFI HOUSE', { word2: 'ಕುಲ್ಫಿ ಹೌಸ್', bg: '#d6247c', bg2: '#c01c6c', fg: '#fff', split: 0.66, lit: true }); board(S, k, 4, 3, 0.75, 3, 1.4, 'EGG & CO', { bg: '#efe2b2', fg: '#a5552a', lit: true });
-    left(k, () => { board(S, k, -13.6, 2.75, 0.4, 13.4, 1.9, 'KULFI HOUSE · ಕುಲ್ಫಿ', { bg: '#d6247c', fg: '#fff', lit: true }); S.add(k.m, -8, 0.5, 0.3, 5.6, 2.1, { art: 'shop', kind: 'juice', word: '', lit: true }); S.add(k.m, -2.2, 0.4, 0.3, 1.9, 2.2, { word: 'ICE CREAM', art: 'word', bg: '#a9d8ea', fg: '#c01c6c' }); k.box('paint', -13.6, 0, 0.05, 13.4, 0.5, 0.2, '#c01c6c'); });
+    left(k, () => { board(S, k, -13.6, 2.75, 0.4, 13.4, 1.9, 'KULFI HOUSE · ಕುಲ್ಫಿ', { bg: '#d6247c', fg: '#fff', lit: true }); S.add(k.m, -8, 0.5, 0.3, 5.6, 2.1, { art: 'shelf', trade: 'juice', hm: 2.1, lit: true }); S.add(k.m, -2.2, 0.4, 0.3, 1.9, 2.2, { word: 'ICE CREAM', art: 'word', bg: '#a9d8ea', fg: '#c01c6c' }); k.box('paint', -13.6, 0, 0.05, 13.4, 0.5, 0.2, '#c01c6c'); });
     streak(k, 0.4, L - 0.4, H - 0.2, 3, 0.013, 90, ['#6d5a35', '#5a4a2d', '#8a7344']); k.box('plaster', 0, 7.5, 0, L, 0.22, 0.5, '#c5a35d');
   },
   mgbesantn(k, S, L) { for (let i = 0; i < 4; i++) k.box('paint', 11 + i * 2.6, 8.9, 0.12, 2, 1.3, 0.04, ['#2a5fb0', '#d9dcd8', '#2f68bd', '#2a5fb0'][i], [0.04, 0, rr(-0.04, 0.04)]); streak(k, 0.3, L - 0.3, 8.6, 1.3, 0.13, 60, ['#6d5f43', '#514631', '#3f3829']); streak(k, 0.3, L - 0.3, 12.1, 1.3, 0.13, 60, ['#6d5f43', '#514631', '#3f3829']); },
@@ -70,6 +74,6 @@ const EXTRA = {
   },
 };
 /** Kerb stones in worn yellow and black along a street edge; they belong to the building beside them. */
-const kerbs = (k, b) => { for (const pts of b.kerbs || []) kerb(k, pts, { h: 0.2, w: 0.22, len: 0.9, colors: ['#3a362f', '#a98a45'] }); };
-export const MODELS = Object.fromEntries(DATA.buildings.filter((b) => b.look).map((b) => [b.id, (k, S, r, h0, P) => { raised(k, S, r, h0, P, EXTRA[b.id] || MID[b.id] || JUNC[b.id] || NORTH[b.id]); kerbs(k, r); things(k, S, r, P); }]));
+const kerbs = (k, b) => { for (const pts of b.kerbs || []) kerb(k, pts, { h: 0.13, w: 0.22, len: 0.6, colors: ['#3a362f', '#a98a45'] }); };
+export const MODELS = Object.fromEntries(DATA.buildings.filter((b) => b.look).map((b) => [b.id, (k, S, r, h0, P) => { raised(k, S, r, h0, P, EXTRA[b.id] || MID[b.id] || JUNC[b.id] || NORTH[b.id] || LALBAGH[b.id]); kerbs(k, r); things(k, S, r, P); }]));
 void side; void pot; void cyl; void lit; void shade; void rnd; void pick; void prism;

@@ -108,7 +108,7 @@ export function* wallSteps(scene, M) {
   // the kerb of the raised walk under the south wall: src/places/junction.street.js
   const g = paint(box(0.24, 0.42, 0.6), '#fff'), m = M.plaster.clone(); m.userData = { macro: 0.9 }; const I = new THREE.InstancedMesh(g, m, stones.length), d = new THREE.Object3D(), c = new THREE.Color();
   stones.forEach(([e, h, n, yaw, q], i) => { d.position.set(e, h - 0.07 + (q - 0.5) * 0.03, -n); d.rotation.set((q - 0.5) * 0.05, Math.PI - yaw + (q - 0.5) * 0.06, (q - 0.5) * 0.08); d.updateMatrix(); I.setMatrixAt(i, d.matrix); I.setColorAt(i, c.set(['#8d8677', '#857e70', '#979082', '#7c7567'][Math.floor(q * 4) % 4]).multiplyScalar(0.75 + q * 0.4)); });
-  I.frustumCulled = false; scene.add(place(I, 'walls'));
+  I.frustumCulled = false; I.userData.within = 420; /* src/faraway.js */ scene.add(place(I, 'walls'));
 }
 /** All of it at once. wallSteps is the same with places to pause. */
 export function buildWalls(scene, M) { for (const _ of wallSteps(scene, M)) void _; }
