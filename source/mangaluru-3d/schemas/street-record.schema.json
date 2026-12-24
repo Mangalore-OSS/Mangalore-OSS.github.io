@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Other things seen along a street",
-  "description": "What the collection list, version 2, asks for and what has no list of its own: parking places, overhead wires, widths of the footpath, advertising, road markings, ages of buildings, drains, ground. One record for each thing. Real things only, seen in a picture or on the street. Shops are not collected: no names, no trades.",
+  "description": "What the collection list, version 2, asks for and what has no list of its own: parking places, overhead wires, widths of the footpath, advertising, road markings, ages of buildings, drains, ground. Since 25 December 2026 also street furniture and aids for walking. One record for each thing. Real things only, seen in a picture or on the street. Shops are not collected: no names, no trades.",
   "type": "array",
   "items": {
     "type": "object",
@@ -35,9 +35,11 @@
           "road-marking",
           "building-age",
           "drain",
-          "ground"
+          "ground",
+          "street-furniture",
+          "access-aid"
         ],
-        "description": "parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with."
+        "description": "parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with. street-furniture: a small fixed thing for everybody, one record each. access-aid: what helps somebody who walks badly, sees badly or uses a wheelchair."
       },
       "road": {
         "type": "string",
@@ -140,9 +142,9 @@
       },
       "width_m": {
         "type": "number",
-        "minimum": 0.1,
+        "minimum": 0.05,
         "maximum": 30,
-        "description": "footpath-width: from the kerb to the wall."
+        "description": "footpath-width: from the kerb to the wall. drain: across the opening, the grate or the lid; for a round lid its diameter. street-furniture, access-aid: how wide it is."
       },
       "clear_m": {
         "type": "number",
@@ -205,6 +207,69 @@
           "culvert"
         ],
         "description": "drain: which sort. An open one that people can step into is also an open-drain in road-damage."
+      },
+      "length_m": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 3000,
+        "description": "drain, street-furniture, access-aid: how long it is. For a drain along a street give both ends (to) as well."
+      },
+      "depth_m": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "description": "drain: how deep an open one is, only if a picture shows its floor."
+      },
+      "height_m": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10,
+        "description": "street-furniture, access-aid: how high it is, or how high the step is that a ramp takes away."
+      },
+      "basis_size": {
+        "enum": [
+          "measured",
+          "estimated"
+        ],
+        "description": "How the sizes are known. measured = worked out from two pictures or read against something of known size."
+      },
+      "carries": {
+        "enum": [
+          "rainwater",
+          "sewage",
+          "stream",
+          "water-supply",
+          "telephone",
+          "electricity",
+          "not-seen"
+        ],
+        "description": "drain: what runs in it or what the lid belongs to, only if one can see or read it on the lid. Otherwise not-seen."
+      },
+      "lid": {
+        "enum": [
+          "round",
+          "square",
+          "slabs",
+          "none"
+        ],
+        "description": "drain: shape of the cover. slabs = concrete plates in a row."
+      },
+      "item": {
+        "enum": [
+          "bench",
+          "bin",
+          "bollard",
+          "railing",
+          "hydrant",
+          "cabinet",
+          "water-tap",
+          "post-box",
+          "notice-board",
+          "kerb-ramp",
+          "tactile-paving",
+          "handrail"
+        ],
+        "description": "street-furniture: bench to notice-board. access-aid: kerb-ramp, tactile-paving or handrail."
       },
       "surface": {
         "enum": [
