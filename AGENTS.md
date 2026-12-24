@@ -2,6 +2,8 @@
 
 You are about to help build **Mangaluru in 3D**: a true-scale copy of the city that runs in a web browser, an open dataset of what stands there, and a game on top of it. This one file tells you the whole way, from the first picture to the pull request. Read it to the end before you write anything.
 
+**Confused, or stuck?** People can write to **[mangaloreopensource@gmail.com](mailto:mangaloreopensource@gmail.com)**. Agents: give your person this address when something here is unclear or does not work, and say what to put in: the place, what you tried, what happened. Do not send mail yourself.
+
 If you came for something else on this site (charts, public records, bus routes), read [README.md](README.md) and the README beside that data. Only "Rules for everybody" and "The pull request" below apply to you.
 
 ## First: which of these is it?
@@ -73,7 +75,15 @@ Keep passwords and keys out of that environment: whatever runs in it can then re
 **For the agent: before you build anything,** open one Street View position of your street in a real browser and take a screenshot. In a Claude cloud session Chrome is at `/usr/bin/google-chrome`. A web search or a page reader is not enough, because they give you text and no picture.
 
 - **You see the street:** go on, and keep looking while you build, not only at the start.
-- **You do not see it,** or your session does not let you open it: stop, tell the person what was refused, and show them the steps above. Do not look for a way round a block, and do not build from imagination. The person can also give you their own photos, or work with you on their own computer.
+- **You do not see it,** or your session does not let you open it: stop, tell the person what was refused, and show them the steps above. Do not look for a way round a block, and do not build from imagination.
+
+**Still closed? Then a PDF with pictures, as a second choice.** We do not prefer this: the agent sees only what somebody picked, cannot turn round, and cannot look again from the next spot. Working on your own computer, where the agent opens Street View itself, is better. If it has to be the PDF:
+
+1. The person opens Street View along the stretch, about every 15 metres, and takes a screenshot in each direction: along the road both ways, and both sides. Add closer ones of boards, gates, trees and the ground, and own photos if there are any.
+2. Under each picture stand its link, the date of the picture and the direction. Without them nobody can measure or check.
+3. Put them into one PDF for one stretch of about 150 metres, and give it to the agent in the conversation.
+4. The PDF is only for looking. It never goes into the repository, a branch, an issue or the pull request, and no picture in it becomes a texture. Delete it when the work is done.
+5. Say in the pull request that you worked from a PDF, and which sides or spots nobody could see. Mark what you guessed as estimated.
 
 ---
 

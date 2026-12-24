@@ -34,6 +34,7 @@ Road widths, footpaths, street lights, crossings, dividers, surfaces and traffic
 | You want to | Do this |
 | --- | --- |
 | Tell us something is wrong | [Open an issue](https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/issues) and say where. No coding needed. |
+| Ask something, or get help when you are stuck | Write to [mangaloreopensource@gmail.com](mailto:mangaloreopensource@gmail.com). |
 | Correct or add one thing | Add a row to [`corrections.csv`](data/mangaluru-3d/corrections.csv). [This is how](data/mangaluru-3d/README.md#how-to-correct-something-no-programming). |
 | Add a traffic count | Add a row to [`traffic-counts.csv`](data/mangaluru-3d/observations/traffic-counts.csv). Real counts only. |
 | Add many things, or a new public dataset | Send a pull request with the source, the date, and what is uncertain. |
