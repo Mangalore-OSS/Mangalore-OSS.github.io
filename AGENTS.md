@@ -42,6 +42,39 @@ pnpm dev              # then open the address it prints, with ?race or ?view=krr
 
 Then read, in this order: [the code's README](source/mangaluru-3d/README.md), [FILE-GUIDE.md](source/mangaluru-3d/docs/FILE-GUIDE.md) (every kind of file with an example), and the [schemas](source/mangaluru-3d/schemas), which hold every field with its unit and limits. [`templates/place/`](source/mangaluru-3d/templates/place) is a small invented street to copy.
 
+## Can you open the pictures? Test it first
+
+Whoever builds a real place has to **look at real pictures while building**. An agent that cannot see the street makes plain boxes. On your own computer this usually works at once. **In a cloud session most websites are closed until the person opens them**, Google Maps and Street View too.
+
+**For the person: open the web for the cloud session.** In Claude Code on the web ([claude.ai/code](https://claude.ai/code)):
+
+1. Select the environment in the row under the message box, point at its name, and select the settings icon on its right. In a session that already runs: the **⋯** menu after its title, then **Edit environment**.
+2. Set **Network access** to **Full**, and save.
+3. Start a **new session**. One that already runs may keep the old setting.
+
+Would you rather not open everything? Choose **Limited**, leave **Allow package managers** checked, and put these into **Allowed domains**, one on each line. Nobody has tested whether the list is complete; if a picture stays empty, use Full.
+
+```text
+google.com
+*.google.com
+*.googleapis.com
+*.gstatic.com
+*.ggpht.com
+*.googleusercontent.com
+*.youtube.com
+*.ytimg.com
+*.openstreetmap.org
+*.wikimedia.org
+*.wikipedia.org
+```
+
+Keep passwords and keys out of that environment: whatever runs in it can then reach the whole web. If the environment belongs to an organisation, only its owner can change it. Other cloud agents have a setting like this too; look for "network" or "internet access". Claude's own guide: [cloud environments](https://code.claude.com/docs/en/cloud-environments).
+
+**For the agent: before you build anything,** open one Street View position of your street in a real browser and take a screenshot. In a Claude cloud session Chrome is at `/usr/bin/google-chrome`. A web search or a page reader is not enough, because they give you text and no picture.
+
+- **You see the street:** go on, and keep looking while you build, not only at the start.
+- **You do not see it,** or your session does not let you open it: stop, tell the person what was refused, and show them the steps above. Do not look for a way round a block, and do not build from imagination. The person can also give you their own photos, or work with you on their own computer.
+
 ---
 
 # Part A: a real place
