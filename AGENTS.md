@@ -48,6 +48,8 @@ Then read, in this order: [the code's README](source/mangaluru-3d/README.md), [F
 
 Whoever builds a real place has to **look at real pictures while building**. An agent that cannot see the street makes plain boxes. On your own computer this usually works at once. **In a cloud session most websites are closed until the person opens them**, Google Maps and Street View too.
 
+**Tried on 24 December 2026: Street View did not work in Claude cloud sessions even with Full access.** The page opened, but Google showed its check for robots or no picture at all. So for a real place, best work on your own computer. The steps below still open other websites, and you can test whether Google has changed.
+
 **For the person: open the web for the cloud session.** In Claude Code on the web ([claude.ai/code](https://claude.ai/code)):
 
 1. Select the environment in the row under the message box, point at its name, and select the settings icon on its right. In a session that already runs: the **⋯** menu after its title, then **Edit environment**.
@@ -75,7 +77,7 @@ Keep passwords and keys out of that environment: whatever runs in it can then re
 **For the agent: before you build anything,** open one Street View position of your street in a real browser and take a screenshot. In a Claude cloud session Chrome is at `/usr/bin/google-chrome`. A web search or a page reader is not enough, because they give you text and no picture.
 
 - **You see the street:** go on, and keep looking while you build, not only at the start.
-- **You do not see it,** or your session does not let you open it: stop, tell the person what was refused, and show them the steps above. Do not look for a way round a block, and do not build from imagination.
+- **You do not see it,** or your session does not let you open it: stop, tell the person what was refused, and show them the steps above. Do not look for a way round a block, do not solve Google's check for robots, and do not build from imagination.
 
 **Still closed? Then a PDF with pictures, as a second choice.** We do not prefer this: the agent sees only what somebody picked, cannot turn round, and cannot look again from the next spot. Working on your own computer, where the agent opens Street View itself, is better. If it has to be the PDF:
 
