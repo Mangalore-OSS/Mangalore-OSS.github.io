@@ -1,8 +1,8 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 166,
-  "lamp_heads": 239,
+  "poles": 183,
+  "lamp_heads": 256,
   "poles_with_two_heads": 73,
   "poles_whose_existence_is_a_guess": 17,
   "other_lights": {
@@ -188,17 +188,17 @@
     "last_light_to_road_end_m": null
    },
    "Jail Road": {
-    "poles": 2,
-    "heads": 2,
-    "lights_per_100_m": 1.35,
-    "spacing_median_m": 32.1,
-    "longest_dark_gap_m": 32.1,
+    "poles": 19,
+    "heads": 19,
+    "lights_per_100_m": 6.32,
+    "spacing_median_m": 8.1,
+    "longest_dark_gap_m": 87.8,
     "longest_dark_gap_between": [
-     "mlr-light-0175",
-     "mlr-light-0176"
+     "mlr-light-0176",
+     "mlr-light-0296"
     ],
     "road_start_to_first_light_m": 29.9,
-    "last_light_to_road_end_m": 85.7
+    "last_light_to_road_end_m": 2.1
    },
    "Kalakunj Road": {
     "poles": 2,
@@ -318,12 +318,22 @@
     "longest_dark_gap_between": null,
     "road_start_to_first_light_m": 5.9,
     "last_light_to_road_end_m": 93.8
+   },
+   "Side road off Jail Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
    }
   },
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 9.425,
+  "named_roads_km": 9.592,
   "lanes_and_drives_km": 0.972,
   "by_road": {
    "Court Road": {
@@ -462,13 +472,13 @@
     "no_footpath_recorded_m": 142
    },
    "Jail Road": {
-    "length_m": 147.8,
+    "length_m": 300.4,
     "width_min_m": 9.4,
-    "width_median_m": 9.4,
-    "width_max_m": 9.4,
+    "width_median_m": 11.5,
+    "width_max_m": 12.2,
     "width_measured_share": 1,
-    "footpath_recorded_m": 136.9,
-    "no_footpath_recorded_m": 158.6
+    "footpath_recorded_m": 436.5,
+    "no_footpath_recorded_m": 164.4
    },
    "Kalakunj Road": {
     "length_m": 99.3,
@@ -568,13 +578,22 @@
     "width_measured_share": 0,
     "footpath_recorded_m": 86.6,
     "no_footpath_recorded_m": 112.8
+   },
+   "Side road off Jail Road": {
+    "length_m": 13.6,
+    "width_min_m": 8.4,
+    "width_median_m": 8.4,
+    "width_max_m": 8.4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 27.2
    }
   },
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 145,
-  "recorded_m": 8162.3
+  "stretches": 158,
+  "recorded_m": 8461.9
  },
  "crossings_and_dividers": {
   "zebra_crossings": 32,
@@ -583,27 +602,27 @@
   "divider_m": 3386.8
  },
  "other_street_things": {
-  "advert": 44,
-  "parking-place": 33,
-  "ground": 24,
-  "road-marking": 18,
-  "footpath-width": 11,
-  "overhead-wires": 11,
-  "drain": 9
+  "advert": 48,
+  "drain": 42,
+  "parking-place": 40,
+  "ground": 30,
+  "footpath-width": 26,
+  "road-marking": 25,
+  "overhead-wires": 15
  },
  "buildings": {
-  "count": 442,
-  "height_median_m": 11.2,
+  "count": 454,
+  "height_median_m": 11,
   "height_max_m": 79,
-  "footprint_m2": 163612
+  "footprint_m2": 164711
  },
  "trees": {
-  "counted_one_by_one": 1072,
+  "counted_one_by_one": 1101,
   "by_kind": {
-   "broad": 545,
-   "palm": 266,
-   "fine": 107,
-   "rain": 69,
+   "broad": 554,
+   "palm": 273,
+   "fine": 117,
+   "rain": 72,
    "banyan": 55,
    "banana": 11,
    "mast": 11,
@@ -615,7 +634,7 @@
   "wooded_patches": 10
  },
  "poles": {
-  "line-pole": 186,
+  "line-pole": 193,
   "bench": 15,
   "transformer": 13,
   "traffic-signal": 5,
@@ -624,8 +643,8 @@
   "sculpture": 1
  },
  "walls_and_fences": {
-  "count": 206,
-  "length_m": 6723.6
+  "count": 217,
+  "length_m": 6956.5
  },
  "signs_and_hoardings": {
   "hoarding": 119,
@@ -647,19 +666,19 @@
   "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.17,
+  "share_measured": 0.178,
   "share_mapped": 0.002,
-  "share_estimated": 0.828,
+  "share_estimated": 0.82,
   "values": {
-   "measured": 945,
+   "measured": 1034,
    "mapped": 12,
-   "estimated": 4601
+   "estimated": 4771
   },
   "by_layer": {
    "roads": {
-    "measured": 204,
+    "measured": 216,
     "mapped": 0,
-    "estimated": 90
+    "estimated": 99
    },
    "road-widths": {
     "measured": 39,
@@ -667,9 +686,9 @@
     "estimated": 0
    },
    "footpaths": {
-    "measured": 20,
+    "measured": 35,
     "mapped": 0,
-    "estimated": 270
+    "estimated": 281
    },
    "crossings-and-dividers": {
     "measured": 53,
@@ -687,29 +706,29 @@
     "estimated": 1
    },
    "street-things": {
-    "measured": 4,
+    "measured": 9,
     "mapped": 0,
-    "estimated": 146
+    "estimated": 217
    },
    "street-lights": {
-    "measured": 228,
+    "measured": 246,
     "mapped": 0,
-    "estimated": 310
+    "estimated": 326
    },
    "poles": {
-    "measured": 34,
+    "measured": 40,
     "mapped": 0,
-    "estimated": 277
+    "estimated": 285
    },
    "buildings": {
-    "measured": 205,
+    "measured": 220,
     "mapped": 12,
-    "estimated": 1109
+    "estimated": 1130
    },
    "trees": {
-    "measured": 19,
+    "measured": 27,
     "mapped": 0,
-    "estimated": 1599
+    "estimated": 1621
    },
    "woods": {
     "measured": 0,
@@ -742,9 +761,9 @@
     "estimated": 33
    },
    "walls": {
-    "measured": 20,
+    "measured": 30,
     "mapped": 0,
-    "estimated": 379
+    "estimated": 391
    },
    "signs-and-hoardings": {
     "measured": 118,

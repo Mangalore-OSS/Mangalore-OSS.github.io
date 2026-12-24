@@ -3,5 +3,6 @@
 //   export const ADDED = [corner].map(fromMap);
 import { fromMap } from './frommap.js';
 import jailroad from './jailroad/place.json' with { type: 'json' };
+import { draw as jail } from './jailroad/draw.js';
 
-export const ADDED = [jailroad].map(fromMap);
+export const ADDED = [jail(fromMap(jailroad))];
