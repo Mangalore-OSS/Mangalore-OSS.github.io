@@ -31,6 +31,7 @@ export function materials(M) {
 }
 
 /** Frame of a floor. */ export const floor = (k, y = 0) => { on(k, G0, G1, BASE + y); return k; };
+/** Frame at a plan point o whose u runs along d = [dx, du]: x is what lies to the right of somebody going that way. */ export const askew = (k, o, d, y = 0) => { floor(k, y); k.m = k.m.clone().multiply(new THREE.Matrix4().makeRotationY(Math.atan2(-d[0], d[1])).setPosition(o[0], 0, -o[1])); return k; };
 /** Frame of a line a to b, [x, u] each: x along it, z to its right. Returns its length. */ export const line = (k, a, b, y = 0) => on(k, world(...a), world(...b), BASE + y);
 const path = (P) => new THREE.Path(P.map(([x, u]) => new THREE.Vector2(x, u))), circle = (r, n = 72) => Array.from({ length: n }, (_, i) => [RING.x + Math.cos(i / n * 6.28319) * r, RING.u + Math.sin(i / n * 6.28319) * r]);
 export { circle };
@@ -77,7 +78,7 @@ export function shops(k, S, { a, b, s }, y, { deep = 2, H = 3.2 } = {}) {
     const [, name, o] = q, top = 2.45;
     k.box('ccgloss', x, top, -0.3, w, H - top, 0.34, o.bg); k.box('ccgloss', x, top - 0.03, 0.02, w, 0.03, 0.03, C.steel);
     if (name) { const long = Math.min(w * 0.86, name.length * 0.36 + 0.5); S.add(k.m, x + (w - long) / 2, top + 0.06, 0.06, long, H - top - 0.12, { word: name, art: 'word', clear: true, fg: o.fg, fg2: o.fg, wt: 700, big: 0.66, deep: 0.03, split: 0.68, ...o, bg: undefined }); }
-    if (o.shut) { k.box('ccgloss', x, 0, -0.1, w, top, 0.06, '#26241f'); for (let i = 0; i * 1.5 < w; i++) k.box('ccsteel', x + i * 1.5, 0, -0.03, 0.04, top, 0.02, '#6f6a60'); x += w; continue; }
+    if (o.shut) { k.box('ccgloss', x, 0, -0.1, w, top, 0.06, o.film || '#26241f'); for (let i = 0; i * 1.5 < w; i++) k.box('ccsteel', x + i * 1.5, 0, -0.03, 0.04, top, 0.02, '#6f6a60'); x += w; continue; }
     const back = -deep, warm = o.wall || pick(['#a8a59e', '#a39b8c', '#9c9fa1', '#a88f69', '#a9a69f']); k.box('cclit', x, 0, back - 0.05, w, H, 0.05, warm); k.box('ccwall', x, 0, back, 0.05, H, deep - 0.1, C.white); k.box('ccwall', x + w - 0.05, 0, back, 0.05, H, deep - 0.1, C.white); k.box('ccfloor', x, 0, back, w, 0.02, deep, pick(['#b7ab98', '#8a7763', '#c0bdb6'])); k.box('ccwall', x, H - 0.25, back, w, 0.05, deep - 0.3, '#c9c6bf');
     const T = pick(GOODS); for (let i = 0; i < Math.floor(w / 0.95); i++) { const X = x + 0.3 + i * 0.95; if (X + 0.8 > x + w - 0.1) break; if (rnd() < 0.5) for (let r = 0; r < 5; r++) { k.box('ccwall', X, 0.35 + r * 0.4, back, 0.86, 0.03, 0.32, '#8a7a66'); if (r) k.box('cclit', X + 0.02, 0.335 + r * 0.4, back + 0.3, 0.82, 0.014, 0.012, '#fff0d8'); for (let c = 0; c < 6; c++) if (rnd() < 0.88) k.box('ccwall', X + 0.03 + c * 0.138, 0.38 + r * 0.4, back + 0.03, 0.115, rr(0.12, 0.3), 0.22, pick(T)); } else { k.box('ccsteel', X, 1.72, back + 0.35, 0.8, 0.03, 0.03, C.steel); for (let c = 0; c < 9; c++) k.box('ccwall', X + 0.03 + c * 0.085, rr(0.7, 0.95), back + 0.15, 0.06, 0.95, 0.42, pick(T)); } }
     if (w > 2.6) for (const X of [x + 0.7, x + w - 0.7]) figure(k, X, -0.62, pick(T), pick(T));

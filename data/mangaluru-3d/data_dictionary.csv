@@ -2,7 +2,7 @@ layer,field,type,unit,required,allowed_values,meaning
 *,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
 *,code_id,text,,no,,The id the app code uses for the same thing; only roads, buildings, floors, rooms and ways have one.
 *,name,text,,no,,Name on the sign or a plain description. No names of private persons.
-*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|elsewhere,Part of the route: junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|hampan|clocktower|elsewhere,Part of the route: hampan = Hampankatta junction (being built); junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
 *,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
 *,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
 *,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
@@ -42,6 +42,7 @@ crossings-and-dividers,paint,text,,no,black and yellow|plain,Colours of the divi
 crossings-and-dividers,put_up,date,,no,,"When it was put up, as far as known."
 crossings-and-dividers,condition,text,,no,clear|worn|faded|traces,How well a driver sees the crossing. clear = every bar is easy to see; worn = bars broken in the wheel tracks; faded = could be missed; traces = only scraps are left.
 crossings-and-dividers,dropped_kerb,text,,no,both|one|none|not-seen,"Whether the kerb is lowered for a wheelchair: at both ends of the crossing, at one, at none."
+crossings-and-dividers,raised,text,,no,yes|no|not-seen,Whether the crossing is painted on a hump or a flat table.
 crossings-and-dividers,signal,text,,no,none|traffic-light|not-seen,Whether a traffic light stands at the crossing. It says nothing about the light being on.
 crossings-and-dividers,bars,integer,,no,2 to 40,"White bars counted in the picture, from one side of the road to the other."
 crossings-and-dividers,seen_on,text,,no,,"Date of the picture the crossing was read from: year and month, 2025-05. Not the day of looking."
@@ -60,6 +61,45 @@ road-damage,seen_on,text,,yes,,"Date of the picture or report, not the day of lo
 road-damage,looked,date,,yes,,The day the picture was looked at.
 road-damage,source,text,,yes,,Link that opens the picture or the report.
 road-damage,basis_position,text,,yes,measured|estimated,How the place is known. measured = sighted from two places; estimated = judged from one picture or taken from a report.
+road-humps,kind,text,,yes,speed-hump|speed-bump|speed-table|rumble-strips,"speed-hump: a round rise a car rolls over, about 1.5 m or longer along the road. speed-bump: short and steep, also the screwed-on rubber ones. speed-table: a rise with a flat top. rumble-strips: several thin ribs one after the other."
+road-humps,road,text,,yes,,Road it lies on.
+road-humps,what,text,,yes,,"Where it is and what it looks like, in plain words."
+road-humps,length_m,number,m,yes,0.5 to 45,"Length of the line: across the road, from one end of the hump to the other."
+road-humps,along_m,number,m,no,0.1 to 15,"Along the road, the way one drives. For rumble strips the whole group."
+road-humps,height_cm,number,cm,no,1 to 30,Always estimated: a picture does not show it well.
+road-humps,material,text,,no,asphalt|concrete|pavers|rubber|not-seen,What it is made of.
+road-humps,paint,text,,yes,clear|worn|traces|none|not-seen,"How well a driver sees it. none: it was never painted, or nothing is left."
+road-humps,warning_sign,text,,yes,yes|fallen|none|not-seen,Is there a hump sign before it. none only if you looked from both sides.
+road-humps,seen_on,text,,yes,,"Date of the picture, not the day of looking."
+road-humps,looked,date,,yes,,The day the picture was looked at.
+road-humps,source,text,,yes,,Link that opens the picture.
+road-humps,basis_position,text,,yes,measured|estimated,measured = sighted from two places; estimated = judged from one picture.
+street-things,kind,text,,yes,parking-place|overhead-wires|footpath-width|advert|road-marking|building-age|drain|ground,"parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with."
+street-things,road,text,,yes,,Road it lies on or beside.
+street-things,what,text,,yes,,"Where it is and what it looks like, in plain words."
+street-things,name,text,,no,,"building-age: the name of the building, as written on it. Leave it out if it is the name of a shop or of a private person."
+street-things,vehicles,text,,no,cars|bikes|autorickshaws|mixed,parking-place: what stands there. bikes: motorcycles and scooters.
+street-things,official,text,,no,marked|signed|informal|forbidden|not-seen,parking-place: marked = painted bays; signed = a sign allows it; informal = people simply park; forbidden = a sign says no and they still do.
+street-things,where,text,,no,road|shoulder|footpath|lot|pole|wall|building|shelter|kiosk|across-road|own-frame,"parking-place: road, shoulder, footpath or lot. advert: what it hangs on; own-frame = a hoarding on its own legs."
+street-things,seen_count,number,,no,0 to 400,parking-place: how many stood there in the picture. It changes by the hour.
+street-things,spaces,number,,no,1 to 5000,"parking-place: how many fit. Counted if bays are painted, else worked out from the length."
+street-things,basis_spaces,text,,no,counted|estimated,parking-place: how spaces is known.
+street-things,wires,text,,no,few|many|tangle,"overhead-wires: few = up to about five; many = more, still in order; tangle = bundles and loops."
+street-things,width_m,number,m,no,0.1 to 30,footpath-width: from the kerb to the wall.
+street-things,clear_m,number,m,no,0 to 30,footpath-width: what is left to walk on at the narrowest spot there.
+street-things,blocked_by,text,,no,,"footpath-width: what stands in the way: pole, goods, parked bikes."
+street-things,languages,text,,no,,"advert: languages on the board: Kannada, English."
+street-things,about,text,,no,,"advert: what it is for, in one or two words: jewellery, school, festival, election, soft drink. Never the name of a person, a shop or a brand. not-seen if it cannot be read."
+street-things,marking,text,,no,lane-line|edge-line|stop-line|arrow|word|parking-bays|yellow-box|painted-kerb|studs,road-marking: which one.
+street-things,year,number,,no,1500 to 2100,building-age: the year as written.
+street-things,read_from,text,,no,painted|carved|board|record,"building-age: where the year stands. record = not on the building but in a source, which source then links to. Never a guess from the style."
+street-things,form,text,,no,open|covered|grate|manhole|culvert,drain: which sort. An open one that people can step into is also an open-drain in road-damage.
+street-things,surface,text,,no,asphalt|concrete|pavers|tiles|laterite|gravel|earth|sand|grass,ground: what one stands on.
+street-things,condition,text,,no,good|worn|broken|blocked|not-seen,"road-marking, drain, ground: its state. blocked: a drain filled with soil or rubbish."
+street-things,seen_on,text,,yes,,"Date of the picture, not the day of looking."
+street-things,looked,date,,yes,,The day the picture was looked at.
+street-things,source,text,,yes,,Link that opens the picture.
+street-things,basis_position,text,,yes,measured|estimated,measured = sighted from two places; estimated = judged from one picture.
 street-lights,kind,text,,yes,street-light|floodlight|building-light|mast-light|ball-lamp|other-light,What sort of thing it is. ball-lamp = a low garden lamp with a round white shade.
 street-lights,road,text,,yes,,Nearest road.
 street-lights,side,text,,no,left|right|divider,"Where it stands, seen in the direction of the road line."
@@ -81,7 +121,7 @@ buildings,front_length_m,number,m,yes,0.5 to 500,Length of the front. The front 
 buildings,basis_front,text,,yes,measured|mapped|estimated,How the place and length of the front is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 buildings,basis_depth,text,,yes,measured|mapped|estimated,How the depth and the back of the outline is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
 buildings,basis_height,text,,no,measured|mapped|estimated,How the height is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-trees,kind,text,,yes,palm|broad|fine|banyan|rain|banana|flower|araucaria,What sort of thing it is.
+trees,kind,text,,yes,palm|broad|fine|banyan|rain|banana|flower|araucaria|gulmohar|copperpod|mango|jackfruit|mast|badam,What sort of thing it is.
 trees,height_m,number,m,no,0.5 to 60,Height of the tree.
 trees,crown_radius_m,number,m,no,0.3 to 30,From the trunk to the edge of the leaves.
 trees,drawn_size,number,,no,0.1 to 6,Size factor in the app. It is not a length.
@@ -109,15 +149,15 @@ floors,clear_m,number,m,no,1.8 to 20,Height from floor to ceiling. Estimated.
 floors,footprint_m2,number,m2,no,1 to 20000,Ground area. Empty where only a door is seen.
 floors,evidence,text,,yes,inside|door|windows|text|told|floor not certain,"What shows it: inside = a picture taken in it; door = only its door; windows = only its windows from outside; text = only named in writing; told = told by somebody who knows the building, in no picture yet; floor not certain = seen in a picture that may belong to another floor."
 floors,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery|entrance|escalators|food court|lobby|stairs and lifts,What the room is used for. stairs and lifts = one room that holds both a staircase and the lifts.
+rooms,kind,text,,yes,hall|auditorium|canteen|stair|corridor|laboratory|classroom|staff room|department room|office|washroom|passage|observatory|worship|aisle|altar|gallery|entrance|escalators|food court|lobby|stairs and lifts|play zone|bowling alley|car park,What the room is used for. stairs and lifts = one room that holds both a staircase and the lifts.
 rooms,building,text,,yes,,The code_id of the building it is in.
-rooms,floor,text,,yes,b4|b3|b2|b1|f0|f1|f2|f3|f4|f5|gallery,"f0 is the floor of the main entrance, f1 the one above it, b1 the one below it. The college counts its room numbers in another way."
+rooms,floor,text,,yes,b4|b3|b2|b1|f0|f1|f2|f3|f4|f5|f6|f7|gallery,"f0 is the floor of the main entrance, f1 the one above it, b1 the one below it. The college counts its room numbers in another way."
 rooms,level_m,number,m,no,-60 to 100,"Floor of the room above the yard of St Aloysius High School, only where it differs from its storey."
 rooms,clear_m,number,m,no,1.8 to 20,Height from floor to ceiling. Estimated.
 rooms,footprint_m2,number,m2,no,1 to 20000,Ground area. Empty where only a door is seen.
 rooms,evidence,text,,yes,inside|door|windows|text|told|floor not certain,"What shows it: inside = a picture taken in it; door = only its door; windows = only its windows from outside; text = only named in writing; told = told by somebody who knows the building, in no picture yet; floor not certain = seen in a picture that may belong to another floor."
 rooms,basis_position,text,,yes,measured|mapped|estimated,How the place is known. measured = read from two or more viewpoints or named as measured in the code; mapped = taken from a map; estimated = judged by eye or from one picture.
-ways,kind,text,,yes,stair|steps|lift|door|gate|passage,What sort of thing it is.
+ways,kind,text,,yes,stair|steps|escalator|lift|door|gate|passage,What sort of thing it is.
 ways,joins,list of texts,,yes,,"The places it joins, named from big to small: building.floor.room. A lift joins every floor where it stops."
 ways,who,text,,yes,,"Who may use it: all, or the kinds of people, such as staff."
 ways,rule,text,,no,,What a sign on it says about its use.
@@ -126,7 +166,8 @@ ways,to_height_m,number,m,yes,-60 to 150,Height of its last end. Estimated.
 ways,steps,integer,,no,1 to 500,Number of risers as drawn. Estimated.
 ways,rise_m,number,m,no,0.05 to 0.4,Height of one step. Estimated.
 ways,buttons,list of texts,,no,,"Buttons in the lift, in the order of joins."
-ways,speed_mps,number,m/s,no,0.1 to 10,Speed of the lift. Estimated.
+ways,runs,list of texts,,no,,"Belts of an escalator: up or down, one word for each, from left to right as somebody stands at its foot."
+ways,speed_mps,number,m/s,no,0.1 to 10,"Speed of the lift, or of the belt of an escalator. Estimated."
 ways,basis_position,text,,yes,measured|mapped|estimated,How the place is known. The meaning of the words is the same as in the other layers.
 monuments,kind,text,,yes,crucifix|statue|cross,What sort of thing it is.
 monuments,height_m,number,m,no,0.5 to 60,Height with its foot.

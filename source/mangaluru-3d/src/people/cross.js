@@ -14,7 +14,7 @@ export class Crossing {
   constructor(T, at, from, to, refuge = true) {
     this.T = T; this.at = at; this.from = from; this.to = to; let strips = [];
     for (const P of Object.values(T.paths)) { let best = null; for (let m = from; m <= to; m += 0.25) { const p = at(m), q = P.nearest(p.e, p.n); if (!best || q.d < best.d) best = { d: q.d, s: q.s, m }; } if (best.d > 0.6) continue; const w = at(best.m), h = P.heading(best.s), k = reach(P, best.s, 0.4), right = w.de * Math.cos(h) - w.dn * Math.sin(h) > 0, a = best.m - (right ? k.l : k.r), b = best.m + (right ? k.r : k.l); let z = strips.find((o) => Math.abs(o.m - best.m) < 1.3); if (!z) strips.push((z = { m: best.m, a, b, on: [] })); z.a = Math.min(z.a, a); z.b = Math.max(z.b, b); z.on.push({ P, s: best.s }); }
-    strips.sort((a, b) => a.m - b.m); for (let i = 1; i < strips.length; i++) { const p = strips[i - 1], q = strips[i]; if (p.b > q.a) p.b = q.a = (p.b + q.a) / 2; }
+    strips.sort((a, b) => a.m - b.m); for (let i = 1; i < strips.length; i++) { const p = strips[i - 1], q = strips[i]; if (q.b < p.b) { q.b = p.b; q.on.push(...p.on); } if (p.a > q.a) { p.a = q.a; p.on.push(...q.on); } if (p.b > q.a) p.b = q.a = (p.b + q.a) / 2; } // a wide lane that reaches past its neighbour keeps its edge: people waited inside it at the gap on MG Road
     if ((!refuge || to - from < 9) && strips.length > 1) strips = [{ m: (from + to) / 2, a: strips[0].a, b: strips[strips.length - 1].b, on: strips.flatMap((z) => z.on) }]; // without a divider nobody stops in the middle: over in one go
     this.strips = strips; this.names = [...new Set(strips.flatMap((z) => z.on.map((o) => o.P.name)))];
   }

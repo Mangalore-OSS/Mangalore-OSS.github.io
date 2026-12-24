@@ -21,7 +21,7 @@ The two never mix. A real banana stall with a source belongs to the city. A bana
 | Things in the way | `src/game/content/things/<id>.json` | `schemas/game-things.schema.json` |
 | A look (colours, film grain, blur) | `src/game/content/looks/<id>.json` | `schemas/game-look.schema.json` |
 | How a vehicle drives | `src/game/content/vehicles.json` | `schemas/game-vehicles.schema.json` |
-| Your name on a small placard, as a thank-you | `src/contributors/by-<your-name>.json` | `schemas/contributors.schema.json` |
+| Your credit: name or GitHub name, model, and a small placard if you like | `src/contributors/by-<your-name>.json` | `schemas/contributors.schema.json` |
 
 Only one value to correct, or one lamp to add? Then you need none of this: add a row to `corrections.csv` of the dataset.
 
@@ -121,6 +121,8 @@ Each source has a link, the date of the picture and the day on which you looked.
 | `measured` | With a tape or a laser on the street, or read from two or more places |
 | `mapped` | Taken from a map |
 | `estimated` | By eye, or from one picture |
+
+`collected` says for each thing of the collection list, version 2, whether you looked for it at every position. A new place needs `yes` everywhere; the list is in `src/data/collect.js`.
 
 `passes` says how far the place is: `yes`, `part` or `no` for roads, lights, trees, shapes, heights, day and night, and so on. When in doubt write the lower word. An honest `no` is worth more than a wrong `yes`.
 

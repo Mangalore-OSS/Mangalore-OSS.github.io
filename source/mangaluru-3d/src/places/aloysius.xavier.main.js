@@ -124,7 +124,7 @@ export function* main({ kg, kb, S }) {
   // north wing: gable to the yard, sides to the chapel and to the garden
   west(kg, Q.north); yield* gable(kg, S, W(Q.north), { arcade: [false, false], ground: 'blind', niche: true, back: false }); { const k = kg, n = 5, pw = 0.95, p = (W(Q.north) - pw) / n; for (let i = 0; i < n; i++) plate(k, 'plaster', arch(p * (i + 0.5) + pw / 2 - 0.84, H.floor, 1.68, 3.75), 0, 0.02, '#8396a0'); }
   side(kg, [Q.north.s[1], Q.north.t[0]], [Q.north.s[1], Q.link1.t[0]], Y); yield* link(kg, S, Q.link1.t[0] - Q.north.t[0], 4, { doors: false });
-  side(kg, [Q.body.s[0], Q.body.t[1]], [Q.body.s[0], Q.body.t[0]], Y); yield* flank(kg, S, D(Q.body), { top: H.top, down: 1.4, pitch: D(Q.body) / 9, hood: true }); kg.box('plaster', 0, -1.4, 0, D(Q.body), 2.1, 0.12, SHADE); west(kg, Q.body); yield* flank(kg, S, W(Q.body), { top: H.top });
+  side(kg, [Q.body.s[0], Q.body.t[1]], [Q.body.s[0], Q.body.t[0]], Y); yield* flank(kg, S, D(Q.body), { top: H.top, down: 1.4, pitch: D(Q.body) / 9, hood: true }); kg.box('plaster', 0, -1.4, 0, D(Q.body), 2.1, 0.12, SHADE); west(kg, Q.body); yield* flank(kg, S, W(Q.body), { top: H.top, down: 0.6 });
   // yard front
   west(kg, Q.link1); yield* link(kg, S, W(Q.link1), Q.link1.bays); west(kg, Q.middle); yield* gable(kg, S, W(Q.middle)); yield* stair(kg, S); west(kg, Q.link2); yield* link(kg, S, W(Q.link2), Q.link2.bays);
   // Administrative Block: two storeys with a parapet, stepped gable over the porch

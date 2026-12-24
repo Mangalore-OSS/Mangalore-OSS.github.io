@@ -6,7 +6,7 @@ import { crowdSteps } from '../people/crowd.js';
 import { LEAN } from '../lean.js';
 import { world, local, HOLES, RING } from './citycentre.in.data.js';
 import { level, BASE } from './citycentre.levels.js';
-import { PEOPLE, walkers, BLOCKS, BOARDS, TABLES, CHAIRS } from './citycentre.life.data.js';
+import { FLOORS, PEOPLE, walkers, BLOCKS, BOARDS, TABLES, CHAIRS } from './citycentre.life.data.js';
 import { things, seats } from './citycentre.life.things.js';
 import { riderSpots, ride } from './citycentre.life.belts.js';
 import './citycentre.life.pose.js';
@@ -36,7 +36,7 @@ function spots(root, crowds) {
 export function* life(k, S, root, M) {
   yield* things(k, S); seats(root, M); yield null; const crowds = [], cam = { floor: null, e: 0, n: 0 }; let riders = null;
   { const g = crowdSteps(root, { seed: 660, spots: riderSpots(), night: 1, rainy: 1, sunshade: 0, near: 1, nearAt: 2.4, midAt: LEAN.on ? 6 : 10, far: 60 }); let q; while (!(q = g.next()).done) yield null; dress(q.value); q.value.root.name = 'people belts'; riders = q.value; ride(riders.people, 0); yield null; }
-  for (const id of ['f0', 'f1', 'f2', 'f3', 'f4', 'f5']) {
+  for (const id of FLOORS) {
     const y = up(id), stands = PEOPLE[id].map(({ x, u, f, ...p }) => { const [e, n] = world(x, u); return { ...p, e, n, h: f === undefined ? undefined : EAST + f, up: y, shelter: true }; });
     const walks = walkers[id].map(({ pts, w, ...q }) => ({ ...q, pts: pts.map(([x, u]) => world(x, u)), width: w, count: 1, speed: 0.95 })), food = id === 'f4', g = crowdSteps(root, { seed: 610 + +id[1], height: () => y, spots: stands, walks, blocked: barred(id), others: () => { const L = riders.people.filter((p) => Math.abs(p.y - y) < 0.6); if (cam.floor === id) L.push({ e: cam.e, n: cam.n }); return L; }, night: 1, rainy: 1, sunshade: 0, near: LEAN.on ? 1 : food ? 2 : 3, nearAt: LEAN.on ? 2 : 3.2, midAt: LEAN.on ? 6 : food ? 7.5 : 10, far: 60 });
     let q; while (!(q = g.next()).done) yield null; dress(q.value); q.value.root.name = `people ${id}`; crowds.push({ id, crowd: q.value, y }); yield null;
@@ -46,7 +46,7 @@ export function* life(k, S, root, M) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); g.userData.trim = true; const tick = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false })); tick.name = 'life'; tick.frustumCulled = false; tick.renderOrder = 999; tick.userData.life = { stats, crowds };
   tick.onAfterRender = (renderer, scene, camera) => {
     if (!camera.isPerspectiveCamera || renderer.getRenderTarget()?.isWebGLCubeRenderTarget) return; const now = performance.now(); if (now - last < 6) return; const dt = seen++ ? Math.min(0.08, (now - last) / 1000) : 0; last = now; camera.getWorldPosition(eye); cam.e = eye.x; cam.n = -eye.z; const h = eye.y - BASE; cam.floor = null; for (const c of crowds) if (h > level(c.id).y + 0.8 && h < level(c.id).y + 2.6) cam.floor = c.id;
-    const [cx, cu] = local(cam.e, cam.n), deep = cam.floor === 'f4' && cx < 34 && cu > 58 ? 5 : 9.5; // among the tables no opening shows more than the floor below
+    const [cx, cu] = local(cam.e, cam.n), deep = cam.floor === 'f4' && cx > 24.4 && cu < 44 ? 5 : 9.5; // among the tables no opening shows more than the floor below
     for (const c of crowds) { const off = Math.abs(eye.y - 1.6 - c.y) > deep; c.crowd.root.visible = !off; if (!off) c.crowd.update(dt, camera); } ride(riders.people, now / 1000); riders.update(dt, camera); shade();
   };
   root.add(place(tick, 'buildings', { cast: false, receive: false })); g.addEventListener('dispose', () => { for (const c of [...crowds.map((q) => q.crowd), riders]) for (const m of c.root.children) m.geometry.dispose(); });

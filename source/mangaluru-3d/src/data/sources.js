@@ -7,6 +7,8 @@ import { SOURCE as CHAPEL } from '../places/aloysius.chapel.records.js';
 import { SOURCE as XAVIER } from '../places/aloysius.xavier.records.js';
 import { SOURCE as MALLIN } from '../places/citycentre.in.records.js';
 import { SOURCE as HILL } from '../places/aloysius.hill.records.js';
+import { HAMPAN } from '../places/hampan.records.js';
+import { CLOCKTOWER } from '../places/clocktower.records.js';
 import { ADDED } from '../places/added.js';
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const SOURCES = {
@@ -75,6 +77,7 @@ export const SOURCES = {
     { kind: 'video', at: 'evening drive after rain along KRR Road from PVS side to Bunts Hostel: clothes shop, gym hoardings, wine shop boards, coffee shop at Janvi Plaza, wet road; no divider yet', title: 'Mangalore City Drive in Rain | Lalbagh to Bikarnakatte via PVS, Bunts Hostel, Kadri & Nanthoor', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=EsI_TbUiGk4', posted: '2026-09-02', looked: '2026-12-22', times: ['6:03', '6:09', '6:15', '6:21', '6:27', '6:42', '6:56', '7:00', '7:04', '7:08'] },
     { kind: 'video', at: 'night drive along the same road: which boards and windows are lit, street lamps, and the new black and yellow divider', title: 'Mangaluru City Night Drive | City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte | Real Drive 4K', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-22', times: ['3:36', '3:40', '3:47', '3:52', '3:56', '3:59', '4:00', '4:01', '4:02'] },
     { at: 'newspaper photo of the KRR Road divider, about Dec 2026 (seen only as a small preview in image search)', link: 'https://www.thehindu.com/news/cities/Mangalore/mangaluru-activist-flags-missing-medians-on-two-busy-aterial-roads/article71814100.ece' }] },
+  hampan: HAMPAN, clocktower: CLOCKTOWER,
   mgroad: { file: 'src/places/mgroad.data.js, mgroad.build.js, mgroad.kit.js, mgroad.art.js, mgroad.junc.js, mgroad.mid.js, mgroad.lal.js, mgroad.light.js, mgroad.far.js', what: 'MG Road from PVS Circle to Lalbagh', imagery: '2025-05', looked: '2026-12-23', views: [
     { at: 'MG Road, by the P.V.S. Building', link: pano('_mkq9pk2yFiwUsF444Anaw', 12.8769150, 74.8418739, 60), headings: [60, 253, 278] },
     { at: 'MG Road, by 9th Cross Road', link: pano('1c3isGh5FjsSDEY0OOGqXA', 12.8772630, 74.8417477, 50), headings: [50, 275] },
@@ -255,21 +258,26 @@ export const SOURCES = {
     { at: 'Light House Hill Road before the bank', link: pano('M0o7hwEJGt_K7zdHLsfqoQ', 12.8723146, 74.8479276, 65), headings: [65, 155, 245, 335] },
     { at: 'mouth of Light House Hill Road at Jyoti Circle', link: pano('wUtePOTOA3V5OKs0_BRK8A', 12.8724759, 74.8482685, 65), headings: [65, 155, 245, 335] },
     { at: 'Jyoti Circle, west side', link: pano('k4enFoH8E2hyzWTmfp_zEw', 12.8726675, 74.8485514, 65), headings: [65, 155, 245, 290, 335] },
-    { at: 'Jyoti Circle, middle', link: pano('usYMYvWGyFd43UD4sqYjmQ', 12.8726565, 74.8486705, 90), headings: [20, 110, 200, 290] },
+    { at: 'Jyoti Circle, middle', link: pano('usYMYvWGyFd43UD4sqYjmQ', 12.8726565, 74.8486705, 90), headings: [15, 20, 75, 110, 195, 200, 290] },
     { at: 'Jyoti Circle, before the hospital', link: pano('JHIq_GPtl6Eu2EnnM4wK9Q', 12.8726308, 74.8488573, 115), headings: [20, 65, 110, 115, 143, 165, 200, 215, 290] },
-    { at: 'Balmatta Road east of the circle', link: pano('E-JFLgfOHLXoZlqau0vJBA', 12.8726844, 74.8490259, 65), headings: [20, 35, 65, 110, 155, 200, 290] },
+    { at: 'Balmatta Road east of the circle', link: pano('E-JFLgfOHLXoZlqau0vJBA', 12.8726844, 74.8490259, 65), headings: [20, 35, 50, 65, 110, 155, 200, 290] },
     { at: 'Balmatta Road east of the circle, by the people waiting along the school wall', link: pano('9rN6r8TEPhmvtMClEWbqAA', 12.872791, 74.8492506, 245), headings: [245] },
-    { at: 'Balmatta Road, by the corner of the school', link: pano('-lfChaWQVV7MyqoZeRE7tA', 12.8728302, 74.8486114, 0), headings: [0, 90, 180, 270] },
-    { at: 'Balmatta Road, by the great tree', link: pano('svYQZC6JjkD1VGYeThQXSw', 12.8731217, 74.8486188, 0), headings: [0, 90, 180, 270, 281] },
-    { at: 'Balmatta Road, by the school', link: pano('XykHWYbv4kw6697tpA_E-A', 12.8733842, 74.8486933, 10), headings: [10, 100, 190, 280, 325] },
-    { at: 'Balmatta Road, by the lane of the Trade Centre', link: pano('B9MdzAnQylSdkldXkELdAw', 12.8737104, 74.8487346, 10), headings: [10, 70, 100, 190, 222, 280] },
-    { at: 'Balmatta Road, before the Trade Centre', link: pano('vk0H7-piEnw6YnBKcElQZg', 12.8739256, 74.8487944, 10), headings: [10, 100, 122, 190, 280] },
+    { at: 'Balmatta Road, by the corner of the school', link: pano('-lfChaWQVV7MyqoZeRE7tA', 12.8728302, 74.8486114, 0), headings: [0, 55, 90, 180, 270] },
+    { at: 'Balmatta Road, by the great tree', link: pano('svYQZC6JjkD1VGYeThQXSw', 12.8731217, 74.8486188, 0), headings: [0, 45, 90, 180, 270, 281] },
+    { at: 'Balmatta Road, by the school', link: pano('XykHWYbv4kw6697tpA_E-A', 12.8733842, 74.8486933, 10), headings: [10, 100, 190, 280, 325, 335] },
+    { at: 'Balmatta Road, by the lane of the Trade Centre', link: pano('B9MdzAnQylSdkldXkELdAw', 12.8737104, 74.8487346, 10), headings: [10, 70, 100, 190, 222, 240, 280] },
+    { at: 'Balmatta Road, before the Trade Centre', link: pano('vk0H7-piEnw6YnBKcElQZg', 12.8739256, 74.8487944, 10), headings: [10, 100, 122, 130, 190, 280] },
     { at: 'Balmatta Road at Bridge Road', link: pano('N8ieuBL_gZG9le62iEOJRg', 12.8741905, 74.8488072, 0), headings: [0, 90, 180, 270] },
     { at: 'Balmatta Road, by the walled garden', link: pano('uVEMWt3hmuPkh2UG3xF0Jg', 12.8744805, 74.8487472, 0), headings: [0, 90, 180, 270] },
     { at: 'Balmatta Road at the join (camera 55 m, road 14 m here)', link: pano('hV1vEShCmb99h8YanDTxEg', 12.874769, 74.848676, 300), headings: [300] },
     { at: 'Balmatta Road, 30 m further north (54 m, 13 m)', link: pano('KFkk8TdA3YeYD262KI_gqg', 12.8750329, 74.8486043, 350), headings: [80, 170, 260, 350] },
-    { at: 'Balmatta Road, 70 m further north (53 m, 12 m)', link: pano('fFNwla3IKndrXchr30vVCg', 12.8753813, 74.848491, 340), headings: [80, 160, 340] },
-    { at: 'Balmatta Road, 120 m further north (51 m, 10 m)', link: pano('_ckOJftbBn7s3HDEH9-rUg', 12.8758087, 74.8483452, 340), headings: [] },
+    { at: 'Balmatta Road, 70 m further north (53 m, 12 m)', link: pano('fFNwla3IKndrXchr30vVCg', 12.8753813, 74.848491, 340), headings: [6, 80, 87, 151, 160, 235, 340] },
+    { at: 'Balmatta Road, 120 m further north (51 m, 10 m)', link: pano('_ckOJftbBn7s3HDEH9-rUg', 12.8758087, 74.8483452, 340), headings: [75, 160, 170, 250] },
+    { at: 'Road going down south-west of the circle, at its head (60 m, 19 m)', link: pano('fdp5qX-PsHk1ZxaLLod3XQ', 12.8722775, 74.8483145, 222), headings: [222] },
+    { at: 'The same road, 40 m further down (58 m, 17 m)', link: pano('W6whdxkGwmmDWpaZS8ELHg', 12.8719908, 74.8480504, 222), headings: [222, 42, 290] },
+    { at: 'The same road, 62 m down (57 m, 16 m)', link: pano('WNCqwdHXPJFm1U7gxScxDQ', 12.8718387, 74.8479335, 42), headings: [42] },
+    { at: 'The same road, 93 m down (56 m, 15 m)', link: pano('-W1zBYZkX7zu6rp5WqH57w', 12.8716285, 74.8477401, 222), headings: [222] },
+    { at: 'Road going east from the circle (62 m, 21 m)', link: pano('pEr0Wo0OUUvl-eUvpVjeSA', 12.8729439, 74.8496414, 62), headings: [62] },
     { at: 'Balmatta Road, below Bunts Hostel (50 m, 9 m)', link: pano('-1YcVqD6r0BPzXOWl87NYA', 12.8759798, 74.8482848, 340), headings: [] },
     { at: 'Balmatta Road, 60 m before Bunts Hostel (47 m, 6 m)', link: pano('mZUHsyVPB6GI9b-L8ffl3g', 12.8764063, 74.8481361, 340), headings: [] },
     { at: 'Bunts Hostel circle (47 m, 6 m)', link: pano('cgHWz0qP9UVZslUH_wNs4A', 12.8765815, 74.8480859, 340), headings: [] },

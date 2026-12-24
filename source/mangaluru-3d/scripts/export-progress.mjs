@@ -1,9 +1,12 @@
 // How much of Mangaluru stands in the 3D city: the length of the streets built, against the length of all streets inside the 60 city wards.
 // node scripts/export-progress.mjs <overpass answer .json> <wards .geojson>
+// Without the files: counts again what has been built and keeps the numbers of the city.
 // The answer comes from https://overpass-api.de with: way["highway"~"^(trunk|primary|secondary|tertiary|trunk_link|primary_link|secondary_link|tertiary_link|unclassified|residential|living_street)$"](12.80,74.77,13.07,75.01);out geom;
 // Streets and wards: OpenStreetMap contributors, ODbL. Writes dataset/progress.json (the numbers) and src/data/city.json (the drawing).
 import { readFileSync, writeFileSync } from 'node:fs'; import { landBuilt, BESIDE, ROUND } from './coverage.mjs';
 const [osmFile, wardFile] = process.argv.slice(2), LAT = 12.87586, LON = 74.8450592, KX = 108530, KY = 110620;
+if (!osmFile) { // without the two files: the city's own numbers and the drawing stay, what has been built is counted again
+  const P = new URL('../../../data/mangaluru-3d/progress.json', import.meta.url), o = JSON.parse(readFileSync(P)), Q = JSON.parse(readFileSync(new URL('../../../data/mangaluru-3d/summary.json', import.meta.url))).roads.by_road, len = (L) => L.reduce((s, k) => s + (Q[k]?.length_m || 0), 0) / 1000; o.streets_built_km = +len(o.streets_built).toFixed(2); o.begun_only = Object.keys(Q).filter((k) => !o.streets_built.includes(k)); o.streets_begun_km = +len(o.begun_only).toFixed(2); o.share_percent = +(o.streets_built_km / o.streets_of_the_city_km * 100).toFixed(2); const land = landBuilt(o.streets_built); o.area_built_km2 = +(land / 1e6).toFixed(3); o.area_share_percent = +(land / 1e4 / o.area_km2).toFixed(2); writeFileSync(P, JSON.stringify(o, null, 1) + '\n'); console.log(`streets finished ${o.streets_built_km} km = ${o.share_percent} %, begun ${o.streets_begun_km} km; land ${o.area_built_km2} km2 = ${o.area_share_percent} %`); process.exit(0); }
 const osm = JSON.parse(readFileSync(osmFile)), wards = JSON.parse(readFileSync(wardFile)).features.filter((f) => f.properties.layer === 'ward' || f.properties.map_layer === 'ward');
 const xy = ([lon, lat]) => [(lon - LON) * KX, (lat - LAT) * KY], rings = wards.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => p[0].map(xy)));
 const boxes = rings.map((r) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]));

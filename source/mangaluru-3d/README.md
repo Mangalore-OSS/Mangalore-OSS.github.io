@@ -1,6 +1,6 @@
 # Mangaluru in 3D: the code
 
-A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, Balmatta Road by Jyoti Circle, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. On a computer you can also walk into the City Centre mall, up to the food court. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.19 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
+A true-scale 3D copy of one part of Mangaluru that runs in a web browser: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, Balmatta Road by Jyoti Circle, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. On a computer you can also walk through the City Centre mall by its escalators, stairs and lifts, out at the back up to Light House Hill, and on past the chapel and the high school down to Court Road. You can drive an auto-rickshaw, a car or a bus, walk, or race to City Centre. It is a **work in progress**: about 0.23 % of the city's streets so far. A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.
 
 - The page: `visualization/mangaluru-3d/` (built from this folder, do not edit it by hand)
 - The dataset, kept apart from the game: `data/mangaluru-3d/`. Its README says how to correct something without programming.
@@ -16,7 +16,7 @@ The two never mix. The game stands on top of the city and takes nothing away fro
 
 **How to write the files:** [docs/FILE-GUIDE.md](docs/FILE-GUIDE.md) shows every kind of file with an example: a road, a footpath, a lamp, a building, a building with its own model, a race route. Places are written with longitude and latitude, as map files that open in QGIS. The exact fields and their limits are in [schemas/](schemas/), an example to copy is in [templates/place/](templates/place/). The game has [its own README](src/game/README.md).
 
-**Your name in the city:** whoever adds something may put up one small placard beside a street, with name, what was added and which model helped. How: [src/contributors/README.md](src/contributors/README.md). Placards float and glow a little, so that nobody takes them for real signs, and they never go into the dataset.
+**Your name in the city:** whoever adds something gets the credit for it. A name or a GitHub name is enough; more about you, and a small placard beside a street, if you like. How: [src/contributors/README.md](src/contributors/README.md). Placards float and glow a little, so that nobody takes them for real signs, and they never go into the dataset.
 
 Rules for pull requests are in the [README of the site](../../README.md#help-build-this).
 

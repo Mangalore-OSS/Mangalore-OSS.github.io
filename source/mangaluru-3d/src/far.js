@@ -11,6 +11,7 @@ import { covered } from './route/ground.js';
 import { LEAN } from './lean.js';
 import { around } from './route/roads.js';
 import { buildNorth } from './places/mgroad.far.js';
+import { buildSouth } from './places/hampan.far.js';
 import { BUILDINGS, PLACES, REPLACES } from './places/index.js';
 /** Tags of the blocks marked keep in rough.js: the parts of the town that clear guessed blocks from their ground leave these alone, also where another block stands on or in them. */
 const KEPT = new Set();
@@ -108,5 +109,6 @@ export function buildFar(scene) {
   { const N = 4096, H = 256, c = canvas(N, H), x = c.getContext('2d'); x.clearRect(0, 0, N, H); for (const [y, col, n, r] of [[128, '#93a09a', 900, 16], [160, '#74866f', 1300, 18], [190, '#566a4c', 1500, 20]]) { x.fillStyle = col; x.fillRect(0, y + 14, N, H); if (n < 1400) for (let i = 0; i < 90; i++) { const w = rr(10, 34), h = rr(14, 74); x.globalAlpha = 0.8; x.fillStyle = pick(['#a9aca8', '#b7b3a8', '#9da5a6']); x.fillRect(rnd() * N, y + 20 - h, w, h + 20); x.globalAlpha = 1; } x.fillStyle = col; for (let i = 0; i < n; i++) { x.beginPath(); x.arc(rnd() * N, y + rr(0, 22), rr(4, r), 0, 7); x.fill(); } } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping;
     const g = new THREE.CylinderGeometry(840, 840, 74, 96, 1, true); g.translate(0, 26, 0); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const d = Math.hypot(p.getX(i) + 338, p.getZ(i) - 610); p.setY(i, p.getY(i) * Math.min(1, Math.max(0.12, d / 840))); } } /* lower where the finish line comes near it: open sky there in Street View */ const m = new THREE.MeshLambertMaterial({ map: t, side: THREE.BackSide, alphaTest: 0.3, emissive: '#ffffff', emissiveMap: t, emissiveIntensity: 0.35 }); m.userData = { key: 'ring', patch(sh) { sh.uniforms.uDay = AIR.day; sh.fragmentShader = 'uniform float uDay;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance*=uDay;'); } }; const M = place(new THREE.Mesh(g, m), 'far', { cast: false, receive: false }); M.name = 'skyline'; root.add(M); }
   if (!LEAN.on) buildNorth(root, cardTrees); // the land along MG Road to Lalbagh
+  if (!LEAN.on) buildSouth(root, cardTrees, (list) => { const near = [], far = [], m = facades(); for (const b of list) block(b, b.near, b.near ? near : far); for (const [l, cast] of [[near, true], [far, false]]) if (l.length) root.add(place(new THREE.Mesh(mergeGeometries(l), m), 'far', { cast, receive: cast })); }); // the land round Hampankatta
   void clock; return root;
 }

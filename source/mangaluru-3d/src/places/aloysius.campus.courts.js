@@ -2,7 +2,7 @@
 // SEEN: outlines, colours, lines, hoops, stage. ESTIMATED: the lines of the three small courts in detail, height of the stage.
 import * as THREE from 'three';
 import { rr, rnd } from '../textures.js';
-import { SOUTHCOURT as SC, NORTHCOURT as NC, STAR, HOOPS, COURTLEVEL as Y, AX, onCourt } from './aloysius.campus.data.js';
+import { SOUTHCOURT as SC, NORTHCOURT as NC, STAR, HOOPS, COURTMAST, COURTLEVEL as Y, AX, onCourt } from './aloysius.campus.data.js';
 import { litter } from './aloysius.hill.kit.js';
 
 const YAW = Math.atan2(AX[1], AX[0]), WHITE = '#d9dcda', RED = '#a9524b', GREENGREY = '#77837c', BLUE = '#5b7088', CENTRE = '#8d959c';
@@ -33,7 +33,7 @@ function stage(k) {
   const c = STAR.reduce((a, p) => [a[0] + p[0] / STAR.length, a[1] + p[1] / STAR.length], [0, 0]), at = (f) => STAR.map((p) => [c[0] + (p[0] - c[0]) * f, c[1] + (p[1] - c[1]) * f]); for (const [f, h, col] of [[1, 0.17, '#a4483c'], [0.86, 0.34, '#b0503f']]) { const g = new THREE.ExtrudeGeometry(new THREE.Shape(at(f).map(([e, n]) => new THREE.Vector2(e, n))), { depth: h + 0.4, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, Y - 0.4, 0); k.frame(); k.add('conc', g, col); } sheet(k, 'cobble', at(0.83), 0.352, '#c06a58');
 }
 export function* courts({ kg, kb, S, P }) {
-  yield* paint(kg); for (const h of HOOPS) hoop(kb, S, h); yield null; stage(kb); yield null;
+  yield* paint(kg); for (const h of HOOPS) hoop(kb, S, h); { const [e, n, T] = COURTMAST; kb.frame(e, Y, n, 0.9); kb.tube('metal', [[0, -0.3, 0], [0, T, 0]], 0.07, '#9aa0a1', 8, 0.045); kb.box('metal', -0.75, T, -0.04, 1.5, 0.06, 0.08, '#8d9294'); for (const x of [-0.75, 0.35]) { kb.box('metal', x, T - 0.16, -0.14, 0.4, 0.14, 0.28, '#5b6164'); kb.box('glass', x + 0.04, T - 0.175, -0.1, 0.32, 0.015, 0.2, '#e6ebe8'); } } yield null; stage(kb); yield null;
   // low red kerb between courts and earth, clumps behind it
   const side = [[26.9, -290.4], [29.3, -295.7], [36.1, -323.2], [34.3, -329.2]]; for (let i = 1; i < side.length; i++) { const [a, b] = [side[i - 1], side[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); kb.frame(a[0], Y, a[1], Math.atan2(b[1] - a[1], b[0] - a[0])); kb.box('plaster', 0, -0.4, -0.13, L, 0.72, 0.26, '#8c3f38'); kb.box('plaster', 0, 0.32, -0.16, L, 0.05, 0.32, '#9c4a41'); for (let x = 0.7; x < L; x += rr(0.9, 1.7)) { const u = x / L; if (rnd() < 0.75) P.shrub(a[0] + (b[0] - a[0]) * u - 0.9, a[1] + (b[1] - a[1]) * u, rr(0.35, 0.75), ['broad', 'fine', 'vine'][Math.floor(rnd() * 3)], 14); } } yield null;
   litter(kg, [[31, -300], [33, -312], [36, -321], [46, -326], [38, -338], [52, -331]], 60, 3.4, () => 0.075);

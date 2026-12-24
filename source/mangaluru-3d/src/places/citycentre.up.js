@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { Kit } from '../kit.js';
 import { floor, line, sheet, hexa, C } from './citycentre.kit.js';
 import { level } from './citycentre.levels.js';
-import { TURNS, flight, next, BESIDE, LIFTS, WELL5 } from './citycentre.up.data.js';
+import { TURNS, flight, next, BESIDE, RISE5, LIFTS, WELL5 } from './citycentre.up.data.js';
 import { WAYS } from './citycentre.ways.js';
 
 const BLACK = '#26272a', WHITE = '#dcd8ce', GREEN = '#1f8f5a', WOOD = '#4a3327';
@@ -17,7 +17,7 @@ function run(k, xs, ys, s, n, go, r, [u0, u1]) {
   for (let i = 0; i < n - 1; i++) { const a = xs + s * go * i, x = Math.min(a, a + s * go), y = ys + r * (i + 1); k.box('ccgloss', x, y - r - 0.05, -u1, go, r + 0.05, u1 - u0, BLACK); k.box('ccsteel', s > 0 ? x : x + go - 0.03, y, -u1 + 0.02, 0.03, 0.004, u1 - u0 - 0.04, '#8e9294'); } // steel strip on the edge of every tread
   const xe = xs + s * go * (n - 1), ye = ys + r * (n - 1), q = (x, y) => [[x, y - 0.2, -u0], [x, y - 0.03, -u0], [x, y - 0.03, -u1], [x, y - 0.2, -u1]]; hexa(k, 'ccwall', q(xs, ys), q(xe, ye), WHITE);
 }
-const exit = (k, x, y, z) => { k.box('cclit', x, y, z, 0.5, 0.2, 0.05, GREEN); k.box('cclit', x + 0.07, y + 0.05, z + 0.051, 0.12, 0.1, 0.004, '#f3f6f1'); k.box('cclit', x + 0.24, y + 0.085, z + 0.051, 0.18, 0.03, 0.004, '#f3f6f1'); };
+const exit = (k, x, y, z) => { k.box('cclit', x, y, z, 0.5, 0.2, 0.05, GREEN); for (const [q, r, s] of [[z + 0.051, 0.07, 0.24], [z - 0.013, 0.31, 0.08]]) { k.box('cclit', x + r, y + 0.05, q, 0.12, 0.1, 0.012, '#f3f6f1'); k.box('cclit', x + s, y + 0.085, q, 0.18, 0.03, 0.012, '#f3f6f1'); } }; // read from both sides
 function turning(k, t) {
   for (const f of t.from) { const q = flight(t, f), { n, go, rise: r } = q, [a0, a1] = t.first, [b0, b1] = t.second, u0 = Math.min(a0, b0), u1 = Math.max(a1, b1), H = q.y1 - q.y0, x0 = Math.min(t.x0, t.end), x1 = Math.max(t.x0, t.end), south = t.id === 'south'; k.place = `citycentre.${f}`; floor(k); const end = k.open('stair', { name: `stair.${t.id}` });
     run(k, q.x0, q.y0, t.s, n, go, r, t.first); run(k, q.xl, q.mid, -t.s, n, go, r, t.second); k.box('ccgloss', Math.min(q.xl, t.end), q.mid - 0.2, -u1, Math.abs(t.end - q.xl), 0.2, u1 - u0, '#2b2c2f'); k.box('ccwall', Math.min(q.xl, t.end), q.mid - 0.23, -u1, Math.abs(t.end - q.xl), 0.03, u1 - u0, WHITE); k.box('ccgloss', q.x0 - (t.s > 0 ? 0.02 : 0.06), q.y1 - 0.24, -b1, 0.08, 0.24, b1 - b0, BLACK); // edge of the floor it arrives at
@@ -39,26 +39,24 @@ function liftWall(k, S, L, f) {
 }
 export function* ups(k, S) {
   for (const t of TURNS) { turning(k, t); yield null; } for (const L of LIFTS) for (const f of L.floors) { liftWall(k, S, L, f); yield null; }
-  const F = ['f0', 'f1', 'f2', 'f3'];
+  const F = ['f0', 'f1', 'f2', 'f3', 'f4'];
   for (const f of F) { const l = level(f), H = level(next(f)).y - l.y; k.place = `citycentre.${f}`; floor(k, l.y); const end = k.open('lobby', { name: 'lobby.south' }); // the lobby: side wall, rail along the opening of the stair, black and yellow floor marks, hanging sign
     k.box('ccwall', 38.2, 0, -64.4, 5.05, H, 0.12, WHITE); k.box('ccwall', 43.2, 0, -71.5, 0.56, H, 0.12, WHITE); if (f !== 'f0') { rail(k, [[38.95, 0, -71.34], [43.15, 0, -71.34]]); k.box('ccwall', 38.9, -1, -71.43, 4.35, 0.995, 0.03, C.cream); k.box('ccwall', 38.87, -1, -73.05, 0.03, 0.75, 1.6, C.cream); } else { k.box('ccfloor', 41.6, -0.05, -74.75, 2.1, 0.05, 3.3, '#8b8171'); k.box('ccfloor', 15.85, -0.05, -30.15, 1.8, 0.05, 3.2, '#8b8171'); }
-    k.box('ccgloss', 38.6, 2.5, -68.6, 0.05, 0.42, 1.9, '#b3261f'); { const m = k.m; for (const s of [-1, 1]) { k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(38.625 + s * 0.03, 2.53, -67.65 + (s < 0 ? -0.9 : 0.9))).multiply(new THREE.Matrix4().makeRotationY(s < 0 ? -Math.PI / 2 : Math.PI / 2)); S.add(k.m, 0, 0, 0, 1.8, 0.36, { word: ['LOWER GROUND FLOOR 0', 'LEVEL 1', 'LEVEL 2', 'LEVEL 3'][+f[1]], art: 'word', clear: true, fg: '#f4f1ea', big: 0.7 }); } k.m = m; } for (const u of [66, 69.2]) k.box('cclit', 40, l.clear - 0.05, -u - 0.3, 1.6, 0.03, 0.6, '#fff3dc');
+    k.box('ccgloss', 38.6, 2.5, -68.6, 0.05, 0.42, 1.9, '#b3261f'); { const m = k.m; for (const s of [-1, 1]) { k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(38.625 + s * 0.03, 2.53, -67.65 + (s < 0 ? -0.9 : 0.9))).multiply(new THREE.Matrix4().makeRotationY(s < 0 ? -Math.PI / 2 : Math.PI / 2)); S.add(k.m, 0, 0, 0, 1.8, 0.36, { word: ['LOWER GROUND FLOOR 0', 'LEVEL 1', 'LEVEL 2', 'LEVEL 3', 'LEVEL 4'][+f[1]], art: 'word', clear: true, fg: '#f4f1ea', big: 0.7 }); } k.m = m; } for (const u of [66, 69.2]) k.box('cclit', 40, l.clear - 0.05, -u - 0.3, 1.6, 0.03, 0.6, '#fff3dc');
     // north side: walls between the lifts and the small stair
-    const X = f === 'f0' ? 23.2 : 21; k.box('ccwall', 20.8, 0, -27, 0.2, H, 0.6, C.stone); if (f === 'f0') { k.box('ccwall', 20.7, 0, -27, 2.5, H, 0.12, C.stone); k.box('ccwall', 20.7, 0, -30.32, 2.5, H, 0.12, C.stone); k.box('ccwall', 21, 0, -20.7, 0.52, H, 0.12, C.stone); } if (f === 'f3') { k.box('ccwall', X - 0.12, 0, -30.2, 0.12, 0.01, 3.2, C.stone); } end(); yield null; }
+    const X = f === 'f0' ? 23.2 : 21; if (f !== 'f4') { k.box('ccwall', 20.8, 0, -27, 0.2, H, 0.6, C.stone); if (f !== 'f0') k.box('ccwall', 20.8, 0, -30.4, 0.2, H, 0.25, C.stone); } if (f === 'f0') { k.box('ccwall', 20.7, 0, -27, 2.5, H, 0.12, C.stone); k.box('ccwall', 20.7, 0, -30.32, 2.5, H, 0.12, C.stone); k.box('ccwall', 21, 0, -20.7, 0.52, H, 0.12, C.stone); } if (f === 'f3') { k.box('ccwall', X - 0.12, 0, -30.2, 0.12, 0.01, 3.2, C.stone); } end(); yield null; }
   { const l = level('f3'), H = level('f4').y - l.y; k.place = 'citycentre.f3'; floor(k, l.y); k.box('ccwall', 15.8, H - 0.3, -30.2, 5, 0.06, 3.3, WHITE); } // over the top landing of the small stair
-  // end of the aisle on the fourth floor: grey recess with a white door beside the stair [W 17:21]
-  { const l = level('f4'); k.place = 'citycentre.f4'; floor(k, l.y); const end = k.open('lobby', { name: 'lobby.south' }), H = level('f5').y - l.y; k.box('ccwall', 38.45, 0, -71.4, 0.5, H, 1.05, '#8d8f90'); k.box('ccwall', 38.42, 0.02, -71.32, 0.03, 2.1, 0.9, '#e8e6df'); k.box('ccsteel', 38.4, 1, -70.55, 0.03, 0.05, 0.12, C.steel); k.box('cclit', 38.4, 2.3, -71.2, 0.05, 0.22, 0.6, GREEN); k.box('ccwall', 38.9, 0, -71.43, 4.8, H, 0.05, WHITE); k.box('ccwall', 38.45, 0, -77.2, 0.5, H, 2.5, WHITE); k.box('ccwall', 38.9, H - 0.7, -74.72, 0.04, 0.65, 1.65, C.cream); end(); }
-  yield* white(k, S);
+  yield* rise(k, S);
 }
-/** The white room with escalators and a stair up to the fifth floor [W 19:09 to 19:32]. */
-function* white(k, S) {
-  const y = level('f4').y, H = level('f5').y - y, [x0, x1] = [12.2, 21], [u0, u1] = [13.2, 18.9]; k.place = 'citycentre.f4'; floor(k, y); const end = k.open('stairroom', { name: 'stairroom' });
-  sheet(k, 'ccfloor', [[x0, u0], [17.62, u0], [17.62, u1], [x0, u1]], [], -0.004, '#a79b88'); k.box('ccwall', x0, 0, -u0, x1 - x0, H, 0.12, WHITE); k.box('ccwall', x0, 0, -u1 - 0.12, x1 - x0, H, 0.12, WHITE); k.box('ccwall', x0 - 0.12, 0, -u1 - 0.1, 0.12, H, u1 - u0 + 0.2, WHITE); sheet(k, 'ccwall', [[x0, u0], [13.4, u0], [13.4, u1], [x0, u1]], [], H - 0.35, C.white, false);
-  k.box('ccwall', x1 - 0.15, 2.75, -u1, 0.2, H - 2.75, u1 - u0, '#c5232a'); { const m = k.m; k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(x1 + 0.07, 2.62, -14.6)).multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)); S.add(k.m, 0, 0.2, 0, 2.9, 0.42, { word: 'LEVEL 5  ·  EXIT TO CITY CENTRE ROAD', art: 'word', clear: true, fg: '#fbf8f1', big: 0.7 }); k.m = m; }
-  // stair beside the escalators, a rail on both sides
-  { const [xs, xe] = BESIDE.x, n = BESIDE.n, r = H / n, go = (xs - xe) / (n - 1); run(k, xs, 0, -1, n, go, r, BESIDE.u); k.box('ccgloss', 13.36, H - 0.24, -BESIDE.u[1], 0.1, 0.24, BESIDE.u[1] - BESIDE.u[0], BLACK); for (const u of [BESIDE.u[0] + 0.05, BESIDE.u[1] - 0.05]) rail(k, [[xs, 0.02, -u], [xe, H, -u]]); }
+/** The way up to the fifth floor beside the play zone: escalators between two white walls and a straight stair on their right [W 19:09 to 19:32]. */
+function* rise(k, S) {
+  const y = level('f4').y, H = level('f5').y - y, [x0, x1] = RISE5.wall, u0 = RISE5.u, u1 = 98.7; k.place = 'citycentre.f4'; floor(k, y); const end = k.open('stairroom', { name: 'stairroom' });
+  k.box('ccwall', x0 - 0.12, 0, -u1, 0.12, H, u1 - u0 + 0.6, WHITE); k.box('ccwall', x1, 0, -u1, 0.12, H, u1 - u0, WHITE); k.box('ccwall', x0, 0, -u1 - 0.12, x1 - x0, H, 0.12, WHITE); k.box('ccwall', 38.9, 0, -74.86, x1 - 38.8, H, 0.12, WHITE); k.box('ccgloss', x0 - 0.13, 0, -u1, 0.14, 0.12, u1 - u0 + 0.6, '#57534d'); k.box('ccgloss', x0 + 0.02, 0, -91.2, x1 - x0 - 0.04, 2.7, 0.05, '#c9c4b8');
+  k.box('ccwall', x0, 2.46, -u0 - 0.1, x1 - x0, H - 2.46, 0.2, '#c5232a'); S.add(k.m, x0 + 0.5, 2.53, -u0 + 0.115, x1 - x0 - 1, 0.42, { word: 'LEVEL 5  ·  EXIT TO CITY CENTRE ROAD', art: 'word', clear: true, fg: '#fbf8f1', big: 0.7 });
+  // the stair runs along u: its frame is turned by a quarter
+  { const m = k.m, [xs, xe] = BESIDE.u, [a, b] = BESIDE.x, n = BESIDE.n, r = H / n, go = (xe - xs) / (n - 1); k.m = m.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2)); run(k, xs, 0, 1, n, go, r, [-b, -a]); k.box('ccgloss', xe - 0.02, H - 0.24, a, 0.08, 0.24, b - a, BLACK); for (const x of [a + 0.05, b - 0.05]) rail(k, [[xs, 0.02, x], [xe, H, x]]); k.m = m; }
   // edges of the opening above
-  for (const [a, b] of [[WELL5[0], WELL5[1]]]) k.box('ccwall', a[0] - 0.02, H - 0.62, -b[1], 0.04, 0.6, b[1] - a[1], C.cream); for (const u of [14.6, 17.4]) k.box('cclit', 15.6, H - 0.33 + 3, -u, 0.01, 0.01, 0.01, '#ffffff'); end(); yield null;
+  { const [[a, c], [, d], [b]] = WELL5; k.box('ccwall', a - 0.04, H - 0.62, -d, 0.04, 0.6, d - c, C.cream); k.box('ccwall', b, H - 0.62, -d, 0.04, 0.6, d - c, C.cream); k.box('ccwall', a, H - 0.62, -c, b - a, 0.6, 0.04, C.cream); } end(); yield null;
 }
 
 /** What moves of the lifts: [{ way, frame, cabin, inner, leaves, show }], filled while drawing, read by citycentre.walk.js. */

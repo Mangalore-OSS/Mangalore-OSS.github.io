@@ -2,12 +2,15 @@
 import * as THREE from 'three';
 import { rr } from '../textures.js';
 import { BOX, EASE, TREES, YARD, YARD_EDGE, COURT, YAW, world, local, beyond, campusHeight } from './aloysius.data.js';
+import { burns } from './aloysius.area.js';
 import { school, hall, konkani, edges } from './aloysius.school.js';
 import { science, general, courtyard, loyola, collegeRoad } from './aloysius.pu.js';
 import { parked } from './aloysius.parked.js';
 import { courtway, courtBare } from './aloysius.pu.way.js';
 import { TREES as TREES2, PALMS as PALMS2, WOOD, AREAS, WIDE, road } from './aloysius.pu.data.js';
 
+/** The mast with two floodlights before the Pre-University College (aloysius.pu.js). */
+export const LAMPS = [...[-0.7, 0.7].map((d) => burns(...world(56 + d, -170), 11.6, 1.1)), burns(-35.6, -178.6, 2.2, 0.35, true) /* no lamp: what falls out of the lit front of the hall on the road */];
 /** Paving of the yard with its painted lines: the outline follows the buildings and the planting strip exactly. */
 function yard(k) {
   const P = YARD_EDGE.map((p) => world(...p)), s = new THREE.Shape(P.map(([e, n]) => new THREE.Vector2(e, n))), g = new THREE.ShapeGeometry(s); g.rotateX(-Math.PI / 2); g.translate(0, YARD + 0.03, 0); const p = g.attributes.position, u = g.attributes.uv; for (let i = 0; i < p.count; i++) { const [a, b] = local(p.getX(i), -p.getZ(i)); u.setXY(i, a, b); } k.frame(); k.add('cobble', g, '#c4c8cb');
@@ -38,5 +41,5 @@ export function* build({ kg, kb, S, P, soil, root }) {
   yield* school(kb, S, P); hall(kb); yield null; yield* konkani(kb, S); yield* edges(kb, S, P);
   for (const [s, t, kind, z] of [...TREES2, ...WOOD]) { P.grow(kind, ...world(s, t), z); yield null; } for (const [s, t, h] of PALMS2) P.grow('palm', ...world(s, t), h / 9);
   for (let i = 0; i < 150; i++) { const [e, n] = world(rr(20, 120), rr(-97.5, -86)); P.shrub(e, n, rr(0.4, 1), ['broad', 'fine', 'vine'][i % 3], 16); if (i % 10 === 0) yield null; }
-  for (const [s, t, kind, z] of TREES) { P.grow(kind, ...world(s, t), z); yield null; } for (let i = 0; i < 260; i++) { const [e, n] = world(rr(34, 106), rr(-42, -33.6)); if (clear(e, n, 3.1)) P.tuft(e, n, rr(0.16, 0.45)); } for (let i = 0; i < 420; i++) { const [e, n] = [rr(BOX.e0, BOX.e1), rr(BOX.n0, BOX.n1)], d = beyond(e, n); if (d > 2 && d < EASE - 1 && clear(e, n, 3.1)) P.tuft(e, n, rr(0.14, 0.4)); } yield null; for (let i = 0; i < 60; i++) { const [e, n] = world(rr(34, 106), rr(-39.4, -35.6)), r = rr(0.45, 1); if (clear(e, n, 3.3 + r)) P.shrub(e, n, r, ['broad', 'vine', 'fine'][i % 3], 20); if (i % 8 === 0) yield null; }
+  for (const [s, t, kind, z] of TREES) { P.grow(kind, ...world(s, t), z); yield null; } for (let i = 0; i < 260; i++) { const [e, n] = world(rr(34, 106), rr(-42, -33.6)); if (clear(e, n, 3.1)) P.tuft(e, n, rr(0.16, 0.45)); } for (let i = 0; i < 420; i++) { const [e, n] = [rr(BOX.e0, BOX.e1), rr(BOX.n0, BOX.n1)], d = beyond(e, n); if (d > 2 && d < EASE - 1 && clear(e, n, 3.1)) P.tuft(e, n, rr(0.14, 0.4)); } yield null; for (let i = 0; i < 60; i++) { const [e, n] = world(rr(34, 106), rr(-39.4, -35.6)), r = rr(0.45, 1); if (clear(e, n, 3.3 + r) && local(e, n)[0] < 99) P.shrub(e, n, r, ['broad', 'vine', 'fine'][i % 3], 20); if (i % 8 === 0) yield null; }
 }

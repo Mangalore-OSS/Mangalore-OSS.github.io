@@ -15,7 +15,8 @@
 <body>
 <canvas id="view" aria-label="3D scene of Mangaluru, from Bunts Hostel to City Centre"></canvas>
 <div id="fade"></div>
-<div class="u-load"><h1>Bunts Hostel to City Centre, Mangaluru</h1><div class="u-line" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><i></i></div><p role="status">Starting</p></div>
+<div class="u-load"><h1>Bunts Hostel to City Centre, Mangaluru</h1><div class="u-pct" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><span>0.0% loaded</span></div><p role="status">Starting</p></div>
+<script>/* until the page's own files are here: creeps towards 6 percent; src/ui/loader.js goes on from there */(function(){var s=document.querySelector('.u-pct span'),t0=performance.now(),v=0,T=setInterval(function(){v=6*(1-Math.exp((t0-performance.now())/7000));s.textContent=v.toFixed(1)+'% loaded'},90);window.__load=function(){clearInterval(T);return Math.floor(v*10)/10}})()</script>
 <!-- With nothing asked for in the address, the page opens at the start of the race. ?view=krrwest and the like open the city. -->
 <script>if (!location.search) history.replaceState(null, '', '?race');</script>
 <script type="module">

@@ -36,5 +36,5 @@ export function fromMap(json) {
   /** For src/data/sources.js and src/data/passes.js. */
   const shot = (s) => s.type === 'street-view' && /viewpoint=/.test(s.url || ''), looked = I.sources.map((s) => s.date_looked).sort().at(-1);
   P.sourceRecord = { file: `src/places/${I.id}/place.json, build.js`, what: I.about, imagery: I.sources.map((s) => s.date_of_image).filter(Boolean).sort().at(-1) || looked.slice(0, 7), looked, views: I.sources.filter(shot).map((s) => ({ at: s.title, link: s.url, imagery: s.date_of_image, headings: s.headings_deg || [] })), newer: I.sources.filter((s) => !shot(s)).map((s) => ({ kind: { visit: 'survey', 'street-view': 'photo', record: 'other' }[s.type] || s.type, at: s.title, title: s.title, by: s.author || I.made.by, link: s.url || '', posted: s.date_of_image || '', looked: s.date_looked, ...(s.times ? { times: s.times } : {}) })) };
-  P.passRecord = { name: I.name, ...I.passes }; P.made = I.made; return P;
+  P.passRecord = { name: I.name, ...I.passes, collected: I.collected }; P.made = I.made; return P;
 }

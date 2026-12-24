@@ -19,7 +19,7 @@ const tri = (k, mat, pos, uv, color) => { const g = new THREE.BufferGeometry(); 
 /** A sheet with any outline, lying on the ground lift metres up. color: one colour, or (e, n) -> THREE.Color for each corner. deg: compass angle the texture is squared to. */
 export { H };
 export function lay(k, mat, P, lift, color, { cell = 5, deg = 0 } = {}) {
-  const pos = [], uv = [], cs = Math.cos(deg * Math.PI / 180), sn = Math.sin(deg * Math.PI / 180), put = (p) => { pos.push(p[0], H(p[0], p[1]) + lift, -p[1]); uv.push(p[0] * cs - p[1] * sn, p[0] * sn + p[1] * cs); };
+  const pos = [], uv = [], cs = Math.cos(deg * Math.PI / 180), sn = Math.sin(deg * Math.PI / 180), put = (p) => { pos.push(p[0], H(p[0], p[1]) + (lift.call ? lift(p[0], p[1]) : lift), -p[1]); uv.push(p[0] * cs - p[1] * sn, p[0] * sn + p[1] * cs); };
   const cut = (a, b, c, d) => { const L = [dist(a, b), dist(b, c), dist(c, a)], m = Math.max(...L); if (m < cell || d > 18) { put(a); put(b); put(c); return; } const i = L.indexOf(m), T = [[a, b, c], [b, c, a], [c, a, b]][i], q = [(T[0][0] + T[1][0]) / 2, (T[0][1] + T[1][1]) / 2]; cut(T[0], q, T[2], d + 1); cut(q, T[1], T[2], d + 1); };
   let S = P.map(([x, y]) => new THREE.Vector2(x, y)); if (THREE.ShapeUtils.isClockWise(S)) S = S.reverse(); for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(S, [])) cut([S[a].x, S[a].y], [S[b].x, S[b].y], [S[c].x, S[c].y], 0); tri(k, mat, pos, uv, color);
 }

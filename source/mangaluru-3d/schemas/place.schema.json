@@ -1,1774 +1,1865 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "place.schema.json",
- "title": "A place of the real city",
- "description": "place.json: a GeoJSON FeatureCollection (WGS84, longitude first) with one more member, `place`. It opens in QGIS, geojson.io and other map programs. Guide: docs/FILE-GUIDE.md.",
- "type": "object",
- "required": [
-  "type",
-  "place",
-  "features"
- ],
- "additionalProperties": false,
- "properties": {
-  "$schema": {
-   "type": "string"
-  },
-  "type": {
-   "const": "FeatureCollection"
-  },
-  "name": {
-   "type": "string"
-  },
-  "place": {
-   "type": "object",
-   "description": "Who made this place, from what, and how far it is.",
-   "required": [
-    "id",
-    "name",
-    "about",
-    "status",
-    "made",
-    "views",
-    "sources",
-    "passes"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "id": {
-     "type": "string",
-     "description": "Name of the folder: small letters and figures, starting with a letter.",
-     "pattern": "^[a-z][a-z0-9]{2,20}$"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "place.schema.json",
+  "title": "A place of the real city",
+  "description": "place.json: a GeoJSON FeatureCollection (WGS84, longitude first) with one more member, `place`. It opens in QGIS, geojson.io and other map programs. Guide: docs/FILE-GUIDE.md.",
+  "type": "object",
+  "required": [
+    "type",
+    "place",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "type": {
+      "const": "FeatureCollection"
     },
     "name": {
-     "type": "string",
-     "description": "Name for people.",
-     "minLength": 3
+      "type": "string"
     },
-    "about": {
-     "type": "string",
-     "description": "What it covers, from where to where.",
-     "minLength": 10
-    },
-    "status": {
-     "enum": [
-      "built",
-      "example"
-     ],
-     "description": "built: as it stands today. example: shows the form, never goes into the city."
-    },
-    "made": {
-     "type": "object",
-     "description": "How it was made.",
-     "required": [
-      "by",
-      "with",
-      "setting",
-      "date"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "by": {
-       "type": "string",
-       "description": "Your nickname on GitHub or any other nickname. No private names.",
-       "minLength": 2
-      },
-      "with": {
-       "type": "string",
-       "description": "`by hand`, or the model: `Claude Opus 5.6` or `GPT-6.3 Astra`. For now no other model for real places.",
-       "pattern": "^(by hand|Claude Opus 5\\.6|GPT-6\\.3 Astra)$"
-      },
-      "setting": {
-       "enum": [
-        "high",
-        "xhigh",
-        "max",
-        "none"
-       ],
-       "description": "For a model: its effort. By hand: `none`."
-      },
-      "date": {
-       "type": "string",
-       "description": "A day: 2026-12-23.",
-       "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
-      }
-     }
-    },
-    "views": {
-     "type": "array",
-     "description": "Where one can jump to. The first is the usual one.",
-     "items": {
+    "place": {
       "type": "object",
-      "description": "A place to stand.",
+      "description": "Who made this place, from what, and how far it is.",
       "required": [
-       "id",
-       "name",
-       "lon",
-       "lat",
-       "heading_deg"
+        "id",
+        "name",
+        "about",
+        "status",
+        "made",
+        "views",
+        "sources",
+        "passes",
+        "collected"
       ],
       "additionalProperties": false,
       "properties": {
-       "id": {
-        "type": "string",
-        "description": "Small letters, figures and hyphens.",
-        "pattern": "^[a-z][a-z0-9-]*$"
-       },
-       "name": {
-        "type": "string",
-        "description": "Shown in the list."
-       },
-       "lon": {
-        "type": "number",
-        "description": "Longitude in degrees, WGS84. East of Greenwich, so about 74.8.",
-        "minimum": 74.78,
-        "maximum": 74.93
-       },
-       "lat": {
-        "type": "number",
-        "description": "Latitude in degrees, WGS84. About 12.9.",
-        "minimum": 12.8,
-        "maximum": 12.96
-       },
-       "heading_deg": {
-        "type": "number",
-        "description": "0 north, 90 east.",
-        "minimum": 0,
-        "maximum": 360
-       }
-      }
-     },
-     "minItems": 1
-    },
-    "sources": {
-     "type": "array",
-     "description": "Everything you looked at, each with its dates. Links only, no pictures.",
-     "items": {
-      "type": "object",
-      "description": "One source.",
-      "required": [
-       "id",
-       "type",
-       "title",
-       "date_looked"
-      ],
-      "additionalProperties": false,
-      "properties": {
-       "id": {
-        "type": "string",
-        "description": "Small letters, figures and hyphens.",
-        "pattern": "^[a-z][a-z0-9-]*$"
-       },
-       "type": {
-        "enum": [
-         "visit",
-         "street-view",
-         "video",
-         "photo",
-         "map",
-         "news",
-         "record"
-        ],
-        "description": "visit: you were there and looked or measured."
-       },
-       "title": {
-        "type": "string",
-        "description": "What it shows.",
-        "minLength": 4
-       },
-       "author": {
-        "type": "string",
-        "description": "Who published it. For a visit your nickname."
-       },
-       "url": {
-        "type": "string",
-        "description": "Link. Not needed for a visit.",
-        "pattern": "^https://"
-       },
-       "date_of_image": {
-        "type": "string",
-        "description": "Year, month and day. For a picture the year or the month is enough.",
-        "pattern": "^\\d{4}(-\\d\\d(-\\d\\d)?)?$"
-       },
-       "date_looked": {
-        "type": "string",
-        "description": "A day: 2026-12-23.",
-        "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
-       },
-       "headings_deg": {
-        "type": "array",
-        "description": "Directions compared, for pictures from the street.",
-        "items": {
-         "type": "number",
-         "description": "0 north, 90 east.",
-         "minimum": 0,
-         "maximum": 360
+        "id": {
+          "type": "string",
+          "description": "Name of the folder: small letters and figures, starting with a letter.",
+          "pattern": "^[a-z][a-z0-9]{2,20}$"
         },
-        "minItems": 0
-       },
-       "times": {
-        "type": "array",
-        "description": "Moments of a video that were used.",
-        "items": {
-         "type": "string",
-         "description": "Minutes and seconds.",
-         "pattern": "^\\d{1,2}(:\\d\\d){1,2}$"
+        "name": {
+          "type": "string",
+          "description": "Name for people.",
+          "minLength": 3
         },
-        "minItems": 0
-       },
-       "licence": {
-        "type": "string",
-        "description": "What is known about the rights."
-       }
-      }
-     },
-     "minItems": 1
-    },
-    "passes": {
-     "type": "object",
-     "description": "How far it is. yes: done and compared with pictures or on the street. part: begun. no: not begun or guessed. When in doubt the lower word.",
-     "required": [
-      "roads",
-      "lights",
-      "trees",
-      "shapes",
-      "heights",
-      "conditions",
-      "windows",
-      "boards",
-      "surfaces",
-      "night",
-      "inside",
-      "open"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "roads": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Roads with their width."
-      },
-      "lights": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Street lights counted."
-      },
-      "trees": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Every tree."
-      },
-      "shapes": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Every building with its shape."
-      },
-      "heights": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Heights of buildings."
-      },
-      "conditions": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Day, night and rain."
-      },
-      "windows": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Windows in their true places."
-      },
-      "boards": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Boards and banners."
-      },
-      "surfaces": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Surfaces and wear."
-      },
-      "night": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Night matched closely."
-      },
-      "inside": {
-       "enum": [
-        "yes",
-        "part",
-        "no"
-       ],
-       "description": "Insides."
-      },
-      "open": {
-       "type": "string",
-       "description": "What is still missing, in plain words."
-      }
-     }
-    },
-    "hides_map_buildings": {
-     "type": "array",
-     "description": "Middles of plain houses from the map that your buildings replace.",
-     "items": {
-      "type": "array",
-      "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-      "items": {
-       "type": "number"
-      },
-      "minItems": 2,
-      "maxItems": 2
-     },
-     "minItems": 0
-    }
-   }
-  },
-  "features": {
-   "type": "array",
-   "description": "Everything that stands there.",
-   "items": {
-    "type": "object",
-    "description": "Which form it has is told by properties.layer.",
-    "x-by-layer": {
-     "roads": "#/$defs/roads",
-     "footpaths": "#/$defs/footpaths",
-     "crossings-and-dividers": "#/$defs/crossings-and-dividers",
-     "street-lights": "#/$defs/street-lights",
-     "poles": "#/$defs/poles",
-     "trees": "#/$defs/trees",
-     "walls": "#/$defs/walls",
-     "open-ground": "#/$defs/open-ground",
-     "buildings": "#/$defs/buildings"
-    }
-   },
-   "minItems": 1
-  }
- },
- "$defs": {
-  "roads": {
-   "type": "object",
-   "description": "A piece of road. A new piece begins where the width or the surface changes. The line runs where the traffic parts, or along the divider.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "LineString"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "From one end to the other.",
-       "items": {
-        "type": "array",
-        "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-        "items": {
-         "type": "number"
+        "about": {
+          "type": "string",
+          "description": "What it covers, from where to where.",
+          "minLength": 10
         },
-        "minItems": 2,
-        "maxItems": 2
-       },
-       "minItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "code_id",
-      "name",
-      "kind",
-      "surface",
-      "width_left_m",
-      "width_right_m",
-      "line_heights_m",
-      "basis_line",
-      "basis_width",
-      "basis_heights"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "roads"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "enum": [
-        "road",
-        "lane",
-        "drive"
-       ],
-       "description": "What it is."
-      },
-      "surface": {
-       "enum": [
-        "concrete",
-        "asphalt",
-        "worn",
-        "cobble"
-       ],
-       "description": "What one drives on. worn: old broken asphalt."
-      },
-      "width_left_m": {
-       "type": "number",
-       "description": "From the line to the left edge. In metres.",
-       "minimum": 0.5,
-       "maximum": 25
-      },
-      "width_right_m": {
-       "type": "number",
-       "description": "From the line to the right edge. In metres.",
-       "minimum": 0.5,
-       "maximum": 25
-      },
-      "line_heights_m": {
-       "type": "array",
-       "description": "Height of the road at every point of the line. 0 is the junction of Court Road and KRR Road. One number for each point.",
-       "items": {
-        "type": "number",
-        "minimum": -60,
-        "maximum": 120
-       },
-       "minItems": 2
-      },
-      "basis_line": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place of the line is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_width": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the width is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_heights": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "draw": {
-       "type": "object",
-       "description": "How it is drawn. Only for the picture, never counted as data.",
-       "required": [],
-       "additionalProperties": false,
-       "properties": {
-        "slab": {
-         "type": "boolean",
-         "description": "Joints of town concrete: long joints and a cut every 5 m."
+        "status": {
+          "enum": [
+            "built",
+            "example"
+          ],
+          "description": "built: as it stands today. example: shows the form, never goes into the city."
         },
-        "grey": {
-         "type": "number",
-         "description": "How dark the concrete is, 0 to 1.",
-         "minimum": 0,
-         "maximum": 1
-        },
-        "verge": {
-         "type": "number",
-         "description": "Bare earth at the edge. In metres.",
-         "minimum": 0,
-         "maximum": 5
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "footpaths": {
-   "type": "object",
-   "description": "A footpath beside a road, as far as it goes. Where it is broken off, end it and begin another one.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "LineString"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "From one end to the other.",
-       "items": {
-        "type": "array",
-        "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-        "items": {
-         "type": "number"
-        },
-        "minItems": 2,
-        "maxItems": 2
-       },
-       "minItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "road",
-      "side",
-      "width_m",
-      "material",
-      "basis_line",
-      "basis_width"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "footpaths"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "const": "footpath"
-      },
-      "road": {
-       "type": "string",
-       "description": "code_id of the road beside it, in this file."
-      },
-      "side": {
-       "enum": [
-        "left",
-        "right"
-       ],
-       "description": "Seen in the direction in which the line of the road was drawn."
-      },
-      "width_m": {
-       "type": "number",
-       "description": "Middling width. In metres.",
-       "minimum": 0.3,
-       "maximum": 20
-      },
-      "material": {
-       "enum": [
-        "concrete",
-        "slab",
-        "paver"
-       ],
-       "description": "What it is laid with."
-      },
-      "basis_line": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_width": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the width is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      }
-     }
-    }
-   }
-  },
-  "crossings-and-dividers": {
-   "type": "object",
-   "description": "A zebra crossing (line across the road) or a divider of kerb stones (line along it).",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "LineString"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "From one end to the other.",
-       "items": {
-        "type": "array",
-        "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-        "items": {
-         "type": "number"
-        },
-        "minItems": 2,
-        "maxItems": 2
-       },
-       "minItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "kind",
-      "road",
-      "width_m",
-      "basis_position"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "crossings-and-dividers"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "enum": [
-        "zebra-crossing",
-        "divider-kerb"
-       ],
-       "description": "What it is."
-      },
-      "road": {
-       "type": "string",
-       "description": "code_id of the road, in this file."
-      },
-      "width_m": {
-       "type": "number",
-       "description": "Of the crossing or the divider. In metres.",
-       "minimum": 0.05,
-       "maximum": 12
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Of the divider. In metres.",
-       "minimum": 0.05,
-       "maximum": 3
-      },
-      "paint": {
-       "enum": [
-        "black and yellow",
-        "plain"
-       ],
-       "description": "Of the divider."
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      }
-     }
-    }
-   }
-  },
-  "street-lights": {
-   "type": "object",
-   "description": "One pole with a lamp. Only poles that stand there: they are counted.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "Point"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-       "items": {
-        "type": "number"
-       },
-       "minItems": 2,
-       "maxItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "height_m",
-      "heads",
-      "arm_deg",
-      "basis_position",
-      "basis_height"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "street-lights"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "const": "street-light"
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Of the lamp above the ground. In metres.",
-       "minimum": 1,
-       "maximum": 40
-      },
-      "heads": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 2,
-       "description": "Lamps on this pole."
-      },
-      "arm_deg": {
-       "type": "number",
-       "description": "Where the arm points: 0 north, 90 east.",
-       "minimum": 0,
-       "maximum": 360
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_height": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "draw": {
-       "type": "object",
-       "description": "Its light. Only for the picture, never counted as data.",
-       "required": [],
-       "additionalProperties": false,
-       "properties": {
-        "warm": {
-         "type": "boolean",
-         "description": "Yellow light, not white."
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "poles": {
-   "type": "object",
-   "description": "A pole that carries wires. Give them in the order in which the wires run.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "Point"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-       "items": {
-        "type": "number"
-       },
-       "minItems": 2,
-       "maxItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "basis_position"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "poles"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "const": "line-pole"
-      },
-      "material": {
-       "enum": [
-        "concrete",
-        "steel"
-       ],
-       "description": "What it is made of."
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Height. In metres.",
-       "minimum": 1,
-       "maximum": 40
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_height": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      }
-     }
-    }
-   }
-  },
-  "trees": {
-   "type": "object",
-   "description": "One tree. Only trees that were seen one by one.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "Point"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-       "items": {
-        "type": "number"
-       },
-       "minItems": 2,
-       "maxItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "kind",
-      "drawn_size",
-      "basis_position"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "trees"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "enum": [
-        "broad",
-        "fine",
-        "banyan",
-        "rain",
-        "palm"
-       ],
-       "description": "broad: mango, jackfruit, teak. fine: small leaves, such as gulmohar. palm: coconut and others."
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Height. In metres.",
-       "minimum": 0.5,
-       "maximum": 60
-      },
-      "crown_radius_m": {
-       "type": "number",
-       "description": "From the trunk to the edge of the leaves. In metres.",
-       "minimum": 0.3,
-       "maximum": 30
-      },
-      "drawn_size": {
-       "type": "number",
-       "description": "Size in the picture. 1 is a street tree of about 9 m.",
-       "minimum": 0.1,
-       "maximum": 6
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_height": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      }
-     }
-    }
-   }
-  },
-  "walls": {
-   "type": "object",
-   "description": "A wall, a fence or a rail.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "LineString"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "From one end to the other.",
-       "items": {
-        "type": "array",
-        "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-        "items": {
-         "type": "number"
-        },
-        "minItems": 2,
-        "maxItems": 2
-       },
-       "minItems": 2
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "kind",
-      "height_m",
-      "basis_position",
-      "basis_height"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "walls"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "enum": [
-        "wall",
-        "fence",
-        "rail"
-       ],
-       "description": "What it is."
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Height. In metres.",
-       "minimum": 0.1,
-       "maximum": 20
-      },
-      "thickness_m": {
-       "type": "number",
-       "description": "Thickness. In metres.",
-       "minimum": 0.02,
-       "maximum": 3
-      },
-      "material": {
-       "enum": [
-        "laterite",
-        "rubble",
-        "coursed stone",
-        "plaster",
-        "concrete",
-        "steel"
-       ],
-       "description": "What it is made of."
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_height": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "draw": {
-       "type": "object",
-       "description": "Colour. Only for the picture, never counted as data.",
-       "required": [],
-       "additionalProperties": false,
-       "properties": {
-        "color": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "cap": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "open-ground": {
-   "type": "object",
-   "description": "Paved or bare ground that is not road: a forecourt, a parking lot.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "Polygon"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "One ring. Its first point comes again at the end.",
-       "items": {
-        "type": "array",
-        "description": "Seen from above against the clock. For a building the first two points are its front, left to right as you stand before it.",
-        "items": {
-         "type": "array",
-         "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-         "items": {
-          "type": "number"
-         },
-         "minItems": 2,
-         "maxItems": 2
-        },
-        "minItems": 4
-       },
-       "minItems": 1,
-       "maxItems": 1
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "kind",
-      "surface",
-      "basis_position"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "open-ground"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "enum": [
-        "forecourt",
-        "parking-lot",
-        "courtyard",
-        "playground"
-       ],
-       "description": "What it is."
-      },
-      "surface": {
-       "enum": [
-        "concrete",
-        "asphalt",
-        "worn",
-        "cobble",
-        "earth"
-       ],
-       "description": "What it is made of."
-      },
-      "basis_position": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      }
-     }
-    }
-   }
-  },
-  "buildings": {
-   "type": "object",
-   "description": "One building.",
-   "required": [
-    "type",
-    "geometry",
-    "properties"
-   ],
-   "additionalProperties": false,
-   "properties": {
-    "type": {
-     "const": "Feature"
-    },
-    "geometry": {
-     "type": "object",
-     "description": "Where it is.",
-     "required": [
-      "type",
-      "coordinates"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "type": {
-       "const": "Polygon"
-      },
-      "coordinates": {
-       "type": "array",
-       "description": "One ring. Its first point comes again at the end.",
-       "items": {
-        "type": "array",
-        "description": "Seen from above against the clock. For a building the first two points are its front, left to right as you stand before it.",
-        "items": {
-         "type": "array",
-         "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
-         "items": {
-          "type": "number"
-         },
-         "minItems": 2,
-         "maxItems": 2
-        },
-        "minItems": 4
-       },
-       "minItems": 1,
-       "maxItems": 1
-      }
-     }
-    },
-    "properties": {
-     "type": "object",
-     "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
-     "required": [
-      "layer",
-      "seen",
-      "sources",
-      "code_id",
-      "name",
-      "storeys",
-      "ground_floor_height_m",
-      "floor_height_m",
-      "basis_front",
-      "basis_depth",
-      "basis_height"
-     ],
-     "additionalProperties": false,
-     "properties": {
-      "layer": {
-       "const": "buildings"
-      },
-      "code_id": {
-       "type": "string",
-       "description": "Short name of this thing. The same for good, and used once in the whole city.",
-       "pattern": "^[a-z][a-z0-9-]*$"
-      },
-      "name": {
-       "type": "string",
-       "description": "Name on the sign, or plain words. No names of private people."
-      },
-      "seen": {
-       "enum": [
-        "yes",
-        "no",
-        "unknown"
-       ],
-       "description": "Did you see the thing itself? no: filled in, may not exist."
-      },
-      "sources": {
-       "type": "array",
-       "description": "Ids from the list `sources` of this place.",
-       "items": {
-        "type": "string"
-       },
-       "minItems": 1
-      },
-      "note": {
-       "type": "string",
-       "description": "Anything a reader has to know, in plain words."
-      },
-      "kind": {
-       "const": "building"
-      },
-      "storeys": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 60,
-       "description": "Floors with the ground floor."
-      },
-      "height_m": {
-       "type": "number",
-       "description": "Of the main roof above the ground. In metres.",
-       "minimum": 1,
-       "maximum": 200
-      },
-      "ground_floor_height_m": {
-       "type": "number",
-       "description": "From the ground to the first floor. In metres.",
-       "minimum": 2,
-       "maximum": 12
-      },
-      "floor_height_m": {
-       "type": "number",
-       "description": "Of the other floors. In metres.",
-       "minimum": 2,
-       "maximum": 8
-      },
-      "basis_front": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the place of the front is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_depth": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the depth and the back is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "basis_height": {
-       "enum": [
-        "measured",
-        "mapped",
-        "estimated"
-       ],
-       "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
-      },
-      "draw": {
-       "type": "object",
-       "description": "How the general builder draws it. Leave it out when the building has a model of its own. Only for the picture, never counted as data.",
-       "required": [],
-       "additionalProperties": false,
-       "properties": {
-        "model": {
-         "type": "boolean",
-         "description": "true: it has a model of its own in build.js, a function named after code_id."
-        },
-        "style": {
-         "enum": [
-          "punched",
-          "highwindow",
-          "ribbon",
-          "balcony",
-          "fins",
-          "grid",
-          "glass",
-          "chequer",
-          "panels",
-          "arch",
-          "pilaster",
-          "blank",
-          "verandah"
-         ],
-         "description": "Pattern of the front."
-        },
-        "roof": {
-         "enum": [
-          "flat",
-          "tile",
-          "gable",
-          "overhang",
-          "sheet"
-         ],
-         "description": "Kind of roof."
-        },
-        "wall": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "trim": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "glass": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "frame": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "roofc": {
-         "type": "string",
-         "description": "Colour as #rrggbb, as it looks in soft daylight.",
-         "pattern": "^#[0-9a-f]{6}$"
-        },
-        "bay": {
-         "type": "number",
-         "description": "From window to window. In metres.",
-         "minimum": 0.8,
-         "maximum": 12
-        },
-        "shops": {
-         "type": "array",
-         "maxItems": 20,
-         "description": "Shops in the ground floor, left to right as you stand before the front. All get the same width.",
-         "items": {
+        "made": {
           "type": "object",
-          "description": "One shop.",
+          "description": "How it was made.",
           "required": [
-           "open"
+            "by",
+            "with",
+            "setting",
+            "date"
           ],
           "additionalProperties": false,
           "properties": {
-           "name": {
-            "type": "string",
-            "maxLength": 40,
-            "description": "What the board says in Latin letters. Leave it out when there is no board. No names of private people and no phone numbers."
-           },
-           "name_kannada": {
-            "type": "string",
-            "maxLength": 40,
-            "description": "What the board says in Kannada letters."
-           },
-           "board": {
-            "type": "string",
-            "description": "Colour of the board as #rrggbb.",
-            "pattern": "^#[0-9a-f]{6}$"
-           },
-           "letters": {
-            "type": "string",
-            "description": "Colour of the letters as #rrggbb.",
-            "pattern": "^#[0-9a-f]{6}$"
-           },
-           "open": {
-            "type": "boolean",
-            "description": "true: a lit room with goods. false: shutter down."
-           },
-           "awning": {
-            "type": "string",
-            "description": "Colour of the sheet or cloth over the door as #rrggbb. Leave it out when there is none.",
-            "pattern": "^#[0-9a-f]{6}$"
-           }
+            "by": {
+              "type": "string",
+              "description": "The name or GitHub name from your file in src/contributors, or any nickname. No private name of anybody else.",
+              "minLength": 2
+            },
+            "with": {
+              "type": "string",
+              "description": "`by hand`, or the model: `Claude Opus 5.6` or `GPT-6.3 Astra`. For now no other model for real places.",
+              "pattern": "^(by hand|Claude Opus 5\\.6|GPT-6\\.3 Astra)$"
+            },
+            "setting": {
+              "enum": [
+                "high",
+                "xhigh",
+                "max",
+                "none"
+              ],
+              "description": "For a model: its effort. By hand: `none`."
+            },
+            "date": {
+              "type": "string",
+              "description": "A day: 2026-12-23.",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            }
           }
-         }
         },
-        "old": {
-         "type": "number",
-         "description": "How weathered, 0 to 1.",
-         "minimum": 0,
-         "maximum": 1
+        "views": {
+          "type": "array",
+          "description": "Where one can jump to. The first is the usual one.",
+          "items": {
+            "type": "object",
+            "description": "A place to stand.",
+            "required": [
+              "id",
+              "name",
+              "lon",
+              "lat",
+              "heading_deg"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Small letters, figures and hyphens.",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "name": {
+                "type": "string",
+                "description": "Shown in the list."
+              },
+              "lon": {
+                "type": "number",
+                "description": "Longitude in degrees, WGS84. East of Greenwich, so about 74.8.",
+                "minimum": 74.78,
+                "maximum": 74.93
+              },
+              "lat": {
+                "type": "number",
+                "description": "Latitude in degrees, WGS84. About 12.9.",
+                "minimum": 12.8,
+                "maximum": 12.96
+              },
+              "heading_deg": {
+                "type": "number",
+                "description": "0 north, 90 east.",
+                "minimum": 0,
+                "maximum": 360
+              }
+            }
+          },
+          "minItems": 1
         },
-        "faces": {
-         "type": "array",
-         "description": "One word for each edge of the outline.",
-         "items": {
-          "enum": [
-           "main",
-           "side",
-           "blank"
+        "sources": {
+          "type": "array",
+          "description": "Everything you looked at, each with its dates. Links only, no pictures.",
+          "items": {
+            "type": "object",
+            "description": "One source.",
+            "required": [
+              "id",
+              "type",
+              "title",
+              "date_looked"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Small letters, figures and hyphens.",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "type": {
+                "enum": [
+                  "visit",
+                  "street-view",
+                  "video",
+                  "photo",
+                  "map",
+                  "news",
+                  "record"
+                ],
+                "description": "visit: you were there and looked or measured."
+              },
+              "title": {
+                "type": "string",
+                "description": "What it shows.",
+                "minLength": 4
+              },
+              "author": {
+                "type": "string",
+                "description": "Who published it. For a visit your nickname."
+              },
+              "url": {
+                "type": "string",
+                "description": "Link. Not needed for a visit.",
+                "pattern": "^https://"
+              },
+              "date_of_image": {
+                "type": "string",
+                "description": "Year, month and day. For a picture the year or the month is enough.",
+                "pattern": "^\\d{4}(-\\d\\d(-\\d\\d)?)?$"
+              },
+              "date_looked": {
+                "type": "string",
+                "description": "A day: 2026-12-23.",
+                "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+              },
+              "headings_deg": {
+                "type": "array",
+                "description": "Directions compared, for pictures from the street.",
+                "items": {
+                  "type": "number",
+                  "description": "0 north, 90 east.",
+                  "minimum": 0,
+                  "maximum": 360
+                },
+                "minItems": 0
+              },
+              "times": {
+                "type": "array",
+                "description": "Moments of a video that were used.",
+                "items": {
+                  "type": "string",
+                  "description": "Minutes and seconds.",
+                  "pattern": "^\\d{1,2}(:\\d\\d){1,2}$"
+                },
+                "minItems": 0
+              },
+              "licence": {
+                "type": "string",
+                "description": "What is known about the rights."
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "passes": {
+          "type": "object",
+          "description": "How far it is. yes: done and compared with pictures or on the street. part: begun. no: not begun or guessed. When in doubt the lower word.",
+          "required": [
+            "roads",
+            "lights",
+            "trees",
+            "shapes",
+            "heights",
+            "conditions",
+            "windows",
+            "boards",
+            "surfaces",
+            "night",
+            "inside",
+            "open"
           ],
-          "description": "Which side it is."
-         },
-         "minItems": 3
+          "additionalProperties": false,
+          "properties": {
+            "roads": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Roads with their width."
+            },
+            "lights": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Street lights counted."
+            },
+            "trees": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Every tree."
+            },
+            "shapes": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Every building with its shape."
+            },
+            "heights": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Heights of buildings."
+            },
+            "conditions": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Day, night and rain."
+            },
+            "windows": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Windows in their true places."
+            },
+            "boards": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Boards and banners."
+            },
+            "surfaces": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Surfaces and wear."
+            },
+            "night": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Night matched closely."
+            },
+            "inside": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Insides."
+            },
+            "open": {
+              "type": "string",
+              "description": "What is still missing, in plain words."
+            }
+          }
+        },
+        "hides_map_buildings": {
+          "type": "array",
+          "description": "Middles of plain houses from the map that your buildings replace.",
+          "items": {
+            "type": "array",
+            "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 0
+        },
+        "collected": {
+          "type": "object",
+          "description": "The collection list, version 2 (src/data/collect.js). yes: looked for at every position on both sides, and recorded, also when there was none. A new place needs yes everywhere.",
+          "required": [
+            "humps",
+            "parking",
+            "wires",
+            "footpath_widths",
+            "advertising",
+            "road_markings",
+            "building_ages",
+            "drains",
+            "ground"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "humps": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Speed humps, and whether each crossing is raised."
+            },
+            "parking": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Parking places."
+            },
+            "wires": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Overhead wires and transformers."
+            },
+            "footpath_widths": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Widths of the footpath and what blocks it."
+            },
+            "advertising": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Posters, banners and hoardings."
+            },
+            "road_markings": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Paint and studs on the road."
+            },
+            "building_ages": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Years that can be read on buildings."
+            },
+            "drains": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "Drains, grates and manholes."
+            },
+            "ground": {
+              "enum": [
+                "yes",
+                "part",
+                "no"
+              ],
+              "description": "What the ground is laid with."
+            }
+          }
         }
-       }
       }
-     }
+    },
+    "features": {
+      "type": "array",
+      "description": "Everything that stands there.",
+      "items": {
+        "type": "object",
+        "description": "Which form it has is told by properties.layer.",
+        "x-by-layer": {
+          "roads": "#/$defs/roads",
+          "footpaths": "#/$defs/footpaths",
+          "crossings-and-dividers": "#/$defs/crossings-and-dividers",
+          "street-lights": "#/$defs/street-lights",
+          "poles": "#/$defs/poles",
+          "trees": "#/$defs/trees",
+          "walls": "#/$defs/walls",
+          "open-ground": "#/$defs/open-ground",
+          "buildings": "#/$defs/buildings"
+        }
+      },
+      "minItems": 1
     }
-   }
+  },
+  "$defs": {
+    "roads": {
+      "type": "object",
+      "description": "A piece of road. A new piece begins where the width or the surface changes. The line runs where the traffic parts, or along the divider.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "From one end to the other.",
+              "items": {
+                "type": "array",
+                "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "code_id",
+            "name",
+            "kind",
+            "surface",
+            "width_left_m",
+            "width_right_m",
+            "line_heights_m",
+            "basis_line",
+            "basis_width",
+            "basis_heights"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "roads"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "enum": [
+                "road",
+                "lane",
+                "drive"
+              ],
+              "description": "What it is."
+            },
+            "surface": {
+              "enum": [
+                "concrete",
+                "asphalt",
+                "worn",
+                "cobble"
+              ],
+              "description": "What one drives on. worn: old broken asphalt."
+            },
+            "width_left_m": {
+              "type": "number",
+              "description": "From the line to the left edge. In metres.",
+              "minimum": 0.5,
+              "maximum": 25
+            },
+            "width_right_m": {
+              "type": "number",
+              "description": "From the line to the right edge. In metres.",
+              "minimum": 0.5,
+              "maximum": 25
+            },
+            "line_heights_m": {
+              "type": "array",
+              "description": "Height of the road at every point of the line. 0 is the junction of Court Road and KRR Road. One number for each point.",
+              "items": {
+                "type": "number",
+                "minimum": -60,
+                "maximum": 120
+              },
+              "minItems": 2
+            },
+            "basis_line": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place of the line is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_width": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the width is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_heights": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "draw": {
+              "type": "object",
+              "description": "How it is drawn. Only for the picture, never counted as data.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {
+                "slab": {
+                  "type": "boolean",
+                  "description": "Joints of town concrete: long joints and a cut every 5 m."
+                },
+                "grey": {
+                  "type": "number",
+                  "description": "How dark the concrete is, 0 to 1.",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "verge": {
+                  "type": "number",
+                  "description": "Bare earth at the edge. In metres.",
+                  "minimum": 0,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "footpaths": {
+      "type": "object",
+      "description": "A footpath beside a road, as far as it goes. Where it is broken off, end it and begin another one.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "From one end to the other.",
+              "items": {
+                "type": "array",
+                "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "road",
+            "side",
+            "width_m",
+            "material",
+            "basis_line",
+            "basis_width"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "footpaths"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "const": "footpath"
+            },
+            "road": {
+              "type": "string",
+              "description": "code_id of the road beside it, in this file."
+            },
+            "side": {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "description": "Seen in the direction in which the line of the road was drawn."
+            },
+            "width_m": {
+              "type": "number",
+              "description": "Middling width. In metres.",
+              "minimum": 0.3,
+              "maximum": 20
+            },
+            "material": {
+              "enum": [
+                "concrete",
+                "slab",
+                "paver"
+              ],
+              "description": "What it is laid with."
+            },
+            "basis_line": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_width": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the width is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            }
+          }
+        }
+      }
+    },
+    "crossings-and-dividers": {
+      "type": "object",
+      "description": "A zebra crossing (line across the road) or a divider of kerb stones (line along it).",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "From one end to the other.",
+              "items": {
+                "type": "array",
+                "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "kind",
+            "road",
+            "width_m",
+            "basis_position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "crossings-and-dividers"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "enum": [
+                "zebra-crossing",
+                "divider-kerb"
+              ],
+              "description": "What it is."
+            },
+            "road": {
+              "type": "string",
+              "description": "code_id of the road, in this file."
+            },
+            "width_m": {
+              "type": "number",
+              "description": "Of the crossing or the divider. In metres.",
+              "minimum": 0.05,
+              "maximum": 12
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Of the divider. In metres.",
+              "minimum": 0.05,
+              "maximum": 3
+            },
+            "paint": {
+              "enum": [
+                "black and yellow",
+                "plain"
+              ],
+              "description": "Of the divider."
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            }
+          }
+        }
+      }
+    },
+    "street-lights": {
+      "type": "object",
+      "description": "One pole with a lamp. Only poles that stand there: they are counted.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "Point"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "height_m",
+            "heads",
+            "arm_deg",
+            "basis_position",
+            "basis_height"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "street-lights"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "const": "street-light"
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Of the lamp above the ground. In metres.",
+              "minimum": 1,
+              "maximum": 40
+            },
+            "heads": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2,
+              "description": "Lamps on this pole."
+            },
+            "arm_deg": {
+              "type": "number",
+              "description": "Where the arm points: 0 north, 90 east.",
+              "minimum": 0,
+              "maximum": 360
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_height": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "draw": {
+              "type": "object",
+              "description": "Its light. Only for the picture, never counted as data.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {
+                "warm": {
+                  "type": "boolean",
+                  "description": "Yellow light, not white."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "poles": {
+      "type": "object",
+      "description": "A pole that carries wires. Give them in the order in which the wires run.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "Point"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "basis_position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "poles"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "const": "line-pole"
+            },
+            "material": {
+              "enum": [
+                "concrete",
+                "steel"
+              ],
+              "description": "What it is made of."
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Height. In metres.",
+              "minimum": 1,
+              "maximum": 40
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_height": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            }
+          }
+        }
+      }
+    },
+    "trees": {
+      "type": "object",
+      "description": "One tree. Only trees that were seen one by one.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "Point"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "kind",
+            "drawn_size",
+            "basis_position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "trees"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "enum": [
+                "broad",
+                "fine",
+                "banyan",
+                "rain",
+                "palm"
+              ],
+              "description": "broad: mango, jackfruit, teak. fine: small leaves, such as gulmohar. palm: coconut and others."
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Height. In metres.",
+              "minimum": 0.5,
+              "maximum": 60
+            },
+            "crown_radius_m": {
+              "type": "number",
+              "description": "From the trunk to the edge of the leaves. In metres.",
+              "minimum": 0.3,
+              "maximum": 30
+            },
+            "drawn_size": {
+              "type": "number",
+              "description": "Size in the picture. 1 is a street tree of about 9 m.",
+              "minimum": 0.1,
+              "maximum": 6
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_height": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            }
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "object",
+      "description": "A wall, a fence or a rail.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "LineString"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "From one end to the other.",
+              "items": {
+                "type": "array",
+                "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 2
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "kind",
+            "height_m",
+            "basis_position",
+            "basis_height"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "walls"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "enum": [
+                "wall",
+                "fence",
+                "rail"
+              ],
+              "description": "What it is."
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Height. In metres.",
+              "minimum": 0.1,
+              "maximum": 20
+            },
+            "thickness_m": {
+              "type": "number",
+              "description": "Thickness. In metres.",
+              "minimum": 0.02,
+              "maximum": 3
+            },
+            "material": {
+              "enum": [
+                "laterite",
+                "rubble",
+                "coursed stone",
+                "plaster",
+                "concrete",
+                "steel"
+              ],
+              "description": "What it is made of."
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_height": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "draw": {
+              "type": "object",
+              "description": "Colour. Only for the picture, never counted as data.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "cap": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "open-ground": {
+      "type": "object",
+      "description": "Paved or bare ground that is not road: a forecourt, a parking lot.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "Polygon"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "One ring. Its first point comes again at the end.",
+              "items": {
+                "type": "array",
+                "description": "Seen from above against the clock. For a building the first two points are its front, left to right as you stand before it.",
+                "items": {
+                  "type": "array",
+                  "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 4
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "kind",
+            "surface",
+            "basis_position"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "open-ground"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "enum": [
+                "forecourt",
+                "parking-lot",
+                "courtyard",
+                "playground"
+              ],
+              "description": "What it is."
+            },
+            "surface": {
+              "enum": [
+                "concrete",
+                "asphalt",
+                "worn",
+                "cobble",
+                "earth"
+              ],
+              "description": "What it is made of."
+            },
+            "basis_position": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            }
+          }
+        }
+      }
+    },
+    "buildings": {
+      "type": "object",
+      "description": "One building.",
+      "required": [
+        "type",
+        "geometry",
+        "properties"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "Feature"
+        },
+        "geometry": {
+          "type": "object",
+          "description": "Where it is.",
+          "required": [
+            "type",
+            "coordinates"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "Polygon"
+            },
+            "coordinates": {
+              "type": "array",
+              "description": "One ring. Its first point comes again at the end.",
+              "items": {
+                "type": "array",
+                "description": "Seen from above against the clock. For a building the first two points are its front, left to right as you stand before it.",
+                "items": {
+                  "type": "array",
+                  "description": "[longitude, latitude]. Longitude comes first. 7 places after the point are about 1 cm.",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 4
+              },
+              "minItems": 1,
+              "maxItems": 1
+            }
+          }
+        },
+        "properties": {
+          "type": "object",
+          "description": "What is known about it. The names are those of the open dataset (data_dictionary.csv).",
+          "required": [
+            "layer",
+            "seen",
+            "sources",
+            "code_id",
+            "name",
+            "storeys",
+            "ground_floor_height_m",
+            "floor_height_m",
+            "basis_front",
+            "basis_depth",
+            "basis_height"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "layer": {
+              "const": "buildings"
+            },
+            "code_id": {
+              "type": "string",
+              "description": "Short name of this thing. The same for good, and used once in the whole city.",
+              "pattern": "^[a-z][a-z0-9-]*$"
+            },
+            "name": {
+              "type": "string",
+              "description": "Name on the sign, or plain words. No names of private people."
+            },
+            "seen": {
+              "enum": [
+                "yes",
+                "no",
+                "unknown"
+              ],
+              "description": "Did you see the thing itself? no: filled in, may not exist."
+            },
+            "sources": {
+              "type": "array",
+              "description": "Ids from the list `sources` of this place.",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "note": {
+              "type": "string",
+              "description": "Anything a reader has to know, in plain words."
+            },
+            "kind": {
+              "const": "building"
+            },
+            "storeys": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60,
+              "description": "Floors with the ground floor."
+            },
+            "height_m": {
+              "type": "number",
+              "description": "Of the main roof above the ground. In metres.",
+              "minimum": 1,
+              "maximum": 200
+            },
+            "ground_floor_height_m": {
+              "type": "number",
+              "description": "From the ground to the first floor. In metres.",
+              "minimum": 2,
+              "maximum": 12
+            },
+            "floor_height_m": {
+              "type": "number",
+              "description": "Of the other floors. In metres.",
+              "minimum": 2,
+              "maximum": 8
+            },
+            "basis_front": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the place of the front is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_depth": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the depth and the back is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "basis_height": {
+              "enum": [
+                "measured",
+                "mapped",
+                "estimated"
+              ],
+              "description": "How the height is known. measured: with a tape or a laser on the street, or read from two or more places. mapped: from a map. estimated: by eye."
+            },
+            "draw": {
+              "type": "object",
+              "description": "How the general builder draws it. Leave it out when the building has a model of its own. Only for the picture, never counted as data.",
+              "required": [],
+              "additionalProperties": false,
+              "properties": {
+                "model": {
+                  "type": "boolean",
+                  "description": "true: it has a model of its own in build.js, a function named after code_id."
+                },
+                "style": {
+                  "enum": [
+                    "punched",
+                    "highwindow",
+                    "ribbon",
+                    "balcony",
+                    "fins",
+                    "grid",
+                    "glass",
+                    "chequer",
+                    "panels",
+                    "arch",
+                    "pilaster",
+                    "blank",
+                    "verandah"
+                  ],
+                  "description": "Pattern of the front."
+                },
+                "roof": {
+                  "enum": [
+                    "flat",
+                    "tile",
+                    "gable",
+                    "overhang",
+                    "sheet"
+                  ],
+                  "description": "Kind of roof."
+                },
+                "wall": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "trim": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "glass": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "frame": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "roofc": {
+                  "type": "string",
+                  "description": "Colour as #rrggbb, as it looks in soft daylight.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "bay": {
+                  "type": "number",
+                  "description": "From window to window. In metres.",
+                  "minimum": 0.8,
+                  "maximum": 12
+                },
+                "shops": {
+                  "type": "array",
+                  "maxItems": 20,
+                  "description": "Shops in the ground floor, left to right as you stand before the front. All get the same width.",
+                  "items": {
+                    "type": "object",
+                    "description": "One shop.",
+                    "required": [
+                      "open"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "description": "What the board says in Latin letters. Leave it out when there is no board. No names of private people and no phone numbers."
+                      },
+                      "name_kannada": {
+                        "type": "string",
+                        "maxLength": 40,
+                        "description": "What the board says in Kannada letters."
+                      },
+                      "board": {
+                        "type": "string",
+                        "description": "Colour of the board as #rrggbb.",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      "letters": {
+                        "type": "string",
+                        "description": "Colour of the letters as #rrggbb.",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      },
+                      "open": {
+                        "type": "boolean",
+                        "description": "true: a lit room with goods. false: shutter down."
+                      },
+                      "awning": {
+                        "type": "string",
+                        "description": "Colour of the sheet or cloth over the door as #rrggbb. Leave it out when there is none.",
+                        "pattern": "^#[0-9a-f]{6}$"
+                      }
+                    }
+                  }
+                },
+                "old": {
+                  "type": "number",
+                  "description": "How weathered, 0 to 1.",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "faces": {
+                  "type": "array",
+                  "description": "One word for each edge of the outline.",
+                  "items": {
+                    "enum": [
+                      "main",
+                      "side",
+                      "blank"
+                    ],
+                    "description": "Which side it is."
+                  },
+                  "minItems": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   }
- }
 }

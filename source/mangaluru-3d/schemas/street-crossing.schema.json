@@ -135,6 +135,14 @@
           "estimated"
         ],
         "description": "measured: sighted from two places."
+      },
+      "raised": {
+        "enum": [
+          "yes",
+          "no",
+          "not-seen"
+        ],
+        "description": "Is it painted on a hump or a flat table. Look from low down along the road: the kerb line or the edge of the paint shows a rise. yes: use the kind raised-crossing."
       }
     }
   }

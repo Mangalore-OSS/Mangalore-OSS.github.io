@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Speed humps and other rises in the road",
+  "description": "Every hump, bump, table and rumble strip seen in a picture, also an unpainted one. One record for each. Stripes on a hump do not make it a zebra crossing. If people are meant to cross on top of it, it is a raised-crossing and belongs in street-crossing, not here. A hump that is broken stays here and gets a broken-speed-breaker in road-damage as well.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "kind",
+      "road",
+      "what",
+      "lon",
+      "lat",
+      "to",
+      "paint",
+      "warning_sign",
+      "state",
+      "found_by",
+      "seen_on",
+      "looked",
+      "source",
+      "basis_position"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$",
+        "description": "The stretch, then h and a number: route-h1. Never given to another hump."
+      },
+      "kind": {
+        "enum": [
+          "speed-hump",
+          "speed-bump",
+          "speed-table",
+          "rumble-strips"
+        ],
+        "description": "speed-hump: a round rise a car rolls over, about 1 m or longer along the road. speed-bump: short and steep, also the screwed-on rubber ones. speed-table: a rise with a flat top. rumble-strips: several thin ribs one after the other."
+      },
+      "road": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 60,
+        "description": "The road it lies on, named as in dataset/layers/roads.geojson."
+      },
+      "what": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 160,
+        "description": "Where it is and what it looks like, in plain words."
+      },
+      "lon": {
+        "type": "number",
+        "minimum": 74.78,
+        "maximum": 74.93
+      },
+      "lat": {
+        "type": "number",
+        "minimum": 12.8,
+        "maximum": 12.96
+      },
+      "to": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "The other end of the hump, across the road: longitude then latitude."
+      },
+      "along_m": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 15,
+        "description": "Along the road, the way one drives. For rumble strips the whole group."
+      },
+      "height_cm": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 30,
+        "description": "Always estimated: a picture does not show it well."
+      },
+      "material": {
+        "enum": [
+          "asphalt",
+          "concrete",
+          "pavers",
+          "rubber",
+          "not-seen"
+        ]
+      },
+      "paint": {
+        "enum": [
+          "clear",
+          "worn",
+          "traces",
+          "none",
+          "not-seen"
+        ],
+        "description": "How well a driver sees it. none: it was never painted, or nothing is left."
+      },
+      "warning_sign": {
+        "enum": [
+          "yes",
+          "fallen",
+          "none",
+          "not-seen"
+        ],
+        "description": "Is there a hump sign before it. none only if you looked from both sides."
+      },
+      "state": {
+        "enum": [
+          "seen",
+          "gone"
+        ],
+        "description": "gone: a newer picture shows no hump any more."
+      },
+      "found_by": {
+        "enum": [
+          "street-view",
+          "video",
+          "photo"
+        ]
+      },
+      "seen_on": {
+        "type": "string",
+        "description": "Date of the picture: 2025-05. Not the day you looked."
+      },
+      "looked": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "source": {
+        "type": "string",
+        "pattern": "^https://",
+        "description": "Link that opens the picture, with its heading. A video: with the second."
+      },
+      "basis_position": {
+        "enum": [
+          "measured",
+          "estimated"
+        ],
+        "description": "measured: sighted from two places."
+      }
+    }
+  }
+}

@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { person } from './record.js';
 import { buildBody, weights } from './body.js';
 import { outlineOf } from './outline.js';
-import { Drape } from './sari.js';
+import { Drape, across, lay } from './sari.js';
 import { POSES, solve, gait, habits, skeleton as buildSkeleton } from './pose.js';
 import { material, setSheet } from './skin.js';
 export { person, setSheet, POSES, material };
@@ -39,7 +39,7 @@ const same = (a, b) => JSON.stringify([a.curl, a.phone]) === JSON.stringify([b.c
 function shell(q) { const g = new THREE.BufferGeometry(); g.setAttribute('position', plain(q.n, 3)); g.setAttribute('normal', plain(q.n, 3)); g.setAttribute('uv', plain(q.n, 2, q.uv)); g.setAttribute('ca', new THREE.BufferAttribute(q.ca, 4, true)); g.setAttribute('cb', new THREE.BufferAttribute(q.cb, 4, true)); g.setIndex(new THREE.BufferAttribute(q.index, 1)); return g; }
 /** Body in a posture, and the bare parts needed to pose it again. */
 function make(rec, pose, level) {
-  const J0 = buildSkeleton(rec), o = postureOf(J0, rec, pose), q = buildBody(rec, level, { curl: o.curl, phone: o.phone, nobag: pose?.nobag ?? (rec.bag === 'backpack' && NOBAG.has(pose?.pose || pose)), headless: pose?.headless, nocarry: !['walk', 'run', 'stand', 'phone'].includes(pose?.pose || pose), seated: SEATED.has(pose?.pose || pose) }), g = shell(q), wrap = q.cloth ? new Drape(rec, q.J, outlineOf(rec), weights(q.J), SEATED.has(pose?.pose || pose)) : null; const set = (oo, live) => { const M = solve(q.J, oo).m, A = g.attributes; bend(q, M, A.position.array, A.normal.array); if (wrap) { if (live) wrap.step(M, live); else wrap.settle(M, 40); wrap.into(q.cloth, A.position.array, A.normal.array); } g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }; set(o); g.computeBoundingSphere(); g.computeBoundingBox(); return { g, q, o, set };
+  const J0 = buildSkeleton(rec), o = postureOf(J0, rec, pose), held = level !== 'near' && !!rec.drape && !SEATED.has(pose?.pose || pose) && !['walk', 'run'].includes(pose?.pose || pose) && across(o, J0.s), q0 = buildBody(rec, level, { held, curl: o.curl, phone: o.phone, nobag: pose?.nobag ?? (rec.bag === 'backpack' && NOBAG.has(pose?.pose || pose)), headless: pose?.headless, nocarry: !['walk', 'run', 'stand', 'phone'].includes(pose?.pose || pose), seated: SEATED.has(pose?.pose || pose) }), q = held ? lay(q0, rec, outlineOf(rec), weights(q0.J), o) : q0, g = shell(q), wrap = q.cloth ? new Drape(rec, q.J, outlineOf(rec), weights(q.J), SEATED.has(pose?.pose || pose)) : null; const set = (oo, live) => { const M = solve(q.J, oo).m, A = g.attributes; bend(q, M, A.position.array, A.normal.array); if (wrap) { if (live) wrap.step(M, live); else wrap.settle(M, 40); wrap.into(q.cloth, A.position.array, A.normal.array); } g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true; }; set(o); g.computeBoundingSphere(); g.computeBoundingBox(); return { g, q, o, set };
 }
 export function figureFor(rec, pose = 'stand', level = 'near') {
   const k = make(rec, pose, level), m = new THREE.Mesh(k.g, material()); m.name = 'person'; m.castShadow = m.receiveShadow = true; m.userData.person = rec; m.userData.tris = k.q.tris; m.userData.pose = (p, t = 0, live = 0) => { const o = postureOf(k.q.J, rec, p, t); k.set(o, live); return level === 'far' || same(o, k.o); }; return m;

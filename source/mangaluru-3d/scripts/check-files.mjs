@@ -21,6 +21,7 @@ for (const d of folders) {
   const f = join(d, 'place.json'); if (!want(f)) continue; seen.place++; const J = read(f); if (!J) continue; const no = (t) => bad.push(`${rel(f)}: ${t}`), hm = (t) => warn.push(`${rel(f)}: ${t}`); if (!form(f, PLACE, J)) continue; const I = J.place, here = rel(d), real = I.status === 'built';
   if (real && here !== `src/places/${I.id}`) no(`the folder must have the same name as the id: src/places/${I.id}`);
   if (I.made.with === 'by hand' ? I.made.setting !== 'none' : I.made.setting === 'none') no('made.setting is the effort of the model, or "none" for work by hand');
+  { const L = Object.entries(I.collected).filter(([, v]) => v !== 'yes').map(([k]) => k); if (L.length) no(`not V2 yet. Go through your positions once more for: ${L.join(', ')} (collection list: src/data/collect.js)`); }
   const ids = new Set(I.sources.map((s) => s.id)), used = new Set(); if (ids.size !== I.sources.length) no('two sources have the same id'); for (const s of I.sources) if (s.type !== 'visit' && !s.url) no(`source ${s.id} needs a link; only a visit has none`);
   for (const [i, x] of J.features.entries()) { const p = x.properties, w = `features[${i}] (${p.layer} ${p.code_id || p.name || ''})`.replace(' )', ')');
     for (const c of deep(x.geometry.coordinates)) if (c[0] < CITY.lon[0] || c[0] > CITY.lon[1] || c[1] < CITY.lat[0] || c[1] > CITY.lat[1]) { no(`${w}: ${c} lies outside the city.${c[0] < 20 ? ' Longitude comes first.' : ''}`); break; }

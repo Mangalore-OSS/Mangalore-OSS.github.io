@@ -2,15 +2,15 @@
  "about": "How far each area has come. Made by scripts/passes.mjs from src/data/passes.js; do not edit by hand.",
  "streets": {
   "of_the_city_km": 1255.9,
-  "coarse_or_better_km": 3.98,
-  "coarse_or_better_percent": 0.317,
+  "coarse_or_better_km": 4,
+  "coarse_or_better_percent": 0.318,
   "detailed_km": 0,
   "detailed_percent": 0
  },
  "counted": {
-  "street_light_poles": 106,
-  "lamp_heads": 154,
-  "trees_one_by_one": 505,
+  "street_light_poles": 145,
+  "lamp_heads": 208,
+  "trees_one_by_one": 859,
   "wooded_patches": 9
  },
  "coarse": [
@@ -28,10 +28,24 @@
   "night",
   "inside"
  ],
+ "collection_list": {
+  "version": 2,
+  "v2_adds": {
+   "humps": "speed humps, and whether each crossing is raised",
+   "parking": "parking places",
+   "wires": "overhead wires and transformers",
+   "footpath_widths": "widths of the footpath and what blocks it",
+   "advertising": "posters, banners and hoardings",
+   "road_markings": "paint and studs on the road",
+   "building_ages": "years that can be read on buildings",
+   "drains": "drains, grates and manholes",
+   "ground": "what the ground is laid with"
+  }
+ },
  "buildings_outside_the_campus": {
-  "modelled": 269,
-  "blocks": 47,
-  "outline_only": 563
+  "modelled": 294,
+  "blocks": 41,
+  "outline_only": 560
  },
  "areas": [
   {
@@ -52,13 +66,31 @@
    "surfaces": "yes",
    "night": "yes",
    "inside": "no",
-   "open": "insides"
+   "open": "insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": [
+    "humps",
+    "parking",
+    "advertising",
+    "ground"
+   ]
   },
   {
    "id": "bunts",
    "name": "Bunts Hostel",
    "stage": "coarse, details begun",
-   "buildings": 34,
+   "buildings": 35,
    "street_lights": 14,
    "trees_one_by_one": 54,
    "roads": "yes",
@@ -72,7 +104,20 @@
    "surfaces": "yes",
    "night": "part",
    "inside": "no",
-   "open": "backs of buildings, the cream flats behind the gym lane (estimated), a few shop boards that changed since, insides"
+   "open": "backs of buildings, the cream flats behind the gym lane (estimated), a few shop boards that changed since, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "krrwest",
@@ -92,7 +137,20 @@
    "surfaces": "yes",
    "night": "part",
    "inside": "no",
-   "open": "insides"
+   "open": "insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "court",
@@ -112,7 +170,20 @@
    "surfaces": "part",
    "night": "no",
    "inside": "no",
-   "open": "night light is estimated: no night picture found; insides"
+   "open": "night light is estimated: no night picture found; insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "bishop",
@@ -132,7 +203,20 @@
    "surfaces": "part",
    "night": "yes",
    "inside": "no",
-   "open": "insides"
+   "open": "insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "ksr",
@@ -152,15 +236,28 @@
    "surfaces": "part",
    "night": "part",
    "inside": "part",
-   "open": "City Centre mall: insides of shops, basement, cinema, lifts, east end; insides of all other buildings"
+   "open": "City Centre mall: insides of shops, basement, cinema, lifts, east end; insides of all other buildings",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "mgroad",
    "name": "MG Road, PVS to Lalbagh",
    "stage": "blocks",
-   "buildings": 92,
-   "street_lights": 44,
-   "trees_one_by_one": 226,
+   "buildings": 70,
+   "street_lights": 33,
+   "trees_one_by_one": 175,
    "roads": "part",
    "lights": "part",
    "trees": "part",
@@ -172,13 +269,121 @@
    "surfaces": "no",
    "night": "no",
    "inside": "no",
-   "open": "built in pieces from PVS outwards; the lamps on the divider are not counted yet, night and rain not compared, insides"
+   "open": "built in pieces from PVS outwards; the lamps on the divider are not counted yet, night and rain not compared, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
+  },
+  {
+   "id": "road",
+   "name": "College Road and inner roads of the Aloysius campus",
+   "stage": "blocks",
+   "roads": "part",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "no",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "which lamps burn at night is estimated, backs of buildings, rain not compared, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": [
+    "humps"
+   ]
+  },
+  {
+   "id": "courts",
+   "name": "District and Sessions Court",
+   "stage": "blocks",
+   "roads": "part",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "no",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "night and rain not compared, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
+  },
+  {
+   "id": "hampan",
+   "name": "Hampankatta Junction",
+   "stage": "blocks",
+   "buildings": 45,
+   "street_lights": 14,
+   "trees_one_by_one": 29,
+   "roads": "yes",
+   "lights": "yes",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "yes",
+   "conditions": "no",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "no",
+   "night": "no",
+   "inside": "no",
+   "open": "by day compared with pictures of May 2025; night light estimated, rain and walking not compared, backs and yards guessed, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "jyoti",
    "name": "Jyoti Circle and Balmatta Road",
    "stage": "coarse, details begun",
-   "buildings": 25,
+   "buildings": 26,
    "street_lights": 27,
    "trees_one_by_one": 111,
    "roads": "part",
@@ -192,7 +397,20 @@
    "surfaces": "part",
    "night": "part",
    "inside": "no",
-   "open": "backs of buildings, the arms to the east and south-west beyond the circle, insides"
+   "open": "backs of buildings, the arms to the east and south-west beyond the circle, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "pvs",
@@ -212,7 +430,20 @@
    "surfaces": "part",
    "night": "part",
    "inside": "no",
-   "open": "backs of buildings, height of the food court's back wing and place of the blue lattice hoarding (estimated), KS Rao Road by the sweet shop at night and in rain (no picture found), insides"
+   "open": "backs of buildings, height of the food court's back wing and place of the blue lattice hoarding (estimated), KS Rao Road by the sweet shop at night and in rain (no picture found), insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "ornate",
@@ -233,6 +464,19 @@
    "night": "part",
    "inside": "no",
    "open": "wires and poles, comparing half of the views, side lanes, night in the side lanes; rain is estimated: no picture of this stretch in rain found",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": [],
    "confirmed": "no",
    "passes": {
     "day": "part",
@@ -256,7 +500,20 @@
    "surfaces": "part",
    "night": "no",
    "inside": "no",
-   "open": "insides"
+   "open": "insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "chapel",
@@ -273,7 +530,20 @@
    "surfaces": "part",
    "night": "no",
    "inside": "no",
-   "open": "inside with its paintings"
+   "open": "inside with its paintings",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "xavier",
@@ -290,7 +560,20 @@
    "surfaces": "part",
    "night": "part",
    "inside": "part",
-   "open": "laboratories, washrooms, upper classrooms"
+   "open": "laboratories, washrooms, upper classrooms",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "hill",
@@ -307,7 +590,20 @@
    "surfaces": "part",
    "night": "no",
    "inside": "no",
-   "open": "backs, insides"
+   "open": "backs, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "lobo",
@@ -324,7 +620,20 @@
    "surfaces": "part",
    "night": "no",
    "inside": "no",
-   "open": "back and west side, night and rain are estimated: no such picture found; the stair hall is in no picture"
+   "open": "back and west side, night and rain are estimated: no such picture found; the stair hall is in no picture",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "courtaround",
@@ -341,7 +650,20 @@
    "surfaces": "no",
    "night": "no",
    "inside": "no",
-   "open": "street lights, trees, fronts seen from the lanes"
+   "open": "street lights, trees, fronts seen from the lanes",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   },
   {
    "id": "hillaround",
@@ -358,7 +680,20 @@
    "surfaces": "no",
    "night": "no",
    "inside": "no",
-   "open": "roads measured, street lights, trees, fronts from Street View"
+   "open": "roads measured, street lights, trees, fronts from Street View",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
+   "begun_for_v2": []
   }
  ]
 }

@@ -13,4 +13,5 @@ try {
   }
   const [, a, b] = mem; if (b.t > a.t + 6 || b.g > a.g + 40 || b.h > a.h + 40) bad.push(`more is left after the second round than after the first: ${a.t} -> ${b.t} pictures, ${a.g} -> ${b.g} shapes, ${a.h} -> ${b.h} MB`); console.log(`start after ${(loaded / 1000).toFixed(1)} s`);
 } catch (e) { bad.push(e.message); } finally { await H?.end(); }
-console.log(bad.length ? 'WRONG:\n' + bad.slice(0, 20).join('\n') : 'every square is seen exactly once'); process.exit(bad.length ? 1 : 0);
+const gone = new Map(), rest = bad.filter((b) => { const m = b.match(/: (\S+) is missing$/); if (m) gone.set(m[1], (gone.get(m[1]) || 0) + 1); return !m; }); if (gone.size) rest.push(`missing far off, and at how many stops: ${[...gone].map(([q, n]) => `${q} ${n}`).join(', ')}`); // in one line, so that they do not hide another fault
+console.log(bad.length ? 'WRONG:\n' + rest.slice(0, 20).join('\n') : 'every square is seen exactly once'); process.exit(bad.length ? 1 : 0);

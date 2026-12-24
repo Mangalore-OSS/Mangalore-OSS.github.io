@@ -14,7 +14,7 @@ Everything we make here is free to use under the [MIT licence](LICENSE). Build y
 
 [![Map of Mangaluru in black and white. A few streets in the middle glow: the part that stands in 3D so far.](assets/mangaluru-3d/contributions.png)](visualization/mangaluru-3d/contributions/)
 
-0.19 % of the streets and 0.22 % of the area. Streets that glow are built, dimmer ones are begun. Whoever adds a street gets their own colour.
+0.23 % of the streets and 0.3 % of the area. Streets that glow are built, dimmer ones are begun. Whoever adds a street gets their own colour.
 
 ### Mangaluru in 3D has two parts
 
@@ -153,11 +153,11 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 
 ### Mangaluru in 3D
 
-A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, and Balmatta Road by Jyoti Circle up to Light House Hill. The outside of the St Aloysius campus can be looked at too. The race has a hard mode with real potholes in the road, and the round map opens a 3D map of crossings, potholes, street lights and trees. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.19 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
+A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle to City Centre, and Balmatta Road by Jyoti Circle up to Light House Hill. On a computer you can walk one long way on foot: from Bunts Hostel to City Centre, through the mall by its escalators, stairs and lifts, out at the back, up to Tagore Park and Light House Hill, and down past the St Aloysius chapel and the high school to the courts. The court grounds are still rough. The race has a hard mode with real potholes in the road, and the round map opens a 3D map of crossings, potholes, street lights and trees. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.23 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
 
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
-- Scope: 308 buildings, 141 lamp poles, 832 trees, 23 zebra crossings and a first list of potholes and broken footpaths, each with its source and date. 2.4 km of road count as finished. Balmatta Road is begun, Inland Ornate is not confirmed yet, and MG Road is only in the data so far, with little checked.
+- Scope: 310 buildings, 141 lamp poles, 832 trees, 24 zebra crossings and a first list of potholes and broken footpaths, each with its source and date. 2.9 km of road count as finished. Balmatta Road is begun, Inland Ornate is not confirmed yet, and MG Road is only in the data so far, with little checked.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout

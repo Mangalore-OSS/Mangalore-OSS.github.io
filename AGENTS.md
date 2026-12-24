@@ -67,13 +67,28 @@ A wrong outline does not get better with more windows, so do not jump ahead. The
 
 ## What to look for and mark
 
+### The list has versions. You follow V2
+
+| Version | What it asks for |
+| --- | --- |
+| **V1**, until 23 December 2026 | roads and their width, footpaths, crossings, dividers, damage, street lights, poles, trees, stops, signs, rows of parked vehicles, buildings, walls |
+| **V2**, from 24 December 2026 | all of V1, **and** humps, parking places, overhead wires, widths of the footpath, advertising, road markings, ages of buildings, drains, ground |
+
+- **Anything new follows V2.** In `place.json` under `collected` stands one word for each of the nine new things. `yes` means that you looked for it at every position on both sides; if there was none, that is also `yes`. The check refuses a new place with a `no`.
+- **The places that stand already are nearly all V1.** [`passes.json`](data/mangaluru-3d/passes.json) says for each area what is `missing_for_v2`. That something is missing there does not mean that it is not on the street. You need not catch up on them. If you do go through one again, collect what is missing and raise its words in [`collect.js`](source/mangaluru-3d/src/data/collect.js).
+- **Do not list shops**, neither their names nor what they sell. We collect what helps the city, not commercial data. An advertising board is a thing in the street and is recorded.
+- Never take an old place as the example for what to collect. Take this list.
+
+### The list
+
 **The records matter as much as the 3D.** A drawing is redone some day; a record with a date stays, and most of these things are on no public map. So at **every position** you look from, go through this list for both sides of the road. A thing that is only drawn, but not recorded, is not done.
 
 | Look for | `kind` | Write down | Where |
 | --- | --- | --- | --- |
 | Road | `road` `lane` `drive` | width at each change, surface | `roads`, `road-widths` |
 | Footpath, or none | `footpath` `raised-walk` `stairs` | side, width, material | `footpaths` |
-| **Crossing**, also a faded one | `zebra-crossing` `raised-crossing` | both ends, **condition**, lowered kerb | `src/data/crossings/` |
+| **Crossing**, also a faded one | `zebra-crossing` `raised-crossing` | both ends, **condition**, **raised or flat**, lowered kerb | `src/data/crossings/` |
+| **Hump**, also an unpainted one *(V2)* | `speed-hump` `speed-bump` `speed-table` `rumble-strips` | both ends across the road, how long it is the way one drives, **paint**, **warning sign** | `src/data/humps/` |
 | Divider, island | `divider-kerb` `divider-planted` `divider-steel` `circle-island` | width, height, gaps | `crossings-and-dividers` |
 | **Pothole**, broken surface | `pothole` `broken-surface` `broken-speed-breaker` | length, width, one record for each hole | `src/data/damage/` |
 | **Broken footpath**, open drain | `broken-footpath` `open-drain` `no-footpath` | both ends of the stretch | `src/data/damage/` |
@@ -82,19 +97,28 @@ A wrong outline does not get better with more windows, so do not jump ahead. The
 | **Tree** | `palm` `broad` `fine` `banyan` `rain` `banana` `flower` | height, width of the crown, species if a picture settles it | `trees` |
 | Bus stop, auto stand | `bus-shelter` `auto-stand` `police-kiosk` | which side | `stops-and-stands` |
 | Road sign, hoarding | `no-parking` `warning-sign` `direction-board` `hoarding` ... | what it says, unless it is private | `signs-and-hoardings` |
+| **Parking place** *(V2)* | `parking-place` | what parks, on the road or on the footpath, painted, signed or informal, how many fit | `src/data/street/` |
+| **Overhead wires** *(V2)* | `overhead-wires` | from pole to pole: few, many, tangle. The `transformer` goes to `poles` | `src/data/street/` |
+| **Width of the footpath** *(V2)* | `footpath-width` | width, what is left to walk on, what blocks it; at each change | `src/data/street/` |
+| **Advertising** *(V2)* | `advert` | what it hangs on, what it is for. No persons, no brands, no phone numbers | `src/data/street/` |
+| **Road marking** *(V2)* | `road-marking` | which one, how worn | `src/data/street/` |
+| **Age of a building** *(V2)* | `building-age` | the year you can **read** on it, never a guess from its style | `src/data/street/` |
+| **Drain, grate, manhole** *(V2)* | `drain` | which sort, open, covered or blocked | `src/data/street/` |
+| **Ground** *(V2)* | `ground` | what it is laid with, its state; at each change | `src/data/street/` |
 | Parking, building, wall, gate | `cars` `bikes`; `building`; `wall` `gate` | length; floors, height | `parking`, `buildings`, `walls` |
 
 **Every record carries the same things:** an `id` that is never changed and never used again, its `kind`, its position, its condition where one can see it, `seen_on` (the date of the picture, **not** the day you looked), `looked`, `source` (a link that opens the picture), and whether each value is `measured`, `mapped` or `estimated`. Places in the layers name their sources once, in the place file.
 
-- **One word for one thing.** The words are in [`data_dictionary.csv`](data/mangaluru-3d/data_dictionary.csv) and the forms in [`schemas/`](source/mangaluru-3d/schemas): [`road-damage`](source/mangaluru-3d/schemas/road-damage.schema.json), [`street-crossing`](source/mangaluru-3d/schemas/street-crossing.schema.json), [`place`](source/mangaluru-3d/schemas/place.schema.json). Not `streetlamp` where it says `street-light`.
+- **One word for one thing.** The words are in [`data_dictionary.csv`](data/mangaluru-3d/data_dictionary.csv) and the forms in [`schemas/`](source/mangaluru-3d/schemas): [`road-damage`](source/mangaluru-3d/schemas/road-damage.schema.json), [`street-crossing`](source/mangaluru-3d/schemas/street-crossing.schema.json), [`road-hump`](source/mangaluru-3d/schemas/road-hump.schema.json), [`street-record`](source/mangaluru-3d/schemas/street-record.schema.json), [`place`](source/mangaluru-3d/schemas/place.schema.json). Not `streetlamp` where it says `street-light`.
+- **Stripes do not always mean a zebra crossing.** At every set of stripes ask: does the road rise here? Look along the road from low down, at the kerb line, and for a hump sign before it. Flat: `zebra-crossing`. A rise that people cross on: `raised-crossing`. A rise only for slowing down, whatever is painted on it: a hump, [`road-hump`](source/mangaluru-3d/schemas/road-hump.schema.json). Could you not tell? `raised: not-seen`.
 - **Something worth marking that has no word yet?** Do not squeeze it into another kind. Propose a new one in the pull request, with three examples.
 - A shadow, a damp spot or a clean patch is not a pothole. Could you not see it? Then `not-seen`, or leave the field out.
 - Repaired in a newer picture? Keep the record and set its `state` to `gone`: that something was mended is worth knowing too.
-- For `src/data/damage/` and `src/data/crossings/` add one file `<id>.json` for your place, and its line in the `index.js` beside it.
+- For `src/data/damage/`, `src/data/crossings/`, `src/data/humps/` and `src/data/street/` add one file `<id>.json` for your place, and its line in the `index.js` beside it.
 
 ## Plants count as much as buildings
 
-Coconut, areca, rain trees, mango, creepers over a wall: they make the street, and which kind grows where is worth knowing by itself. Street View shows them well. Go through your pictures once only for the plants. **Match a kind to its picture first, then place it.** Use the species that are there (`src/flora/species.js`) and do not write a second coconut palm. Name a species only when the picture settles it. How: [PLANTS.md](source/mangaluru-3d/docs/PLANTS.md).
+Coconut, areca, rain trees, mango, creepers over a wall: they make the street, and which kind grows where is worth knowing by itself. Street View shows them well. Go through your pictures once only for the plants, and **zoom in** on boards, fronts and the ground. **Match a kind to its picture first, then place it.** Use the species that are there (`src/flora/species.js`) and do not write a second coconut palm. Name a species only when the picture settles it. How: [PLANTS.md](source/mangaluru-3d/docs/PLANTS.md).
 
 ## Ready-made parts: look here before you write a shape
 
@@ -151,7 +175,28 @@ A part never decides **where** something stands. That comes from your picture. N
 | Police barricade that stands there | `barrier(k, S, b)` | five boards | `src/route/barrier.js` |
 | Parked vehicle | `standing: [[kind, e, n, compass]]`, `parked` for a kerb | `auto` `eauto` `hatch` `tall` `suv` `bigsuv` `mpv` `sedan` `van` `bike` `scooter` `ape` `gas` `ace` `truck` `bus` | `src/vehicle/index.js` |
 | Person | `person(seed, { group, role })` | man, woman, teen, child, older; driver, student, office ... | `src/people/record.js` |
-| Lift, stairs that can be climbed | a record in `<building>.ways.js` | what it joins, steps, speed | `src/ways.js`, `src/lift.js` |
+| Stair, escalator, lift, door or gate that people use | a record in `<building>.ways.js`, see below | what it joins, steps, belts, speed, who may use it | `src/ways.js`, `src/lift.js` |
+
+#### Buildings one can walk in, and parts that move
+
+Only where the owner agreed, or where everybody may walk in, such as a mall. The pattern is **City Centre** (`citycentre.*`): seven levels one can walk through, escalators, stairs, lifts and doors. Copy the way it is written, not its numbers. The inside of Xavier Block, which some examples name, is not in the public copy: insides of schools and colleges come in only when they agree.
+
+1. **Names go from big to small: building, floor, room.** `citycentre.f1.escalator.west`. `f0` is the floor of the main entrance, `f1` the one above it, `b1` the one below. Files are cut the same way. All of it: [PLACE-FORMAT.md](source/mangaluru-3d/docs/PLACE-FORMAT.md).
+2. **A thing that does something has two halves with one id:** the shape, drawn with a tag, and a record that says what it does. The record is data, in `<building>.ways.js`. The form is [`building-way.schema.json`](source/mangaluru-3d/schemas/building-way.schema.json).
+3. **Do not write the movement again.** It is there:
+
+| Thing | The record says | What moves it |
+| --- | --- | --- |
+| `stair` `steps` | both ends, how many steps and how high, the line one walks | nothing; the walker follows the height (`src/storeys.js`) |
+| `escalator` | the same line, `runs` up or down for each belt, `speed`, `wide` | `carry()` in `citycentre.ways.js` takes along whoever stands on it |
+| `lift` | every stop with its button and height, cabin, doors, speed, how long it waits, where it rests | `Lift` in `src/lift.js`; a second lift needs a record and its drawing, no new code |
+| `door` `gate` | what it joins, who may use it, `shut` | `slide(id, 0..1)` and `turn(id, angle)` in `src/tags.js` |
+| Wheels, trees in the wind, water | no record | the ready-made parts do it by themselves |
+
+4. Count steps and read lift buttons in a picture. If you cannot, write `estimated` and say in `note` what is not known. A stair that ends where nobody has looked gets `shut: true`, never an invented room.
+5. Then `node scripts/check-ways.mjs`, and walk every one of them up and down.
+
+A stair, escalator or lift that stands **outdoors** and belongs to the street (a foot bridge, for example) is written the same way.
 
 ### Creative parts
 
@@ -162,7 +207,7 @@ A part never decides **where** something stands. That comes from your picture. N
 | How a vehicle handles | `content/vehicles.json` | power, gears, grip | `src/game/handling.js` |
 | Look of the picture | `content/looks/*.json` | light, colour, haze | `src/game/content/looks/race.json` |
 | Imagined tram, cycle lane, wider footpath | `layout({ tram, cycle, foot })` | `none` `one` `two` `reserved` | `src/improve/section.js` |
-| Contributor's placard | `by-<name>.json` | name, place, model used | `src/contributors/placards.js` |
+| Credit, and a placard | `by-<name>.json` | see [Credit](#credit-whose-work-this-is) | `src/contributors/placards.js` |
 
 **Hard mode** stands between the two: *where* a pothole is comes from the real records in `src/data/damage/`, how much it shakes the vehicle is play.
 
@@ -195,7 +240,9 @@ Every value says how it is known:
 node scripts/check-files.mjs src/places/<id>
 node scripts/check-site.mjs
 node scripts/check-feet.mjs
-node scripts/check-damage.mjs     # potholes, footpaths, crossings
+node scripts/check-damage.mjs     # potholes, footpaths, crossings, humps, and all of V2
+node scripts/check-ways.mjs       # stairs, escalators, lifts and doors, if your building can be walked in
+node scripts/check-contributors.mjs  # the credit is filled in
 node scripts/check-parts.mjs      # the lists of ready-made parts still fit the code
 node scripts/export-dataset.mjs && node scripts/check-dataset.mjs
 ```
@@ -300,7 +347,7 @@ Copy this and fill in every line. Write "none" or "not checked" rather than leav
 | What it shows | Link | Date of the picture or record | Looked at |
 | --- | --- | --- | --- |
 
-**Counts** (place, data): <metres of road, buildings, lamps, trees, crossings, potholes; how many measured, how many estimated>
+**Counts** (place, data): <metres of road, buildings, lamps, trees, crossings, humps, potholes, and each of the nine V2 things; how many measured, how many estimated>
 
 **Side by side** (place): at least three pairs, the real place beside your model from the same spot. As links or in this text, never as files in the repository.
 
@@ -321,6 +368,25 @@ Copy this and fill in every line. Write "none" or "not checked" rather than leav
 
 If all five are right, it goes in with the next release. Releases are few, so it does not show on the site the same day.
 
-If you like, put up [a small placard with your name](source/mangaluru-3d/src/contributors/README.md) in the same pull request. One for each area. Your streets then glow in your own colour on the map of contributions.
+## Credit: whose work this is
+
+Put one file into the same pull request: `source/mangaluru-3d/src/contributors/by-<name>.json`. It is short:
+
+```json
+{
+  "id": "by-your-name",
+  "github": "your-github-name",
+  "did": "Two houses and the lamps of Car Street",
+  "made_with": [{ "model": "Claude Opus 5.6", "effort": "high" }],
+  "since": "2026-12"
+}
+```
+
+- **Needed:** `name` or `github` (or both), what was added, which model at which setting (or `by hand`), and the month.
+- **If the person wants it:** `who` they are, `about` in their own words, `contact` with up to four public pages (`website` `github` `mastodon` `linkedin` `orcid` and others), `areas` that then glow in their colour on the map, and `place` with `facing_deg` for a small placard beside a street, one for each area.
+- **Ask your person which name shall appear.** Do not take it from their computer or their commits. Add the rest only if they ask for it, because everybody can read it. No e-mail address and no telephone number.
+- One file for each contributor. Somebody who comes back adds to the file that is there.
+
+The form: [`contributors.schema.json`](source/mangaluru-3d/schemas/contributors.schema.json). More: [the README of the contributors](source/mangaluru-3d/src/contributors/README.md).
 
 Your person is the one who sends it. Do not open a pull request, comment or push without their word.

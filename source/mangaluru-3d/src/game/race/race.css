@@ -33,3 +33,5 @@
 .race-get{position:absolute;left:50%;bottom:max(92px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;color:inherit;background:none;border:0;font:600 19px/1.2 inherit;font-family:inherit;text-shadow:inherit;cursor:pointer;pointer-events:auto}
 .race-get[hidden]{display:none}.race-get kbd{font:inherit;color:var(--u-on,hsla(38,92%,66%,1))}
 .race-get:focus{outline:none}.race-get:focus-visible{outline:2px solid var(--u-on,hsla(38,92%,66%,1));border-radius:12px}@media(hover:hover){.race-get:hover{color:var(--u-on,hsla(38,92%,66%,1))}}
+/* the same in the town itself, outside a race: the key and an icon */
+.town-get{position:fixed;inset:0;z-index:2;pointer-events:none;color:var(--u-ink,hsla(40,30%,97%,1));font-family:Poppins,system-ui,sans-serif}.town-get svg.ic{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px hsla(28,30%,6%,.9))}

@@ -40,7 +40,7 @@ function paintCar(A, d, h, o) {
     const crease = []; for (let z = 0.95; z < d.L - 0.5; z += 0.05) crease.push([z, bl(z) - 0.17 + (z - 1) * 0.012]); if (!d.van) A.fill(lines(crease), 'rgb(228,228,230)', { paint: 1, rough: 0.4, line: 0.016 });
     const low = []; for (let z = 1.2; z < d.wheels[1] - d.r - 0.05; z += 0.05) low.push([z, 0.43 + (z - 1.2) * 0.025]); if (!d.van) A.fill(lines(low), 'rgb(216,216,218)', { paint: 1, rough: 0.4, line: 0.026 });
     // daylight opening: black surround, then the panes
-    const [za, zb] = d.dlo, up = (z, m) => Math.min(edge(z) - m, 9), out = (m, a = za, b = zb) => { const top = [], bot = []; for (let z = a; z <= b + 1e-6; z += 0.04) { const t = up(z, 0.085 + m), y = bl(z) + m; if (t > y + 0.03) { top.push([z, t]); bot.push([z, y]); } } return top.length > 2 ? top.concat(bot.reverse()) : null; };
+    const [za, zb] = d.dlo, up = (z, m) => Math.min(edge(z) - m, 9), out = (m, a = za, b = zb) => { const top = [], bot = []; for (let z = a; z <= b + 1e-6; z += 0.04) { const t = up(z, 0.062 + m), y = bl(z) + m; if (t > y + 0.03) { top.push([z, t]); bot.push([z, y]); } } return top.length > 2 ? top.concat(bot.reverse()) : null; };
     const full = out(0); if (full) A.fill(poly(full, 0.03), plastic, gloss);
     const P = [za, ...d.pillars, zb]; for (let i = 0; i < P.length - 1; i++) { const q = out(0.022, P[i] + (i ? 0.045 : 0.05), P[i + 1] - (i < P.length - 2 ? 0.045 : 0.05)); if (q) A.fill(poly(q, 0.035), o.windows && i ? o.windows : glassC, o.windows && i ? { rough: 0.25 } : { a: 0.5, rough: 0.04 }); }
     if (!d.van) A.fill(lines(Array.from({ length: 40 }, (_, i) => { const z = za + (zb - za) * i / 39; return [z, bl(z) - 0.004]; }).filter(([z]) => up(z, 0.09) > bl(z))), '#2a2c2e', { line: 0.012, rough: 0.4 });
@@ -66,7 +66,7 @@ function paintCar(A, d, h, o) {
     if (!d.van) A.fill(poly([[za + 0.03, bl(za) + 0.015], [za + 0.2, bl(za) + 0.015], [za + 0.2, bl(za) + 0.1]], 0.01), plastic, gloss);
   });
   // ---- front
-  const cowl = d.ws[0], hdr = d.ws[1], yc = edge(cowl), yt = edge(hdr), xb = X(yc, cowl) - 0.075, xt = X(yt, hdr) - 0.12;
+  const cowl = d.ws[0], hdr = d.ws[1], yc = edge(cowl), yt = edge(hdr), xb = X(yc, cowl) - 0.05, xt = X(yt, hdr) - 0.075; // the pillars beside the windscreen are about 11 cm wide, rubber and all
   A.on('front', () => {
     A.fill(poly([[-xb - 0.03, yc + 0.0], [xb + 0.03, yc + 0.0], [xt + 0.02, yt - 0.02], [-xt - 0.02, yt - 0.02]], 0.05), '#0d0e0f', gloss);
     A.fill(poly([[-xb, yc + 0.045], [xb, yc + 0.045], [xt, yt - 0.055], [-xt, yt - 0.055]], 0.06), '#18211f', { a: 0.5, rough: 0.03 });
@@ -125,7 +125,7 @@ export function car(type, o = {}) {
   paintCar(A, d, shell, o); const p = new Parts(A), { T, X } = shell.fn, W = d.W / 2;
   // mirrors, arch liners, cabin
   const mz = d.van ? 0.3 : d.dlo[0] + 0.2, my = curve(d.belt)(mz) + 0.07, mx = X(my, mz);
-  p.both((s) => { p.tube('black', [[s * (mx - 0.03), my - 0.05, mz], [s * (mx + 0.08), my - 0.02, mz + 0.01]], 0.022); p.loft(d.van ? 'black' : 'paint', [[s * (mx + 0.12), my + 0.02, mz - 0.07, 0.02, 0.02], [s * (mx + 0.12), my + 0.025, mz - 0.045, 0.085, 0.06], [s * (mx + 0.12), my + 0.03, mz + 0.03, 0.1, 0.072], [s * (mx + 0.12), my + 0.03, mz + 0.04, 0.098, 0.07]], { n: 3 }); p.box('chrome', s * (mx + 0.12), my + 0.03, mz + 0.041, 0.165, 0.11, 0.006);
+  p.both((s) => { p.tube('black', [[s * (mx - 0.03), my - 0.05, mz], [s * (mx + 0.08), my - 0.02, mz + 0.01]], 0.022); p.loft(d.van ? 'black' : 'paint', [[s * (mx + 0.12), my + 0.02, mz - 0.07, 0.02, 0.02], [s * (mx + 0.12), my + 0.025, mz - 0.045, 0.085, 0.06], [s * (mx + 0.12), my + 0.03, mz + 0.03, 0.1, 0.072], [s * (mx + 0.12), my + 0.03, mz + 0.04, 0.098, 0.07]], { n: 3 }); p.loft('black', [[s * (mx + 0.12), my + 0.03, mz + 0.034, 0.091, 0.063], [s * (mx + 0.12), my + 0.03, mz + 0.0425, 0.091, 0.063]], { n: 3.4 }); if (!o.cabin) p.loft('chrome', [[s * (mx + 0.12), my + 0.03, mz + 0.036, 0.084, 0.056], [s * (mx + 0.12), my + 0.03, mz + 0.0435, 0.084, 0.056]], { n: 3.4 });
     for (const z of d.wheels) { const g = arc(d.r + 0.058, 0.34, s); p.add(g, 'dark', [s * (W - 0.21), d.r + 0.01, z]); } });
   const y0 = 0.36, seat = (x, z, w) => { p.box('cloth', x, y0 + 0.16, z, w, 0.17, 0.48, null, 0.05); p.box('cloth', x, y0 + 0.5, z + 0.3, w, 0.58, 0.13, [0.22, 0, 0], 0.05); p.box('cloth', x, y0 + 0.88, z + 0.38, Math.min(w, 0.26), 0.17, 0.09, [0.15, 0, 0], 0.04); };
   const fz = d.van ? 0.75 : d.ws[1] - 0.12; if (!o.cabin) { for (const s of [-1, 1]) seat(s * W * 0.42, fz, 0.48); p.box('cloth', 0, y0 + 0.16, fz + 0.95, W * 1.45, 0.17, 0.48, null, 0.05); p.box('cloth', 0, y0 + 0.5, fz + 1.27, W * 1.45, 0.58, 0.13, [0.22, 0, 0], 0.05); for (const s of [-1, 1]) p.box('cloth', s * W * 0.42, y0 + 0.88, fz + 1.35, 0.26, 0.16, 0.09, null, 0.04);

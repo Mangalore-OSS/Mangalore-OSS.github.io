@@ -14,7 +14,7 @@ const ALL = [
   { id: 'jyoti-n1' }, { id: 'jyoti-n2' }, { id: 'jyoti-n3' }, { id: 'jyoti-n4' }, { id: 'jyoti-hill3' }, { id: 'jyoti-hill2' }, { id: 'jyoti-hill1' }, { id: 'jyoti-link' }, { id: 'jyoti-sw', to: 86, shut: ['to'] }, { id: 'jyoti-e', to: 58, shut: ['to'] }, { id: 'jyoti-bridge', to: 24, shut: ['to'] },
 ];
 /** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
-const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] } }, ONE = LEAN.on ? ALL.filter((o) => !/^(pvs|orn|jyoti)-/.test(o.id)).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
+const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] } }, PHONES = (o) => !/^(pvs|orn|jyoti|hampan|clock)/.test(o.id), ONE = LEAN.on ? ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
 export const OPEN = ONE || ALL;
 /** Is this place left out on phones? */
 export const beyond = (e, n) => !!ONE && room(e, n, true) < -25;
@@ -30,6 +30,7 @@ export const WALKS = LEAN.on ? [] : [
   { id: 'gate-lot', w: 38, pts: [[39, -410], [40, -396], [46, -384], [66, -388]] },
   { id: 'tagore-park', w: 24, pts: [[-66.6, -466], [-73.6, -459.5], [-83.6, -453.6], [-96.4, -457.6], [-101, -464.4], [-110, -474], [-108.6, -486]] },
   { id: 'tagore-park-back', w: 16, pts: [[-96.4, -457.6], [-94, -447.6], [-103, -439], [-86, -445.4], [-69.6, -447], [-57.6, -448.4], [-60.4, -442], [-56.4, -429]] },
+  { id: 'college-road-up', w: 11, pts: [[-3, -388], [-0.4, -382.4], [4.6, -376.5], [7.8, -369.5], [10.6, -362.5], [14, -354], [17.4, -344.5], [20.6, -334], [23, -323], [23.8, -312], [22.6, -300], [19.5, -289], [16.3, -278], [13.6, -269], [12, -262], [14, -246], [13.8, -236], [11, -226], [0.4, -219], [-13.7, -205], [-23.5, -191], [-39.2, -167.5], [-48.8, -158.5], [-57.5, -152.2], [-69.1, -146.4], [-81.6, -140.3], [-90.8, -135.8], [-103, -134.4]] },
   { id: 'courts-way', w: 11, pts: [[-103, -134.4], [-114, -131], [-126, -125], [-130.4, -113], [-134, -102], [-147, -98.8], [-160, -99.2], [-190, -98.2], [-213, -92.6], [-232, -84.6], [-249.6, -75.2], [-257.4, -71]] },
   { id: 'courts-yard', w: 9, pts: [[-207, -96], [-190, -98.2], [-175, -102.3], [-160, -106.6], [-146, -109.5], [-134.6, -109.4], [-130.4, -113]] },
   { id: 'courts-pass', w: 4.5, pts: [[-203, -96.5], [-201.6, -101.8], [-204.7, -107], [-206.6, -113], [-208.9, -121], [-211.6, -130], [-214.4, -137.2]] },
@@ -44,6 +45,8 @@ export const WHEELS = LEAN.on ? [] : [
   { id: 'gate-lot', w: 26, pts: [[39, -410], [42, -400]] },
 ];
 const wide = (list) => list.map(({ pts, w }) => ({ P: pts, w: w / 2 + 2, E: Math.min(...pts.map((p) => p[0])) - 60, F: Math.max(...pts.map((p) => p[0])) + 60, N: Math.min(...pts.map((p) => p[1])) - 60, O: Math.max(...pts.map((p) => p[1])) + 60 })), W = wide(WALKS), V = wide(WHEELS);
+/** Which 32 m squares of walls a page needs (scripts/bake-walls.mjs): 1 on the route of the phones, 2 only on computers, 0 nobody gets there. e, n = middle of the square. */
+export function wallsFor(e, n) { const D = 75, near = (o) => { const r = road(o.id), q = r.near(e, n); return q.d < D + Math.max(r.left, r.right) && q.s > (o.from ?? 0) - D && q.s < (o.to ?? r.length) + D; }; if (ALL.some((o) => PHONES(o) && near(o))) return 1; return ALL.some(near) || onWay(e, n) > -D || onWay(e, n, V) > -D ? 2 : 0; }
 /** Metres left on the ways for feet; two metres more than their width, so that nobody sticks to the edge. */
 function onWay(e, n, ways = W) { let best = -1e9; for (const { P, w, E, F, N, O } of ways) { if (e < E || e > F || n < N || n > O) continue; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], x = P[i][0] - a, y = P[i][1] - b, t = Math.max(0, Math.min(1, ((e - a) * x + (n - b) * y) / (x * x + y * y))), d = w - Math.hypot(a + x * t - e, b + y * t - n); if (d > best) best = d; } } return best; }
 /** Metres left before the edge of the open area: above 0 inside, below 0 outside. feet: people may go further off the road than wheels. walks: count the ways for feet as well. */

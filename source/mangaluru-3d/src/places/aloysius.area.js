@@ -16,3 +16,5 @@ export const along = (R, x, y) => { let d = 99, h = 0; for (let i = 0; i < R.len
 export const flat = (P, h, ease = 3) => ({ P, d: off(P), h: typeof h === 'number' ? () => h : h, ease });
 /** A road: its middle line with heights in e, n, and its full width. */
 export const track = (R, wide, ease = 2.2) => { const x0 = Math.min(...R.map((p) => p[0])) - 14 - wide, x1 = Math.max(...R.map((p) => p[0])) + 14 + wide, y0 = Math.min(...R.map((p) => p[1])) - 14 - wide, y1 = Math.max(...R.map((p) => p[1])) + 14 + wide; return { P: R, d: (x, y) => (x < x0 || x > x1 || y < y0 || y > y1 ? 99 : Math.max(0, along(R, x, y)[0] - wide / 2 - 0.5)), h: (x, y) => along(R, x, y)[1], ease }; };
+/** A lamp that is drawn somewhere else and burns at night, as src/env.js reads it: e, n and height of the light itself (src/env.js puts it 1.55 m along the arm). No picture shows which of them burn: ESTIMATED. */
+export const burns = (e, n, H, k = 1, warm = false) => ({ e, n: n - 1.55, H, arm: 0, k, warm, basis: 'estimated' });

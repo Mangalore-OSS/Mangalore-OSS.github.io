@@ -3,7 +3,7 @@
 // Moving parts (handlebar, steering wheel, needles, fare meter, arms) follow the live vehicle state.
 import * as THREE from 'three';
 import { Kit } from '../kit.js';
-import { Parts, softBox, Q, hull } from './hull.js';
+import { Parts, softBox, Q, hull, curve } from './hull.js';
 import { autoRickshaw } from './three.js';
 import { car } from './cars.js';
 import { assemble } from './index.js';
@@ -170,7 +170,7 @@ export function heroAuto() {
 export function heroCar() {
   Q.k = 1; const v = car('hatch', { cabin: true }), G = assemble(v, { color: '#a8171c' }), body = G.userData.body, L = v.L, d = v.def, C = new THREE.Group(); C.position.z = -L / 2; body.add(C); const { T: top, X } = v.fn, DX = 0.364;
   body.children[0].material = lined(G.userData.mats.body, 'carin', `
-    { float belt=.93+.05*(P.z-1.); if(P.y>belt-.02) inC=vec3(.42,.4,.365)*(.9+.2*rvN(P*160.)); else inC=vec3(.036,.037,.041)*(.85+.3*rvN(P*120.)); if(P.y>belt+.02&&mp.r<.1&&P.y<1.3) inC*=.55; }`);
+    { float belt=.93+.05*(P.z-1.); if(P.y>belt-.02) inC=vec3(.42,.4,.365)*(.9+.2*rvN(P*160.)); else inC=vec3(.036,.037,.041)*(.85+.3*rvN(P*120.)); }`);
   const k = new Cab(C), dark = '#26282c', mid = '#3a3c41', beige = '#8f877a', seat = '#4d4f55', edge = '#8a8d92', soft = (...a) => k.soft('plastic', ...a);
   k.box('fabric', -0.72, 0.262, 1.0, 1.44, 0.02, 2.4, '#2d2e31'); soft(0, 0.36, 1.95, 0.2, 0.18, 1.3, dark, 0.03);
   // dashboard: soft top, beige lower half, trim line, binnacle hood
@@ -189,7 +189,10 @@ export function heroCar() {
   // roof console, mirror, visors, pedals
   const hz = d.ws[1]; soft(0, top(hz + 0.1) - 0.055, hz + 0.08, 0.16, 0.025, 0.13, '#b9b3a5', 0.01); for (const s of [-1, 1]) k.soft('vinyl', s * 0.34, top(hz) - 0.075, hz + 0.07, 0.36, 0.014, 0.14, '#b9b3a5', 0.007, [0.12, 0, 0]); k.tube('steel', [[0, top(hz) - 0.05, hz], [0, top(hz) - 0.1, hz + 0.02]], 0.006, '#222', 8); soft(0, top(hz) - 0.125, hz + 0.03, 0.24, 0.062, 0.022, '#141517', 0.02, [0.1, 0, 0]);
   for (const [x, w] of [[DX + 0.13, 0.05], [DX + 0.02, 0.075], [DX - 0.1, 0.06]]) { k.tube('steel', [[x, 0.6, 1.24], [x, 0.4, 1.3]], 0.008, '#5d6062', 8); k.soft('rubber', x, 0.39, 1.31, w, 0.06, 0.012, '#151617', 0.004, [-0.5, 0, 0]); } k.done();
-  { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.046), new THREE.MeshStandardMaterial({ color: '#dfe4e6', metalness: 1, roughness: 0.03 })); m.position.set(0, top(hz) - 0.125, hz + 0.0425); m.rotation.x = 0.1; C.add(m); m.name = 'mirror'; }
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.046), new THREE.MeshStandardMaterial({ color: '#dfe4e6', metalness: 1, roughness: 0.03 })); m.position.set(0, top(hz) - 0.125, hz + 0.0425); m.rotation.x = 0.1; m.userData.sees = [0, 0.62, 0.15, 0.0]; C.add(m); m.name = 'mirror'; }
+  { // the glass of the wing mirrors: the shape in cars.js, with a picture of its own
+    const mz = d.dlo[0] + 0.2, my = curve(d.belt)(mz) + 0.07, mx = X(my, mz), n = 40, S = new THREE.Shape(); for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, f = (c) => Math.sign(c) * Math.abs(c) ** (2 / 3.4); S[i ? 'lineTo' : 'moveTo'](0.084 * f(Math.cos(a)), 0.056 * f(Math.sin(a))); }
+    for (const s of [-1, 1]) { const g = new THREE.ShapeGeometry(S), P = g.attributes.position, U = g.attributes.uv; for (let i = 0; i < P.count; i++) U.setXY(i, 0.5 + P.getX(i) / 0.168, 0.5 + P.getY(i) / 0.112); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#dfe4e6', metalness: 1, roughness: 0.03 })); m.position.set(s * (mx + 0.12), my + 0.03, mz + 0.0465); m.userData.sees = [s * 0.2, 0.46, 0.3, -0.06]; C.add(m); m.name = 'mirror'; } }
   const za = d.ws[0] + 0.05, zb = d.ws[1] - 0.03, glass = windscreen(C, { bottom: [top(za) - 0.035, za], top: [top(zb) - 0.045, zb], arms: [[-0.42, 0.02, 0.5], [0.12, 0.02, 0.56]], amp: 0.78, mid: 0.72 });
   const screen = card(C, 0.2, 0.115, 1800, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#12222f'); g.addColorStop(1, '#0a1117'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.strokeStyle = '#2f5067'; x.lineWidth = h * 0.05; x.beginPath(); x.moveTo(0, h * 0.62); x.lineTo(w * 0.45, h * 0.56); x.lineTo(w, h * 0.5); x.moveTo(w * 0.45, h * 0.56); x.quadraticCurveTo(w * 0.36, h * 0.8, w * 0.12, h); x.stroke(); x.fillStyle = '#4ab4ff'; x.beginPath(); x.moveTo(w * 0.45, h * 0.47); x.lineTo(w * 0.49, h * 0.62); x.lineTo(w * 0.41, h * 0.62); x.fill(); T(x, 'KRR Road', w * 0.06, h * 0.12, h * 0.11, '#dbe7ee', 'Poppins, sans-serif', 600, 'left'); T(x, 'Court Road', w * 0.1, h * 0.88, h * 0.08, '#8fa9b8', 'Poppins, sans-serif', 500, 'left'); }, 0, 0.885, 1.5655, [-0.12, 0, 0], { glow: '#ffffff', gi: 0.7, r: 0.2 });
   const sp = dial(C, 0.056, 180, 'km/h', DX + 0.07, 0.945, 1.5575, [-0.2, 0, 0]), rp = dial(C, 0.056, 8, 'x1000 rpm', DX - 0.07, 0.945, 1.5575, [-0.2, 0, 0], 2);

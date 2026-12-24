@@ -7,6 +7,7 @@ import { CELL } from './atlas.js';
 import { NU, NV, N, AT, WAYS, carry, carryScarf, Cloth, shapeOf, pins } from './cloth.js';
 import { DRAPES, BUILDS } from './drapes.js';
 import { kurtaForm, loosely } from './kurta.js';
+import { B, solve } from './pose.js';
 const PI = Math.PI, TAU = PI * 2;
 /** Height of cloth over a row of folded pleats, x in pleats: a slow rise and a sharp fold back. Returns [height 0..1, shade]. */
 const tooth = (x) => { const f = x - Math.floor(x), h = f < 0.78 ? (f / 0.78) ** 0.8 : 1 - ss(0.78, 1, f); return [h, 1 - 0.42 * (1 - h) ** 2.2]; };
@@ -46,11 +47,19 @@ const read = {}, shapeAt = (way, k) => (read[way + k] ||= (() => { const b = ato
 /** The settled cloth for this build and size, three numbers a point, on the resting skeleton. */
 export function settled(way, build, s) { const x = clamp((build - BUILDS[0]) / (BUILDS[1] - BUILDS[0]) , 0, 1) + clamp((build - BUILDS[1]) / (BUILDS[2] - BUILDS[1]), 0, 1), k = Math.min(BUILDS.length - 2, Math.floor(x)), f = x - k, A = shapeAt(way, k), B = shapeAt(way, k + 1), P = new Float32Array(N * 3); for (let i = 0; i < N * 3; i++) P[i] = (A[i] * (1 - f) + B[i] * f) * 1e-4 * s; return P; }
 /** The free end: out of the wrap at the right hip, across the front, over the left shoulder and arm, down the back. Shapes come from the cloth in cloth.js. */
-export function pallu(b, rec, { J, W, near, far, seated }) {
+export function pallu(b, rec, { J, W, near, far, seated, held }) {
   const d = rec.drape, k = rec.bottom, s = J.s, P = settled(d.way, rec.build, s), du = near ? 1 : far ? NU / 6 : 2, dv = near ? 1 : far ? 4.4 : 2, out = near ? 0 : (far ? 0.016 : 0.006) * s, nu = Math.round(NU / du), nv = Math.round(NV / dv), from = b.n, sc = WAYS[d.way].scarf, by = sc ? carryScarf : carry; b.on(CELL['pallu' + (d.pat === 'plain' || !d.pat ? '' : d.pat)]);
   b.grid(nu, nv, (i, j) => { const q = AT(Math.round(i * du), Math.round(j * dv)) * 3, l = Math.hypot(P[q], P[q + 2]) || 1, f = 1 + out / l, p = [P[q] * f, P[q + 1], P[q + 2] * f], t = j / nv; b.ink(k.ombre && t > 0.5 ? mixc(d.color, k.ombre, ss(0.5, 1, t)) : d.color, d.color2, 'cloth'); return [p, 0.012 + 0.976 * (i / nu), sc ? 1 - Math.abs(2 * t - 1) : 1 - t, by(p, s, W, J)]; }, { flip: false });
-  if (near) return [from, b.n]; if (!seated || sc) return null; const map = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) map.push(AT(Math.round(i * du), Math.round(j * dv))); return b.n - from === map.length ? [from, b.n, map] : null; // a sari over a lap is worked out as cloth on the coarser figures too
+  if (near) return [from, b.n]; if (!held && (!seated || sc)) return null; const map = []; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) map.push(AT(Math.round(i * du), Math.round(j * dv))); return b.n - from === map.length ? [from, b.n, map] : null; // a sari over a lap is worked out as cloth on the coarser figures too
 }
+/** People further away have no running cloth. Whoever stands there with the arms before or behind the body gets the cloth laid for that posture once, and it moves with the chest from then on. q: the figure made with { held: true }, o: the posture. */
+export function lay(q, rec, outline, W, o) {
+  if (!q.cloth) return q; const [from, , map] = q.cloth, M = solve(q.J, o).m, D = new Drape(rec, q.J, outline, W, false).settle(M, 40), c = B.chest * 12, s = q.J.s, n = map ? map.length : N, off = map ? (n < 150 ? 0.012 : 0.004) * s : 0;
+  for (let i = 0; i < n; i++) { const k = (map ? map[i] : i) * 3, a = (from + i) * 3, nx = D.nor[k], ny = D.nor[k + 1], nz = D.nor[k + 2], x = D.pos[k] + nx * off - M[c + 3], y = D.pos[k + 1] + ny * off - M[c + 7], z = D.pos[k + 2] + nz * off - M[c + 11]; for (let d = 0; d < 3; d++) { q.pos[a + d] = M[c + d] * x + M[c + 4 + d] * y + M[c + 8 + d] * z; q.nor[a + d] = M[c + d] * nx + M[c + 4 + d] * ny + M[c + 8 + d] * nz; } for (let d = 0; d < 4; d++) { q.joints[(from + i) * 4 + d] = d ? 0 : B.chest; q.weights[(from + i) * 4 + d] = d ? 0 : 1; } }
+  q.cloth = null; return q;
+}
+/** Does somebody stand like that: a hand close before or behind the body? */
+export const across = (o, s) => (o.hands || []).some((h) => h && Math.abs(h[0] - o.hip[0]) < 0.17 * s && Math.abs(h[2]) > 0.15 * s && h[1] < 1.25 * s);
 /** The same cloth, running. It starts from the settled shape moved along with the bones, so nothing jumps when it takes over. */
 export class Drape {
   constructor(rec, J, outline, W, seated) { const g = Math.max(0, rec.build), s = J.s, way = rec.drape.way, sc = WAYS[way].scarf, F = sc ? kurtaForm(outline, rec).form : form(g), P = settled(way, rec.build, s), sh = shapeOf(outline, F, J, rec.build, sc ? 0 : undefined, seated), by = sc ? carryScarf : carry; this.w = []; for (let i = 0; i < N; i++) { const p = [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]]; let l = by(p, s, W, J).sort((a, b) => b[1] - a[1]).slice(0, 4), t = l.reduce((a, e) => a + e[1], 0); this.w.push(l.map(([b, k]) => [b * 12, k / t])); } this.rest = P; this.c = new Cloth(sh, pins(way, sh, F, W, s), s, P, way, rec.bottom.sheer || sc ? 0.6 : 1); this.pos = new Float32Array(N * 3); this.nor = new Float32Array(N * 3); }

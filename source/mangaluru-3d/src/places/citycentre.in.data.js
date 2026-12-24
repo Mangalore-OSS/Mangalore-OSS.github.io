@@ -14,9 +14,11 @@ const box = (x0, x1, u0, u1) => [[x0, u0], [x0, u1], [x1, u1], [x1, u0]];
 /** The same with a tongue of floor on the street side, where the next escalator begins, with open space on both sides of it (H, first floor). */
 const tongue = (x0, x1, u0, u1, t0, t1, ut) => [...box(x0, x1, u0, u1), [t1, u0], [t1, ut], [t0, ut], [t0, u0]];
 export const HALL = box(25, 35.7, 13.3, 21.4), DOOR = box(24.2, 36.7, 7.5, 10.5), W0 = [25, 35.7, 26.5, 36.6], E0 = [24.4, 34.9, 62.6, 73.2], WEST = box(...W0), EAST = box(...E0), WEST_T = tongue(...W0, 27.7, 31.3, 29), EAST_T = tongue(...E0, 27.9, 31.5, 65.7);
-export const HOLES = { f1: [DOOR, HALL, WEST_T, EAST_T], f2: [HALL, WEST_T, EAST_T], f3: [HALL, WEST_T, EAST], f4: [WEST] };
+export const HOLES = { f1: [DOOR, HALL, WEST_T, EAST_T], f2: [HALL, WEST_T, EAST_T], f3: [HALL, WEST, EAST_T], f4: [EAST] };
 /** Escalators: middle of the pair, where its lower comb begins, how far it runs. Lower end toward the street at both wells: W 1:54, 3:00; B. Which of the pair goes up: not certain. */
-export const ESC = { wide: 3.05, run: 9.7, flat: 1.2, west: { x: 29.5, u: 27.7, floors: ['f0', 'f1', 'f2', 'f3'] }, east: { x: 29.7, u: 64.4, floors: ['f0', 'f1', 'f2'] } };
+export const ESC = { wide: 3.05, run: 9.7, flat: 1.2, west: { x: 29.5, u: 27.7, floors: ['f0', 'f1', 'f2'] }, east: { x: 29.7, u: 64.4, floors: ['f0', 'f1', 'f2', 'f3'] } }; // east on all four: W 4:08, 7:10, 10:24, 14:56; west on f0 and f1: W 1:52, 6:19, on f2 taken for likely; on f4 the food court lies over it
+/** The fourth floor turned round, 2026-12-23: the food court lies on the street side of the ring, over the entrance hall and the west well (W 14:56 to 19:32 followed step by step). Its pieces are still written in the old frame, in which it lay behind the ring; this turns them by half a turn about the ring. */
+export const T4 = (x, u) => [2 * 29.2 - x, 2 * 51 - u];
 /** Where no rail stands: an escalator arrives at the far end of a well, or leaves from its tongue. [x0, x1, u] */
 export const GAPS = [[27.9, 31.1, 36.6], [28.1, 31.3, 73.2], [27.7, 31.3, 29], [27.9, 31.5, 65.7]];
 /** The three-step dais under the east escalator on the ground, and the frame round its foot. E */
@@ -56,7 +58,7 @@ export const LINES = {
     { a: [39.2, 27], b: [39.2, 7.4], s: [P, [9, 'lifestyle', o('#e7e5e1', '#1c1c1e')], P, [5.6, 'STARBUCKS', o('#22342c', W1, { room: '#8a6a4a' })], 1] },
   ],
   f1: [
-    { a: [21, 8], b: [21, 20.6], s: [0.6, [12, 'WESTSIDE', o('#17407f', W1, { font: 'flare', wt: 400 })], 0.4] }, { a: [21, 30.2], b: [21, 40], s: [0.4, [4.2, null, o('#191a20', W1)], P, [4.2, null, o('#8e1f22', W1)], 0.5] },
+    { a: [21, 8], b: [21, 20.6], s: [0.6, [12, 'WESTSIDE', o('#17407f', W1, { font: 'flare', wt: 400 })], 0.4] }, { a: [21, 32.65], b: [21, 40], s: [0.3, [3, null, o('#191a20', W1)], P, [2.8, null, o('#8e1f22', W1)], 0.35] },
     { a: [21, 40], b: [19.8, 40], s: [1] },
     { a: [19.8, 40], b: [19.8, 62], s: [P, [4.6, 'REVLON', o('#121214', '#e2323a')], P, [5.2, 'VAN HEUSEN', o('#15161a', W1)], P, [5.2, 'Allen Solly', o('#1d1c24', W1)], P] },
     { a: [19.8, 62], b: [20.5, 62], s: [1] },
@@ -68,7 +70,7 @@ export const LINES = {
   ],
   f2: [
     { a: [39.3, 8.2], b: [21, 8.2], deep: 0.7, s: [1, [6, null, o('#d8c48c', '#2c2c30')], [9, 'Baby Care', o('#d8c48c', '#d8322e', { wt: 800 })], 1.4] }, // name: H, 2019
-    { a: [21, 8], b: [21, 20.6], s: [0.6, [12, null, o('#1e2126', W1)], 0.4] }, { a: [21, 30.2], b: [21, 40], s: [0.4, [4.2, null, o('#4a1e22', W1)], P, [4.2, null, o('#1c2a26', W1)], 0.5] },
+    { a: [21, 8], b: [21, 20.6], s: [0.6, [12, null, o('#1e2126', W1)], 0.4] }, { a: [21, 32.65], b: [21, 40], s: [0.3, [3, null, o('#4a1e22', W1)], P, [2.8, null, o('#1c2a26', W1)], 0.35] },
     { a: [21, 40], b: [19.8, 40], s: [1] },
     { a: [19.8, 40], b: [19.8, 62], s: [P, [4.8, null, o('#191a1e', W1)], P, [5.4, 'Soch', o('#17171b', W1)], P, [5, null, o('#1f1a1a', W1)], P] },
     { a: [19.8, 62], b: [20.5, 62], s: [1] },
@@ -80,7 +82,7 @@ export const LINES = {
   ],
   f3: [
     { a: [39.3, 8.2], b: [21, 8.2], deep: 0.7, s: [1, [7.4, null, o('#24201d', W1)], P, [7.4, null, o('#1b1c22', W1)], 1] },
-    { a: [21, 8], b: [21, 20.6], s: [0.4, [6, null, o('#1b1c22', W1)], P, [5, null, o('#22302c', W1)], 0.4] }, { a: [21, 30.2], b: [21, 40], s: [0.4, [4.4, null, o('#1d1c1b', W1)], P, [4, null, o('#7a1c20', W1)], 0.5] },
+    { a: [21, 8], b: [21, 20.6], s: [0.4, [6, null, o('#1b1c22', W1)], P, [5, null, o('#22302c', W1)], 0.4] }, { a: [21, 32.65], b: [21, 40], s: [0.3, [3, null, o('#1d1c1b', W1)], P, [2.8, null, o('#7a1c20', W1)], 0.35] },
     { a: [21, 40], b: [19.8, 40], s: [1] },
     { a: [19.8, 40], b: [19.8, 62], s: [P, [4.8, null, o('#191a1e', W1)], P, [5.4, null, o('#2a1d30', W1)], P, [5, null, o('#1f1a1a', W1)], P] },
     { a: [19.8, 62], b: [20.5, 62], s: [1] },
@@ -90,34 +92,35 @@ export const LINES = {
     { a: [38.6, 40], b: [39.3, 40], s: [1] },
     { a: [39.3, 40], b: [39.3, 8], s: [0.8, [5, null, o('#1b1c22', W1)], P, [5, null, o('#24201d', W1)], P, [8, null, o('#2b2f36', W1)], P, [5, null, o('#1c1c1e', W1)], 1] },
   ],
-  // W 15:22 to 16:36, J 0:23 to 0:49. North side from the street: two openings (a stair hall, lifts), a bargain market, the cinema, small shops; south side: gifts, pizza, spectacles. ESTIMATED: widths, and that the cinema stands right at the corner of the round hall.
+  // W 14:56 to 19:32, J 0:23 to 0:49. From the head of the east escalators toward the hill: play zone straight on, way up to the fifth floor to its right, then lifts, a bargain market, a hall with massage chairs before the cinema, spectacles, flowers; on the north side gifts, pizza, a house of horror. ESTIMATED: all widths; how deep the hall before the cinema is.
   f4: [
-    { a: [21, 8], b: [21, 13.2], s: [0.4, [4.6, 'FUN TIME', o('#a8242a', W1, { shut: true })]] }, { a: [21, 18.9], b: [21, 20.6], s: [1] }, { a: [21, 26.4], b: [21, 27], s: [1] },
-    { a: [21, 27], b: [21, 40], s: [0.6, [8, 'MARKET99', o('#17181b', '#f2c21a', { wt: 800 })], P, [3, null, o('#1b1c22', W1)], 0.6] },
-    { a: [21, 40], b: [19.8, 40], s: [1] },
-    { a: [19.8, 40], b: [19.8, 59.6], s: [0.6, [10.8, 'cinépolis', o('#0f1118', W1, { shut: true })], P, [3.1, 'PARIS GARDEN', o('#2b1f2a', '#e8cf9a')], P, [2.6, 'ROYAL GIFTS', o('#8e1f22', W1)], 0.5] },
-    { a: [19.8, 59.6], b: [20.6, 59.6], s: [1] },
-    { a: [38.4, 59.6], b: [38.6, 59.6], s: [1] },
-    { a: [38.6, 59.6], b: [38.6, 40], s: [0.5, [4.6, 'DREAM GIFT', o('#7c2430', W1)], P, [5, null, o('#2a2320', '#e8c25a')], P, [4.6, 'iCentral', o('#e7e9ec', '#26282c')], 0.6] },
-    { a: [38.6, 40], b: [39.3, 40], s: [1] },
-    { a: [39.3, 40], b: [39.3, 8], s: [0.6, [6, null, o('#1c1b1d', W1)], P, [8, 'PIZZA HUT', o('#1c1c1f', '#f1f1ee', { room: '#8a4a3a' })], P, [5.4, null, o('#24201d', W1)], P, [7, null, o('#1b1c22', W1)], 0.6] },
+    { a: [38.6, 64.3], b: [38.6, 60.2], s: [0.5, [3.4, null, o('#17181b', W1)], 0.3] },
+    { a: [38.6, 60.2], b: [54.4, 60.2], s: [0.4, [13, 'MARKET99', o('#17181b', '#f2c21a', { wt: 800 })], 0.6] }, { a: [54.4, 60.2], b: [54.4, 44], s: [1.6, [12.6, 'cinépolis', o('#0f1118', W1, { shut: true })], 1.6] }, { a: [54.4, 44], b: [38.6, 44], s: [0.6, [5.6, null, o('#1b1c22', W1)], P, [4.4, 'SUN GLASSES', o('#26282c', '#e8a03a')], P, [3.2, 'PARIS GARDEN', o('#2b1f2a', '#e8cf9a')], 0.4] },
+    { a: [46, 84], b: [46, 74.8], s: [0.6, [4.2, null, o('#1c1b1d', W1)], P, [3, null, o('#24201d', W1)], 0.5] },
+    { a: [19.8, 43.4], b: [19.8, 62], s: [0.5, [5, 'ROYAL GIFTS', o('#8e1f22', W1)], P, [5, null, o('#1b1c22', W1)], P, [5, 'DREAM GIFT', o('#7c2430', W1)], 0.6] },
+    { a: [19.8, 62], b: [20.5, 62], s: [1] },
+    { a: [20.5, 62], b: [20.5, 76], s: [0.5, [8, 'PIZZA HUT', o('#1c1c1f', '#f1f1ee', { room: '#8a4a3a' })], P, [3.6, null, o('#2a2320', '#e8c25a')], 0.5] },
+    { a: [20.5, 76], b: [20.5, 86.9], s: [0.5, [9, 'HOUSE OF HORROR', o('#16171a', '#d8322e', { shut: true })], 0.5] },
   ],
-  // W 19:32 to 21:26: food stands, a supermarket with its trolleys along the long corridor, toys, clothes, bags. ESTIMATED: their order after the first, and everything from the end of the corridor to the back doors.
+  // W 19:32 to 21:26: the round hall by the back doors, a supermarket whose long front runs down one side of a straight corridor toward the street, toys, clothes, bags. ESTIMATED: widths; the far end of the corridor.
   f5: [
-    { a: [25.5, 27], b: [25.5, 11], s: [0.5, [5, 'TOY WORLD', o('#d8a21c', '#a8242a')], P, [6, null, o('#1d3a5c', W1)], 0.6] }, { a: [25.5, 11], b: [8.5, 11], s: [[1, null, o('#e7e5e1', '#1c1c1e', { shut: true })]] }, { a: [8.5, 11], b: [8.5, 27], deep: 1.2, s: [0.6, [6, null, o('#2f7a45', '#f2c21a')], P, [6, null, o('#1f5f9a', W1)], 0.6] },
-    { a: [8.5, 27], b: [12.5, 27], s: [1] }, { a: [20.4, 27], b: [25.5, 27], s: [1] },
-    { a: [12.5, 27], b: [12.5, 92.3], s: [1, [9, 'SPAR', o('#e9ebe8', '#1e7a3c', { wt: 800 })], P, [9, 'SPAR', o('#c5232a', W1, { wt: 800 })], P, [9, null, o('#1e7a3c', W1)], P, [6, 'FUNKY SHOP', o('#6a2c7a', '#f4d43a')], P, [7, 'STYLE UNION', o('#17181b', W1)], P, [6, null, o('#1b2030', W1)], P, [5, null, o('#4a1e22', W1)], 1] },
-    { a: [20.4, 82.5], b: [20.4, 27], s: [0.8, [6, null, o('#22302c', W1)], P, [7, 'LUGGAGE', o('#23262c', '#e8c25a')], P, [6, null, o('#8e1f22', W1)], P, [6, null, o('#1d1c1b', W1)], P, [7, null, o('#24507a', W1)], P, [6, null, o('#2b2f36', W1)], 0.8] },
-    { a: [36, 82.5], b: [20.4, 82.5], s: [0.6, [6, null, o('#20201f', W1)], P, [6, null, o('#e7e5e1', '#1c1c1e', { shut: true })], 0.6] }, { a: [59.7, 82.5], b: [38.9, 82.5], s: [1.4, [6, null, o('#1a2140', W1, { shut: true })], P, [6, null, o('#24201d', W1, { shut: true })], 3] },
-    { a: [12.5, 92.3], b: [46.3, 92.3], deep: 1.4, s: [2, [7, null, o('#17202e', W1)], P, [7, null, o('#3a2c1e', '#f0d38e')], P, [7, null, o('#1c2a26', W1)], 3] },
+    { a: [36.3, 88], b: [20.4, 88], deep: 0.7, s: [0.5, [7, 'SPAR', o('#c5232a', W1, { wt: 800 })], P, [6, 'SPAR', o('#e9ebe8', '#1e7a3c', { wt: 800 })], 0.7] },
+    { a: [20.4, 88], b: [20.4, 27], s: [0.6, [9, 'SPAR', o('#e9ebe8', '#1e7a3c', { wt: 800, shut: true, film: '#dfe6df' })], P, [9, 'SPAR', o('#c5232a', W1, { wt: 800 })], P, [9, null, o('#1e7a3c', W1)], P, [9, 'EASYBUY', o('#1f5fae', W1)], P, [7, 'EASYBUY', o('#e9ebe8', '#1f5fae')], P, [5, null, o('#4a1e22', W1)], P, [5, null, o('#1b2030', W1)], 1] },
+    { a: [20.4, 27], b: [12.5, 27], s: [0.5, [6, null, o('#e7e5e1', '#1c1c1e', { shut: true })], 0.5] },
+    { a: [12.5, 27], b: [12.5, 92], s: [1, [6, null, o('#22302c', W1)], P, [8, 'STYLE UNION', o('#17181b', W1)], P, [6, null, o('#2b2f36', W1)], P, [8, 'LUGGAGE', o('#23262c', '#e8c25a')], P, [7, 'SHOE MAKER', o('#8e1f22', W1)], P, [6, null, o('#1d1c1b', W1)], P, [8, 'VISION', o('#1f4f8a', W1)], 0.8] },
+    { a: [12.5, 92], b: [18, 103.5], deep: 1.1, s: [0.6, [4.6, 'U.T.', o('#1c1c1e', W1)], P, [5, 'FUNKY SHOP', o('#6a2c7a', '#f4d43a')], 0.6] }, { a: [18, 103.5], b: [27.5, 112.4], deep: 1.1, s: [0.6, [5, null, o('#24507a', W1)], P, [5, 'TOY WORLD', o('#d8a21c', '#a8242a')], 0.6] },
+    { a: [59.7, 82.5], b: [39.6, 82.5], s: [1.4, [6, null, o('#1a2140', W1, { shut: true })], P, [6, null, o('#24201d', W1, { shut: true })], 4] },
   ],
 };
 /** The way in, metres behind the front line: four risers from the terrace, landing, five risers, platform, doors. W 0:57 to 1:09 (all depths ESTIMATED to 0.4 m); width as the outside has it. */
 export const PORCH = { x: [23.5, 36.18], low: [0.3, 1.5], land: 3, high: [3, 4.5], door: 7.25, rise: [0.668, 0.832] };
 /** What the floors reach over, rooms behind the shop fronts included. Kept inside the walls of ksr.build.js. */
 export const SLAB = { x: [17.6, 41.6], u: [7.25, 77.6] };
-/** Food court on f4: from the ring to the end wall. F, W 16:36 to 17:26, J 0:54 to 1:44. Its side of the ring is ESTIMATED from the order in W; its length (the pictures look longer) is what the building leaves. seats: the part between the low boards; south of it (x over 34.5) the aisle stays free for the way to the stair. */
-export const FOOD = { x: [20.6, 38.4], u: [59, 77.2], seats: { x: [22.9, 34.4], u: [58.75, 72.3] }, pillars: [[30.9, 62.5], [30.9, 68.95]] };
+/** Food court on f4, written in the frame that T4 turns: from the ring to the end wall on the street side. F, W 16:36 to 17:26, J 0:54 to 1:44. Its side of the ring is SEEN (W), its length is what the house has there, 33 m, close to what the pictures show. seats: the part between the low boards; south of it (x over 34.5) the aisle stays free for the way to the lifts and washrooms. */
+export const FOOD = { x: [20.6, 38.4], u: [59, 92.3], seats: { x: [22.9, 34.4], u: [58.75, 88.6] }, pillars: [[30.9, 62.5], [30.9, 68.95], [30.9, 75.4], [30.9, 81.85]] };
+/** The same as it lies in the house. */ export const FOODBOX = { x: [20, 37.8], u: [9.7, 43] };
+/** The play zone at the hill end of f4: line of its red gate, depth. W 15:22, J 0:23; the depth nobody has shown. */
+export const PLAY = { x: [20.5, 40.5], u: [87, 98.6] };
 /** Clad pillars standing free at the corners of the openings, on every floor. H, W. */
 export const PILLARS = [[24.45, 12.75], [36.25, 12.75], [24.45, 21.95], [36.25, 21.95], [24.45, 37.15], [36.25, 37.15], [23.85, 62.05], [35.45, 62.05]];
 /** Boards on the edges of the entrance hall. H (2019) and W (2025) show other ones every time, so these are plain and made up, in the colours seen. [floor, side, colour, colour 2] */

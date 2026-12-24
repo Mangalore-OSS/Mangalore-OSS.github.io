@@ -26,6 +26,8 @@ export const RAIL = { bay: 4.9, solid: 0.95, post: 1.95 };
 export const COURTLEVEL = 29.1, AX = [Math.sin(165.2 * Math.PI / 180), Math.cos(165.2 * Math.PI / 180)], SIDE = [-AX[1], AX[0]]; // AX points south, SIDE east
 export const onCourt = ([e, n], a, b) => [e + AX[0] * a + SIDE[0] * b, n + AX[1] * a + SIDE[1] * b];
 export const SOUTHCOURT = { mid: [40, -307.2], half: [14, 7.5] }, NORTHCOURT = { P: [[18.2, -259.2], [35.3, -257.2], [42.9, -283], [24.9, -287.6]], mid: [30.6, -272.4], rows: [-8.9, 0.2, 9.2] };
+/** Thin lamp mast between the courts and the paved ground, foot and height [drone] 0:16 to 0:24. Place good to about 3 m; height and number of lamps ESTIMATED. */
+export const COURTMAST = [44.6, -285.4, 9];
 /** Red stage at the south end of the courts, a star with uneven points [sat]; steps round it [drone] 0:20. */
 export const STAR = [[31.3, -334.8], [34.9, -332.4], [36.3, -330.8], [38.9, -329.7], [43.6, -328.6], [44.7, -332.6], [45.1, -339.8], [40.3, -342.4], [38.2, -346], [32.4, -345.7], [35.6, -342.4], [36, -339.1], [33.8, -336.2]];
 /** Hoops: foot e, n, which way they look (1: south, -1: north), colour of the arms. Feet from [drone] 0:16, checked with [sat]; the yellow arms and a blue board are there in [drive] 2:22 too. */

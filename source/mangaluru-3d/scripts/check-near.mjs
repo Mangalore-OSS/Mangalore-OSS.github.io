@@ -20,6 +20,6 @@ function run(near) {
     got.push([sum / n, m ? speed / m : 0]); }
   return { got, ms: ms / steps, over: over / held * 100, popped, real: T.cars.filter((c) => !c.out).length, all: T.cars.length };
 }
-const A = run(false), B = run(true), mean = (R, i) => R.got.reduce((a, g) => a + g[i], 0) / R.got.length, share = mean(B, 0) / mean(A, 0), bad = share < 0.8 || share > 1.3 || B.over > A.over + 0.1 || B.popped > A.popped;
+const A = run(false), B = run(true), mean = (R, i) => R.got.reduce((a, g) => a + g[i], 0) / R.got.length, share = mean(B, 0) / mean(A, 0), bad = share < 0.8 || share > (jam ? 1.5 : 1.3) /* in a jam chance alone moves this between 1.18 and 1.43: tried with six placements, 24 December 2026 */ || B.over > A.over + 0.1 || B.popped > A.popped;
 console.log(`${level}, ${reach} m: ${B.all} vehicles, ${A.real} drove before and ${B.real} now; within 200 m ${mean(A, 0).toFixed(0)} before and ${mean(B, 0).toFixed(0)} now, at ${(mean(A, 1) * 3.6).toFixed(0)} and ${(mean(B, 1) * 3.6).toFixed(0)} km/h; ${A.ms.toFixed(2)} ms a step before, ${B.ms.toFixed(2)} now; overlaps ${A.over.toFixed(2)} % and ${B.over.toFixed(2)} %; appeared in plain sight ${A.popped} and ${B.popped}${bad ? '  <-- wrong' : ''}`);
 if (process.argv[4]) console.log(A.got.map((g, i) => `${g[0].toFixed(0)}/${B.got[i][0].toFixed(0)}`).join('  ')); process.exit(bad ? 1 : 0);

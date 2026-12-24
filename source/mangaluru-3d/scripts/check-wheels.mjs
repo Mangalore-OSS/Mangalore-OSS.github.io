@@ -3,13 +3,14 @@
 // node scripts/check-wheels.mjs [auto|car|bus]        about a minute and a half. Run it after changing ground, walls, kerbs or WHEELS in src/route/fence.js.
 // Wrong: the vehicle is held, touches something, or cannot leave its place.
 import { readFileSync } from 'node:fs';
+import { PARTS } from '../src/places/parts.js';
 import { hidden, sleep } from './hidden.mjs';
 import { toMetres } from '../src/geo.js';
 const only = process.argv[2], bad = [];
 const HILL = [[150, -462], [121, -468], [100, -474], [78, -475.5], [40, -472], [10, -467.5], [-20, -465.5], [-46, -468], [-64, -476], [-80, -489.5], [-103, -508.5]], WAYS = [
   { name: 'Light House Hill Road', by: ['auto', 'car', 'bus'], at: HILL },
   { name: 'on to the court of Lobo Prabhu', by: ['auto', 'car'], at: [[-64, -476], [-80, -489.5], [-103, -508.5], [-113, -517.5], [-124, -520]] },
-  { name: 'foot of College Road and the loop by the gate', by: ['auto', 'car', 'bus'], at: [[-20, -466], [-44, -462], [-42.4, -449.8], [-30.7, -433.7], [-18.8, -417.5], [-9, -406], [2, -404], [16, -406.5], [33, -410.5], [46, -416], [57, -429.5], [63.5, -445], [69, -458], [84, -474], [110, -470.5]] },
+  { name: 'foot of College Road and the loop by the gate', by: ['auto', 'car', 'bus'], at: [[-20, -466], [-40, -463.6], [-46.6, -458.6], [-45.4, -450.6], [-37.6, -441], [-31.2, -433.4], [-18.8, -417.5], [-9, -406], [2, -404], [16, -406.5], [33, -410.5], [46, -417.5], [52.4, -426.6], [56.7, -435], [59.8, -441], [62.6, -446.6], [68.6, -458], [84, -474], [110, -470.5]] }, // between the parked vehicles, not through them
 ];
 const tools = () => { const P = __drive.play, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), keys = (w, s, a, d) => { P.press('KeyW', w); P.press('KeyS', s); P.press('KeyA', a); P.press('KeyD', d); };
   window.__wheel = {
@@ -19,7 +20,7 @@ const tools = () => { const P = __drive.play, wrap = (a) => Math.atan2(Math.sin(
       return o; },
     stop() { keys(0, 0, 0, 0); P.press('Space', 1); for (let i = 0; i < 90; i++) P.update(1 / 60); P.press('Space', 0); },
     leave(dir) { const M = P.me, a = [M.e, M.n]; for (let i = 0; i < 260 && Math.hypot(M.e - a[0], M.n - a[1]) < 4; i++) { keys(dir > 0, dir < 0, 0, 0); P.update(1 / 60); } const d = Math.hypot(M.e - a[0], M.n - a[1]); keys(0, 0, 0, 0); return d; } }; return 1; };
-const at = ([e, n]) => `${e.toFixed(1)}, ${n.toFixed(1)}`, settled = '!__drive.bg.busy&&__drive.places().every((s)=>s.metres===null||s.full||s.metres>=70||s.id.endsWith("in"))'; let H;
+const at = ([e, n]) => `${e.toFixed(1)}, ${n.toFixed(1)}`, settled = `!__drive.bg.busy&&__drive.places().every((s)=>s.metres===null||s.full||s.id.endsWith("in")||s.metres>=(${JSON.stringify(Object.fromEntries(PARTS.map((p) => [p.id, p.r])))})[s.id]-1)`; let H;
 try {
   const t0 = Date.now(); H = await hidden(); await H.open('?view=hill&detail=full'); await H.until('__drive.stats.whole&&!__drive.bg.busy', 90000, 'the streets'); await H.js("window.addEventListener('error',(e)=>{window.__stopped||=((e.error&&e.error.stack)||e.message).split('\\n').slice(0,4).join(' ')});__drive.fleet.setAmount(0);__drive.people?.setAmount(0);1"); await H.js(`(${tools})()`); console.log(`ready after ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   // play.put sets a vehicle down on the nearest lane of the traffic, and there is none up here: sit down as the race does, exactly on the spot.

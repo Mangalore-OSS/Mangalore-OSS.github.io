@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { rr, rnd, pick } from '../textures.js';
 import { on } from '../route/parts.js';
-import { inside } from './aloysius.area.js';
+import { inside, burns } from './aloysius.area.js';
 import './aloysius.hill.art.js';
 import * as D from './aloysius.hill.data.js';
 import { H, lay, line, stripes, kerb, lamp, wires, trafo, rail, stand, every, litter, turned, walk, shift, dist } from './aloysius.hill.kit.js';
@@ -19,8 +19,8 @@ import { LAMPS as PARKLAMPS } from './tagorepark.data.js';
 import { paved } from './tagorepark.js';
 import { way, hardWay } from './aloysius.hill.way.js';
 
-/** What burns at night: the street lamps [e, n, arm, height] and the lamps of the park. Which street lamps really burn is in no picture: all of them, ESTIMATED. */
-export const LAMPS = [...D.LAMPS.map(([e, n, arm, H]) => ({ e, n, H, arm, basis: 'estimated' })), ...PARKLAMPS];
+/** What burns at night: the street lamps [e, n, arm, height], the lamps of the park and the two lanterns of Gate 1. Which street lamps really burn is in no picture: all of them, ESTIMATED. */
+export const LAMPS = [...D.LAMPS.map(([e, n, arm, H]) => ({ e, n, H, arm, basis: 'estimated' })), ...PARKLAMPS, ...[D.GATE1.a, D.GATE1.b].map(([e, n]) => burns(e, n, 3, 0.3, true))];
 const ROAD = '#958f85', PAVE = '#827a71', RED = '#a5695a', EARTH = new THREE.Color(0.78, 1.02, 1), MAIN = [...D.SK, ...[...D.LE2].reverse().slice(0, 5), ...[...D.NKM].reverse(), ...[...D.NKW.slice(0, 8)].reverse()], LOOP = [...D.NKW.slice(7), ...D.LE1, ...D.LE2.slice(0, 10), ...D.LW, ...[...D.CE].reverse().slice(1)];
 const HARD = [MAIN, LOOP, D.ISLAND, D.LOT, D.TANKLANE], hard = (e, n) => HARD.some((P) => inside(P, e, n)) || hardWay(e, n);
 const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];

@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "What joins two places in a building: stairs, escalators, lifts, doors, gates",
+  "description": "One record beside the shape of the thing, under the same id. First made for Xavier Block, then used for the City Centre mall. The records stand in src/places/<building>.ways.js as WAYS; src/ways.js finds the way with them, src/lift.js moves the lifts, and the dataset holds them as the layer ways.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "joins",
+    "who",
+    "basis"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)*$",
+      "description": "From big to small: building.floor.thing, for example xavierblock.b3.stair. The shape carries the same name as its tag."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "stair",
+        "steps",
+        "escalator",
+        "lift",
+        "door",
+        "gate",
+        "passage"
+      ],
+      "description": "stair: inside a building, between floors. steps: outdoors or a few in front of a door. escalator: a stair that runs. lift: a cabin that stops at floors."
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "joins": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 40,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)*$"
+      },
+      "description": "The places it joins: xavierblock.f2, xavierblock.f4.terrace. f0 is the floor of the main entrance, f1 the one above, b1 the one below. A lift names every floor where it stops."
+    },
+    "line": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 400,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        }
+      },
+      "description": "The way somebody walks along it, from the first place to the last: [east, north, height] in metres of the scene."
+    },
+    "who": {
+      "description": "Who may use it: 'all', or a list of kinds of people: ['staff']."
+    },
+    "rule": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "What a sign on it says."
+    },
+    "shut": {
+      "type": "boolean",
+      "description": "It is there, but nobody can go through."
+    },
+    "seconds": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 900
+    },
+    "risers": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "description": "stair, steps: how many steps."
+    },
+    "rise": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 0.4,
+      "description": "stair, steps: height of one."
+    },
+    "flights": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "stair: steps in each flight."
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)*$"
+      },
+      "description": "Tags of the shapes that move or are counted."
+    },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ]
+      },
+      "description": "escalator: one word for each belt, from left to right as somebody stands at its foot."
+    },
+    "wide": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.4,
+      "description": "escalator: width of one belt."
+    },
+    "speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10,
+      "description": "escalator: along the slope, usually 0.5 m/s. lift: going up or down."
+    },
+    "stops": {
+      "type": "array",
+      "minItems": 2,
+      "description": "lift: one for each floor, from the lowest up.",
+      "items": {
+        "type": "object",
+        "required": [
+          "place",
+          "floor",
+          "button",
+          "y",
+          "at"
+        ],
+        "properties": {
+          "place": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9]+)*$"
+          },
+          "floor": {
+            "type": "string",
+            "pattern": "^[bf]\\d+$"
+          },
+          "button": {
+            "type": "string",
+            "description": "What stands on the button."
+          },
+          "y": {
+            "type": "number",
+            "description": "Height above f0."
+          },
+          "at": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "cabin": {
+      "type": "object",
+      "required": [
+        "x",
+        "d",
+        "h"
+      ],
+      "properties": {
+        "x": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "d": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "h": {
+          "type": "number",
+          "minimum": 1.8,
+          "maximum": 4
+        }
+      },
+      "description": "lift: inside of the cabin, across and behind the doors."
+    },
+    "door": {
+      "type": "object",
+      "required": [
+        "x",
+        "h",
+        "seconds"
+      ],
+      "properties": {
+        "x": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "h": {
+          "type": "number",
+          "minimum": 1.8,
+          "maximum": 4
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 8
+        }
+      },
+      "description": "lift: opening of the doors, and how long they take."
+    },
+    "gain": {
+      "type": "number",
+      "description": "lift: how fast it picks up speed."
+    },
+    "hold": {
+      "type": "number",
+      "description": "lift: seconds the doors stay open."
+    },
+    "holds": {
+      "type": "integer",
+      "description": "lift: how many people fit."
+    },
+    "rest": {
+      "type": "string",
+      "description": "lift: the floor where it waits."
+    },
+    "set": {
+      "type": "string"
+    },
+    "mid": {
+      "type": "number"
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "seen",
+        "told",
+        "estimated"
+      ],
+      "description": "seen: in a picture. told: by somebody who knows the building. estimated: neither."
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 400
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "stair"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "steps"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "escalator"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line",
+          "runs",
+          "speed"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "lift"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "stops",
+          "cabin",
+          "door",
+          "speed",
+          "hold",
+          "rest"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "door"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "gate"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "passage"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "line"
+        ]
+      }
+    }
+  ]
+}

@@ -2,14 +2,15 @@
 // The shape of a part is found by its tag (src/tags.js) under the same id. The record of what it does is pure data in the place's own `*.ways.js` file, so that people in the scene, the walker and the open dataset all use the same one.
 //
 // One record: { id, kind, joins: [place, place ...], ... }
-//   kind    'stair' | 'steps' | 'lift' | 'door' | 'gate' | 'passage'
+//   kind    'stair' | 'steps' | 'escalator' | 'lift' | 'door' | 'gate' | 'passage'
 //   joins   names of the places it joins, from big to small like every id: 'xavierblock.f2', 'xavierblock.f4.terrace'
 //   line    the way somebody walks along it, from the first place to the last: [[e, n, h] ...] in metres of the scene
 //   seconds time it takes to go through, if it cannot be worked out from the line
 //   who     who may use it: 'all', or a list of kinds of people ('staff')
 //   parts   ids of the tags that move or are counted: steps, leaves of a door
 //   basis   how it is known: 'seen', 'told', 'estimated'; note says the rest
-// A stair adds risers and rise. A lift adds stops [{ place, button, y, at }], cabin, door, speed and hold (src/lift.js moves it).
+// Every field with its limits: schemas/building-way.schema.json. Check: node scripts/check-ways.mjs
+// A stair adds risers and rise. An escalator adds runs (up or down, one word for each belt from the left), speed and wide. A lift adds stops [{ place, button, y, at }], cabin, door, speed and hold (src/lift.js moves it).
 
 const PACE = 1.2, STEP = 0.55; // metres a second on the level; seconds for one riser
 const long = (L) => { let d = 0; for (let i = 1; i < L.length; i++) d += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); return d; };
@@ -17,6 +18,7 @@ const long = (L) => { let d = 0; for (let i = 1; i < L.length; i++) d += Math.hy
 export function cost(w, a, b, who = 'all') {
   if (a === b || !w.joins.includes(a) || !w.joins.includes(b) || w.shut) return null; if (w.who && w.who !== 'all' && !w.who.includes(who)) return null;
   if (w.kind === 'lift') { const y = (p) => w.stops.find((s) => s.place === p).y; return 12 + 2 * w.door.seconds + Math.abs(y(a) - y(b)) / w.speed; }
+  if (w.kind === 'escalator') { const up = w.line.at(-1)[2] > w.line[0][2] === (a === w.joins[0]); return w.runs.includes(up ? 'up' : 'down') ? long(w.line) / w.speed : null; } // standing still on the belt
   return w.seconds ?? Math.max(w.line ? long(w.line) / PACE : 2, (w.risers || 0) * STEP);
 }
 /** Quickest way from place to place: [{ way, from, to, seconds }], or null. o: who, not (kinds to leave out). */

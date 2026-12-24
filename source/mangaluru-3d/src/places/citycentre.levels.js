@@ -5,7 +5,7 @@
 // The same storeys on a corner pillar of the entrance hall (photo sphere H) come out equal to each other within 6 %. MEASURED to about 0.3 m a storey; only the sameness of the storeys is better known than that.
 // Not counted here: a lower ground floor and the basement shop (Pantaloons), reached by escalators down; not built.
 import { groundHeight } from '../terrain.js';
-import { SILL } from './citycentre.back.data.js';
+import { SILL, TOP } from './citycentre.back.data.js';
 export const DECK = 2.6, UP = 1.5, STOREY = 4.2, CLEAR = 3.2;
 /** Height of f0 in the city: over the pavement in front. */ export const BASE = groundHeight(-315, -478) + DECK + UP;
 const SRC = ['ring', 'hall', 'walk'], MEA = 'measured from photo spheres to about 0.3 m a storey';
@@ -17,7 +17,9 @@ export const LEVELS = [
   { id: 'f3', name: 'third floor', y: 3 * STOREY, clear: CLEAR, seen: 'yes', basis: MEA, src: SRC },
   { id: 'f4', name: 'fourth floor, with the food court', y: 4 * STOREY, clear: 3.05, seen: 'yes', basis: MEA, src: ['ring', 'food', 'walk'] },
   { id: 'f5', name: 'fifth floor, with the way to City Centre Road', y: +(SILL - BASE).toFixed(2), clear: 3.05, seen: 'yes', basis: 'seen in the walk; its height is that of the back doors on City Centre Road, which lies one storey over the food court (Street View altitude, whole metres)', src: ['walk'] },
+  { id: 'f7', name: 'seventh floor: car park on the roof, with the bowling alley', y: +(TOP - BASE).toFixed(2), clear: 3.3, seen: 'yes', basis: 'told by the project owner; the listings of the bowling alley say "7th floor, car parking"; deck, sheds and the hut over the escalators seen from the air. Its height is the top of the walls on City Centre Road, two storeys over the back doors (Street View, about 1 m)', src: ['air', 'listing'] },
 ];
+// The sixth floor, between the fifth and the roof, is passed by the long escalators without a stop; nobody has shown it.
 // f4: the pictures show about 3.3 m; the roof of the outside leaves 3.05. The golden disc over the round hall sits 0.65 m above that ceiling, in the pictures about 1 m.
 export const DISC = 3.7;
 export const level = (id) => LEVELS.find((l) => l.id === id);

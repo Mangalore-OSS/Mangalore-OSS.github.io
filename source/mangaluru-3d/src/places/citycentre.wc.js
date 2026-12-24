@@ -1,0 +1,57 @@
+// City Centre mall: washrooms, and the red signs that lead to them.
+// SEEN: the hanging signs with white figures on red discs and an arrow at the end (W 10:13 on f2, 19:01 and 19:05 on f4, 19:38 and 19:44 on f5); what they point to, see citycentre.up.data.js.
+// ESTIMATED: the rooms. One clip of about 2018 shows a washroom of this mall: beige panel doors, a long mirror, a white hand dryer (https://www.youtube.com/watch?v=AnE7FXp9kN4 at 1:32, looked at 2026-12-23). Everything else is the ordinary way such rooms are.
+import { floor, askew, C } from './citycentre.kit.js';
+import { level } from './citycentre.levels.js';
+import { WC, inFrame } from './citycentre.up.data.js';
+import { ART } from '../route/art.js';
+
+const RED = '#c8432a', DARK = '#3a2622', TILE = '#cfcabf', DOOR = '#cdb892', H0 = 2.75;
+/** White figures of a sign, drawn within a disc of radius r. */
+const FIG = {
+  man(x, r) { x.beginPath(); x.arc(0, -r * 0.52, r * 0.13, 0, 7); x.fill(); x.fillRect(-r * 0.2, -r * 0.34, r * 0.4, r * 0.5); x.fillRect(-r * 0.17, r * 0.1, r * 0.14, r * 0.5); x.fillRect(r * 0.03, r * 0.1, r * 0.14, r * 0.5); },
+  woman(x, r) { x.beginPath(); x.arc(0, -r * 0.52, r * 0.13, 0, 7); x.fill(); x.beginPath(); x.moveTo(-r * 0.1, -r * 0.34); x.lineTo(r * 0.1, -r * 0.34); x.lineTo(r * 0.3, r * 0.26); x.lineTo(-r * 0.3, r * 0.26); x.fill(); x.fillRect(-r * 0.15, r * 0.24, r * 0.11, r * 0.36); x.fillRect(r * 0.04, r * 0.24, r * 0.11, r * 0.36); },
+  wc(x, r) { x.save(); x.scale(0.82, 0.82); x.translate(-r * 0.36, 0); FIG.man(x, r); x.translate(r * 0.76, 0); FIG.woman(x, r); x.restore(); },
+  lift(x, r) { x.lineWidth = r * 0.08; x.strokeRect(-r * 0.36, -r * 0.18, r * 0.72, r * 0.7); for (const a of [-0.2, 0, 0.2]) { x.beginPath(); x.arc(a * r, -r * 0.02, r * 0.07, 0, 7); x.fill(); x.fillRect(a * r - r * 0.07, r * 0.07, r * 0.14, r * 0.4); } for (const [a, s] of [[-0.18, -1], [0.18, 1]]) { x.beginPath(); x.moveTo(a * r - r * 0.13, -r * 0.42); x.lineTo(a * r + r * 0.13, -r * 0.42); x.lineTo(a * r, -r * 0.42 + s * r * 0.24); x.fill(); } },
+  water(x, r) { x.beginPath(); x.arc(-r * 0.1, -r * 0.42, r * 0.14, 0, 7); x.fill(); x.lineWidth = r * 0.16; x.beginPath(); x.moveTo(r * 0.02, -r * 0.3); x.lineTo(-r * 0.36, -r * 0.06); x.lineTo(-r * 0.36, r * 0.55); x.stroke(); x.fillRect(0, r * 0.02, r * 0.42, r * 0.12); x.fillRect(r * 0.14, r * 0.1, r * 0.14, r * 0.48); },
+  stair(x, r) { x.lineWidth = r * 0.1; x.beginPath(); x.moveTo(-r * 0.5, r * 0.44); for (let i = 0; i < 3; i++) { x.lineTo(-r * 0.5 + (i + 0.6) * r * 0.3, r * 0.44 - i * r * 0.26); x.lineTo(-r * 0.5 + (i + 0.6) * r * 0.3, r * 0.18 - i * r * 0.26); } x.lineTo(r * 0.5, -r * 0.34); x.stroke(); x.beginPath(); x.arc(-r * 0.12, -r * 0.46, r * 0.13, 0, 7); x.fill(); },
+  food(x, r) { x.lineWidth = r * 0.09; x.beginPath(); x.arc(0, 0, r * 0.3, 0, 7); x.stroke(); x.fillRect(-r * 0.56, -r * 0.4, r * 0.1, r * 0.8); x.fillRect(r * 0.46, -r * 0.4, r * 0.1, r * 0.8); },
+  car(x, r) { x.fillRect(-r * 0.5, -r * 0.05, r, r * 0.3); x.fillRect(-r * 0.32, -r * 0.32, r * 0.64, r * 0.3); for (const a of [-0.28, 0.28]) { x.beginPath(); x.arc(a * r, r * 0.3, r * 0.12, 0, 7); x.fill(); } },
+};
+Object.assign(ART, {
+  /** Hanging sign: o.icons from left to right, o.left / o.right: arrow at that end, 'up' for straight on. */
+  ccsign(x, W, H, o) { x.fillStyle = DARK; x.fillRect(0, 0, W, H); const L = o.icons, a = [o.left, o.right].filter(Boolean).length, w = W / (L.length + a); let X = o.left ? w : 0;
+    const arrow = (cx, t) => { x.fillStyle = RED; x.fillRect(cx - w / 2, 0, w, H); x.save(); x.translate(cx, H / 2); x.rotate({ left: Math.PI, right: 0, up: -Math.PI / 2 }[t]); x.fillStyle = '#fbf4ea'; const r = Math.min(w, H) * 0.3; x.fillRect(-r, -r * 0.2, r * 1.2, r * 0.4); x.beginPath(); x.moveTo(r * 0.05, -r * 0.75); x.lineTo(r, 0); x.lineTo(r * 0.05, r * 0.75); x.fill(); x.restore(); };
+    if (o.left) arrow(w / 2, o.left); if (o.right) arrow(W - w / 2, o.right); for (const i of L) { const r = Math.min(w, H) * 0.42; x.save(); x.translate(X + w / 2, H / 2); x.fillStyle = RED; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.fillStyle = x.strokeStyle = '#fbf4ea'; FIG[i](x, r * 1.05); x.restore(); X += w; } },
+});
+/** Sign on two rods at plan point (x, u), read by somebody who walks toward d; back: what the other side shows. */
+export function sign(k, S, y, H, at, d, o, back) { askew(k, at, d, y); const w = 0.36 * (o.icons.length + (o.left ? 1 : 0) + (o.right ? 1 : 0)), h = 0.36, y0 = 2.38; k.box('ccgloss', -w / 2, y0, -0.03, w, h, 0.06, DARK); for (const s of [-1, 1]) k.box('ccsteel', s * w * 0.38 - 0.005, y0 + h, -0.005, 0.01, H - y0 - h, 0.01, '#5a5d60'); S.add(k.m, -w / 2, y0, 0.034, w, h, { art: 'ccsign', t: '', ...o }); if (back) { askew(k, at, [-d[0], -d[1]], y); S.add(k.m, -w / 2, y0, 0.034, w, h, { art: 'ccsign', t: '', ...back }); } }
+
+/** One washroom: what is on the wall at `side` (s of that wall, way it looks along s), cubicles at the far end. */
+function room(k, S, [s0, s1], men) {
+  const q0 = 1.2, q1 = 1.2 + WC.deep, B = (m, q, y, s, w, h, l, c) => k.box(m, q, y, -s - l, w, h, l, c); // w across, l along
+  B('ccfloor', q0, 0, s0, q1 - q0, 0.012, s1 - s0, '#8f8a82'); for (let q = q0 + 0.6; q < q1; q += 0.6) B('ccfloor', q, 0.012, s0, 0.008, 0.002, s1 - s0, '#6f6a62'); for (let s = s0 + 0.6; s < s1; s += 0.6) B('ccfloor', q0, 0.012, s, q1 - q0, 0.002, 0.008, '#6f6a62');
+  for (const [q, s, w, l] of [[q0, s0 - 0.1, q1 - q0, 0.1], [q0, s1, q1 - q0, 0.1], [q1, s0 - 0.1, 0.1, s1 - s0 + 0.2]]) { B('ccgloss', q, 0, s, w, 2.1, l, TILE); B('ccwall', q, 2.1, s, w, H0 - 2.1, l, C.white); } B('ccwall', q0, H0, s0, q1 - q0, 0.05, s1 - s0, C.white); for (const q of [2.4, 4.8]) B('cclit', q0 + q, H0 - 0.03, s0 + 1, 0.3, 0.03, s1 - s0 - 2, '#f6f8f6');
+  // cubicles: beige panel doors on steel feet, one a little open
+  const n = men ? 4 : 5, w = (s1 - s0) / n, f = q1 - 1.5; for (let i = 0; i < n; i++) { const a = s0 + i * w; if (i) B('ccwall', f, 0.14, a - 0.012, 1.5, 1.96, 0.024, DOOR); B('ccwall', f - 0.03, 0.1, a + 0.02, 0.035, 2, 0.14, '#b8a27c'); const open = i === 2; if (open) { const m = k.m; k.m = m.clone(); k.box('ccwall', f, 0.14, -a - 0.19, 0.62, 1.94, 0.03, DOOR); k.m = m; } else { B('ccwall', f - 0.025, 0.14, a + 0.17, 0.03, 1.94, w - 0.2, DOOR); for (const y of [0.55, 1.2]) B('ccwall', f - 0.032, y, a + 0.27, 0.008, 0.5, w - 0.4, '#dccaa8'); B('ccsteel', f - 0.045, 1.02, a + w - 0.16, 0.02, 0.05, 0.05, C.steel); B('cclit', f - 0.047, 1.1, a + w - 0.15, 0.01, 0.03, 0.03, i % 2 ? '#c8432a' : '#4a9a5a'); }
+    B('ccgloss', q1 - 0.62, 0, a + w / 2 - 0.18, 0.5, 0.4, 0.36, '#eceae4'); B('ccgloss', q1 - 0.2, 0.4, a + w / 2 - 0.2, 0.18, 0.42, 0.4, '#eceae4'); }
+  // basins under a long mirror on the wall away from the door, soap, paper, a hand dryer, a bin
+  { const a = men ? s0 + 1.35 : s1 - 0.55, sgn = men ? 1 : -1; void sgn; if (!men) { B('ccgloss', 1.7, 0.78, a, 3.4, 0.06, 0.55, '#3a3634'); B('ccwall', 1.7, 0.62, a + 0.03, 3.4, 0.16, 0.03, '#8a7a66'); B('ccsteel', 1.7, 1.1, s1 - 0.012, 3.4, 0.95, 0.012, '#dfe6e8'); for (let i = 0; i < 3; i++) { const q = 2.2 + i * 1.1; B('ccgloss', q - 0.22, 0.835, a + 0.1, 0.44, 0.012, 0.34, '#f2f0ea'); B('ccwall', q - 0.16, 0.845, a + 0.15, 0.32, 0.004, 0.24, '#b9b7b0'); k.tube('ccsteel', [[q, 0.84, -a - 0.48], [q, 1.02, -a - 0.48], [q, 1.02, -a - 0.32]], 0.013, C.steel, 6); } B('ccgloss', 5.35, 1.15, s1 - 0.2, 0.3, 0.3, 0.2, '#f2f1ec'); B('ccgloss', 5.4, 1.1, s1 - 0.16, 0.2, 0.05, 0.12, '#b8bcbe'); B('ccgloss', 5.3, 0, s1 - 0.36, 0.32, 0.6, 0.32, '#4a4d50'); }
+    else { for (let i = 0; i < 3; i++) { const q = 2 + i * 0.8; B('ccgloss', q - 0.17, 0.5, s1 - 0.3, 0.34, 0.62, 0.3, '#eceae4'); B('ccgloss', q - 0.12, 0.62, s1 - 0.31, 0.24, 0.36, 0.012, '#c9c7c0'); B('ccwall', q + 0.36, 0.45, s1 - 0.42, 0.03, 0.9, 0.42, '#b8a27c'); B('ccsteel', q - 0.04, 1.3, s1 - 0.03, 0.08, 0.1, 0.03, C.steel); } B('ccgloss', 3.2, 0.78, s0, 3.2, 0.06, 0.55, '#3a3634'); B('ccsteel', 3.2, 1.1, s0, 3.2, 0.95, 0.012, '#dfe6e8'); for (let i = 0; i < 3; i++) { const q = 3.7 + i * 1.05; B('ccgloss', q - 0.22, 0.835, s0 + 0.1, 0.44, 0.012, 0.34, '#f2f0ea'); B('ccwall', q - 0.16, 0.845, s0 + 0.16, 0.32, 0.004, 0.24, '#b9b7b0'); k.tube('ccsteel', [[q, 0.84, -s0 - 0.07], [q, 1.02, -s0 - 0.07], [q, 1.02, -s0 - 0.23]], 0.013, C.steel, 6); } B('ccgloss', 2.6, 1.15, s0, 0.3, 0.3, 0.2, '#f2f1ec'); B('ccgloss', 2.6, 0, s0 + 0.04, 0.32, 0.6, 0.32, '#4a4d50'); } }
+  void S;
+}
+export function* washrooms(k, S) {
+  for (const w of WC.at) for (const f of w.floors) {
+    const l = level(f), D = WC.door; k.place = `citycentre.${f}`; askew(k, w.o, w.d, l.y); const end = k.open('washrooms', { name: 'washrooms' }), B = (m, q, y, s, a, h, b, c) => k.box(m, q, y, -s - b, a, h, b, c), L = WC.long;
+    B('ccfloor', -1, 0, 0, 2.2, 0.012, L, '#a39a8c'); B('ccwall', -1, H0, 0, 2.2, 0.05, L, C.white); B('ccwall', -1.12, H0, -0.02, 2.3, l.clear - H0 + (f === 'f5' ? 0 : 0.2), 0.12, C.cream); for (const [q, a, b] of [[-1.12, 0, L], [1, 0, WC.women[0] + 0.25], [1, WC.women[0] + 0.25 + D, WC.men[0] + 0.25], [1, WC.men[0] + 0.25 + D, L]]) { B('ccgloss', q, 0, a, 0.12 + (q > 0 ? 0.08 : 0), 1.2, b - a, TILE); B('ccwall', q, 1.2, a, 0.12 + (q > 0 ? 0.08 : 0), H0 - 1.2, b - a, C.white); B('ccgloss', q + (q > 0 ? -0.006 : 0.114), 1.18, a, 0.012, 0.05, b - a, '#7c1a1e'); }
+    B('ccwall', -1.12, 0, L, 2.4, H0, 0.12, C.white); for (const s of [2.4, 7.4, 12.4]) B('cclit', -0.5, H0 - 0.03, s, 1, 0.03, 0.3, '#f6f8f6'); for (const [a, art] of [[WC.women[0], 'woman'], [WC.men[0], 'man']]) { B('ccwall', 1, 2.1, a + 0.25, 0.2, H0 - 2.1, D, C.white); for (const s of [a + 0.21, a + 0.25 + D]) B('ccwall', 0.98, 0, s, 0.24, 2.1, 0.04, '#b8a27c'); const m = k.m; k.m = m.clone(); askew(k, inFrame(w, 1, a + 0.25 + D + 0.42), [w.d[1] || 0, -w.d[0]], l.y); k.box('ccgloss', -0.19, 1.5, 0, 0.38, 0.38, 0.02, RED); S.add(k.m, -0.17, 1.52, 0.024, 0.34, 0.34, { art: 'ccsign', t: '', icons: [art] }); k.m = m; }
+    // steel water cooler with paper cups by the way in
+    B('ccsteel', -0.98, 0, 1.2, 0.42, 1.2, 0.8, '#aeb2b4'); B('ccgloss', -0.55, 0.78, 1.3, 0.02, 0.3, 0.6, '#3a3d40'); for (const s of [1.42, 1.66]) k.tube('ccsteel', [[-0.55, 1, -s], [-0.46, 1, -s], [-0.46, 0.94, -s]], 0.012, C.steel, 6); B('ccgloss', -0.98, 1.2, 1.45, 0.3, 0.02, 0.3, '#d8d6cf');
+    room(k, S, WC.women, false); room(k, S, WC.men, true); end(); yield null;
+  }
+  // the signs: at the mouth of the passage and where one comes from the escalators
+  const end = (() => { k.place = 'citycentre'; floor(k); return k.open('waysigns', { name: 'waysigns' }); })();
+  for (const f of ['f1', 'f2', 'f3', 'f4']) { const l = level(f); sign(k, S, l.y, l.clear, [22.1, 30.4], [0, 1], { icons: ['wc', 'water', 'lift'], left: 'left' }, { icons: ['wc', 'water', 'lift'], right: 'right' }); sign(k, S, l.y, l.clear, [22.3, 58.6], [0, -1], { icons: ['lift', 'wc', 'water', ...(f === 'f4' ? ['food'] : [])], right: 'up' }, { icons: ['stair', 'lift'], right: 'up' }); }
+  { const l = level('f4'); sign(k, S, l.y, l.clear, [36.6, 76.2], [0, -1], { icons: ['stair', 'lift'], left: 'left' }, { icons: ['stair', 'car'], left: 'up' }); } // W 19:01
+  { const l = level('f5'); sign(k, S, l.y, l.clear, [42.6, 96.2], [0, 1], { icons: ['stair', 'car'], left: 'left' }, { icons: ['lift', 'wc', 'water'], right: 'up' }); sign(k, S, l.y, l.clear, [37.6, 87.2], [0, -1], { icons: ['lift', 'stair', 'water', 'wc'], left: 'up' }); } end(); yield null;
+}

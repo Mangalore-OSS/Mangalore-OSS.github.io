@@ -61,6 +61,8 @@ A place that is only roughly right is not done. Fewer metres, finished, are bett
 
 ## A building with its inside (Xavier Block)
 
+The public copy leaves the inside of Xavier Block out; there, look at `citycentre.*` for a building that is cut in the same way.
+
 One file per building is not enough once floors and rooms are drawn. The name then goes from big to small: **place . building . floor . room**.
 
 | File | Holds |
@@ -102,6 +104,7 @@ A place too heavy to stand all the time is one entry in `src/places/parts.js`. N
 | full | within `r` metres; goes 45 m further out, or sooner if more than 3 million triangles would stand | the place's own files |
 
 - `src/nearby.js` is the rule, `src/light.js` reads a light file, `src/lightbake.js` makes one: it looks at the full place from about eighty points around it and keeps what can be seen.
+- Until a square of the streets stands, light or full, `src/skeleton.js` shows its houses as plain blocks with a light sweeping over them. They come from the outline `p` and the height (`H`, or `fl`, `gh`, `fh`) in the list of buildings, so a new place gets them without any work. The first screen uses the same blocks.
 - An entry has `id`, `on` (the line it lies along), `r`, `load`, `light`. `inside: 'id'` marks the inside of a house: it has no light version and keeps its outside standing. `after: 'id'` marks a part that needs another one's ground first.
 - **After changing the outside of a big place, make its light version again**: `node scripts/bake-light.mjs xavier` (about 20 seconds; without a name: all). Look at both from the distance where they change over.
 - Whatever a place puts anywhere else than into its own group (lit boards, tags, pictures it paints) has to go with it: `forget()` in `aloysius.join.js`. A texture that must survive for a function gets `userData.own = true`.

@@ -9,7 +9,7 @@ const COMB = 0.5, D = 0.36, FLAT = BELT.speed * Math.cos(Math.PI / 6), BEAT = D 
 POSES.rider = (J, t, r, p) => { const s = POSES.stand(J, t, r, r[5] < 0.6 ? 0 : 3); return p.go > 0.02 ? mix(s, gait(J, p.phase || 0, WALK, r), p.go) : s; };
 /** The round of one pair: times at which each part begins, counted from the first step up. */
 const LOOPS = PAIRS.map((p) => {
-  const east = !p.turn && p.x > 29.6, out = east ? 0.12 : p.turn ? 0.5 : 0.7, lo = p.u0 + COMB, hi = p.u1 - COMB, ride = (hi - lo) / FLAT, way = 2 * (COMB + out) + Math.PI * R, on = (min, at) => at + Math.ceil((min - at) / BEAT) * BEAT, from = lo - D / 2, t0 = (lo - from) / FLAT, t1 = on(t0 + ride + way / WALK, (from - hi) / FLAT), t2 = on(t1 + ride + way / WALK, t0); return { p, out, lo, hi, ride, way, t0, t1, all: t2 - t0 };
+  const east = !p.turn && p.x > 29.6, out = east || p.turn ? 0.12 : 0.7, lo = p.u0 + COMB, hi = p.u1 - COMB, ride = (hi - lo) / FLAT, way = 2 * (COMB + out) + Math.PI * R, on = (min, at) => at + Math.ceil((min - at) / BEAT) * BEAT, from = lo - D / 2, t0 = (lo - from) / FLAT, t1 = on(t0 + ride + way / WALK, (from - hi) / FLAT), t2 = on(t1 + ride + way / WALK, t0); return { p, out, lo, hi, ride, way, t0, t1, all: t2 - t0 };
 });
 /** Where somebody is t seconds after the round began: [x, u, y, going 0..1]. */
 function where(L, t) {
