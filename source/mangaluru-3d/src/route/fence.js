@@ -49,11 +49,19 @@ const wide = (list) => list.map(({ pts, w }) => ({ P: pts, w: w / 2 + 2, E: Math
 export function wallsFor(e, n) { const D = 75, near = (o) => { const r = road(o.id), q = r.near(e, n); return q.d < D + Math.max(r.left, r.right) && q.s > (o.from ?? 0) - D && q.s < (o.to ?? r.length) + D; }; if (ALL.some((o) => PHONES(o) && near(o))) return 1; return ALL.some(near) || onWay(e, n) > -D || onWay(e, n, V) > -D ? 2 : 0; }
 /** Metres left on the ways for feet; two metres more than their width, so that nobody sticks to the edge. */
 function onWay(e, n, ways = W) { let best = -1e9; for (const { P, w, E, F, N, O } of ways) { if (e < E || e > F || n < N || n > O) continue; for (let i = 1; i < P.length; i++) { const [a, b] = P[i - 1], x = P[i][0] - a, y = P[i][1] - b, t = Math.max(0, Math.min(1, ((e - a) * x + (n - b) * y) / (x * x + y * y))), d = w - Math.hypot(a + x * t - e, b + y * t - n); if (d > best) best = d; } } return best; }
-/** Metres left before the edge of the open area: above 0 inside, below 0 outside. feet: people may go further off the road than wheels. walks: count the ways for feet as well. */
-export function room(e, n, feet = false, walks = feet) {
-  const side = feet ? 14 : 8, short = feet ? 1 : 3.5; let best = walks ? onWay(e, n) : feet ? -1e9 : onWay(e, n, V);
+/** The limits of each way of going. side = how far off the edge of a road one may be, short = how long before a closed end the middle of it stops (half its length and a little more).
+ *  All of WHEELS is open to everything on wheels: a bus may drive the loop by the college gate, but is too long for the corner at the foot of College Road (-46, -455) and has to shunt there. Everything here follows ALL above, so a street that is opened there is open to every way of going that fits. */
+export const LIMITS = { walk: { side: 14, short: 1, feet: true }, car: { side: 8, short: 3.5 }, auto: { side: 8, short: 3 }, bus: { side: 6, short: 6.5 } };
+/** Metres left before the edge of the open area: above 0 inside, below 0 outside. how: 'walk', 'car', 'auto', 'bus' (or true for feet, false for any wheels). walks: count the ways for feet as well. */
+export function room(e, n, how = 'car', walks = null) {
+  const M = LIMITS[how === true ? 'walk' : how || 'car'] || LIMITS.car, feet = !!M.feet, { side, short } = M; let best = feet ? ((walks ?? true) ? onWay(e, n) : -1e9) : onWay(e, n, V); if (!feet && walks) best = Math.max(best, onWay(e, n));
   for (const { r, a, b, sa, sb } of R) { const q = r.near(e, n), w = (q.r > 0 ? r.right : r.left) + side; let d = w - q.d; if (d <= best) continue;
     if (sa) d = Math.min(d, q.s - a - short - (q.s <= 0 ? q.over || 0 : 0)); if (sb) d = Math.min(d, b - short - q.s - (q.s >= r.length - 1e-6 ? q.over || 0 : 0)); if (d > best) best = d; }
+  return best;
+}
+/** The nearest place on an open street, a little in from its edge and from a closed end: where somebody on foot runs back to. */
+export function nearestStreet(e, n) {
+  let best = null; for (const { r, a, b, sa, sb } of R) { const q = r.near(e, n), s = Math.max(a + (sa ? 9 : 0.5), Math.min(b - (sb ? 9 : 0.5), q.s)); if (s < 0) continue; const x = Math.max(0.5 - r.left, Math.min(r.right - 0.5, q.r)), [E, N] = r.at(s, x), d = Math.hypot(E - e, N - n); if (!best || d < best.d) best = { e: E, n: N, h: r.at(s)[3], d, road: r.id, s }; }
   return best;
 }
 /** Where each closed end lies: {R, s, out}, out = 1 if the closed side is further along the road, -1 if it is back towards its start. */

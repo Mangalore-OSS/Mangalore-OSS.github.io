@@ -37,7 +37,7 @@ pnpm build     # writes visualization/mangaluru-3d
 | `?view=krrwest`, `pvs`, `xavier`, `hill` | a free look at the city |
 | `&hour=20`, `&sky=3`, `&detail=light` | time of day, weather 0 to 3, amount of detail |
 
-Keys: W A S D or arrows, C for inside and outside, R to be put back on the road.
+Keys: W A S D or arrows, C for inside and outside, R to be put back on the road. On foot, F gets you into a vehicle nearby: a parked car, auto or bus, or one that stands in the traffic. F again to get out. Two-wheelers and lorries cannot be driven yet, and every car drives like the small hatchback for now. At the edge of the open streets you run back by yourself and get into something if it stands close by.
 
 Vehicles dent and people bounce only while you play. That is part of the game, not of the record of the street: when you leave the game everything is whole again, and none of it is in the dataset.
 
