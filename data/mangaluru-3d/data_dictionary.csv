@@ -77,7 +77,7 @@ road-humps,seen_on,text,,yes,,"Date of the picture, not the day of looking."
 road-humps,looked,date,,yes,,The day the picture was looked at.
 road-humps,source,text,,yes,,Link that opens the picture.
 road-humps,basis_position,text,,yes,measured|estimated,measured = sighted from two places; estimated = judged from one picture.
-street-things,kind,text,,yes,parking-place|overhead-wires|footpath-width|advert|road-marking|building-age|drain|ground,"parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with."
+street-things,kind,text,,yes,parking-place|overhead-wires|footpath-width|advert|road-marking|building-age|drain|ground|street-furniture|access-aid,"parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with. street-furniture: a small fixed thing for everybody, one record each. access-aid: what helps somebody who walks badly, sees badly or uses a wheelchair."
 street-things,road,text,,yes,,Road it lies on or beside.
 street-things,what,text,,yes,,"Where it is and what it looks like, in plain words."
 street-things,name,text,,no,,"building-age: the name of the building, as written on it. Leave it out if it is the name of a shop or of a private person."
@@ -88,7 +88,12 @@ street-things,seen_count,number,,no,0 to 400,parking-place: how many stood there
 street-things,spaces,number,,no,1 to 5000,"parking-place: how many fit. Counted if bays are painted, else worked out from the length."
 street-things,basis_spaces,text,,no,counted|estimated,parking-place: how spaces is known.
 street-things,wires,text,,no,few|many|tangle,"overhead-wires: few = up to about five; many = more, still in order; tangle = bundles and loops."
-street-things,width_m,number,m,no,0.1 to 30,footpath-width: from the kerb to the wall.
+street-things,width_m,number,m,no,0.05 to 30,"footpath-width: from the kerb to the wall. drain: across the opening, the grate or the lid; for a round lid its diameter. street-furniture, access-aid: how wide it is."
+street-things,length_m,number,m,no,0.05 to 3000,"drain, street-furniture, access-aid: how long it is."
+street-things,height_m,number,m,no,0 to 10,"street-furniture, access-aid: how high it is, or how high the step is that a ramp takes away."
+street-things,depth_m,number,m,no,0 to 10,"drain: how deep an open one is, only if a picture shows its floor."
+street-things,basis_size,text,,no,measured|estimated,How the sizes are known.
+street-things,item,text,,no,bench|bin|bollard|railing|hydrant|cabinet|water-tap|post-box|notice-board|kerb-ramp|tactile-paving|handrail,"street-furniture: bench to notice-board. access-aid: kerb-ramp, tactile-paving or handrail."
 street-things,clear_m,number,m,no,0 to 30,footpath-width: what is left to walk on at the narrowest spot there.
 street-things,blocked_by,text,,no,,"footpath-width: what stands in the way: pole, goods, parked bikes."
 street-things,languages,text,,no,,"advert: languages on the board: Kannada, English."
@@ -97,6 +102,8 @@ street-things,marking,text,,no,lane-line|edge-line|stop-line|arrow|word|parking-
 street-things,year,number,,no,1500 to 2100,building-age: the year as written.
 street-things,read_from,text,,no,painted|carved|board|record,"building-age: where the year stands. record = not on the building but in a source, which source then links to. Never a guess from the style."
 street-things,form,text,,no,open|covered|grate|manhole|culvert,drain: which sort. An open one that people can step into is also an open-drain in road-damage.
+street-things,lid,text,,no,round|square|slabs|none,drain: shape of the cover. slabs = concrete plates in a row.
+street-things,carries,text,,no,rainwater|sewage|stream|water-supply|telephone|electricity|not-seen,"drain: what runs in it or what the lid belongs to, only if one can see or read it on the lid."
 street-things,surface,text,,no,asphalt|concrete|pavers|tiles|laterite|gravel|earth|sand|grass,ground: what one stands on.
 street-things,condition,text,,no,good|worn|broken|blocked|not-seen,"road-marking, drain, ground: its state. blocked: a drain filled with soil or rubbish."
 street-things,seen_on,text,,yes,,"Date of the picture, not the day of looking."

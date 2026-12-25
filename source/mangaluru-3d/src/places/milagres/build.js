@@ -48,7 +48,19 @@ const byNorth = (a, b, list) => { const L = len(a, b), x = (n) => Math.max(0, Ma
 function walk(k, s, n, a, b, weak = []) {
   const R = road('hampan-milagres'), at = (v) => { let best = 0, d = 1e9; for (let q = 0; q <= R.length; q += 0.1) { const e = Math.abs(R.at(q)[1] - v); if (e < d) { d = e; best = q; } } return best; }, p = at(s), q = at(n), A = [], K = [], N = Math.max(2, Math.round((p - q) / 3)); for (let i = 0; i <= N; i++) { const t = p + (q - p) * i / N; A.push(R.at(t, 3.82).slice(0, 2)); K.push(R.at(t, 3.58).slice(0, 2)); }
   const f = (v) => mix(a, b, (v - a[1]) / (b[1] - a[1])); tiles(k, A, [f(s), f(n)], { lift: 0.215, bands: 1.65, weak, tone: ['#57565a', '#5e5d60', '#525155', '#66646a', '#4c4c50'], red: ['#7d4a42', '#86514a', '#74443d'] }); stones(k, K, { h: 0.24, tone: ['#807c74', '#86827a', '#7b7770', '#8a867d'] });
-  for (let t = q + rr(2, 5); t < p - 1; t += rr(6.5, 9.5)) { const [e, m, , h] = R.at(t, 4.5); k.frame(e, terrainHeight(e, m) + 0.225, m, Math.PI / 2 - h); k.box('conc', -0.62, 0, -0.42, 1.24, 0.02, 0.84, '#aaa396'); for (const x of [-0.3, 0.3]) k.box('dark', x - 0.04, 0.021, -0.03, 0.08, 0.004, 0.06, '#4a463f'); }
+  for (let t = q + rr(2, 5); t < p - 1; t += rr(6.5, 9.5)); // keeps the run of chance as it was, so that nothing after it moves
+  for (const [e, m] of SLABS) if (m > s && m <= n) { k.frame(e, terrainHeight(e, m) + 0.225, m, along(e, m)); k.box('conc', -0.525, 0, -0.425, 1.05, 0.02, 0.85, '#aaa396'); for (const x of [-0.27, 0.27]) k.box('dark', x - 0.04, 0.021, -0.03, 0.08, 0.004, 0.06, '#4a463f'); }
+}
+/** Inspection slabs in the west walk, one by one as recorded: milagres-s28 to s32 and s58 to s69 in src/data/street/milagres.json. */
+const SLABS = [[-89.9, -750.8], [-88.6, -756.5], [-88.5, -761.6], [-86.7, -768.5], [-86.3, -774.7], [-83.7, -793.8], [-83.8, -799.8], [-82.1, -805.8], [-80.7, -817.3], [-80.6, -822.9], [-79.8, -828.6], [-79.7, -835.1], [-79.6, -841.9], [-79, -847.8], [-79, -854.2], [-79.3, -859.1], [-79.8, -864.9]];
+/** Turn that lays a thing along the street at this spot. */
+const along = (e, n) => { const R = road('hampan-milagres'); return Math.PI / 2 - R.at(R.near(e, n).s, 0)[3]; };
+/** Pale cabinet on a plinth and the round sign before the pole at the north-west corner: not straight on (p2, p3). */
+function corner(k) {
+  { const p = [-90.1, -739.9]; k.frame(p[0], terrainHeight(...p) + 0.1, p[1], along(...p)); k.box('conc', -0.4, -0.2, -0.3, 0.8, 0.45, 0.6, '#8a857b'); k.box('metal', -0.325, 0.25, -0.225, 0.65, 1.25, 0.45, '#c9c8bf'); k.box('metal', -0.35, 1.5, -0.25, 0.7, 0.04, 0.5, '#b4b3aa'); k.box('paint', -0.36, 1.12, -0.26, 0.4, 0.43, 0.52, '#3a332c'); for (let i = 0; i < 5; i++) k.box('dark', 0.1, 0.45 + i * 0.05, 0.226, 0.16, 0.018, 0.004, '#55544e'); k.box('paint', -0.24, 0.5, 0.226, 0.26, 0.5, 0.004, '#c9c24a'); }
+  const p = [-89.5, -738.4]; k.frame(p[0], terrainHeight(...p), p[1], Math.PI - 22 * Math.PI / 180); cyl(k, 'metal', 0, 0, -0.04, 0.03, 2.3, '#4a4744', 8);
+  const disc = (r, z, c) => { const o = new THREE.CylinderGeometry(r, r, 0.008, 28); o.rotateX(Math.PI / 2); o.translate(0, 2.05, z); k.add('paint', o, c); }; disc(0.32, 0, '#e8e8e6'); disc(0.285, 0.006, '#c8322b'); disc(0.225, 0.012, '#e8e8e6');
+  k.box('paint', -0.025, 1.88, 0.016, 0.05, 0.24, 0.004, '#17181a'); plate(k, 'paint', [[-0.075, 2.1], [0.075, 2.1], [0, 2.23]], 0.016, 0.02, '#17181a'); near(k, 0, 2.05, 0.022, 0, () => k.box('paint', -0.235, -0.025, 0, 0.47, 0.05, 0.004, '#c8322b', [0, 0, Math.PI / 4]));
 }
 /** Grass and low weeds along the east edge, from s to n; d: metres from the middle. */
 function weeds(P, s, n, d0, d1, each, size = 0.5) { const R = road('hampan-milagres'); for (let q = 0; q < R.length; q += each * rr(0.6, 1.5)) { const [e, m] = R.at(q, -rr(d0, d1)); if (m < n && m > s) P.tuft(e, m, size * rr(0.6, 1.3)); } }
@@ -71,6 +83,7 @@ export function mlcorner(k, S, b) {
   // broken walk at the corner: loose slabs, a crate, sugar cane that leans at the juice stall
   for (let i = 0; i < 15; i++) { const p = mix([-90.4, -736], [-91.4, -741], rnd()), q = [p[0] + rr(-0.7, 0.5), p[1] + rr(-0.5, 0.5)]; k.frame(q[0], terrainHeight(...q) + rr(0.02, 0.12), q[1], rr(0, 6.28)); k.box('conc', -0.2, 0, -0.15, rr(0.2, 0.75), rr(0.04, 0.09), rr(0.2, 0.55), pick(['#77736c', '#8a857b', '#625f5a']), [rr(-0.3, 0.3), 0, rr(-0.3, 0.3)]); }
   { const L = face(k, A, B), x = L * 0.44, p = mix(A, B, 0.44), y = terrainHeight(p[0] + 1, p[1]) + 0.2; for (let i = 0; i < 16; i++) k.tube('paint', [[x + rr(-0.25, 0.3), y, 0.5 + rr(-0.1, 0.2)], [x + rr(-0.2, 0.25), y + rr(1.7, 2.2), 0.12]], 0.02, pick(['#a8a05a', '#8f8a4a', '#b5a869']), 5); }
+  corner(k);
 }
 /** Ground floor of shops, two floors of shuttered windows (p3 to p7). */
 export function mlnorth(k, S, b) {
@@ -117,6 +130,7 @@ export function mlsouth(k, S, b) {
   shops(k, S, p[4], p[5], [[0.1, 4.4, false, ['WATCHES', 'ಗಡಿಯಾರ', '#c9502c', '#fff']], [4.4, 8.6, 'glass', ['TAILORS', 'ದರ್ಜಿ', '#8f2f6f', '#fff']], [8.6, 13.6, 'cloth', ['SAREES', 'ಸೀರೆ', '#2b5a94', '#fff'], { lit: true }], [13.6, 18.4, 'stores', ['GENERAL STORES', 'ಜನರಲ್ ಸ್ಟೋರ್ಸ್', '#1f2a4f', '#f2ecdc'], { awn: '#7a2f2a' }], [18.4, len(p[4], p[5]) - 0.05, 'mobile', ['MOBILES', 'ಮೊಬೈಲ್', '#c23a46', '#fff']]], { fill: 10.4, back: 0.1 });
   walk(k, -868.4, -852, A, B); { const K = [[-111, -883.6], [-95, -882.6], [-88.6, -881.8], [-84.2, -880], [-80.8, -876.6], [-79.1, -872.6], [-78.5, -868.4]], I = [p[4], mix(p[4], p[5], 0.6), p[5], p[6], p[7], p[0]], KI = off([...K, [-90, -868]], -0.24).slice(0, K.length); tiles(k, KI, I, { lift: 0.215, bands: 1.65, tone: ['#57565a', '#5e5d60', '#525155', '#66646a'], red: ['#7d4a42', '#86514a', '#74443d'] }); kerb(k, K, { h: 0.24, w: 0.24, len: 0.62, colors: ['#2b2926', '#b8923a', '#35322d', '#a8842f'] }); }
   tank(k, 0, -50, 0); face(k, wall[0], wall[1]); for (const x of [4, 11]) tank(k, x, roof + 0.4, -5, 0.7, 1.5);
+  { const q = [-79.4, -852.3]; k.frame(q[0], terrainHeight(...q) + 0.225, q[1], along(...q)); k.box('paint', -0.21, 0.06, -0.19, 0.42, 0.78, 0.38, '#2f6b45'); k.box('paint', -0.25, 0.84, -0.225, 0.5, 0.09, 0.45, '#37784e'); for (const x of [-0.2, 0.14]) k.box('dark', x, 0, -0.21, 0.06, 0.14, 0.14, '#1d1e20'); } // green bin with a lid (p13, p15)
 }
 
 // ---- east side ----------------------------------------------------------------------------------------------------------------------------------
@@ -209,6 +223,7 @@ export function mltiled(k, S, b, h0, P) {
   { const N = [[-64.6, -863.2], [-65.6, -865], [-65.4, -867.4]]; for (let i = 1; i < N.length; i++) { const d = on(k, N[i - 1], N[i], Math.min(g(N[i - 1]), g(N[i]))); for (let x = 0; x <= d; x += d / 2) k.box('metal', x, 0, 0, 0.05, 2, 0.05, '#7d7a70'); for (let x = 0; x < d; x += 0.16) k.box('paint', x, 0.1, 0.02, 0.012, 1.5, 0.01, '#3f8a5c'); for (let y = 0.1; y < 1.65; y += 0.16) k.box('paint', 0, y, 0.02, d, 0.012, 0.01, '#3f8a5c'); }
     for (const [e, n, r, H, kind, t] of [[-64.3, -864.2, 0.8, 1.9, 'vine', 1.3], [-64.7, -866.2, 0.9, 1.7, 'fine', 1.3], [-62.2, -865.2, 1, 2, 'broad', 1.3], [-66.3, -864, 0.6, 1.2, 'flower', 1.2]]) bush(P, e, g([e, n]) - 0.1, n, r, { h: H, N: Math.round(50 + r * 90), size: 0.34, kind, tone: t }); }
   for (let i = 0; i < 60; i++) { const a = rr(0, 6.28), r = Math.sqrt(rnd()) * 1.15, p = [-71 + Math.cos(a) * r, -876.5 + Math.sin(a) * r * 0.9]; k.frame(p[0], g(p) + (1.15 - r) * 0.34, p[1], rr(0, 6)); k.box('paint', 0, 0, 0, rr(0.08, 0.42), rr(0.02, 0.16), rr(0.08, 0.34), pick(['#e2e0da', '#c9c5bb', '#2b2b2d', '#8a7a62', '#4a6f94', '#b8473d', '#6d6a60', '#d9c49a']), [rr(-0.5, 0.5), 0, rr(-0.5, 0.5)]); } weeds(P, -882, -865.6, 3.7, 5.2, 0.08, 0.45);
+  { const p = [-69.6, -878.1]; k.frame(p[0], g(p), p[1], Math.PI - 235 * Math.PI / 180); k.box('metal', -0.325, -0.1, -0.25, 0.65, 1.55, 0.5, '#566c76'); k.box('metal', -0.3, 0.12, 0.251, 0.6, 1.28, 0.008, '#96804f'); k.box('metal', -0.37, 1.45, -0.29, 0.74, 0.05, 0.6, '#4a3a2e'); for (const [x, y, w, h] of [[-0.18, 1.05, 0.3, 0.24], [-0.12, 0.72, 0.26, 0.22]]) k.box('paint', x, y, 0.26, w, h, 0.003, '#d9d8d0'); } // rusty cabinet at the end of the garden wall (p16, p17); set 0.5 m off the reading, clear of the last pier
 }
 /** Old tiled house far back in its yard, and before it the two piers with lanterns (p8, p9). */
 export function mlvilla(k, S, b, h0, P) {
