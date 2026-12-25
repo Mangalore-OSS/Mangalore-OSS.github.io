@@ -4,5 +4,6 @@ import * as milagres from './milagres/build.js';
 import * as bejaikapikad from './bejaikapikad/build.js';
 import * as kapikadroad from './kapikadroad/build.js';
 import * as lalbaghbejai from './lalbaghbejai/build.js';
+import * as bejaikavoor from './bejaikavoor/build.js';
 
-export const ADDED_MODELS = { ...balmattacross, ...milagres, ...bejaikapikad, ...kapikadroad, ...lalbaghbejai };
+export const ADDED_MODELS = { ...balmattacross, ...milagres, ...bejaikapikad, ...kapikadroad, ...lalbaghbejai, ...bejaikavoor };
