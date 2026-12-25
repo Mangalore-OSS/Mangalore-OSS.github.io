@@ -1,0 +1,51 @@
+// Where State Bank and the market streets were read from, looked at on 24 December 2026. All positions, with what was seen from each: film-out/survey-statebank/ (s7 to s11).
+// Central Market in October 2026: a new white block, part of it still in scaffolding, trade goes on in the streets round it. A report of 20 January 2026 (newskarnataka) said it would open in the coming weeks; no later report was found, so whether it has opened is NOT known.
+import { MARKET_VIEWS } from './statebank.market.records.js';
+import { VIEWS as MAIDAN } from './statebank.maidan.records.js';
+const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
+export const STATEBANK = {
+  file: 'src/places/statebank.data.js, statebank.build.js, statebank.street.js, statebank.records.js', what: 'State Bank: bus stand, fish market, Rao and Rao, Hamilton and A B Shetty Circles, and the streets round the new Central Market', imagery: '2025-05', looked: '2026-12-24',
+  views: [
+    ...MARKET_VIEWS,
+    { at: 'W8: Bunder Road', link: pano('tuH7G7VZ53d4v_UdCvtYQw', 12.8648396, 74.839094, 325), headings: [325, 150] },
+    { at: 'W12: Bunder Road', link: pano('Rs8bmfwj1GU-AZcKK9iKaw', 12.8646773, 74.8388385, 325), headings: [325, 15] },
+    { at: 'W14: Bunder Road', link: pano('WtKAmqr0OgfIdOqOzvRDgg', 12.8645747, 74.838684, 150), headings: [150, 325] },
+    { at: 'W16: Bunder Road', link: pano('H9JBVu3eEBBn12BbDj6oNg', 12.8644717, 74.8385227, 330), headings: [330, 150] },
+    { at: 'W18: Bunder Road', link: pano('owgkev5d_pRQfVQaS328-A', 12.8643806, 74.8383573, 335), headings: [335] },
+    { at: 'W20: Bunder Road', link: pano('0qsGiOHHSKLaKyl4hZd3TA', 12.8643018, 74.8381961, 335), headings: [335, 160] },
+    { at: 'W22: Bunder Road', link: pano('c5NsSTMbfiEEVielCZYX5Q', 12.8642182, 74.8380275, 175), headings: [175] },
+    { at: 'W23: Bunder Road', link: pano('OoQRytXCXZKMmxfqY2dxHg', 12.8641779, 74.8379474, 245), headings: [245, 340] },
+    { at: 'S1: Bunder Road, mouth of Maidan 3rd Cross Road', link: pano('1vOg_-Lie8_S3kEjR5YCwA', 12.8639751, 74.8374137, 345), headings: [345, 180, 110] },
+    { at: 'S2: Bunder Road, before the bus stand', link: pano('KN85vQgx5ygbhYJyWz5gZg', 12.8638999, 74.8370475, 345), headings: [345, 180] },
+    { at: 'S3: Rao and Rao Circle', link: pano('Sei7PY_axYeAVksY6TW3MA', 12.8637488, 74.8366333, 350), headings: [350, 240, 170] },
+    { at: 'S5: 4th Cross Road', link: pano('h-8euB6x30LxzvFjZNhopA', 12.8633581, 74.8365782, 90), headings: [90] },
+    { at: 'S6: 4th Cross Road, by the fruit sellers', link: pano('Ri5zn6hW4RGFBJyyX0AY4w', 12.8626395, 74.8367113, 60), headings: [60] },
+    { at: 'S4: Service Bus Stand Road, beside the platforms (January 2023)', link: pano('dB9NQ_EZq95rLCo26OGirA', 12.8634331, 74.8376922, 250), headings: [250, 0, 180] },
+    { at: 'M1: Market Road', link: pano('lkjnjDa4n6PWCh8ngcnalQ', 12.8676271, 74.8411715, 250), headings: [250] },
+    { at: 'M2: Market Road', link: pano('1r0Qa4hsnyS5quhalrUvQA', 12.8673015, 74.8402524, 230), headings: [230] },
+    { at: 'M4: Market Road', link: pano('4aCe29nMfBERgXMic6Spjw', 12.8662598, 74.8392934, 230), headings: [230] },
+    { at: 'M6: Central Market Road', link: pano('PK24tWsvAWyae67kX9sT4Q', 12.8665332, 74.8384604, 170), headings: [170] },
+    { at: 'M7: Central Market Road north side', link: pano('HCOY2wDlv3fBym4xG2sLLg', 12.8671149, 74.8388745, 75), headings: [75] },
+    { at: 'M9: Maidan 1st Cross', link: pano('pQBWnV0RHGljkGm4jmdWPg', 12.8659562, 74.8397485, 335), headings: [335] },
+    { at: 'M10: Maidan 2nd Cross / Central Market Road south', link: pano('u2lkTpTnf_-dVJ69ZPQ6Xg', 12.8653457, 74.8387578, 350), headings: [350] },
+    { at: 'M11: Bibi Alabi Road', link: pano('f15SgKq62UqZ2y0MUSn_xw', 12.8657447, 74.8379744, 265), headings: [265] },
+    { at: 'M12: Maidan 3rd Cross', link: pano('oMkzRSZb4xAKOSa1eJ9QOA', 12.8645763, 74.8373153, 350), headings: [350] },
+    { at: 'L1: Maidan Road, by the maidan', link: pano('1eFL0cCYY0YJh6_WuraQmQ', 12.8622154, 74.8393864, 195), headings: [195] },
+    { at: 'L2: A B Shetty Circle', link: pano('rLvg0XbEURYxVy4KLWspAw', 12.8607875, 74.8390254, 300), headings: [300] },
+    { at: 'L3: Maidan Road, south leg', link: pano('dn9SiaAqkmV9P7NfUnVnOA', 12.8613275, 74.837966, 285), headings: [285] },
+    { at: 'L4: Hamilton Circle', link: pano('z1Gr0GnDzJ09bERVlBGa8Q', 12.8616331, 74.8370182, 350), headings: [350, 255] },
+    { at: 'L5: 4th Cross Road, south part', link: pano('3jiHaXr1ufQVD2YmGI9yeA', 12.862723, 74.8366816, 350), headings: [350] },
+    { at: 'L6: Service Bus Stand Road, south part (January 2023)', link: pano('JJCTyStK1klDNOaXeNQrkg', 12.8620241, 74.837795, 0), headings: [0] },
+    { at: 'L7: south end of the bus stand (January 2023)', link: pano('jnI4Dml43ylGfo-Afa6nvw', 12.8626692, 74.8377469, 0), headings: [0] },
+    { at: 'the bus stand from the air (map data 2026)', link: 'https://www.google.com/maps/@12.8631137,74.8374115,20z/data=!3m1!1e3', headings: [] },
+    { at: 'the market from the air (map data 2026; the picture may be older than the new block)', link: 'https://www.google.com/maps/@12.8665036,74.8390240,20z/data=!3m1!1e3', headings: [] },
+    ...MAIDAN,
+  ], newer: [
+    { kind: 'video', at: 'drive round the one-way loop by day, then Bunder Road, Central Market Road and Market Road: circles, crossings, market block', title: 'Mangalore City Drive in 4K | Hampankatta, State Bank, Central Market Road & KS Rao Road', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=8aMPXtRXYDY', posted: '2026-08-13', looked: '2026-12-24', times: ['2:37', '3:42', '4:03', '4:22', '4:38', '6:05', '6:50', '7:08'] },
+    { kind: 'video', at: 'bus stand roofs and platforms from close by, south side of Bunder Road, water tank in scaffolding', title: 'Mangalore City Walk | State Bank Bus Stand → Hampankatta Junction | Real 4K Walking Experience', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=2HP2UiYXpGs', posted: '2026-09-12', looked: '2026-12-24', times: ['0:04', '1:05', '1:40', '2:20', '5:10'] },
+    { kind: 'video', at: 'round the new Central Market in October 2026: decks, scaffolding, sellers under sheets, lanes to the bus stand', title: 'Hampankatta Market & Central Market Road, Mangaluru City Walk 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=qVt49vgnYZM', posted: '2026-10-17', looked: '2026-12-24', times: ['0:05', '1:02', '2:07', '2:45', '4:05', '4:40', '6:00', '6:21', '7:50', '8:54'] },
+    { kind: 'video', at: '4th Cross Road, covered stall lanes, fish market from inside', title: 'State Bank Mangalore Street Walk | Old Market, Bus Stand & Fish Market #mangalore #streetwalk', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=caHN3PSfXN4', posted: '2025-08-29', looked: '2026-12-24', times: ['2:20', '4:05', '6:00', '6:15', '8:55', '9:20', '10:18'] },
+    { kind: 'video', at: 'evening light round State Bank and the clock tower', title: 'Evening Street Walk in State Bank Mangalore | City Lights & Life | Exploring Busy Streets', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=gFmwT-mM7Mw', posted: '2025-10-24', looked: '2026-12-24', times: ['10:14'] },
+    { kind: 'video', at: 'platforms of the bus stand with square tree openings', title: 'Mangalore State Bank Bus Stand Tour | Mangalore City Bus and Service Bus Terminal', by: 'Yappa Ganesha Travel Vlogs', link: 'https://www.youtube.com/watch?v=Ocl9UNwm1Ik', posted: '2024-03-11', looked: '2026-12-24', times: ['3:22', '9:13'] },
+  ],
+};

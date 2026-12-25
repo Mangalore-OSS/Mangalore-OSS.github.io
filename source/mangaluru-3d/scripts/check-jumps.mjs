@@ -3,20 +3,20 @@
 // The drawn walls are not known here, only buildings, lanes and parked vehicles. In the running scene: await __drive.jumps(60)
 import { spawn } from 'node:child_process';
 import * as THREE from 'three';
-import { plan, footing } from '../src/people/join.js';
+import { plan, footing, senses } from '../src/people/join.js';
 import { buildCrowd } from '../src/people/crowd.js';
 import { Obstacles } from '../src/game/play.js';
 import { Traffic, FLEET, crowdFleet, busy, parking, boxOf } from '../src/traffic.js';
 import { EDGE } from '../src/site.js';
 import { LAMPS_ALL } from '../src/places/index.js';
-import { groundHeight } from '../src/terrain.js';
+import { height as groundHeight } from './campus-ground.mjs'; // with the ground of the campus parts, as in the game
 import { SHELTER } from '../src/people/cross.js';
 import { Watch } from '../src/watch.js';
 globalThis.document = { createElement: () => ({ style: {}, getContext: () => new Proxy({}, { get: () => () => ({ data: [] }) }) }) }; globalThis.ImageData = class {}; // nothing is painted
 const [min = 3, level] = process.argv.slice(2);
 if (!level) { const codes = await Promise.all(['light', 'normal', 'heavy'].map((l) => new Promise((ok) => spawn(process.execPath, [process.argv[1], String(min), l], { stdio: 'inherit' }).on('exit', ok)))); process.exit(codes.some(Boolean) ? 1 : 0); }
 const { k, jam } = busy(level), T = new Traffic(crowdFleet(Math.round(FLEET.length * k)), [...parking(EDGE, LAMPS_ALL).map((p) => boxOf(p.e, p.n, p.h, p.L, p.W)), SHELTER], { jam }), grid = new Obstacles(groundHeight), root = new THREE.Group(); T.eye = { get e() { return NaN; }, n: 0 };
-const G = plan({ updateMatrixWorld() {}, traverse() {} }, { height: groundHeight, fleet: { T }, grid }), crowd = buildCrowd(root, { height: footing(groundHeight), spots: [], walks: G.walks, blocked: (e, n) => G.G.look(e, n) > 0, seed: 5 }), eye = new THREE.PerspectiveCamera(), W = new Watch(), dt = 1 / 60;
+const G = plan({ updateMatrixWorld() {}, traverse() {} }, { height: groundHeight, fleet: { T }, grid }), crowd = buildCrowd(root, { height: footing(groundHeight), spots: [], walks: G.walks, blocked: (e, n) => G.G.look(e, n) > 0, ...senses(G.G, T), seed: 5 }), eye = new THREE.PerspectiveCamera(), W = new Watch(), dt = 1 / 60;
 for (let i = 0; i < min * 60 / dt; i++) {
   T.step(dt); for (const x of crowd.people) x.d = 50; eye.position.set(0, 3000, 0); eye.updateMatrixWorld(); crowd.update(dt, eye); W.tick(dt); if (i < 30) continue;
   for (const x of crowd.people) if (x.out && !x.still) W.see('person', x.id, { e: x.e, n: x.n, y: x.y, h: x.h, v: x.v, ground: groundHeight(x.e, x.n) }, dt); else W.gone('person', x.id);

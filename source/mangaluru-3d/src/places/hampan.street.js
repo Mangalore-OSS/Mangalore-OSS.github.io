@@ -11,6 +11,7 @@ import { road } from '../route/roads.js';
 import { ribbon } from '../route/props.js';
 import { bush, kerb } from '../route/shape.js';
 import { on, at, ball, mast } from '../route/parts.js';
+import { brown } from '../route/barrier.js';
 import { near, cyl, board } from './mgroad.kit.js';
 import DATA, { TIP, BED, LEAF, TONGUE, SMALL, CORNER, PALMS, WALK, TURN } from './hampan.data.js';
 import './hampan.art.js';
@@ -56,12 +57,13 @@ function gantry(k, S, e, n, face, { arm = -5, H = 6.4, panels = 3, sign } = {}) 
   heads(k, arm + 0.1 * -d, H - 0.62, 0.05, ['#8e2620', '#7d6420', '#1f6e45', '#1f6e45']); k.box('paint', arm - d * 0.42 - 0.24, H - 0.45, 0.06, 0.48, 0.4, 0.14, '#151618'); S.add(k.m, arm - d * 0.42 - 0.2, H - 0.41, 0.215, 0.4, 0.32, { word: '28', art: 'word', bg: '#1a1012', fg: '#ff4a35' }); heads(k, 0, 2.3, 0.1); k.box('paint', -0.2, 3.4, 0.09, 0.4, 0.34, 0.12, '#151618');
   for (let i = 0; i < panels; i++) k.box('glass', d * (0.35 + i * 1.02) - 0.45, H + 0.22, -0.3, 0.9, 0.04, 0.62, '#1f2a3a', [0.28, 0, 0]); if (panels) k.tube('metal', [[d * 0.2, H + 0.16, 0], [d * (panels + 0.1), H + 0.16, 0]], 0.03, LIGHT, 5); if (sign) { const c = new THREE.CylinderGeometry(0.3, 0.3, 0.03, 20); c.rotateX(Math.PI / 2); c.translate(0, 4.4, 0.12); k.add('paint', c, '#e9e6de'); torus(k, 'paint', 0, 4.4, 0.14, 0.27, 0.035, '#c42a24', false); }
 }
-/** Police barricade on wheels: cream-brown steel frame, dark red panel, brown board on top. w: half its width. The closed ends of the streets here have the same ones (src/route/barrier.js). */
-export function trestle(k, S, e, n, face, tent, w = 1) {
+/** Police barricade on wheels: cream-brown steel frame, dark red panel, brown board on top. w: half its width. The closed ends of the streets here have the same ones: handed to src/route/barrier.js below. */
+function trestle(k, S, e, n, face, tent, w = 1) {
   stand(k, e, n, face); const c = pick(['#d3a92c', '#c99f2a', '#dcb436']); for (const x of [-w, w]) { k.box('metal', x - 0.025, 0.1, -0.025, 0.05, 1.12, 0.05, c); k.box('metal', x - 0.025, 0.1, -0.32, 0.05, 0.05, 0.64, c); for (const z of [-0.3, 0.3]) { const q = new THREE.CylinderGeometry(0.07, 0.07, 0.04, 10); q.rotateZ(Math.PI / 2); q.translate(x, 0.07, z); k.add('dark', q, '#1b1b1c'); } }
   for (const y of [0.24, 1.18]) k.box('metal', -w, y, -0.022, w * 2, 0.045, 0.044, c); k.box('paint', -w + 0.06, 0.3, -0.015, w * 2 - 0.12, 0.6, 0.03, '#9a2a2a'); k.box('paint', -w + 0.06, 0.93, -0.018, w * 2 - 0.12, 0.24, 0.036, '#5a3b2a'); for (const s of [0, Math.PI]) near(k, 0, 0, 0, s, () => { S.add(k.m, -w + 0.08, 0.94, 0.032, w * 2 - 0.16, 0.22, { word: 'MANGALURU CITY POLICE', art: 'word', bg: '#5a3b2a', fg: '#f0e6cf', unlit: true, sharp: 0.8 }); S.add(k.m, -w + 0.1, 0.33, 0.03, w * 2 - 0.2, 0.54, { word: 'DRIVE SAFELY', word2: 'ನಿಧಾನವಾಗಿ ಚಲಿಸಿ', art: 'word', bg: '#9a2a2a', fg: '#f3e2c0', unlit: true, sharp: 0.6 }); });
   if (tent) for (const s of [-1, 1]) k.box('sheet', -w, 1.24, s * 0.16 - 0.17, w * 2, 0.02, 0.36, s > 0 ? '#e6e8ea' : '#3f74b5', [s * 0.75, 0, 0]);
 }
+brown(trestle);
 const bollard = (k, e, n) => { stand(k, e, n); cyl(k, 'paint', 0, -0.1, 0, 0.09, 0.95, BLACK, 12); torus(k, 'paint', 0, 0.7, 0, 0.095, 0.025, '#b9b9b4'); ball(k, 'paint', 0, 0.88, 0, 0.1, BLACK); };
 /** Boards hung in the steel rails: small advertisements in plain colours. */
 export function adverts(k, S, pts, every = 4) { let left = 1.4; for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = len(a, b); let d = left; for (; d < L - 0.6; d += every + rr(-0.6, 1.4)) { const e = a[0] + (b[0] - a[0]) * d / L, n = a[1] + (b[1] - a[1]) * d / L, c = pick([['#24407f', 'TUITION'], ['#a5232a', 'GOLD LOAN'], ['#1f7a5a', 'EYE CLINIC'], ['#4a2a62', 'COACHING'], ['#2b2d33', 'TYPING']]); on(k, [e, n], b, g(e, n)); const m = k.m; for (const s of [0, Math.PI]) { k.m = m.clone().multiply(new THREE.Matrix4().makeRotationY(s)); k.box('paint', -0.45, 0.22, 0.035, 0.9, 0.6, 0.012, c[0]); S.add(k.m, -0.43, 0.24, 0.052, 0.86, 0.56, { word: c[1], art: 'word', bg: c[0], fg: '#f2ecdc', unlit: true, sharp: 0.6 }); } k.m = m; } left = d - L; } }
@@ -120,7 +122,7 @@ function litter(k) {
 }
 /** Corner of KS Rao Road: small island with the traffic police stand, grey cabinet. */
 function corner(k, S, P) {
-  setSeed(9644); soot(k, road('hampan-ksr'), 0.3, road('hampan-ksr').length - 0.2, 0.45); soot(k, road('hampan-ksr2'), 0.3, 31, 0.45);
+  setSeed(9644); soot(k, road('hampan-ksr'), 0.3, road('hampan-ksr').length - 0.2, 0.22);
   setSeed(9641); island(k, P, TURN, { h: 0.15, n: 0, soil: '#8c847b', mat: 'flag' }); island(k, P, CORNER, { h: 0.3, n: 9, mix: ['croton', 'bush'], size: 0.9, keep: (e, n) => Math.hypot(e + 299.4, n + 868.6) > 1.15 && Math.hypot(e + 299.9, n + 870.5) > 0.75 });
   // four-sided blue kiosk with boards and a pointed roof, sighted from B18, C3 and K7 (May 2025); wording not taken over
   stand(k, -299.4, -868.6, 215, 0.25); k.box('conc', -0.75, -0.3, -0.75, 1.5, 0.45, 1.5, '#8f8a80'); for (const x of [-0.62, 0.62]) for (const z of [-0.62, 0.62]) k.tube('metal', [[x, 0, z], [x, 3.05, z]], 0.045, '#2a66b8', 6);
@@ -151,10 +153,9 @@ function southwest(k, S, P) {
   footway(k, 'hampan-mallya', -1); footway(k, 'hampan-mallya', 1);
 }
 function tornhouse(k, S, P) {
-  setSeed(9671); void P; for (let i = 0; i < 70; i++) { const e = rr(-338, -327.6), n = rr(-854.6, -846), y = g(e, n), r = rr(0.12, 0.5); k.frame(e, y, n, rr(0, 3)); k.box(pick(['rubble', 'conc', 'laterite']), -r, -0.05, -r * 0.7, r * 2, r * rr(0.5, 1.2), r * 1.4, pick(['#8f8778', '#a19684', '#96664f', '#7b7468']), [rr(-0.3, 0.3), 0, rr(-0.3, 0.3)]); }
+  setSeed(9671); void P; void S; // the rubble, the net and the stalls north of it: ksr.plot.js
   // low green net on poles along the plot, a blue sheet over a stall
-  { for (const N of [[[-323.6, -871.2], [-326.2, -866.2]], [[-326, -855.8], [-327.4, -850], [-328.4, -843]]]) for (let i = 1; i < N.length; i++) { const L = len(N[i - 1], N[i]), n = Math.ceil(L / 2.2); for (let q = 0; q < n; q++) { const A = [0, 1].map((c) => N[i - 1][c] + (N[i][c] - N[i - 1][c]) * q / n), B = [0, 1].map((c) => N[i - 1][c] + (N[i][c] - N[i - 1][c]) * (q + 1) / n), l = on(k, A, B, g(...A)); k.tube('wood', [[0, -0.3, 0], [0, 2.1, 0]], 0.04, '#8a6d4a', 5); k.box('sheet', 0, 0.05, -0.02, l + 0.05, 1.85 + rr(-0.15, 0.1), 0.03, pick(['#1f9a78', '#1b8a6c', '#25a584']), [rr(-0.03, 0.03), 0, 0]); } } }
-  stand(k, -338.6, -846.4, 98); for (const x of [-1.4, 1.4]) for (const z of [-1, 1]) k.tube('wood', [[x, 0, z], [x, z > 0 ? 2.1 : 2.4, z]], 0.035, '#8a6d4a', 5); k.box('sheet', -1.7, 2.25, -1.3, 3.4, 0.03, 2.6, '#2b66a8', [0.12, 0, 0]); k.box('wood', -1.3, 0, -0.8, 2.6, 0.75, 1.2, '#8b6f52'); for (let i = 0; i < 8; i++) k.box('paint', -1.25 + i * 0.32, 0.76, -0.6, 0.28, rr(0.08, 0.3), 0.8, pick(['#c2356f', '#2f79b5', '#e2c03a', '#e9e6dc', '#3f9a4d', '#2b2b2d'])); void S;
+  { for (const N of [[[-323.6, -871.2], [-326.2, -866.2]]]) for (let i = 1; i < N.length; i++) { const L = len(N[i - 1], N[i]), n = Math.ceil(L / 2.2); for (let q = 0; q < n; q++) { const A = [0, 1].map((c) => N[i - 1][c] + (N[i][c] - N[i - 1][c]) * q / n), B = [0, 1].map((c) => N[i - 1][c] + (N[i][c] - N[i - 1][c]) * (q + 1) / n), l = on(k, A, B, g(...A)); k.tube('wood', [[0, -0.3, 0], [0, 2.1, 0]], 0.04, '#8a6d4a', 5); k.box('sheet', 0, 0.05, -0.02, l + 0.05, 1.85 + rr(-0.15, 0.1), 0.03, pick(['#1f9a78', '#1b8a6c', '#25a584']), [rr(-0.03, 0.03), 0, 0]); } } }
 }
 /** Sunshade over a stall: pole, eight-sided cloth, crates and heaps of goods under it. */
 export function shade(k, e, n, c, r = 1.25) { stand(k, e, n, rr(0, 360)); k.tube('metal', [[0, -0.1, 0], [0, 2.35, 0]], 0.022, '#8f9598', 5); { const q = new THREE.ConeGeometry(r, 0.5, 8, 1, true); q.translate(0, 2.2, 0); k.add('sheet', q, c); } for (let i = 0; i < 7; i++) { const x = rr(-1, 0.6), z = rr(-0.9, 0.5); k.box(pick(['wood', 'paint', 'sheet']), x, 0, z, rr(0.35, 0.6), rr(0.2, 0.6), rr(0.3, 0.5), pick(['#8b6f52', '#3f8f4d', '#d9d4c6', '#a5352c', '#2f6b98', '#c9a63a'])); } }
@@ -163,11 +164,10 @@ function market(k) { setSeed(9681); for (const [e, n, c] of [[-347.6, -907.3, '#
 /** The plot of the old house by Balmatta Road stands behind a high fence of grey sheets (B6, heading 280). */
 function sheets(k, S) { setSeed(9691); const F = [[-222.5, -784], [-214.6, -774.2], [-207.6, -764.6]]; for (let i = 1; i < F.length; i++) { const L = len(F[i - 1], F[i]), n = Math.round(L / 1.1); for (let q = 0; q < n; q++) { const A = [0, 1].map((c) => F[i - 1][c] + (F[i][c] - F[i - 1][c]) * q / n), B = [0, 1].map((c) => F[i - 1][c] + (F[i][c] - F[i - 1][c]) * (q + 1) / n), l = on(k, A, B, g(...A)), h = 3.3 + rr(-0.06, 0.08), c = pick(['#8b8e8e', '#949797', '#838686', '#9a9c9b']); k.box('metal', 0, -0.1, -0.03, l + 0.02, h, 0.03, c); for (let x = 0.08; x < l; x += 0.18) k.box('metal', x, -0.1, 0, 0.06, h, 0.025, c); if (rnd() < 0.3) k.box('paint', rr(0.1, 0.5), rr(1.3, 1.9), 0.027, 0.3, 0.42, 0.006, pick(['#2f79b5', '#e6e4dc', '#c9d6e0'])); } } void S; }
 /** Upright boards on the divider of KS Rao Road (K1, G1): blue-black, rounded at the top. */
-function uprights(k, S) { for (const [e, n, f] of [[-326.1, -815, 350], [-317.6, -853, 200]]) { stand(k, e, n, f, 0.4); for (const s of [0, Math.PI]) near(k, 0, 0, 0, s, () => { k.box('acp', -0.45, 0.1, 0, 0.9, 2.3, 0.08, '#1c2530'); S.add(k.m, -0.4, 0.55, 0.085, 0.8, 1.7, { word: 'JEWELS', word2: 'ಆಭರಣ', art: 'word', bg: '#1f3f5c', bg2: '#e6e4dc', fg: '#d9e6ee', fg2: '#a5232a', split: 0.7, lit: true }); }); } }
 /** Tall narrow mast tree by the gate of the medical college (A5, heading 200). */
 function college(k, S, P) { footway(k, 'hampan-hill', -1, 0, 50);
   { const W = DATA.walls.find((w) => w.pts[0][0] === -117.6).pts; for (let i = 1; i < W.length; i++) { const [a, b] = [W[i - 1], W[i]], L = len(a, b), n = Math.max(1, Math.round(L / 5)); for (let q = 0; q < n; q++) { const e = a[0] + (b[0] - a[0]) * q / n, m = a[1] + (b[1] - a[1]) * q / n; stand(k, e, m, 262); k.box('conc', -0.24, -0.4, -0.24, 0.48, 2.75, 0.48, '#a9aaa6'); k.box('conc', -0.3, 2.35, -0.3, 0.6, 0.1, 0.6, '#8f918f'); k.tube('metal', [[0, 2.45, 0], [0, 2.62, 0]], 0.03, '#2b2d30', 6); ball(k, 'glass', 0, 2.76, 0, 0.15, '#e9e7dc'); } } } // grey piers with small round lamps in the white wall (A3, heading 75)
   P.plant('mast', -112.2, -666.2, 12.5); void S; }
 /** Which house carries which group. */
-export const GROUPS = { hpcanara: bankside, hpkala: balmatta, hptaj: junction, hpdhanya: corner, hpwenlock: wenlock, hpbombay: southwest, hptorn: tornhouse, hpround: sheets, hpkaja: market, hpmayuri: uprights, hpkmc: college };
+export const GROUPS = { hpcanara: bankside, hpkala: balmatta, hptaj: junction, hpdhanya: corner, hpwenlock: wenlock, hpbombay: southwest, hptorn: tornhouse, hpround: sheets, hpkaja: market, hpkmc: college };
 void at;

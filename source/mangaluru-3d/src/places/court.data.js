@@ -45,7 +45,7 @@ export default {
   // Close growth on the banks: [road, side, from, to, nearest and furthest metres from the road edge, metres between trees]
   woods: [['court-2', 'L', 0, 43, 5.5, 26, 4.4], ['court-2', 'R', 0, 43, 3, 24, 4.6], ['court-3', 'L', 0, 38, 3.8, 12, 4.4], ['court-3', 'R', 0, 84, 8, 28, 5]],
   parked: [['court-2', 'L', 3, 42, 'cars'], ['court-3', 'L', 6, 12, 'cars'], ['court-3', 'L', 27, 35, 'cars']],
-  standing: [['suv', -263.4, -65.2, 250, { color: '#e4e4e1' }], ['scooter', -257.9, -81.1, 285, { color: '#d9dadb' }]],
+  standing: [['suv', -262.9, -63.8, 247, { color: '#e4e4e1' }], ['scooter', -257.9, -81.1, 285, { color: '#d9dadb' }]],
   areas: [{ surface: 'concrete', p: [[-271, -84], [-275, -78], [-272.4, -70], [-265.8, -65], [-260.2, -61.6], [-253.6, -57.8], [-246, -56.6], [-238, -56], [-228, -55.4], [-214, -59.4], [-214, -62], [-238, -62], [-252, -70], [-247, -78], [-250, -82.6], [-257, -82.6], [-265.6, -82]] }],
   marks: MARKS,
   views: { courttop: { label: 'Top of Court Road', e: -258.9, n: -71.4, heading: 225 } },

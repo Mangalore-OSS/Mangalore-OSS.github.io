@@ -6,6 +6,7 @@ import { church } from './aloysius.chapel.body.js';
 import { shutChapel } from './aloysius.closed.js';
 import { court } from './aloysius.chapel.yard.js';
 import { parked } from './aloysius.parked.js';
+import { eastEnd } from './aloysius.out.chapel.js';
 
 /** The ring of lights on the tall mast, the lamp on the leaning pole, the one behind the prayer group: all drawn in aloysius.chapel.yard.js. */
 export const LAMPS = [[PLANTER, 11.3, 1.5], [POLE, 5.4, 0.5], [PRAYER, 5.6, 0.35]].map(([p, H, k]) => burns(...world(p[0], p[1]), H, k));
@@ -16,4 +17,5 @@ const rows = () => { const out = [], row = (a, b, off, turn, n, skip) => { const
 export function* build({ kg, kb, S, P, soil, root }) {
   yield* soil({ up: (e, n) => (covered(e, n) ? -0.09 : 0.03), tint: (e, n) => { const w = 0.5 + 0.5 * Math.sin(e * 0.7 + n * 0.31) * Math.sin(n * 0.53 - e * 0.2); return w > 0.55 ? '#a9b48a' : '#b09a80'; } });
   yield* church(kb, S, P); shutChapel(kb); yield* court(kg, kb, S, P); yield null; yield* parked(root, rows(), (e, n) => campusHeight(e, n) + 0.12);
+  yield* eastEnd({ kb });
 }

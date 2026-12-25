@@ -2,7 +2,7 @@
 // After dark: held against the lines of a night film (`newer` below). In rain: ESTIMATED, no picture was compared.
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const CLOCKTOWER = {
-  file: 'src/places/clocktower.data.js, clocktower.build.js, clocktower.street.js, clocktower.kerb.js, clocktower.fronts.js, clocktower.things.js, clocktower.art.js, clocktower.shapes.js, clocktower.light.js, clocktower.records.js', what: 'Clock tower junction with Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road by Gandhi Park', imagery: '2025-05', looked: '2026-12-24',
+  file: 'src/places/clocktower.data.js, clocktower.build.js, clocktower.street.js, clocktower.wall.js, clocktower.palm.js, clocktower.trees.js, clocktower.kerb.js, clocktower.fronts.js, clocktower.things.js, clocktower.art.js, clocktower.shapes.js, clocktower.light.js, clocktower.records.js', what: 'Clock tower junction with Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road by Gandhi Park', imagery: '2025-05', looked: '2026-12-24',
   views: [
     { at: 'E6: Balmatta Road, by the ochre shop house', link: pano('lRUmQAmmFWPJdpbuvNagkg', 12.8672286, 74.8415978, 310), headings: [310] },
     { at: 'E7: Balmatta Road, by the festival hoarding', link: pano('iCcDZnR_SNWHUHxXMjMXEg', 12.8671673, 74.8415294, 130), headings: [130] },

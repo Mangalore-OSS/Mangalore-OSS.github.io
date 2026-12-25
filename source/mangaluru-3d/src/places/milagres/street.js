@@ -1,6 +1,7 @@
 // What a map file has no field for yet: marks on the ground, vehicles that stood there, gates, and which kind of tree is drawn. added.js puts it on top of place.json.
 // Read from the same Street View positions (May 2025); the links stand in place.json. Everything here is placed by eye: ESTIMATED, about 0.5 m near the road and 1 m further off.
 // Coordinates are metres, as in the other places: [e, n].
+import { SHAPES } from '../jyoti.trees.js';
 const EARTH = 'rgba(150,96,66,.9)', DUST = 'rgba(142,112,88,.72)', GREEN = 'rgba(92,98,58,.55)';
 const patch = (pts, c) => ({ k: 'patch', pts, c });
 const marks = [
@@ -29,11 +30,11 @@ const standing = [...west, ...queue, ['suv', -83.3, -782.4, 352], ['hatch', -80.
 const gates = [];
 /** Mother Theresa Road is the next piece: only its near half, as bare ground before the mouth, so that the street does not end in the air. Not recorded. */
 const areas = [{ p: [[-108, -884.4], [-90, -882], [-82, -880], [-78.6, -876.6], [-71.6, -876.6], [-69, -883], [-58, -887], [-58, -894], [-108, -894]], surface: 'concrete' }];
-// Which shape a tree takes, by its number in place.json. A shape says nothing about the species: what is known of that stands in the note of each tree.
-const BIG = { r: 0.27, fork: 3.3, leaf: 'broad', size: 1.05, density: 4.6, twigs: 8, tone: 0.72, bark: '#8a7965', crown: [[0.2, 6.5, 0.3, 2.9, 2], [1.4, 5.5, -2.6, 3, 1.9], [2.6, 5.7, 0.2, 2.6, 1.9], [-1.7, 5.6, -1.5, 2.3, 1.6], [0.2, 5.9, 1, 1.9, 1.5], [0.4, 5, -4, 2, 1.4]] }; // dense and dark, hangs low to the south (p13, p14, p15)
-const ROUND = { r: 0.09, fork: 2, leaf: 'broad', size: 0.6, density: 19, twigs: 7, tone: 1.8, bark: '#8a7965', crown: [[0, 5.2, 0, 1.8, 1.9], [0.7, 3.9, -0.5, 1.5, 1.5], [-0.7, 3.8, 0.5, 1.5, 1.5]] }; // small light green ball on a thin trunk (p13 to p16)
-const TALL = { r: 0.26, fork: 7.5, leaf: 'broad', size: 1, density: 5, twigs: 8, tone: 0.85, bark: '#8a7965', crown: [[0, 12, 0, 2.7, 2.5], [1.2, 10.4, -0.6, 2.2, 1.9], [-1.2, 10.3, 0.6, 2.2, 1.9]] }; // stands high over the roof of the bungalow (p14, p15, p16)
-const shapes = [{ shape: BIG }, null, null, { palm: 'coconut', H: 9.6, lean: [-0.7, 1.7] }, null, { shape: ROUND, s2: 0.95 }, null, { shape: ROUND }, { shape: TALL }];
+// Which shape a tree takes, by its number in place.json. The outlines of this street join those of src/places/jyoti.trees.js. A shape says nothing about the species: what is known of that stands in the note of each tree.
+SHAPES.mlbig = { r: 0.27, fork: 3.3, leaf: 'broad', size: 1.05, density: 4.6, twigs: 8, tone: 0.72, bark: '#8a7965', crown: [[0.2, 6.5, 0.3, 2.9, 2], [1.4, 5.5, -2.6, 3, 1.9], [2.6, 5.7, 0.2, 2.6, 1.9], [-1.7, 5.6, -1.5, 2.3, 1.6], [0.2, 5.9, 1, 1.9, 1.5], [0.4, 5, -4, 2, 1.4]] }; // dense and dark, hangs low to the south (p13, p14, p15)
+SHAPES.mlround = { r: 0.09, fork: 2, leaf: 'broad', size: 0.6, density: 19, twigs: 7, tone: 1.8, bark: '#8a7965', crown: [[0, 5.2, 0, 1.8, 1.9], [0.7, 3.9, -0.5, 1.5, 1.5], [-0.7, 3.8, 0.5, 1.5, 1.5]] }; // small light green ball on a thin trunk (p13 to p16)
+SHAPES.mltall = { r: 0.26, fork: 7.5, leaf: 'broad', size: 1, density: 5, twigs: 8, tone: 0.85, bark: '#8a7965', crown: [[0, 12, 0, 2.7, 2.5], [1.2, 10.4, -0.6, 2.2, 1.9], [-1.2, 10.3, 0.6, 2.2, 1.9]] }; // stands high over the roof of the bungalow (p14, p15, p16)
+const shapes = [{ shape: 'mlbig' }, null, null, { palm: 'coconut', H: 9.6, lean: [-0.7, 1.7] }, null, { shape: 'mlround', s2: 0.95 }, null, { shape: 'mlround' }, { shape: 'mltall' }];
 
 export function withStreet(p) {
   Object.assign(p.roads[0], { flatL: 12, flatR: 12, blend: 30 }); Object.assign(p.roads[0].foot.r, { from: 14, to: 146 }); /* round both corners build.js lays the walk */ p.trees.forEach((t, i) => shapes[i] && Object.assign(t, shapes[i])); for (const w of p.walls) if (w.map.material === 'steel') Object.assign(w, { mat: 'sheet', color: '#a4c2d6' }); else if (w.map.material === 'concrete') w.color = '#8f897c'; else if (w.map.material === 'plaster') w.color = '#a39a88';

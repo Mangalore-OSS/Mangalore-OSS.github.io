@@ -14,7 +14,7 @@ Everything we make here is free to use under the [MIT licence](LICENSE). Build y
 
 [![Map of Mangaluru in black and white. A few streets in the middle glow: the part that stands in 3D so far.](assets/mangaluru-3d/contributions.png)](visualization/mangaluru-3d/contributions/)
 
-0.27 % of the streets and 0.39 % of the area. Streets that glow are built, dimmer ones are begun. Whoever adds a street gets their own colour.
+0.27 % of the streets and 0.61 % of the area. Streets that glow are built, dimmer ones are begun: they stand in 3D from State Bank to Lalbagh, but are not checked everywhere yet. Whoever adds a street gets their own colour.
 
 ### Mangaluru in 3D has two parts
 
@@ -154,11 +154,11 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 
 ### Mangaluru in 3D
 
-A true-scale 3D copy of one part of the city that you can drive, ride or walk through: Bunts Hostel, KRR Road, Court Road, KS Rao Road from PVS Circle past City Centre to Hampankatta Junction, the road on from there to the clock tower, and Balmatta Road by Jyoti Circle over Light House Hill. On a computer you can walk one long way on foot: from Bunts Hostel to City Centre, through the mall by its escalators, stairs and lifts, out at the back, up to Tagore Park and Light House Hill, and down past the St Aloysius chapel and the high school to the courts. You can drive an auto rickshaw, car, bus, lorry, scooter or motorbike, and get into the ones parked by the road. The race has a hard mode with real potholes in the road, and the round map opens a 3D map of crossings, potholes, street lights and trees. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.27 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
+A true-scale 3D copy of one part of the city that you can drive, ride or walk through. The main road is there in one piece: from State Bank and its bus stand by Maidan Road and the clock tower to Hampankatta, along KS Rao Road past City Centre to PVS Circle, and by MG Road to Lalbagh. Beside it stand Bunts Hostel, KRR Road, Court Road, and Balmatta Road by Jyoti Circle over Light House Hill. On a computer you can walk one long way on foot: from Bunts Hostel to City Centre, through the mall by its escalators, stairs and lifts, out at the back, up to Tagore Park and Light House Hill, and down past the St Aloysius chapel and the high school to the courts. You can drive an auto rickshaw, car, bus, lorry, scooter or motorbike, and get into the ones parked by the road. The race has a hard mode with real potholes in the road, and the round map opens a 3D map of crossings, potholes, street lights and trees. Change the weather and the time of day, see where traffic slows down, or lay trams and cycle lanes over today's road. Work in progress: about 0.27 % of the city's streets so far. Phones get one route for now, Bunts Hostel to City Centre; computers get everything.
 
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
-- Scope: 445 buildings, 272 lamp poles, 1,122 trees, 39 zebra crossings and a first list of potholes and broken footpaths, each with its source and date. 3.3 km of road count as finished. Balmatta Road and the roads around the clock tower are built but still count as begun, Inland Ornate is not confirmed yet, and MG Road is only in the data so far, with little checked.
+- Scope: 915 buildings, 411 street lights, 2,042 trees, 45 zebra crossings and a first list of potholes, broken footpaths, drains and manhole lids, each with its source and date. 3.3 km of road count as finished. Another 11.4 km are built but still count as begun, among them State Bank, Maidan Road, the clock tower and MG Road: they need more checking.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout

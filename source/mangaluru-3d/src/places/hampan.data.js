@@ -29,7 +29,10 @@ export const BED = [[-163, -735.9], [-165, -732.6], [-167, -733.4], [-172, -740.
 export const LEAF = [[-275.6, -865.6], [-279.2, -868.2], [-282.6, -872.6], [-280.7, -876.6], [-275.4, -880.6], [-269, -883], [-267.4, -880.6], [-269.4, -873], [-272.6, -867]]; // island with the hedge before the hotel
 export const TONGUE = [[-271.6, -889], [-271.2, -890.6], [-264, -892.4], [-257.3, -893], [-257.3, -891.4], [-264, -889.9]];
 export const SMALL = [[-300.8, -893], [-297.6, -889.7], [-293.4, -893.2], [-291.6, -896], [-295.4, -896.2], [-300.2, -894.9]], CORNER = [[-297.5, -867], [-300.4, -866.4], [-301, -871.2], [-298.4, -870]], TURN = [[-291, -855.4], [-293.8, -858.2], [-297.4, -860.4], [-300.3, -859.7], [-302.6, -857.6], [-307.6, -853.2], [-306.6, -852], [-304.8, -853.5], [-302.2, -855.6], [-299.2, -856.2], [-296.3, -854.8], [-293.6, -852]], WALK = [[-320.8, -888.8], [-319.9, -885], [-319.5, -881], [-320, -871.6], [-322, -871.6], [-321.4, -881], [-322.7, -886], [-322.6, -887.2]], PALMS = [[-314.4, -895.8], [-315.8, -895.9], [-316.8, -899.4], [-315.4, -899.4]];
+/** How high the soil of the raised islands lies: src/places/hampan.street.js draws it 6 cm below the kerb. For the feet. */
+const MOUNDS = [[BED, 0.26], [LEAF, 0.28], [TONGUE, 0.2], [TURN, 0.09], [CORNER, 0.24], [SMALL, 0.3], [PALMS, 0.2], [WALK, 0.09]].map(([p, h]) => ({ p, h }));
 export default {
+  mounds: MOUNDS,
   id: 'hampan', label: 'Hampankatta Junction', source: 'hampan',
   roads: [
     // One piece from where the ground of Lobo Prabhu Court ends (lobo.data.js) down to the bend; its first 50 m: line and heights from the positions A1 to A5, west edge the line of the parked cars (A3, heading 180). The three below it: the east kerb stands 4 to 5 m from the middle above the bank, about 3 m along it, and falls back at the mouth of the link lane

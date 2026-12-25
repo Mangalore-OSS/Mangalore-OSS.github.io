@@ -1,6 +1,6 @@
 // St Aloysius High School and the red building beside it: outsides. Where each measurement comes from: aloysius.data.js.
 // Frame of the long building: x = s (along the front, to the right), y = up from the yard, z = -t (towards the yard).
-// NOT SHOWN by any picture, so left plain: the north side of the north wing, the whole east side below its coping.
+// NOT SHOWN by any picture: the north side of the north wing, the whole east side below its coping. They are drawn in aloysius.out.school.js, estimated.
 import * as THREE from 'three';
 import { rr, rnd } from '../textures.js';
 import { plate, arch, hexa, steps, bush, worldOf } from '../route/shape.js';
@@ -146,10 +146,10 @@ export function* school(k, S, P) {
 
 /** Hall with solar panels east of the school: pale blue, shallow roof along s, buttresses. Seen from the tower only, so its lower part is a guess. */
 export function hall(k) {
-  k.frame(O[0], YARD, O[1], YAW); const { s: [a, b], t: [t0, t1] } = PARTS.hall, z1 = -t0, z0 = -t1, y = 8.2, m = (z0 + z1) / 2; k.box('plaster', a, -7, z0, b - a, y + 7, z1 - z0, '#9fb9c6');
+  k.frame(O[0], YARD, O[1], YAW); const { s: [a, b], t: [t0, t1] } = PARTS.hall, z1 = -t0, z0 = -t1, y = 8.2, m = (z0 + z1) / 2; k.box('plaster', a, -10.5, z0, b - a, y + 10.5, z1 - z0, '#9fb9c6'); // walls and windows: aloysius.out.school.js
   for (const x of [a, b]) { const M = k.m; k.m = at(k, x, y, x === b ? z1 : z0, x === b ? Math.PI / 2 : -Math.PI / 2); plate(k, 'plaster', [[0, -0.05], [z1 - z0, -0.05], [(z1 - z0) / 2, 1.85]], -0.2, 0, '#9fb9c6'); k.m = M; }
   slope(k, 'sheet', a - 0.4, b + 0.4, y, z1 + 0.6, y + 1.95, m, 0.06, '#c9d3d8'); slope(k, 'sheet', a - 0.4, b + 0.4, y, z0 - 0.6, y + 1.95, m, 0.06, '#bcc7cd'); k.box('plaster', a, y - 2.3, z1, b - a, 0.25, 0.7, '#cfcfc4');
-  for (let x = a + 2; x < b; x += 4.2) k.box('plaster', x - 0.22, -7, z1, 0.44, y + 6.6, 0.45, '#8faebc');
+  for (let x = a + 2; x < b; x += 4.2) k.box('plaster', x - 0.22, -5, z1, 0.44, y + 4.6, 0.45, '#8faebc');
   for (let i = 0; i < 17; i++) for (let j = 0; j < 2; j++) { const u = a + 9 + i * 1.7, q = 0.32 + j * 0.24, z = z1 + (m - z1) * q, h = y + 1.95 * q; hexa(k, 'panel', [[u, h + 0.2, z], [u, h + 0.25, z], [u, h + 0.25 + 0.45, z + (m - z1) * 0.22], [u, h + 0.2 + 0.45, z + (m - z1) * 0.22]], [[u + 1.6, h + 0.2, z], [u + 1.6, h + 0.25, z], [u + 1.6, h + 0.7, z + (m - z1) * 0.22], [u + 1.6, h + 0.65, z + (m - z1) * 0.22]], '#1f2a45'); }
 }
 
