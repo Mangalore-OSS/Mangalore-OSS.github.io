@@ -1,5 +1,8 @@
 // How much to draw. Presets for phones up to desktops, plus one switch per costly thing. Remembered on this device.
 import * as THREE from 'three';
+import { LEAN, RICH } from './lean.js';
+/** How much further off full shapes stay at the level `full` than at `balanced`, for whoever swaps shapes by distance (market goods, the vehicles of Market Road). Always 1 on phones. */
+export const MORE = 2.6, LEVEL = { far: 1 };
 export const PRESETS = {
   phone: { sharp: 1, samples: 0, smooth: false, contact: false, blur: false, ao: false, mirror: false, shadow: 1024, litter: false, loose: false, leaves: 0.4, distance: 0.3, thin: 1.8, traffic: 0.55, rain: 0.35 },
   balanced: { sharp: 1, samples: 4, smooth: true, contact: false, blur: true, ao: false, mirror: true, shadow: 2048, litter: true, loose: true, leaves: 0.7, distance: 0.65, thin: 0.9, traffic: 0.85, rain: 0.65 },
@@ -18,9 +21,11 @@ export function pace(q) {
 export const save = (q) => { try { localStorage.setItem(KEY, JSON.stringify(q)); } catch { /* private window */ } };
 /** o: {scene, renderer, sun, passes: {first, ao}, fleet, litter, rain, env, resize} */
 export function apply(q, o) {
+  RICH.on = !LEAN.on && (PRESETS[q.preset] ? q.preset : q.base) === 'full';
   const { scene, renderer, sun } = o; const C = o.passes.cinema, still = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion:reduce)').matches; Object.assign(C.on, { smooth: !!q.smooth, contact: !!q.contact, blur: !!q.blur && !still }); C.enabled = !!(q.smooth || q.contact || C.on.blur); o.passes.grade.enabled = C.enabled; o.passes.grade.sharp = q.smooth ? 0.09 : 0;
   o.passes.first.setSamples(q.smooth ? 0 : q.samples); /* smoothing over time takes the place of drawing every edge four times */ o.passes.ao.enabled = q.ao; o.passes.first.mirror = q.mirror; const on = q.shadow > 0; if (sun.castShadow !== on) sun.castShadow = on; if (on && sun.shadow.mapSize.x !== q.shadow) { sun.shadow.mapSize.set(q.shadow, q.shadow); sun.shadow.map?.dispose(); sun.shadow.map = null; }
   scene.traverse((m) => { if (!m.isInstancedMesh) return; const full = m.userData.leaves || (m.name === 'fartrees' && (m.userData.full ||= m.count)); if (full) m.count = Math.round(full * (m.name === 'fartrees' ? q.distance : q.leaves)); });
+  LEVEL.far = !LEAN.on && q.thin < 0.7 ? MORE : 1;
   o.litter?.set({ litter: q.litter, loose: q.loose, amount: q.preset === 'balanced' ? 0.6 : 1 }); o.rain?.setAmount(q.rain); o.fleet?.setAmount(q.traffic); o.fine?.set(q.thin, innerHeight * renderer.getPixelRatio()); o.faraway?.set(q.thin, innerHeight * renderer.getPixelRatio()); if (o.env) { o.env.st.lightning = q.lightning; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, q.sharp)); o.resize(); void THREE;
 }

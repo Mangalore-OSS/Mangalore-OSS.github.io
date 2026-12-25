@@ -2,7 +2,7 @@
 // The positions of the first look and the evening video are in src/data/sources.js under `mgroad`.
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}${lat ? `&viewpoint=${lat},${lon}` : ''}&heading=${heading}`;
 export const MGROAD = {
-  file: 'src/places/mgroad.data.js, mgroad.build.js, mgroad.kit.js, mgroad.art.js, mgroad.junc.js, mgroad.mid.js, mgroad.lal.js, mgroad.light.js, mgroad.far.js, mgroad.palm.js, mgroad.green.js, mgroad.trees.js, mgroad.north.js, mgroad.north.build.js, mgroad.records.js', what: 'MG Road from PVS Circle to Lalbagh, both sides', imagery: '2025-05', looked: '2026-12-24',
+  file: 'src/places/mgroad.data.js, mgroad.build.js, mgroad.kit.js, mgroad.art.js, mgroad.junc.js, mgroad.mid.js, mgroad.lal.js, mgroad.light.js, mgroad.far.js, mgroad.palm.js, mgroad.green.js, mgroad.trees.js, mgroad.wild.js, mgroad.fill.js, mgroad.north.js, mgroad.north.build.js, mgroad.mall.js, mgroad.mall.build.js, mgroad.records.js', what: 'MG Road from PVS Circle to Lalbagh, both sides', imagery: '2025-05', looked: '2026-12-24',
   views: [
     { at: 'MG Road, by the law college, south end', link: pano('mtROhuuSBILT_YeHE9YJGA', 12.8793078, 74.8408816, 68), headings: [68, 248, 90, 235, 208, 215, 290] },
     { at: 'MG Road, by the law college, north end', link: pano('9Lom7Em7_q4h4zX_zA_HdA', 12.8795049, 74.8408152, 68), headings: [68, 248, 55, 75, 225, 262] },
@@ -18,7 +18,12 @@ export const MGROAD = {
     { at: 'MG Road, by the terracotta complex, south end', link: pano('RlBkSQeVCFKJSVIIXWc5pw', 12.8858528, 74.8387651, 258), headings: [258] },
     { at: 'MG Road, by the bank corner', link: pano('1DvLZCDtIvFi8qfPaX2HpQ', 12.8864223, 74.8386352, 250), headings: [250, 70, 108, 75, 265] },
     { at: 'MG Road, at the bend, looking on', link: pano('xAQf_uc_9VpMqh1PeDPm0g', 12.8866673, 74.8385154, 330), headings: [330] },
-    { at: 'MG Road, Ballalbagh junction, only looked at', link: pano('xvCMvR14SAgXKF6a7CkfbA', null, null, 350), headings: [350] },
+    { at: 'George Fernandes Road, by the garden wall', link: pano('IdpM9emRuY4UYqBKZUriNw', 12.8855328, 74.8396045, 350), headings: [350, 170] },
+    { at: 'George Fernandes Road, T-junction at the mall', link: pano('xvCMvR14SAgXKF6a7CkfbA', 12.8858040, 74.8410695, 350), headings: [350, 170, 80, 260] },
+    { at: 'George Fernandes Road, second look: mall front and corner', link: pano('xvCMvR14SAgXKF6a7CkfbA', 12.8858040, 74.8410695, 325), headings: [325, 20] },
+    { at: 'George Fernandes Road, second look: old house and the two dense trees', link: pano('qTPMTUSCnH_u-xCDSUhDRA', 12.8857090, 74.8405453, 350), headings: [350] },
+    { at: 'George Fernandes Road, second look: along the road to the mall', link: pano('bAaEoXvSmUk33dJFxEAruw', 12.8855870, 74.8399814, 60), headings: [60] },
+    ...[['by the stone wall and the coach', -540, 1082, [350, 170]], ['by the green gate and the fruit sellers', -490, 1090, [350, 170]], ['by the shops east of the mall', -380, 1112, [20]]].map(([at, e, n, headings]) => ({ at: `George Fernandes Road, ${at} (the line gives a place, no picture number)`, link: `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${(12.87586 + n / 110620).toFixed(7)},${(74.8450592 + e / 108530).toFixed(7)}&heading=${headings[0]}`, headings })),
     { at: 'MG Road, 501 m west and 497 m north of Radha Medicals', link: pano('bF-QuL2q0knVvUy3MreLkA', 12.8803538, 74.8404420, 246), headings: [246, 66] },
     { at: 'MG Road, 528 m west and 552 m north of Radha Medicals', link: pano('P5rhBukWDzwE7JSvS6c3sg', 12.8808473, 74.8401979, 246), headings: [246] },
     { at: 'MG Road, 554 m west and 606 m north of Radha Medicals', link: pano('M_48etQLKQcc93TYaFzl8A', 12.8813382, 74.8399583, 246), headings: [246, 66] },
@@ -42,6 +47,8 @@ export const LIGHT = [
   { what: 'Lit windows, shops and boards north of the petrol station, the lamps over the large boards', basis: 'estimated' },
   { what: 'Five small lamps on arms over the pictures of the silk shop: they stand there, that they burn at night is estimated', basis: 'estimated', source: 'survey/mgroad/s3-mid.jsonl', seen_on: '2025-05' },
   { what: 'City Corporation: the office windows stay mostly dark after hours, the boards with the name shine', basis: 'estimated' },
+  { what: 'George Fernandes Road from Lalbagh to the mall: lamps on the divider, shops, the glass of the mall, bulbs of the fruit sellers; no night picture was looked at', basis: 'estimated' },
+  { what: 'Signals at Lalbagh and at the mall: they stand there; how long each side has green, and in which order, is estimated', basis: 'estimated' },
   { what: 'Which signal head shows green, amber or red', basis: 'estimated' },
   { what: 'Evening: people, vehicles and light at dusk follow the rest of the city', basis: 'estimated' },
   { what: 'Rain: wet road, water at the foot of the kerbs and in the sunken joints; no picture in rain was looked at', basis: 'estimated' },

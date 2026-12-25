@@ -27,6 +27,11 @@ const HILL = [[150, -462], [121, -468], [100, -474], [78, -475.5], [40, -472], [
   { name: 'Hampankatta: in from the lower Balmatta Road and into Mother Theresa Road', one: true, by: ['auto', 'car', 'bus'], at: [...along('heast', [-98, -727], [-215, -795]), ...along('htheresa', [-222, -802], [-206, -894])] },
   { name: 'Jail Road: from PVS Circle up MG Road and to the bend', one: true, by: ['auto', 'car', 'bus'], at: along('jout', [-331, 40], [-104, 250]) },
   { name: 'Jail Road: from the bend down to PVS Circle', one: true, by: ['auto', 'car', 'bus'], at: along('jin', [-104, 245], [-327, 40]) },
+  { name: 'Maidan Road: from the clock tower to the junction and out to Hamilton Circle', one: true, by: ['auto', 'car', 'bus'], at: along('sbloop', [-606, -1191], [-893.6, -1530]) },
+  { name: 'Maidan Road: down from Hampankatta', one: true, by: ['auto', 'car', 'bus'], at: along('hdown', [-507, -1151], [-561, -1326]) },
+  { name: 'Maidan Road: Hamilton Circle and out to the south', one: true, by: ['auto', 'car'], at: along('sbdown', [-792, -1606], [-854, -1632]) },
+  { name: 'Maidan Road: in from the south, round Hamilton Circle', one: true, by: ['auto', 'car'], at: along('sbup', [-859.5, -1632], [-893.6, -1530]) },
+  { name: 'Maidan Road: out of Service Bus Stand Road and round Hamilton Circle', one: true, by: ['auto', 'car', 'bus'], at: along('sbservice', [-790, -1580], [-893.6, -1530]) },
   { name: 'Hampankatta: round the end of the bank', one: true, by: ['auto', 'car'], at: along('hlink', [-99, -727], [-140, -692]) },
 ];
 const tools = () => { const P = __drive.play, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), keys = (w, s, a, d) => { P.press('KeyW', w); P.press('KeyS', s); P.press('KeyA', a); P.press('KeyD', d); };

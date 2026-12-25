@@ -1,0 +1,41 @@
+// Trees of the maidan with an outline of their own. It joins the outlines of src/places/jyoti.trees.js.
+import { SHAPES } from './jyoti.trees.js';
+import { LEAN } from '../lean.js';
+
+/** The very big old tree at the rickshaw stand of the junction (s14; s18 from (-630, -1662), heading 100): about 25 m wide and 16 m high, uneven outline with a taller part at the left (north), small light grey-green leaves, branches down to about 4 m. Species not settled. */
+SHAPES.maidanold = { r: 0.95, fork: 3.6, leaf: 'fine', size: 1.15, density: 11, twigs: 9, tone: 0.8, bark: '#7a7062', crown: [
+  [0.6, 13.2, 4.2, 4.4, 2.8], [-0.4, 11.4, -1.4, 4.6, 2.8], [4.6, 10.4, 1.4, 4.2, 2.8], [-4.8, 10, 2.2, 4.2, 2.8], [1.2, 8.8, 8.2, 4, 2.7], [-2.4, 8.4, -6.6, 4.1, 2.6], [3.8, 8.2, -5.4, 4, 2.6],
+  [8.6, 7.6, 2.6, 3.7, 2.4], [-8.8, 7.4, -1, 3.6, 2.4], [6.6, 6.6, 6.8, 3.1, 2], [-6.8, 6.6, 6.4, 3.2, 2.1], [0.6, 6.2, -9.4, 2.9, 1.9], [8.2, 6, -4, 2.8, 1.8], [-7.6, 5.9, -5.6, 2.8, 1.8], [-4.6, 5, 9.4, 2.9, 1.9], [-9.4, 4.8, 3.4, 2.7, 1.8], [-4.4, 4.7, -9.2, 2.7, 1.8], [-10.2, 5.4, -3, 2.6, 1.7]] };
+
+/** Row before the football pitch (heading 286 at (-575.2, -1367.6), May 2025, looked at on 24 December 2026): slim leaning trunk, plain oval leaves in loose bunches, crown from 4 m up, much longer across the road than high. Species not settled. */
+SHAPES.maidanbox = { r: 0.19, fork: 4.4, leaf: 'broad', size: 1, density: 6.2, twigs: 12, tone: 0.84, bark: '#5f4a3a', crown: [[0.6, 12.6, 0.4, 2.7, 1.8], [-2.3, 11, -1.2, 2.7, 1.8], [3.2, 10.4, 1.4, 2.8, 1.8], [-3.8, 8.6, 2, 2.6, 1.6], [0.4, 9, -3.4, 2.7, 1.7], [3.6, 7.6, -2.2, 2.4, 1.4], [-1.2, 7, 3.8, 2.4, 1.4], [-4.6, 6.4, -2.4, 2, 1.1], [1.8, 5.6, 1.4, 2, 1.1]] };
+/** Slim tall trees behind the fence of the red ground (heading 286 at (-636.2, -1576.4)): brown trunk that forks at about 5 m, branches rise steeply, light crown of narrow hanging leaves in bunches, sky between them. Species not settled. */
+SHAPES.maidanlight = { r: 0.24, fork: 4.6, leaf: 'fine', size: 1.05, density: 8, twigs: 12, branch: 0.08, tone: 1.42, bark: '#86634b', crown: [[0.2, 13.4, 0.2, 2, 1.5], [-1.8, 11.8, 0.7, 2, 1.3], [2, 11.4, -0.8, 2.1, 1.3], [0.3, 10.2, 2.4, 2, 1.2], [-0.4, 9.8, -2.5, 2, 1.2], [-3.2, 9, -0.8, 1.9, 1.1], [3.4, 8.6, 1, 2, 1.1], [1.6, 7.4, -3, 1.8, 1], [-2.2, 7, 2.6, 1.8, 1], [3.8, 6.4, -1.4, 1.6, 0.8], [-3.6, 6, -1.6, 1.6, 0.8]] };
+/** The very big dark dome beside the red ground (heading 286 at (-595.4, -1456)): 20 m wide, 21 m high, trunk that bends near the ground, feathery dark leaves from 4 m up. Species not settled. */
+SHAPES.maidandome = { r: 0.5, fork: 3.4, lean: [0.9, 0.6], leaf: 'fine', size: 1.35, density: 11, twigs: 6, branch: 0.02, tone: 0.6, bark: '#4c3f34', crown: [[0.4, 17.8, 0, 4, 2.8], [-3.6, 15.6, 1.6, 3.9, 2.7], [3.8, 15.2, -1.4, 4, 2.7], [0.8, 14.8, 4.2, 3.8, 2.6], [-0.6, 14.4, -4.4, 3.8, 2.6], [-6.4, 11.8, -1.2, 3.5, 2.4], [6.6, 11.4, 1.8, 3.6, 2.4], [2.6, 10.8, 6.6, 3.3, 2.2], [-2.8, 10.6, -6.6, 3.3, 2.2], [-4.6, 8, 4.4, 3, 1.9], [4.8, 7.6, -4.6, 3, 1.9], [0, 9.4, 0, 3.6, 2.4], [7.4, 7, 3.4, 2.4, 1.4], [-7.2, 7.2, -4, 2.4, 1.4]] };
+/** Dark trees round the gate of the office yard (heading 106 at (-595.4, -1456)): several stems from one foot, a dense roof of small plain leaves from 4.5 m up. Species not settled. */
+SHAPES.maidanshade = { r: 0.34, fork: 2.2, leaf: 'fine', size: 1.1, density: 9.5, twigs: 5, branch: 0.02, tone: 0.62, bark: '#5a4d40', crown: [[0.4, 13.8, -0.6, 2.8, 1.8], [2.8, 12.4, 1.8, 2.9, 1.9], [-2.6, 12.8, 1, 2.8, 1.8], [-0.4, 11.4, -3.6, 2.9, 1.8], [0.6, 11, 3.9, 2.9, 1.8], [-4.8, 10, -1.8, 2.8, 1.7], [4.9, 9.8, -1.4, 2.9, 1.8], [2, 9.4, -5, 2.5, 1.5], [-2.8, 8.8, 5, 2.6, 1.6], [5.4, 7.4, 3, 2.4, 1.4], [-5.8, 7, 1.8, 2.4, 1.4], [0, 8.4, 0.4, 3, 1.6], [3.8, 5.8, -3.8, 2.1, 1.3], [-3.6, 5.6, -4, 2.1, 1.3], [-1, 5.4, 5.6, 1.9, 1.1]] };
+/** Very tall old tree in the garden of the east side (heading 106 at (-575.2, -1367.6)): several pale stems that part at 4 m, small dark leaves in open bunches, 23 m high. Species not settled. */
+SHAPES.maidantall = { r: 0.42, fork: 4, leaf: 'fine', size: 1.05, density: 4.2, twigs: 14, branch: 0.17, tone: 0.6, bark: '#8a7c6c', crown: [[0.6, 21.4, 0, 3, 2], [-3.4, 19.6, 1, 3.1, 2], [3.6, 19, -1, 3, 2], [0.4, 18, 3.8, 3, 1.9], [-0.6, 17.4, -4, 3, 1.9], [-6.4, 15.8, -0.8, 2.9, 1.8], [6.6, 15.2, 1.4, 2.9, 1.8], [-3.6, 14.4, 4.6, 2.7, 1.6], [3.8, 13.8, -4.6, 2.7, 1.6], [-7.6, 11.4, 2.4, 2.4, 1.3], [7.4, 11, -2, 2.4, 1.3], [1.6, 11.8, 1, 2.4, 1.4]] };
+/** Old rain trees of Maidan Road (May 2025, headings 286 at n -1250, -1329 and -1368, heading 106 at n -1534): stout dark trunk that parts low, long bent branches, a wide flat roof of small dark leaves, sprays that hang down at the rim. */
+const ROOF = [[0, 17.6, 0, 4.2, 1.9], [5, 16.8, 2, 4.2, 1.9], [-5, 16.6, -2, 4.2, 1.9], [1, 16.4, -6, 4.2, 1.8], [-1.5, 16.2, 6, 4.2, 1.8], [9.2, 14.2, 0.5, 3.8, 1.7], [-9.2, 14, 1, 3.8, 1.7], [6.2, 14.4, 6.8, 3.8, 1.7], [-6.4, 14.2, -7, 3.8, 1.7], [6.8, 14, -6.8, 3.8, 1.7], [-6.8, 13.8, 7.2, 3.8, 1.7], [0.6, 13.6, -10.2, 3.6, 1.6], [-0.6, 13.4, 10.4, 3.6, 1.6], [10.4, 10.8, 4.4, 2.8, 1.4], [-10.6, 10.6, -4.2, 2.8, 1.4], [3.8, 10.2, 10.8, 2.7, 1.3], [-4.2, 10, -10.8, 2.7, 1.3], [2, 11.6, 2, 3.4, 1.5], [-2.6, 11.2, -2.4, 3.4, 1.5]];
+const OLD = { fork: 3.2, leaf: 'fine', size: 1.2, density: 9, twigs: 5, branch: 0.02, tone: 0.58, bark: '#4d4137' };
+/** Before the long office block the trunks part higher up, the front shows below the crowns (heading 106 at n -1534). */
+SHAPES.maidanrainhigh = { ...OLD, r: 0.36, fork: 5.2, lean: [-0.7, 0.4], tone: 0.72, bark: '#6d5b4b', crown: ROOF };
+SHAPES.maidanrain = { ...OLD, r: 0.46, lean: [0.5, 0.3], crown: ROOF };
+/** The one over the hoarding by the clock tower: leaves hang down on the side of the road as far as the middle of the board. */
+SHAPES.maidanrainlow = { ...OLD, r: 0.6, tone: 0.48, crown: [...ROOF, [8.8, 8.2, -5.6, 3, 1.9], [9.6, 7, 0.6, 2.7, 1.7], [8, 8, 6.4, 3, 1.9], [5.4, 9.4, -2, 3.2, 1.8], [4.6, 8.6, 3.4, 3, 1.7]] };
+/** The same row in the sun, beside the red ground (heading 195 at n -1509): light green, leaves hang to the roofs of the buses. */
+SHAPES.maidanrainwest = { ...SHAPES.maidanrainlow, r: 0.42, tone: 1.05, bark: '#6d5b4b' };
+/** The one by the way in to the pitch: trunk 2 m thick that goes up undivided to 6 m. */
+SHAPES.maidanold2 = { ...OLD, r: 0.78, fork: 6, bark: '#5a463a', density: 9.5, tone: 0.58, crown: [...ROOF, [8.4, 9, -5.4, 3, 1.7], [9.8, 8.2, 1, 2.8, 1.6], [7.6, 8.8, 6.2, 3, 1.7], [3, 9.6, -7.6, 3, 1.7], [4.6, 13.4, -13.2, 3.4, 1.2], [2.4, 11.8, -16.6, 3, 1], [7.4, 11, -12.4, 2.8, 1], [-1.6, 13.2, -15.4, 3.2, 1.1], [5.4, 9.8, -18.6, 2.6, 0.9], [0.8, 10.4, -20.4, 2.4, 0.8]] };
+/** The trees with yellow flower heads by the black fence (heading 250 at n -1382): feathery leaves, dense, from 4 m up; the flowers are drawn in statebank.maidan.street.js. */
+SHAPES.maidanyellow = { ...SHAPES.maidanshade, tone: 0.92, fork: 3.2 };
+/** Old tree in the long box beside the pitch (heading 286 at n -1368): trunk near 2 m thick, forks at 4.5 m. */
+SHAPES.maidanthick = { ...OLD, r: 0.86, fork: 4.6, lean: [0.4, 0.9], bark: '#54463a', density: 11, tone: 0.6, crown: [...ROOF, [2.4, 8.2, -7.6, 3, 1.5], [5.8, 7.6, -4.6, 2.8, 1.4], [6.6, 8.4, 5, 3, 1.6], [-5, 8, -6, 2.8, 1.5]] };
+SHAPES.maidanboxlean = { ...SHAPES.maidanbox, lean: [0.3, -1.9], r: 0.22 };
+/** The row before the long office block (heading 106 at n -1534): limbs show against the sky, leaves in loose fields between them. */
+SHAPES.maidanrainopen = { ...SHAPES.maidanrainhigh, density: SHAPES.maidanrainhigh.density * 0.36, tone: 0.8 };
+/** Shapes whose limbs are drawn by `limbs` in statebank.maidan.street.js: few stout ones, bent and forking, instead of a rod from the fork to every bunch of leaves. */
+export const LIMBED = new Set(['maidanthick', 'maidanrainopen', 'maidanrain', 'maidanrainlow', 'maidanrainwest', 'maidanrainhigh', 'maidanold2', 'maidandome', 'maidanshade', 'maidanyellow']);
+if (LEAN.on) for (const n of ['maidanbox', 'maidanlight', 'maidantall', ...LIMBED]) SHAPES[n] = { ...SHAPES[n], density: SHAPES[n].density * 0.45, size: SHAPES[n].size * 1.35 }; // levels below full: fewer, larger leaves

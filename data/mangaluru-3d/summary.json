@@ -1,12 +1,12 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 183,
-  "lamp_heads": 256,
-  "poles_with_two_heads": 73,
-  "poles_whose_existence_is_a_guess": 17,
+  "poles": 295,
+  "lamp_heads": 398,
+  "poles_with_two_heads": 103,
+  "poles_whose_existence_is_a_guess": 108,
   "other_lights": {
-   "floodlight": 71,
+   "floodlight": 85,
    "ball-lamp": 14,
    "other-light": 12,
    "building-light": 5,
@@ -16,15 +16,15 @@
    "Court Road": {
     "poles": 19,
     "heads": 19,
-    "lights_per_100_m": 3.71,
+    "lights_per_100_m": 3.7,
     "spacing_median_m": 15.9,
-    "longest_dark_gap_m": 62.9,
+    "longest_dark_gap_m": 64.6,
     "longest_dark_gap_between": [
      "mlr-light-0039",
      "mlr-light-0048"
     ],
     "road_start_to_first_light_m": 9.1,
-    "last_light_to_road_end_m": 78.6
+    "last_light_to_road_end_m": 78.7
    },
    "KRR Road": {
     "poles": 22,
@@ -53,30 +53,30 @@
     "last_light_to_road_end_m": 201.8
    },
    "Balmatta Road": {
-    "poles": 29,
-    "heads": 56,
-    "lights_per_100_m": 1.49,
-    "spacing_median_m": 26.6,
-    "longest_dark_gap_m": 865.3,
+    "poles": 37,
+    "heads": 72,
+    "lights_per_100_m": 1.48,
+    "spacing_median_m": 28.9,
+    "longest_dark_gap_m": 1124.5,
     "longest_dark_gap_between": [
-     "mlr-light-0148",
+     "mlr-light-0416",
      "mlr-light-0204"
     ],
     "road_start_to_first_light_m": 36.4,
     "last_light_to_road_end_m": 19
    },
    "KS Rao Road": {
-    "poles": 42,
-    "heads": 80,
-    "lights_per_100_m": 3.82,
-    "spacing_median_m": 25.1,
-    "longest_dark_gap_m": 49.8,
+    "poles": 40,
+    "heads": 76,
+    "lights_per_100_m": 3.63,
+    "spacing_median_m": 24.9,
+    "longest_dark_gap_m": 51.3,
     "longest_dark_gap_between": [
-     "mlr-light-0055",
-     "mlr-light-0056"
+     "mlr-light-0064",
+     "mlr-light-0253"
     ],
     "road_start_to_first_light_m": 0.1,
-    "last_light_to_road_end_m": 41.1
+    "last_light_to_road_end_m": 40.9
    },
    "Light House Hill Road": {
     "poles": 25,
@@ -192,12 +192,12 @@
     "heads": 19,
     "lights_per_100_m": 6.32,
     "spacing_median_m": 8.1,
-    "longest_dark_gap_m": 87.8,
+    "longest_dark_gap_m": 88.2,
     "longest_dark_gap_between": [
      "mlr-light-0176",
-     "mlr-light-0296"
+     "mlr-light-0435"
     ],
-    "road_start_to_first_light_m": 29.9,
+    "road_start_to_first_light_m": 28.8,
     "last_light_to_road_end_m": 2.1
    },
    "Kalakunj Road": {
@@ -226,12 +226,12 @@
    "9th Cross Road": {
     "poles": 1,
     "heads": 1,
-    "lights_per_100_m": 1.38,
+    "lights_per_100_m": 1.28,
     "spacing_median_m": null,
     "longest_dark_gap_m": null,
     "longest_dark_gap_between": null,
-    "road_start_to_first_light_m": 26,
-    "last_light_to_road_end_m": 46.5
+    "road_start_to_first_light_m": 31.3,
+    "last_light_to_road_end_m": 46.7
    },
    "Street to Narayan": {
     "poles": 1,
@@ -254,6 +254,45 @@
     "last_light_to_road_end_m": null
    },
    "Market Road": {
+    "poles": 5,
+    "heads": 5,
+    "lights_per_100_m": 1.1,
+    "spacing_median_m": 57.1,
+    "longest_dark_gap_m": 71.5,
+    "longest_dark_gap_between": [
+     "mlr-light-0339",
+     "mlr-light-0334"
+    ],
+    "road_start_to_first_light_m": 218.8,
+    "last_light_to_road_end_m": 26
+   },
+   "Maidan Road": {
+    "poles": 33,
+    "heads": 33,
+    "lights_per_100_m": 6.37,
+    "spacing_median_m": 13.3,
+    "longest_dark_gap_m": 61.8,
+    "longest_dark_gap_between": [
+     "mlr-light-0384",
+     "mlr-light-0386"
+    ],
+    "road_start_to_first_light_m": 2.3,
+    "last_light_to_road_end_m": 15.6
+   },
+   "Bunder Road": {
+    "poles": 14,
+    "heads": 14,
+    "lights_per_100_m": 2.83,
+    "spacing_median_m": 21.8,
+    "longest_dark_gap_m": 93,
+    "longest_dark_gap_between": [
+     "mlr-light-0317",
+     "mlr-light-0320"
+    ],
+    "road_start_to_first_light_m": 40,
+    "last_light_to_road_end_m": 82.4
+   },
+   "Maidan 1st Cross Road": {
     "poles": 0,
     "heads": 0,
     "lights_per_100_m": 0,
@@ -263,33 +302,7 @@
     "road_start_to_first_light_m": null,
     "last_light_to_road_end_m": null
    },
-   "Maidan Road": {
-    "poles": 5,
-    "heads": 5,
-    "lights_per_100_m": 1.18,
-    "spacing_median_m": 13.5,
-    "longest_dark_gap_m": 19.2,
-    "longest_dark_gap_between": [
-     "mlr-light-0237",
-     "mlr-light-0238"
-    ],
-    "road_start_to_first_light_m": 2.3,
-    "last_light_to_road_end_m": 364.5
-   },
-   "Bunder Road": {
-    "poles": 5,
-    "heads": 5,
-    "lights_per_100_m": 1.19,
-    "spacing_median_m": 15.9,
-    "longest_dark_gap_m": 36.7,
-    "longest_dark_gap_between": [
-     "mlr-light-0242",
-     "mlr-light-0243"
-    ],
-    "road_start_to_first_light_m": 40,
-    "last_light_to_road_end_m": 301.2
-   },
-   "Maidan 1st Cross Road": {
+   "West road at Lalbagh": {
     "poles": 0,
     "heads": 0,
     "lights_per_100_m": 0,
@@ -312,12 +325,232 @@
    "George Fernandes Road": {
     "poles": 1,
     "heads": 1,
-    "lights_per_100_m": 1,
+    "lights_per_100_m": 0.21,
     "spacing_median_m": null,
     "longest_dark_gap_m": null,
     "longest_dark_gap_between": null,
-    "road_start_to_first_light_m": 5.9,
-    "last_light_to_road_end_m": 93.8
+    "road_start_to_first_light_m": 0,
+    "last_light_to_road_end_m": 482
+   },
+   "Lalbagh Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Nellikai Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "4th Cross Road": {
+    "poles": 10,
+    "heads": 10,
+    "lights_per_100_m": 4.4,
+    "spacing_median_m": 28.5,
+    "longest_dark_gap_m": 30.5,
+    "longest_dark_gap_between": [
+     "mlr-light-0329",
+     "mlr-light-0330"
+    ],
+    "road_start_to_first_light_m": 10.9,
+    "last_light_to_road_end_m": 17.1
+   },
+   "Service Bus Stand Road": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 0.34,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 4.9,
+    "last_light_to_road_end_m": 290.7
+   },
+   "Central Market Road": {
+    "poles": 5,
+    "heads": 5,
+    "lights_per_100_m": 0.99,
+    "spacing_median_m": 34,
+    "longest_dark_gap_m": 134,
+    "longest_dark_gap_between": [
+     "mlr-light-0333",
+     "mlr-light-0338"
+    ],
+    "road_start_to_first_light_m": 12,
+    "last_light_to_road_end_m": 272.6
+   },
+   "GHS Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Bibi Alabi Road": {
+    "poles": 2,
+    "heads": 2,
+    "lights_per_100_m": 1.27,
+    "spacing_median_m": 47.2,
+    "longest_dark_gap_m": 47.2,
+    "longest_dark_gap_between": [
+     "mlr-light-0341",
+     "mlr-light-0342"
+    ],
+    "road_start_to_first_light_m": 61.1,
+    "last_light_to_road_end_m": 49.7
+   },
+   "Maidan 3rd Cross Road": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 0.54,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 1.2,
+    "last_light_to_road_end_m": 183.2
+   },
+   "Hamilton Circle": {
+    "poles": 3,
+    "heads": 3,
+    "lights_per_100_m": 1.77,
+    "spacing_median_m": 28,
+    "longest_dark_gap_m": 34.7,
+    "longest_dark_gap_between": [
+     "mlr-light-0343",
+     "mlr-light-0344"
+    ],
+    "road_start_to_first_light_m": 88.1,
+    "last_light_to_road_end_m": 25.5
+   },
+   "Telecom House Road": {
+    "poles": 8,
+    "heads": 8,
+    "lights_per_100_m": 2.22,
+    "spacing_median_m": 32.3,
+    "longest_dark_gap_m": 115.8,
+    "longest_dark_gap_between": [
+     "mlr-light-0355",
+     "mlr-light-0348"
+    ],
+    "road_start_to_first_light_m": 20,
+    "last_light_to_road_end_m": 24.9
+   },
+   "Railway Station Road": {
+    "poles": 3,
+    "heads": 3,
+    "lights_per_100_m": 4.55,
+    "spacing_median_m": 9.2,
+    "longest_dark_gap_m": 12.3,
+    "longest_dark_gap_between": [
+     "mlr-light-0357",
+     "mlr-light-0356"
+    ],
+    "road_start_to_first_light_m": 0,
+    "last_light_to_road_end_m": 47.6
+   },
+   "Road going south at Hamilton Circle": {
+    "poles": 2,
+    "heads": 2,
+    "lights_per_100_m": 1.54,
+    "spacing_median_m": 36,
+    "longest_dark_gap_m": 36,
+    "longest_dark_gap_between": [
+     "mlr-light-0346",
+     "mlr-light-0347"
+    ],
+    "road_start_to_first_light_m": 59.6,
+    "last_light_to_road_end_m": 34.1
+   },
+   "Mangaladevi Temple Road": {
+    "poles": 22,
+    "heads": 43,
+    "lights_per_100_m": 3.78,
+    "spacing_median_m": 23,
+    "longest_dark_gap_m": 55.1,
+    "longest_dark_gap_between": [
+     "mlr-light-0395",
+     "mlr-light-0396"
+    ],
+    "road_start_to_first_light_m": 26.7,
+    "last_light_to_road_end_m": 25.4
+   },
+   "Side road north of the mall": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Balmatta Road to Kankanadi": {
+    "poles": 3,
+    "heads": 6,
+    "lights_per_100_m": 2.43,
+    "spacing_median_m": 29,
+    "longest_dark_gap_m": 29,
+    "longest_dark_gap_between": [
+     "mlr-light-0418",
+     "mlr-light-0419"
+    ],
+    "road_start_to_first_light_m": 34,
+    "last_light_to_road_end_m": 31.3
+   },
+   "Road to Kadri and Bejai": {
+    "poles": 2,
+    "heads": 2,
+    "lights_per_100_m": 1.61,
+    "spacing_median_m": 27.8,
+    "longest_dark_gap_m": 27.8,
+    "longest_dark_gap_between": [
+     "mlr-light-0420",
+     "mlr-light-0421"
+    ],
+    "road_start_to_first_light_m": 32.2,
+    "last_light_to_road_end_m": 63.9
+   },
+   "Lane south of the circle": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Arya Samaj Road": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 0.9,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 36,
+    "last_light_to_road_end_m": 75.5
+   },
+   "Bridge Road, east end": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 0.76,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 40,
+    "last_light_to_road_end_m": 91.6
    },
    "Side road off Jail Road": {
     "poles": 0,
@@ -333,17 +566,17 @@
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 9.592,
+  "named_roads_km": 14.889,
   "lanes_and_drives_km": 0.972,
   "by_road": {
    "Court Road": {
-    "length_m": 512.7,
+    "length_m": 514,
     "width_min_m": 6,
     "width_median_m": 9.1,
     "width_max_m": 10.6,
     "width_measured_share": 0.34,
     "footpath_recorded_m": 419.2,
-    "no_footpath_recorded_m": 606.1
+    "no_footpath_recorded_m": 608.8
    },
    "KRR Road": {
     "length_m": 653.4,
@@ -364,13 +597,13 @@
     "no_footpath_recorded_m": 117.5
    },
    "Balmatta Road": {
-    "length_m": 1950.8,
+    "length_m": 2507.2,
     "width_min_m": 8.2,
-    "width_median_m": 16,
-    "width_max_m": 27,
-    "width_measured_share": 0.64,
-    "footpath_recorded_m": 1543.2,
-    "no_footpath_recorded_m": 2358.4
+    "width_median_m": 18.4,
+    "width_max_m": 27.8,
+    "width_measured_share": 0.61,
+    "footpath_recorded_m": 1424.8,
+    "no_footpath_recorded_m": 3589.7
    },
    "KS Rao Road": {
     "length_m": 1100.9,
@@ -378,8 +611,8 @@
     "width_median_m": 15,
     "width_max_m": 17.2,
     "width_measured_share": 0.68,
-    "footpath_recorded_m": 606.2,
-    "no_footpath_recorded_m": 1595.6
+    "footpath_recorded_m": 407.9,
+    "no_footpath_recorded_m": 1793.9
    },
    "Light House Hill Road": {
     "length_m": 1062.7,
@@ -414,8 +647,8 @@
     "width_median_m": 15.7,
     "width_max_m": 26.6,
     "width_measured_share": 0.84,
-    "footpath_recorded_m": 1795.5,
-    "no_footpath_recorded_m": 1191.1
+    "footpath_recorded_m": 1633.6,
+    "no_footpath_recorded_m": 1353
    },
    "Govinda Pai Circle": {
     "length_m": 77,
@@ -472,12 +705,12 @@
     "no_footpath_recorded_m": 142
    },
    "Jail Road": {
-    "length_m": 300.4,
-    "width_min_m": 9.4,
+    "length_m": 300.7,
+    "width_min_m": 11,
     "width_median_m": 11.5,
     "width_max_m": 12.2,
     "width_measured_share": 1,
-    "footpath_recorded_m": 436.5,
+    "footpath_recorded_m": 437.1,
     "no_footpath_recorded_m": 164.4
    },
    "Kalakunj Road": {
@@ -499,13 +732,13 @@
     "no_footpath_recorded_m": 214.2
    },
    "9th Cross Road": {
-    "length_m": 72.5,
-    "width_min_m": 6.2,
-    "width_median_m": 6.2,
-    "width_max_m": 6.2,
-    "width_measured_share": 1.01,
+    "length_m": 78,
+    "width_min_m": 5,
+    "width_median_m": 5,
+    "width_max_m": 5,
+    "width_measured_share": 1,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 145
+    "no_footpath_recorded_m": 156
    },
    "Street to Narayan": {
     "length_m": 94.3,
@@ -526,58 +759,238 @@
     "no_footpath_recorded_m": 60.1
    },
    "Market Road": {
-    "length_m": 63.6,
+    "length_m": 454.9,
     "width_min_m": 7.2,
-    "width_median_m": 7.2,
-    "width_max_m": 7.2,
-    "width_measured_share": 0,
+    "width_median_m": 9.4,
+    "width_max_m": 12.8,
+    "width_measured_share": 0.67,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 127.2
+    "no_footpath_recorded_m": 909.8
    },
    "Maidan Road": {
-    "length_m": 423.1,
-    "width_min_m": 14.8,
-    "width_median_m": 14.8,
+    "length_m": 518,
+    "width_min_m": 21.4,
+    "width_median_m": 21.4,
     "width_max_m": 27.2,
-    "width_measured_share": 0.18,
-    "footpath_recorded_m": 825.9,
-    "no_footpath_recorded_m": 20.3
+    "width_measured_share": 0.14,
+    "footpath_recorded_m": 760.9,
+    "no_footpath_recorded_m": 275.1
    },
    "Bunder Road": {
-    "length_m": 420.1,
-    "width_min_m": 13.4,
-    "width_median_m": 17.8,
-    "width_max_m": 20.8,
-    "width_measured_share": 0.69,
-    "footpath_recorded_m": 726,
-    "no_footpath_recorded_m": 114.2
+    "length_m": 494.1,
+    "width_min_m": 15.4,
+    "width_median_m": 20.1,
+    "width_max_m": 22,
+    "width_measured_share": 0.59,
+    "footpath_recorded_m": 493.3,
+    "no_footpath_recorded_m": 494.8
    },
    "Maidan 1st Cross Road": {
-    "length_m": 98.3,
+    "length_m": 120.8,
     "width_min_m": 8.4,
     "width_median_m": 8.4,
     "width_max_m": 8.4,
     "width_measured_share": 0,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 196.5
+    "no_footpath_recorded_m": 241.6
+   },
+   "West road at Lalbagh": {
+    "length_m": 137.3,
+    "width_min_m": 15.7,
+    "width_median_m": 15.7,
+    "width_max_m": 15.7,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 274.6
    },
    "Nehru Avenue": {
-    "length_m": 83.6,
+    "length_m": 81.8,
     "width_min_m": 9,
     "width_median_m": 9,
     "width_max_m": 9,
     "width_measured_share": 0,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 167.2
+    "no_footpath_recorded_m": 163.6
    },
    "George Fernandes Road": {
-    "length_m": 99.7,
+    "length_m": 482,
     "width_min_m": 17.6,
     "width_median_m": 17.6,
     "width_max_m": 17.6,
     "width_measured_share": 0,
-    "footpath_recorded_m": 86.6,
-    "no_footpath_recorded_m": 112.8
+    "footpath_recorded_m": 310,
+    "no_footpath_recorded_m": 654
+   },
+   "Lalbagh Road": {
+    "length_m": 156,
+    "width_min_m": 12.6,
+    "width_median_m": 12.6,
+    "width_max_m": 12.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 161.4,
+    "no_footpath_recorded_m": 150.5
+   },
+   "Nellikai Road": {
+    "length_m": 47.2,
+    "width_min_m": 7.9,
+    "width_median_m": 7.9,
+    "width_max_m": 7.9,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 94.4
+   },
+   "4th Cross Road": {
+    "length_m": 227.4,
+    "width_min_m": 17.4,
+    "width_median_m": 18.1,
+    "width_max_m": 21.9,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 325.6,
+    "no_footpath_recorded_m": 129.1
+   },
+   "Service Bus Stand Road": {
+    "length_m": 295.7,
+    "width_min_m": 10.8,
+    "width_median_m": 12.5,
+    "width_max_m": 13.9,
+    "width_measured_share": 0.97,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 591.3
+   },
+   "Central Market Road": {
+    "length_m": 503.7,
+    "width_min_m": 7.6,
+    "width_median_m": 12,
+    "width_max_m": 14,
+    "width_measured_share": 0.55,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 1007.3
+   },
+   "GHS Road": {
+    "length_m": 93.1,
+    "width_min_m": 7.6,
+    "width_median_m": 7.6,
+    "width_max_m": 7.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 186.2
+   },
+   "Bibi Alabi Road": {
+    "length_m": 158,
+    "width_min_m": 10,
+    "width_median_m": 10,
+    "width_max_m": 10,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 316
+   },
+   "Maidan 3rd Cross Road": {
+    "length_m": 184.4,
+    "width_min_m": 10.3,
+    "width_median_m": 10.3,
+    "width_max_m": 10.3,
+    "width_measured_share": 1,
+    "footpath_recorded_m": 59.8,
+    "no_footpath_recorded_m": 309
+   },
+   "Hamilton Circle": {
+    "length_m": 169.5,
+    "width_min_m": 16,
+    "width_median_m": 16,
+    "width_max_m": 22,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 339
+   },
+   "Telecom House Road": {
+    "length_m": 361.1,
+    "width_min_m": 16.8,
+    "width_median_m": 16.8,
+    "width_max_m": 16.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 310.9,
+    "no_footpath_recorded_m": 411.2
+   },
+   "Railway Station Road": {
+    "length_m": 66,
+    "width_min_m": 8.6,
+    "width_median_m": 8.6,
+    "width_max_m": 8.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 132
+   },
+   "Road going south at Hamilton Circle": {
+    "length_m": 129.7,
+    "width_min_m": 13.2,
+    "width_median_m": 13.2,
+    "width_max_m": 13.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 259.5
+   },
+   "Mangaladevi Temple Road": {
+    "length_m": 581.6,
+    "width_min_m": 15.2,
+    "width_median_m": 17.5,
+    "width_max_m": 17.5,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 174,
+    "no_footpath_recorded_m": 989.2
+   },
+   "Side road north of the mall": {
+    "length_m": 73.6,
+    "width_min_m": 10.4,
+    "width_median_m": 10.4,
+    "width_max_m": 10.4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 147.2
+   },
+   "Balmatta Road to Kankanadi": {
+    "length_m": 123.3,
+    "width_min_m": 16.6,
+    "width_median_m": 16.6,
+    "width_max_m": 16.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 82.3,
+    "no_footpath_recorded_m": 164.4
+   },
+   "Road to Kadri and Bejai": {
+    "length_m": 123.9,
+    "width_min_m": 12,
+    "width_median_m": 12,
+    "width_max_m": 12,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 97.6,
+    "no_footpath_recorded_m": 150.2
+   },
+   "Lane south of the circle": {
+    "length_m": 96.1,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 192.1
+   },
+   "Arya Samaj Road": {
+    "length_m": 111.6,
+    "width_min_m": 7.2,
+    "width_median_m": 7.2,
+    "width_max_m": 7.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 98.3,
+    "no_footpath_recorded_m": 124.8
+   },
+   "Bridge Road, east end": {
+    "length_m": 131.6,
+    "width_min_m": 5.4,
+    "width_median_m": 5.4,
+    "width_max_m": 5.4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 263.2
    },
    "Side road off Jail Road": {
     "length_m": 13.6,
@@ -592,51 +1005,52 @@
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 158,
-  "recorded_m": 8461.9
+  "stretches": 180,
+  "recorded_m": 9291.2
  },
  "crossings_and_dividers": {
-  "zebra_crossings": 32,
+  "zebra_crossings": 38,
   "raised_crossings": 1,
   "speed_humps_and_bumps": 1,
-  "divider_m": 3386.8
+  "divider_m": 4713
  },
  "other_street_things": {
-  "drain": 67,
-  "advert": 48,
-  "street-furniture": 43,
-  "parking-place": 40,
-  "ground": 30,
-  "footpath-width": 26,
-  "road-marking": 25,
-  "overhead-wires": 15,
-  "access-aid": 7
+  "drain": 208,
+  "street-furniture": 140,
+  "advert": 74,
+  "parking-place": 73,
+  "footpath-width": 69,
+  "ground": 63,
+  "road-marking": 51,
+  "overhead-wires": 22,
+  "access-aid": 17
  },
  "buildings": {
-  "count": 454,
-  "height_median_m": 11,
+  "count": 922,
+  "height_median_m": 9.9,
   "height_max_m": 79,
-  "footprint_m2": 164711
+  "footprint_m2": 271910
  },
  "trees": {
-  "counted_one_by_one": 1101,
+  "counted_one_by_one": 1927,
   "by_kind": {
-   "broad": 554,
-   "palm": 273,
-   "fine": 117,
-   "rain": 72,
-   "banyan": 55,
-   "banana": 11,
-   "mast": 11,
-   "flower": 4,
-   "mango": 2,
+   "broad": 1116,
+   "palm": 454,
+   "fine": 141,
+   "rain": 109,
+   "banyan": 62,
+   "mast": 24,
+   "banana": 10,
+   "mango": 6,
+   "flower": 2,
    "araucaria": 1,
-   "badam": 1
+   "badam": 1,
+   "jackfruit": 1
   },
-  "wooded_patches": 10
+  "wooded_patches": 22
  },
  "poles": {
-  "line-pole": 193,
+  "line-pole": 232,
   "bench": 15,
   "transformer": 13,
   "traffic-signal": 5,
@@ -645,13 +1059,13 @@
   "sculpture": 1
  },
  "walls_and_fences": {
-  "count": 218,
-  "length_m": 6959.7
+  "count": 254,
+  "length_m": 8654.8
  },
  "signs_and_hoardings": {
-  "hoarding": 119,
-  "roof-hoarding": 13,
+  "hoarding": 143,
   "name-board": 11,
+  "roof-hoarding": 10,
   "no-parking": 8,
   "warning-sign": 4,
   "information": 3,
@@ -668,39 +1082,39 @@
   "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.175,
-  "share_mapped": 0.002,
-  "share_estimated": 0.823,
+  "share_measured": 0.128,
+  "share_mapped": 0.001,
+  "share_estimated": 0.871,
   "values": {
-   "measured": 1051,
+   "measured": 1317,
    "mapped": 12,
-   "estimated": 4935
+   "estimated": 8980
   },
   "by_layer": {
    "roads": {
-    "measured": 216,
+    "measured": 267,
     "mapped": 0,
-    "estimated": 99
+    "estimated": 147
    },
    "road-widths": {
-    "measured": 39,
+    "measured": 70,
     "mapped": 0,
     "estimated": 0
    },
    "footpaths": {
     "measured": 35,
     "mapped": 0,
-    "estimated": 281
+    "estimated": 325
    },
    "crossings-and-dividers": {
-    "measured": 53,
+    "measured": 62,
     "mapped": 0,
-    "estimated": 29
+    "estimated": 41
    },
    "road-damage": {
     "measured": 1,
     "mapped": 0,
-    "estimated": 51
+    "estimated": 63
    },
    "road-humps": {
     "measured": 0,
@@ -708,39 +1122,39 @@
     "estimated": 1
    },
    "street-things": {
-    "measured": 25,
+    "measured": 37,
     "mapped": 0,
-    "estimated": 380
+    "estimated": 999
    },
    "street-lights": {
-    "measured": 246,
+    "measured": 270,
     "mapped": 0,
-    "estimated": 326
+    "estimated": 554
    },
    "poles": {
     "measured": 40,
     "mapped": 0,
-    "estimated": 285
+    "estimated": 324
    },
    "buildings": {
-    "measured": 220,
+    "measured": 281,
     "mapped": 12,
-    "estimated": 1130
+    "estimated": 2473
    },
    "trees": {
-    "measured": 27,
+    "measured": 47,
     "mapped": 0,
-    "estimated": 1621
+    "estimated": 3248
    },
    "woods": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 10
+    "estimated": 22
    },
    "open-ground": {
     "measured": 0,
     "mapped": 0,
-    "estimated": 26
+    "estimated": 31
    },
    "monuments": {
     "measured": 0,
@@ -765,12 +1179,12 @@
    "walls": {
     "measured": 31,
     "mapped": 0,
-    "estimated": 392
+    "estimated": 464
    },
    "signs-and-hoardings": {
-    "measured": 118,
+    "measured": 176,
     "mapped": 0,
-    "estimated": 192
+    "estimated": 176
    },
    "parking": {
     "measured": 0,

@@ -6,8 +6,8 @@ const PATH = 0.9; // half of the room a walker needs along the road
 /** The Bunts Hostel bus shelter juts into the width given for Kadri Road; the traffic keeps clear of it like of a parked vehicle. */
 export const SHELTER = { e: 357.72, n: 124.63, c: Math.sin(Math.atan2(6.4, 3.6)), s: Math.cos(Math.atan2(6.4, 3.6)), l: 3.85, w: 1.4 };
 
-/** How far vehicles may come to the left and right of the line they follow, at s metres along it: they spread over all the room there is. */
-export function reach(P, s, air = 0.4) { const i = Math.max(0, Math.min((P.roomL?.length || 1) - 1, Math.round(s / 2))); return { l: Math.max(1.1, P.roomL?.[i] ?? 1.3) + air, r: Math.max(1.1, P.roomR?.[i] ?? 1.3) + air }; }
+/** How far vehicles may come to the left and right of the line they follow, at s metres along it: they spread over all the room there is, and in a bend a bus swings out beyond it. */
+export function reach(P, s, air = 0.4) { const i = Math.max(0, Math.min((P.roomL?.length || 1) - 1, Math.round(s / 2))); return { l: Math.max(1.1, P.roomL?.[i] ?? 1.3, P.sweepL?.[i] ?? 0) + air, r: Math.max(1.1, P.roomR?.[i] ?? 1.3, P.sweepR?.[i] ?? 0) + air }; }
 
 export class Crossing {
   /** at(m) -> {e, n, de, dn} along the walker's line, from .. to = the part of it that lies on the road, in metres. refuge: a divider to stand by half way. */

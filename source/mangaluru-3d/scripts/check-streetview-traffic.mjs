@@ -1,0 +1,27 @@
+// How many vehicles does one see from a place, against the pictures? Stands where a Street View picture of May 2025 was taken, looks the same way, and counts what drives or waits in traffic within 60 m.
+// node scripts/check-streetview-traffic.mjs            all parts, at half past three in the afternoon, as the scene starts
+// node scripts/check-streetview-traffic.mjs 18         another hour
+// COUNTED BY EYE in 70 pictures, good to about one vehicle in five: [e, n, compass, two-wheelers, three-wheelers, all others]. Parked ones are left out, a queue at a light is counted. Vehicles hidden behind others are missing in the pictures but not here.
+import { spawn } from 'node:child_process';
+import { Traffic, AROUND, MOST, crowdFleet, busy, FLEET, parking, boxOf } from '../src/traffic.js';
+import { EDGE } from '../src/site.js';
+import { LAMPS_ALL as LAMPS } from '../src/places/index.js';
+export const SEEN = {
+  'State Bank and Maidan Road': [[-909.2, -1453.2, 350, 2, 3, 6], [-872.7, -1573.8, 350, 1, 3, 2], [-836.2, -1604, 275, 1, 1, 2], [-769.8, -1607.6, 285, 2, 0, 2], [-700.1, -1635.1, 295, 1, 1, 1], [-771.8, -1292.3, 245, 2, 5, 2], [-683.9, -1163.1, 350, 1, 0, 1]],
+  'clock tower to Hampankatta': [[-588.8, -1178.2, 245, 3, 1, 1], [-534.8, -1158.4, 100, 1, 1, 0], [-534.8, -1158.4, 250, 2, 2, 1], [-498.2, -1132.4, 215, 1, 1, 3], [-514.8, -1161.6, 190, 0, 1, 4], [-339.8, -919.4, 50, 0, 0, 4], [-354.2, -934.3, 225, 1, 1, 2], [-332.6, -911.8, 260, 0, 2, 3], [-293.7, -863.2, 60, 0, 1, 2], [-315.5, -886.7, 30, 1, 0, 4], [-315.5, -886.7, 235, 1, 1, 3], [-274.7, -893.3, 95, 3, 0, 3]],
+  'Balmatta Road, Hampankatta': [[-204.1, -774, 215, 1, 3, 3], [-231.7, -803.5, 215, 2, 2, 2], [-254.5, -827.1, 215, 3, 4, 3], [-276.3, -850.1, 215, 2, 3, 5], [-268, -848.9, 45, 1, 0, 6]],
+  'KS Rao Road': [[-328, -310.6, 4, 1, 1, 1], [-328, -310.6, 147, 1, 0, 3], [-316.2, -343.9, 0, 3, 0, 0], [-316.2, -343.9, 157, 0, 0, 1], [-315.6, -388.6, 0, 0, 0, 2], [-308.9, -385, 188, 2, 1, 0], [-309.7, -417.2, 4, 5, 2, 0], [-317.2, -468.3, 10, 4, 1, 0], [-317.2, -468.3, 190, 1, 0, 1], [-322.7, -498.9, 0, 4, 0, 1], [-322.7, -498.9, 180, 1, 0, 1], [-319.8, -857.5, 345, 1, 0, 2], [-336.2, -560.3, 15, 4, 1, 2], [-336.2, -560.3, 193, 0, 0, 1], [-339.7, -588.7, 5, 3, 0, 1], [-339.7, -588.7, 165, 1, 0, 2], [-339.7, -619.4, 150, 4, 1, 1]],
+  'Ornate to PVS Circle': [[-404.3, -39.7, 50, 5, 1, 3], [-404.3, -39.7, 210, 3, 0, 1], [-437.6, -64.6, 54, 4, 1, 3], [-437.6, -64.6, 213, 3, 0, 3], [-381.6, -13.4, 50, 2, 1, 3], [-381.6, -13.4, 249, 1, 2, 1]],
+  'MG Road, PVS to n 500': [[-290.8, 9.6, 87, 0, 2, 2], [-290.8, 9.6, 267, 1, 1, 3], [-332.9, 75.5, 179, 3, 0, 5], [-332.9, 75.5, 350, 1, 0, 7], [-331.5, 43.6, 198, 3, 1, 4], [-331.5, 43.6, 350, 2, 2, 9], [-345.7, 116.7, 335, 0, 0, 4], [-397.1, 246.4, 326, 2, 1, 5], [-438.2, 340.6, 150, 2, 1, 5], [-514.3, 524.6, 160, 4, 1, 5], [-497.6, 481.6, 340, 0, 1, 4]],
+  'MG Road, n 500 to the mall': [[-433.3, 1099.9, 80, 1, 0, 2], [-433.3, 1099.9, 260, 0, 2, 1], [-551.1, 1076, 60, 0, 3, 3], [-642, 918.8, 346, 1, 1, 4], [-670.9, 1047, 350, 2, 1, 3], [-675.9, 1076.3, 168, 3, 0, 3], [-710.2, 1195.5, 330, 0, 0, 6], [-712.2, 1200.9, 165, 1, 0, 7], [-557.8, 615.4, 335, 0, 1, 4], [-540.5, 578.8, 337, 0, 1, 4], [-595.2, 697.9, 340, 1, 1, 3], [-616.5, 799.3, 350, 3, 1, 2]],
+};
+const NAMES = Object.keys(SEEN), [hour = 15.4, part] = process.argv.slice(2), three = (k) => ['auto', 'ape', 'gas'].includes(k), show = (a) => a.map((x) => x.toFixed(1).padStart(5)).join('');
+if (part === undefined) { let i = 0; const run = () => (i < NAMES.length ? new Promise((ok) => spawn(process.execPath, [process.argv[1], String(hour), String(i++)], { stdio: 'inherit' }).on('exit', ok)).then(run) : null); console.log('vehicles in one picture: two-wheelers, three-wheelers, others, all'); await Promise.all([run(), run(), run(), run()]); process.exit(0); }
+const spots = SEEN[NAMES[part]], { k, jam } = busy('auto', +hour), dt = 1 / 30, all = Math.min(MOST, Math.round(FLEET.length * k * AROUND)), sum = [0, 0, 0], real = [0, 0, 0]; let still = 0, seen = 0, ms = 0, no = 0;
+const T = new Traffic(crowdFleet(all), parking(EDGE, LAMPS).map((p) => boxOf(p.e, p.n, p.h, p.L, p.W)), { jam }); T.reach = 240; T.eye = { e: 0, n: 0 };
+for (const [e, n, h, ...c] of spots) { T.eye.e = e; T.eye.n = n; const u = Math.sin(h * Math.PI / 180), v = Math.cos(h * Math.PI / 180); let shots = 0; const here = [0, 0, 0];
+  for (let i = 0; i < 90 / dt; i++) { const t = performance.now(); T.step(dt); ms += performance.now() - t; no++; if (i * dt < 25 || i % 150) continue; shots++;
+    for (const x of T.cars) { if (x.out) continue; const a = (x.e - e) * u + (x.n - n) * v, b = (x.e - e) * v - (x.n - n) * u; if (a < 3 || Math.hypot(a, b) > 60 || Math.abs(b) > a || Math.abs(b) > 16) continue; here[x.two ? 0 : three(x.kind) ? 1 : 2]++; seen++; if (x.v < 0.5) still++; } }
+  here.forEach((x, i) => { sum[i] += x / shots; real[i] += c[i]; }); if (process.argv[4]) console.log(' ', e, n, h, 'pictures', c.join(' '), 'here', show(here.map((x) => x / shots))); }
+const A = real.map((x) => x / spots.length), B = sum.map((x) => x / spots.length), add = (a) => [...a, a[0] + a[1] + a[2]];
+console.log(`${NAMES[part].padEnd(28)} pictures${show(add(A))}   here${show(add(B))}   ${(add(B)[3] / add(A)[3] * 100).toFixed(0)}%, ${(still / seen * 100).toFixed(0)}% of them standing; ${all} vehicles, ${T.cars.filter((c) => !c.out).length} drive, ${(ms / no).toFixed(1)} ms a step`);

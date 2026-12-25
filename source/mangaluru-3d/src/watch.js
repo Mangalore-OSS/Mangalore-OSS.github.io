@@ -34,8 +34,8 @@ export class Watch {
     for (const o of T.cars) if (o.id < id && !o.out && Math.abs(o.e - c.e) < 9 && Math.abs(o.n - c.n) < 9 && overlap(shrink(c.box), shrink(o.box))) say('in another vehicle', 1);
     if (c.v > 0.4) for (const p of people) if (Math.abs(p.e - c.e) < 7 && Math.abs(p.n - c.n) < 7 && overlap(c.box, { e: p.e, n: p.n, c: 1, s: 0, l: 0.14, w: 0.14 })) say('through a person', c.v);
     const P = c.P, i = Math.max(0, Math.min((P.roomL?.length || 1) - 1, Math.round(c.s / 2)));
-    if (P.roomL && !P.band?.[i] && !c.hero) { const l = c.W / 2 - c.off - Math.max(P.roomL[i], c.W / 2 + 0.1), r = c.W / 2 + c.off - Math.max(P.roomR[i], c.W / 2 + 0.1); m.path = l > 0.35 ? m.path + dt : 0; if (m.path > 0.4) say('over the edge of the road', l); m.wrong = r > 0.6 ? m.wrong + dt : 0; if (m.wrong > 1.5) say('on the wrong side', r); }
-    if (c.v < 0.05) { m.stood += dt; if (m.stood > 25 && !c.stop && T.jam < 0.3 && !T.shut?.some(Boolean) && T.ahead(c).gap > 8 && !T.give.some((G) => G.P === P && Math.abs(c.s + c.L / 2 - G.stop) < 3) && !P.holds.some((h) => Math.abs(h.s - c.s) < 8)) say('standing for no reason', m.stood); } else m.stood = 0;
+    if (P.roomL && !P.band?.[i] && !c.hero) { /* measured against the road itself (edgeL, edgeR), not against the room the drivers leave themselves before a junction */ const l = c.W / 2 - c.off - Math.max(P.edgeL[i], c.W / 2 + 0.1), r = c.W / 2 + c.off - Math.max(P.edgeR[i], c.W / 2 + 0.1); m.path = l > 0.35 ? m.path + dt : 0; if (m.path > 0.4) say('over the edge of the road', l); m.wrong = r > 0.6 ? m.wrong + dt : 0; if (m.wrong > 1.5) say('on the wrong side', r); }
+    if (c.v < 0.05) { m.stood += dt; if (T.red?.(c)) m.stood = 0; /* a round of the signals is longer than 25 s */ if (m.stood > 25 && !c.stop && T.jam < 0.3 && !T.shut?.some(Boolean) && T.ahead(c).gap > 8 && !T.give.some((G) => G.P === P && Math.abs(c.s + c.L / 2 - G.stop) < 3) && !P.holds.some((h) => Math.abs(h.s - c.s) < 8)) say('standing for no reason', m.stood); } else m.stood = 0;
   }
   tick(dt) { this.t += dt; }
   /** How many of each, the worst first. */

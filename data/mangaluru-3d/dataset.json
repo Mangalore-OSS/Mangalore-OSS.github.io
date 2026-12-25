@@ -1,6 +1,6 @@
 {
  "name": "mangaluru-city-centre-digital-twin",
- "title": "Mangaluru city centre: roads, lights, buildings and trees from Bunts Hostel to City Centre",
+ "title": "Mangaluru city centre: roads, lights, buildings and trees from State Bank to Lalbagh",
  "version": "0.1.0",
  "generated": "2026-12-25",
  "licence": "MIT for what we made; parts from OpenStreetMap: ODbL 1.0; see README.md",
@@ -19,9 +19,9 @@
    "what": "Centre lines of roads, lanes and drives, with width, surface and height",
    "idPrefix": "mlr-road-",
    "geometry": "LineString",
-   "count": 105,
-   "lines": 106,
-   "hash": "1aba80711e87b25f"
+   "count": 138,
+   "lines": 139,
+   "hash": "574409588dcd2ddc"
   },
   {
    "name": "road-widths",
@@ -29,9 +29,9 @@
    "what": "Places where the width of a road was read, for roads that get wider and narrower",
    "idPrefix": "mlr-width-",
    "geometry": "Point",
-   "count": 39,
-   "lines": 39,
-   "hash": "3ff543ac2e4ef3df"
+   "count": 70,
+   "lines": 70,
+   "hash": "38328f97d2573f84"
   },
   {
    "name": "footpaths",
@@ -39,9 +39,9 @@
    "what": "Stretches of footpath, as the middle line of the walk",
    "idPrefix": "mlr-footpath-",
    "geometry": "LineString",
-   "count": 158,
-   "lines": 161,
-   "hash": "8e58b09291987f94"
+   "count": 180,
+   "lines": 194,
+   "hash": "ee43d18753823b0b"
   },
   {
    "name": "crossings-and-dividers",
@@ -49,9 +49,9 @@
    "what": "Zebra crossings, road dividers and the island of the circle",
    "idPrefix": "mlr-crossing-",
    "geometry": "LineString",
-   "count": 82,
-   "lines": 91,
-   "hash": "d7450fbf7e43a92d"
+   "count": 103,
+   "lines": 114,
+   "hash": "d960e4dad68c27d4"
   },
   {
    "name": "road-damage",
@@ -59,9 +59,9 @@
    "what": "Potholes, broken road, broken footpaths and open drains, each with the date it was seen or reported",
    "idPrefix": "mlr-damage-",
    "geometry": "Point|LineString",
-   "count": 52,
-   "lines": 52,
-   "hash": "8fe98081b9c41641"
+   "count": 64,
+   "lines": 64,
+   "hash": "371019232d8353dd"
   },
   {
    "name": "road-humps",
@@ -79,9 +79,9 @@
    "what": "Parking places, overhead wires, widths of the walk, advertising, road markings, ages of buildings, drains and ground, each with the date it was seen",
    "idPrefix": "mlr-thing-",
    "geometry": "Point|LineString",
-   "count": 301,
-   "lines": 302,
-   "hash": "52e02bbf4983ce06"
+   "count": 717,
+   "lines": 717,
+   "hash": "9856c42ca7678981"
   },
   {
    "name": "street-lights",
@@ -89,9 +89,9 @@
    "what": "Street lights and other lamps on poles; one line is one pole",
    "idPrefix": "mlr-light-",
    "geometry": "Point",
-   "count": 286,
-   "lines": 289,
-   "hash": "5acec8432fb54ec1"
+   "count": 412,
+   "lines": 428,
+   "hash": "9d836ff72f36edf7"
   },
   {
    "name": "poles",
@@ -99,9 +99,9 @@
    "what": "Power and cable poles, transformers, traffic signals",
    "idPrefix": "mlr-pole-",
    "geometry": "Point",
-   "count": 229,
-   "lines": 231,
-   "hash": "5cf16b9560e0a018"
+   "count": 268,
+   "lines": 287,
+   "hash": "5d59fde81c8951aa"
   },
   {
    "name": "buildings",
@@ -109,9 +109,9 @@
    "what": "Outlines of the buildings that were modelled one by one",
    "idPrefix": "mlr-building-",
    "geometry": "Polygon",
-   "count": 454,
-   "lines": 457,
-   "hash": "7fc9fe22f8ab3bb5"
+   "count": 922,
+   "lines": 927,
+   "hash": "bc5430fccbe318fb"
   },
   {
    "name": "trees",
@@ -119,9 +119,9 @@
    "what": "Trees that were placed one by one",
    "idPrefix": "mlr-tree-",
    "geometry": "Point",
-   "count": 1101,
-   "lines": 1151,
-   "hash": "9ae1dd9223f66431"
+   "count": 1927,
+   "lines": 2071,
+   "hash": "f9803c9bdb761e69"
   },
   {
    "name": "woods",
@@ -129,9 +129,9 @@
    "what": "Patches with many trees that were not placed one by one",
    "idPrefix": "mlr-wood-",
    "geometry": "Polygon",
-   "count": 10,
-   "lines": 10,
-   "hash": "1d670bef8085e7d0"
+   "count": 22,
+   "lines": 25,
+   "hash": "8c4fb80793c58286"
   },
   {
    "name": "open-ground",
@@ -139,9 +139,9 @@
    "what": "Courtyards, playgrounds, forecourts and stages, as outlines",
    "idPrefix": "mlr-ground-",
    "geometry": "Polygon",
-   "count": 26,
-   "lines": 29,
-   "hash": "da2aff362b4312f4"
+   "count": 31,
+   "lines": 34,
+   "hash": "462e789fba9664c5"
   },
   {
    "name": "monuments",
@@ -189,9 +189,9 @@
    "what": "Walls, fences, rails and gates",
    "idPrefix": "mlr-wall-",
    "geometry": "LineString",
-   "count": 218,
-   "lines": 231,
-   "hash": "62d21d68f089ce87"
+   "count": 254,
+   "lines": 281,
+   "hash": "badd795796e8d5da"
   },
   {
    "name": "signs-and-hoardings",
@@ -199,9 +199,9 @@
    "what": "Hoardings (as a line from one lower corner to the other) and road signs (as a point)",
    "idPrefix": "mlr-sign-",
    "geometry": "Point|LineString",
-   "count": 166,
-   "lines": 180,
-   "hash": "ab9f61608d45b9e7"
+   "count": 187,
+   "lines": 217,
+   "hash": "51ce5d23d41b7f5f"
   },
   {
    "name": "parking",

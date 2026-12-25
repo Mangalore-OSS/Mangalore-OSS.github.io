@@ -28,6 +28,13 @@ export const PALMS = {
     name: 'Dypsis lutescens', common: 'Golden cane palm', leaves: [9, 13], L: [1.2, 1.9], half: 0.4, pairs: 34, open: [1, 0.35], blade: 21, green: [[66, 86], [40, 56], [25, 42]], stalk: 0.22,
     bend: [0.4, 0.9, 1.2], tilt: [0.08, 1.15], fold: [[-0.7, -0.4], [-0.5, -0.1], [-0.2, 0.3]], trunk: { foot: 0.04, r: 0.035, top: 0.03, rise: 0.2, tone: ['#a8a45c', '#8f9a55'], scar: 0 }, dead: [0, 1], spathes: [0, 0], seen: [],
   },
+  sealing: { // thin green stems in a clump, a scarlet sleeve under each crown, few stiff leaves that stand up and arch only a little
+    name: 'Cyrtostachys renda', common: 'Sealing-wax palm, lipstick palm',
+    leaves: [6, 9], L: [1.05, 1.35], half: 0.31, pairs: 23, open: [0.92, 0.36], blade: 25, green: [[94, 112], [40, 54], [20, 34]], stalk: 0.12,
+    bend: [0.14, 0.36, 0.62], tilt: [0.1, 0.98], fold: [[-0.55, -0.3], [-0.4, -0.12], [-0.2, 0.1]],
+    trunk: { foot: 0.042, r: 0.034, top: 0.029, rise: 0.15, tone: ['#7f9457', '#8b9c62', '#73874f'], scar: 0, rings: '#d3d2b0', gap: [0.13, 0.24] }, sheath: { L: 0.76, r: 0.041, tone: '#c4202b' }, dead: [0, 1], spathes: [0, 0],
+    seen: [{ at: 'MG Road, planter of the hotel north of the panelled house', imagery: '2025-05', looked: '2026-12-23', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=MtPNoL9DK-isJXSEC5xUEA&heading=58&pitch=5&fov=60', what: 'clumps along the wall for about 14 m, 3 to 5 m high, stems 5 to 8 cm thick, scarlet sleeve of 0.6 to 0.9 m, stiff leaves of 1 to 1.3 m with 20 to 25 pairs of leaflets' }],
+  },
 };
 
 // Leafy trees. form: how the crown stands. umbrella: thin wide roof; dome: round and full; column: one stem, short hanging side branches; tiers: one stem, floors of level branches.

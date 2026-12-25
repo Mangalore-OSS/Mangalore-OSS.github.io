@@ -17,6 +17,7 @@ export function southLight({ main, heads, camera, bg, ground, walls }) {
     yield* map.add(all); ready = true;
   };
   return () => {
+    if (on && LAMPLIGHT.map.value !== map.tex) show(map); // the maps of State Bank lie over this one; it is back as soon as they let go
     if (wait-- > 0) return; wait = 20; const e = camera.position.x, n = -camera.position.z, m = on ? 0 : 12, here = n < TURN - m && n > BOX[2] - 60 && e > BOX[0] - 60 && e < BOX[1] + 40;
     if (here && !map && AIR.night.value > 0.02) { map = new LampMap({ box: BOX, ground, walls: walls.filter((b) => b.p.some((p) => p[1] < BOX[3])), cell: 1 }); show(main); }
     if (!map) return; if (here !== on && (!here || ready)) { on = here; show(on ? map : main); } // only once its lamps are in it: before that the street would go dark for a moment

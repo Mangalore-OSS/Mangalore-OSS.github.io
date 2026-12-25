@@ -4,13 +4,13 @@
 // k = strength in street lamps (1 = one cool white lamp), so these are not counted as street lamps; `drawn`: the thing that shines is modelled elsewhere. Phones get none.
 import { LEAN } from '../lean.js';
 
-const T = { e: -522.4, n: -1151.9, turn: 122, half: 2.6 };
+const T = { e: -522.9, n: -1152.5, turn: 123.7, half: 2.71 };
 /** Warm floodlight up one side of the tower: a sheet before the wall that brightens what is behind it (src/env.js, washes). i: side, 0 looks to 122 degrees. */
-const flood = (i) => { const a = (T.turn + i * 90) * Math.PI / 180, f = [Math.sin(a), Math.cos(a)], r = [-f[1], f[0]], p = (x) => [T.e + f[0] * T.half + r[0] * x, T.n + f[1] * T.half + r[1] * x]; return { e: T.e + f[0] * 4, n: T.n + f[1] * 4, H: 0, arm: T.turn + i * 90, drawn: true, wash: { g: [T.e + f[0] * 9, T.n + f[1] * 9], a: p(-2.55), b: p(2.55), y: [0.9, 9.2], k: 0.42, warm: true, up: true, off: 0.5 }, basis: 'estimated' }; };
+const flood = (i) => { const a = (T.turn + i * 90) * Math.PI / 180, f = [Math.sin(a), Math.cos(a)], r = [-f[1], f[0]], p = (x) => [T.e + f[0] * T.half + r[0] * x, T.n + f[1] * T.half + r[1] * x]; return { e: T.e + f[0] * 4, n: T.n + f[1] * 4, H: 0, arm: T.turn + i * 90, drawn: true, wash: { g: [T.e + f[0] * 9, T.n + f[1] * 9], a: p(-2.6), b: p(2.6), y: [0.9, 9.2], k: 0.42, warm: true, up: true, off: 0.5 }, basis: 'estimated' }; };
 /** Tubes under the sheets: [e, n, height over the ground, strength]. The tubes themselves are drawn in clocktower.street.js and clocktower.fronts.js. */
-export const TUBES = [[-586.6, -1197.2, 2, 0.28], [-594.2, -1202.8, 2, 0.28], [-631.2, -1192.4, 2.1, 0.28], [-635.8, -1195.4, 2.1, 0.28], [-493.4, -1074.2, 2.4, 0.3], [-512.4, -1109.4, 2.4, 0.3], [-524.6, -1118.4, 2.5, 0.26]];
+export const TUBES = [[-586.6, -1197.2, 2, 0.28], [-594.2, -1202.8, 2, 0.28], [-631.2, -1192.4, 2.1, 0.28], [-635.8, -1195.4, 2.1, 0.28], [-487.2, -1077, 2.4, 0.3], [-510.2, -1112, 2.4, 0.3], [-522.3, -1119.7, 2.5, 0.26]];
 /** Ring of floods on the high mast: three lights for its six lamps, 0.95 m from the post, together 3.3 street lamps. */
-const mast = [0, 120, 240].map((arm) => { const a = arm * Math.PI / 180; return { e: +(-516.4 - Math.sin(a) * 0.6).toFixed(2), n: +(-1143.3 - Math.cos(a) * 0.6).toFixed(2), H: 9.45, arm, k: 1.1, shine: 0.6, halo: 0.8, drawn: true, basis: 'estimated' }; });
+const mast = [0, 120, 240].map((arm) => { const a = arm * Math.PI / 180; return { e: +(-515.2 - Math.sin(a) * 0.4).toFixed(2), n: +(-1141.1 - Math.cos(a) * 0.4).toFixed(2), H: 9.45, arm, k: 1.1, shine: 0.6, halo: 0.8, drawn: true, basis: 'estimated' }; });
 export const LIGHTS = LEAN.on ? [] : [0, 1, 2, 3].map(flood).concat(mast, TUBES.map(([e, n, H, k]) => ({ e, n: n - 1.55, H, arm: 0, /* the light sits 1.55 m along the arm, src/env.js */ k, shine: 0.25, halo: 0.35, drawn: true, basis: 'estimated' })));
 /** The ornate lamps on the divider carry two heads across the road, each as strong as one head of the lamps of KS Rao Road by City Centre. The record in `lamps` holds the head over the south-east side; this gives the other one.
  *  Light on the road without boards, mean and darkest tenth: KS Rao Road 2.7 and 1.6, here 2.0 to 2.4 and 0.7 to 1.2, because this road is almost twice as wide and its posts stand as far apart. Tried half as strong again (24 December 2026): beside the lamps the road

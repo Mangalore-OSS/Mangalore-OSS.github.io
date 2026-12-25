@@ -5,6 +5,8 @@ import * as THREE from 'three';
 const asked = () => { try { const d = new URLSearchParams(location.search).get('detail'); if (d) return d === 'phone'; const s = JSON.parse(localStorage.getItem('m3d-detail')); return s?.own && s.preset === 'phone'; } catch { return false; } };
 /** on: a phone or a tablet, whatever level of detail is chosen, or the light level asked for on a computer. part: width of the pictures. mix: the same for plaster, tar, brick and the like, which repeat every few metres. paint: the same for vehicles, which have the biggest ones. gl: the renderer, once there is one. still: opened for the race, so nothing appears slowly and no surface needs to be ready for it. */
 export const LEAN = { on: false, part: 1, mix: 1, paint: 1, gl: null };
+/** on: the level full. There nothing is left out or made plainer that somebody could see (docs/HELPER-RULES.md, "Detail first"); src/quality.js switches it, and whoever saves something by distance asks it. */
+export const RICH = { on: false };
 if (typeof matchMedia === 'function' && typeof location === 'object' && (matchMedia('(pointer: coarse)').matches || asked())) Object.assign(LEAN, { on: true, part: 0.5, mix: 0.375, paint: 0.36 });
 
 /** Computers forget finished drawings too, at full size: they took 1.1 GB for nothing. Not while light versions are made (?bake) or things are taken out of the finished city (?now, scripts/card.mjs): those read them. */

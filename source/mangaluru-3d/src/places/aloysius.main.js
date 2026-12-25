@@ -1,10 +1,12 @@
 // St Aloysius campus, part "school": the high school with its yard, St Aloysius College Road and the Pre-University College, in one part because they share their ground.
 import * as THREE from 'three';
-import { rr } from '../textures.js';
+import { rr, setSeed } from '../textures.js';
 import { BOX, EASE, TREES, YARD, YARD_EDGE, COURT, YAW, world, local, beyond, campusHeight } from './aloysius.data.js';
 import { burns } from './aloysius.area.js';
 import { school, hall, konkani, edges } from './aloysius.school.js';
 import { science, general, courtyard, loyola, collegeRoad } from './aloysius.pu.js';
+import { schoolBack, hallBack, konkaniBack, shelfWay } from './aloysius.out.school.js';
+import { generalBack, northBack, loyolaBack, canteenBack, shedBack } from './aloysius.out.pu.js';
 import { parked } from './aloysius.parked.js';
 import { courtBare, courtOwn, banks, grass } from './aloysius.pu.way.js';
 import { TREES as TREES2, PALMS as PALMS2, WOOD, AREAS, WIDE, road } from './aloysius.pu.data.js';
@@ -43,4 +45,5 @@ export function* build({ kg, kb, S, P, soil, root }) {
   for (const [s, t, kind, z] of [...TREES2, ...WOOD]) { P.grow(kind, ...world(s, t), z); yield null; } for (const [s, t, h] of PALMS2) P.grow('palm', ...world(s, t), h / 9);
   for (let i = 0; i < 150; i++) { const [e, n] = world(rr(20, 120), rr(-97.5, -86)); P.shrub(e, n, rr(0.4, 1), ['broad', 'fine', 'vine'][i % 3], 16); if (i % 10 === 0) yield null; }
   for (const [s, t, kind, z] of TREES) { P.grow(kind, ...world(s, t), z); yield null; } for (let i = 0; i < 260; i++) { const [e, n] = world(rr(34, 106), rr(-42, -33.6)); if (clear(e, n, 3.1)) P.tuft(e, n, rr(0.16, 0.45)); } for (let i = 0; i < 420; i++) { const [e, n] = [rr(BOX.e0, BOX.e1), rr(BOX.n0, BOX.n1)], d = beyond(e, n); if (d > 2 && d < EASE - 1 && clear(e, n, 3.1)) P.tuft(e, n, rr(0.14, 0.4)); } yield null; for (let i = 0; i < 60; i++) { const [e, n] = world(rr(34, 106), rr(-39.4, -35.6)), r = rr(0.45, 1); if (clear(e, n, 3.3 + r) && local(e, n)[0] < 99) P.shrub(e, n, r, ['broad', 'vine', 'fine'][i % 3], 20); if (i % 8 === 0) yield null; }
+  setSeed(41823); yield* schoolBack(kb); yield* hallBack(kb); yield* konkaniBack(kb); yield* shelfWay(kg, kb, P); yield* generalBack(kb); yield* northBack(kb); yield* loyolaBack(kb); yield* canteenBack(kb); yield* shedBack(kb); // the backs come last and with a seed of their own, so that nothing older moves
 }
