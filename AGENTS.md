@@ -139,6 +139,8 @@ A wrong outline does not get better with more windows, so do not jump ahead. The
 
 **The records matter as much as the 3D.** A drawing is redone some day; a record with a date stays, and most of these things are on no public map. So at **every position** you look from, go through this list for both sides of the road. A thing that is only drawn, but not recorded, is not done.
 
+**True to its size.** Give every thing the size it has on the street, in metres, and say with `basis_size` or `basis_...` whether it is `measured` or `estimated`. Look down as often as you look up: turn the picture to the ground at every position and look for lids, grates, open drains, broken slabs and steps. They decide where water goes and where people can walk, and they are on no public map.
+
 | Look for | `kind` | Write down | Where |
 | --- | --- | --- | --- |
 | Road | `road` `lane` `drive` | width at each change, surface | `roads`, `road-widths` |
@@ -159,7 +161,9 @@ A wrong outline does not get better with more windows, so do not jump ahead. The
 | **Advertising** *(V2)* | `advert` | what it hangs on, what it is for. No persons, no brands, no phone numbers | `src/data/street/` |
 | **Road marking** *(V2)* | `road-marking` | which one, how worn | `src/data/street/` |
 | **Age of a building** *(V2)* | `building-age` | the year you can **read** on it, never a guess from its style | `src/data/street/` |
-| **Drain, grate, manhole** *(V2)* | `drain` | which sort, open, covered or blocked | `src/data/street/` |
+| **Drain, grate, manhole lid** *(V2)* | `drain` | **one record for each lid and each grate**; for a drain along the street both ends. Which sort (`form`), shape of the lid (`lid`), `width_m`, `length_m`, what it belongs to if one can read it (`carries`), its state: open, broken, blocked | `src/data/street/` |
+| **Street furniture** | `street-furniture` | `item`: bench, bin, bollard, railing, hydrant, cabinet, water-tap, post-box, notice-board; its size | `src/data/street/` |
+| **Help for walking** | `access-aid` | `item`: kerb-ramp, tactile-paving, handrail; its size; height of the step where a ramp is missing goes to `footpath-width` in `what` | `src/data/street/` |
 | **Ground** *(V2)* | `ground` | what it is laid with, its state; at each change | `src/data/street/` |
 | Parking, building, wall, gate | `cars` `bikes`; `building`; `wall` `gate` | length; floors, height | `parking`, `buildings`, `walls` |
 
