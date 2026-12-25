@@ -1,0 +1,18 @@
+// Pushes on against every closed end of the open streets, on foot and in every kind of vehicle, and looks whether the way back starts. The same as scripts/check-home.mjs, but without a browser: every way of going at every end, in about a minute.
+// node scripts/check-ends.mjs            all ends; with names behind it (orn-sw pvs-jail) only those
+import { spawn } from 'node:child_process';
+import { CLOSED } from '../src/route/fence.js';
+if (process.argv.length < 3) { const Q = CLOSED.map((c) => c.R.id), codes = []; await Promise.all(Array.from({ length: 4 }, async (_, i) => { const mine = Q.filter((_, k) => k % 4 === i); codes.push(await new Promise((ok) => spawn(process.execPath, [process.argv[1], ...mine], { stdio: 'inherit' }).on('exit', ok))); })); process.exit(codes.some(Boolean) ? 1 : 0); }
+const { playground, F, VEHICLES } = await import('./playground.mjs'), { goesOn } = await import('../src/game/wayhome.js'), only = process.argv.slice(2), aside = [], G = await playground({ empty: true }), { play, home } = G, bad = [], tally = {}, WAYS = ['walk', ...Object.keys(VEHICLES)];
+for (const c of F.CLOSED) { const { R, s, out } = c; if (only.length && !only.includes(R.id)) continue; const line = [];
+  for (const how of WAYS) if (goesOn(c, how)) aside.push(`${how} goes on at the end of ${R.id}: a way leads through`); else for (const x of how === 'walk' ? [-0.6 * R.left, -1.8, 0, 1.8, 0.6 * R.right] : [-1.8, 0, 1.8]) { // metres to the right of the middle
+    const p = R.at(s - out * 14, x), h = R.at(s - out * 14)[3] + (out > 0 ? 0 : Math.PI), name = `${how} at the end of ${R.id}, ${x.toFixed(1)} m from the middle`;
+    play.go(how); if (how !== 'walk') { play.auto(false); if (!play.clear(p[0], p[1], h)) continue; play.turnRound({ e: p[0], n: p[1], h }); } else { play.put(p[0], p[1], h); play.turn(h); if (!play.freeTo(h, 0.3)) continue; }
+    const t = tally[how] ||= [0, 0]; t[1]++; let turned = false; const round = play.turnRound, back = play.respawn; play.turnRound = (q) => { turned = true; round(q); }; play.respawn = () => { const r = back(); turned ||= r; return r; }; // both ways in which a vehicle is brought back
+    play.press('KeyW', true); const a = G.run(how === 'walk' ? 20 : 14, () => home.on || turned) /* on foot 14 m and up to 3 m past the end take 12 s, then 1.5 s of pushing */, at = { e: play.me.e, n: play.me.n }; play.press('KeyW', false); play.turnRound = round; play.respawn = back;
+    if (a === null) { const ahead = (s - R.near(at.e, at.n).s) * out; if (ahead > 6) { t[1]--; aside.push(`${name}: something stands in the way ${ahead.toFixed(1)} m before the end`); home.stop(); continue; } bad.push(`${name}: nothing happened, held at ${at.e.toFixed(1)}, ${at.n.toFixed(1)}, ${F.room(at.e, at.n, how).toFixed(1)} m inside, at ${play.me.v.toFixed(2)} m/s`); line.push(how); home.stop(); continue; }
+    if (how === 'walk') { const b = G.run(45, () => !home.on); if (b === null) { bad.push(`${name}: never got there`); home.stop(); continue; } G.run(3); /* a vehicle that stands past its own edge is turned round by itself */ } const m = play.me, left = F.room(m.e, m.n, how === 'walk' && play.kind !== 'walk' ? m.type : how); if (left < 0) { bad.push(`${name}: brought back outside, ${left.toFixed(1)} m`); continue; } t[0]++;
+  }
+  console.log(`${R.id}: ${line.length ? 'nothing happened for ' + [...new Set(line)].join(', ') : 'ok'}`);
+}
+for (const [how, [ok, all]] of Object.entries(tally)) console.log(`${how}: brought back ${ok} of ${all} times`); for (const a of aside) console.log('look at: ' + a); console.log(bad.length ? 'WRONG:\n' + bad.join('\n') : 'every closed end brings everybody back'); process.exit(bad.length ? 1 : 0);

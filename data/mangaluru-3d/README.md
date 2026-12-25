@@ -1,6 +1,6 @@
 # Mangaluru city centre: the open dataset
 
-This folder lists what stands in one part of Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road with PVS Circle, City Centre and Hampankatta Junction, Light House Hill with Lobo Prabhu Court, Balmatta Road down to the clock tower, and the St Aloysius campus between them. Most buildings are known from outside only; the halls and floors of the City Centre mall are listed too. It holds more than 3,100 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
+This folder lists what stands in one part of Mangaluru: Bunts Hostel, KRR Road, Court Road, KS Rao Road with PVS Circle, City Centre and Hampankatta Junction, Light House Hill with Lobo Prabhu Court, Balmatta Road down to the clock tower, and the St Aloysius campus between them. Most buildings are known from outside only; the halls and floors of the City Centre mall are listed too. It holds more than 3,200 things: roads, footpaths, street lights, poles, buildings, trees, walls, signs and more. Each thing has its own line, its own id, its place on the map, and a note of how well it is known.
 
 **How it fits with the 3D city.** This folder and the [3D city](https://mangalore-oss.github.io/visualization/mangaluru-3d/) describe the same streets. A correction you send is kept here first. It does not appear in the 3D city by itself yet; we add it there by hand.
 

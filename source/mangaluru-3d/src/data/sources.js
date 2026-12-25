@@ -9,6 +9,8 @@ import { SOURCE as MALLIN } from '../places/citycentre.in.records.js';
 import { SOURCE as HILL } from '../places/aloysius.hill.records.js';
 import { HAMPAN } from '../places/hampan.records.js';
 import { CLOCKTOWER } from '../places/clocktower.records.js';
+import { STATEBANK } from '../places/statebank.records.js';
+import { BALMATTA } from '../places/balmatta.records.js';
 import { MGROAD } from '../places/mgroad.records.js';
 import { ADDED } from '../places/added.js';
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
@@ -78,7 +80,7 @@ export const SOURCES = {
     { kind: 'video', at: 'evening drive after rain along KRR Road from PVS side to Bunts Hostel: clothes shop, gym hoardings, wine shop boards, coffee shop at Janvi Plaza, wet road; no divider yet', title: 'Mangalore City Drive in Rain | Lalbagh to Bikarnakatte via PVS, Bunts Hostel, Kadri & Nanthoor', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=EsI_TbUiGk4', posted: '2026-09-02', looked: '2026-12-22', times: ['6:03', '6:09', '6:15', '6:21', '6:27', '6:42', '6:56', '7:00', '7:04', '7:08'] },
     { kind: 'video', at: 'night drive along the same road: which boards and windows are lit, street lamps, and the new black and yellow divider', title: 'Mangaluru City Night Drive | City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte | Real Drive 4K', by: 'WALK IN CITY (YouTube)', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-22', times: ['3:36', '3:40', '3:47', '3:52', '3:56', '3:59', '4:00', '4:01', '4:02'] },
     { at: 'newspaper photo of the KRR Road divider, about Dec 2026 (seen only as a small preview in image search)', link: 'https://www.thehindu.com/news/cities/Mangalore/mangaluru-activist-flags-missing-medians-on-two-busy-aterial-roads/article71814100.ece' }] },
-  hampan: HAMPAN, clocktower: CLOCKTOWER,
+  hampan: HAMPAN, clocktower: CLOCKTOWER, statebank: STATEBANK, balmatta: BALMATTA,
   mgroad: { ...MGROAD, views: [ ...MGROAD.views,
     { at: 'MG Road, by the P.V.S. Building', link: pano('_mkq9pk2yFiwUsF444Anaw', 12.8769150, 74.8418739, 60), headings: [60, 253, 278] },
     { at: 'MG Road, by 9th Cross Road', link: pano('1c3isGh5FjsSDEY0OOGqXA', 12.8772630, 74.8417477, 50), headings: [50, 275] },
@@ -324,7 +326,7 @@ export const SOURCES = {
     { kind: 'video', at: 'which signs and lamps are lit, by night', title: 'Mangalore City Walk INDIA | KS Rao Road | Street View in 4K', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=aH_zbPL4zhA', posted: '2025-08-12', looked: '2026-12-22', times: ['2:58', '3:08', '3:18', '3:28', '3:37', '3:46', '3:55', '4:04', '4:20'] },
     { kind: 'photo', at: 'chapel after its renovation, by day and on one feast night (31 May 2025)', title: "Kodialbail Bishop's House chapel blessing", by: 'Diocese of Mangalore', link: 'https://dioceseofmangalore.com/kodialbail_bishop_house_chapel_blessing/', posted: '2025-05-31', looked: '2026-12-22' },
   ] },
-  ksr: { file: 'src/places/ksr.data.js, ksr.build.js, ksr.back.js, ksr.south.js, ksr.end.js, ksr.north.js, ksr.art.js', what: 'KS Rao Road and City Centre, lower entrance', imagery: '2025-05', looked: '2026-12-22', views: [
+  ksr: { file: 'src/places/ksr.data.js, ksr.build.js, ksr.back.js, ksr.south.js, ksr.end.js, ksr.glass.js, ksr.old.js, ksr.north.js, ksr.art.js', what: 'KS Rao Road and City Centre, lower entrance', imagery: '2025-05', looked: '2026-12-22', views: [
     { at: 'top of KS Rao Road', link: pano('Z4yLOBYJ2bKZXOlfhsRQMQ', 12.8733635, 74.8419506, 110), headings: [20, 110, 250] },
     { at: 'KS Rao Road north R: by the silk store and the bank gate', link: pano('rgCbnrAujLlFlaytklbUTQ', 12.8730518, 74.8420367, 160), headings: [4, 96, 147, 160, 231, 300] },
     { at: 'KS Rao Road north N: by the bank and the Fourwings masts', link: pano('fFT0Kwca6hz8pvGu5AwD7Q', 12.8729285, 74.8421089, 340), headings: [72, 165, 257, 340] },
@@ -343,7 +345,8 @@ export const SOURCES = {
     { at: 'in front of Maroor House', link: pano('jHN5fZslH7Aq3HFRs6L3ig', 12.870538, 74.8419291, 96), headings: [5, 96, 185, 273] },
     { at: 'just beyond the closed end, by the insurance office', link: pano('FLHzJLNVHnx2mywEj0sYPg', 12.8702602, 74.8419291, 183), headings: [85, 150, 183, 210, 262] },
     { at: 'in front of Hotel Laxmi Cityside', link: pano('dQhvCCRl7YJEEip_S5E53g', 12.8699073, 74.8419721, 176), headings: [85, 140, 176, 272] },
-    { at: 'by Hassan Chambers, for the street further south', link: pano('qHhjcpBdfE1eu8Qv_ZJZMQ', 12.869632, 74.8420056, 176), headings: [176, 265] },
+    { at: 'by Hassan Chambers, for the street further south', link: pano('qHhjcpBdfE1eu8Qv_ZJZMQ', 12.869632, 74.8420056, 176), headings: [95, 176, 265] },
+    { at: 'before the glass house with the wide steps (looked at on 24 December 2026)', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=hb-1ZguHngIm5jVuYdb8hA&heading=90', headings: [90] },
     { at: 'City Centre Road C1: back corner: car park mouth, waiting rickshaws, palm island', link: pano('gaZaEFr9FbhwMXiDz6Sm7w', 12.870887, 74.8430171, 0), headings: [0, 90, 180, 270] },
     { at: 'City Centre Road C1b: where the lane meets the lane of Lobo Prabhu Court', link: pano('8qHcCiWLnEP8kxgdQybFRw', 12.8709208, 74.8431932, 0), headings: [0, 90, 180, 270] },
     { at: 'City Centre Road C2: before the car park', link: pano('GD-dusFCcD7FM25i2fZX4A', 12.8710463, 74.8430655, 0), headings: [0, 90, 180, 270] },

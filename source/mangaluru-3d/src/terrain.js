@@ -6,7 +6,7 @@ import { beyond } from './data/north.js';
 import { roadGround } from './route/roads.js';
 import { rise } from './route/rises.js';
 import { aside } from './route/aside.js';
-import { PADS, DIPS, BUILDINGS, PAVES } from './places/index.js';
+import { PADS, DIPS, BUILDINGS, PAVES, MOUNDS } from './places/index.js';
 
 export const SITE = { e0: -152, e1: 112, n0: -98, n1: 74 }; // inside this box src/site.js decides
 const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -24,7 +24,7 @@ const cellOf = (e, n) => Math.floor(e / 40) * 4096 + Math.floor(n / 40), under =
 const inset = (p, d) => { const c = [0, 1].map((k) => p.reduce((s, v) => s + v[k], 0) / p.length); return p.map((v) => { const L = Math.hypot(v[0] - c[0], v[1] - c[1]) || 1, k = Math.max(0.2, 1 - d / L); return [c[0] + (v[0] - c[0]) * k, c[1] + (v[1] - c[1]) * k]; }); };
 /** Floor level of a building: level with the higher end of its front, so a sloping street leaves a plinth at the lower end. */
 export const floorOf = (b) => { const [p, q] = b.p, a = level(p[0], p[1], true, true), c = level(q[0], q[1], true, true); return Math.max(a, c) - Math.min(0.25, Math.abs(a - c) * 0.3) + 0.12 + (b.dh || 0); };
-function floors() { bases = 1; for (const b of BUILDINGS) { const h = floorOf(b), p = inset(b.p, 1.3), E = p.map((v) => v[0]), N = p.map((v) => v[1]); for (let x = Math.floor(Math.min(...E) / 40); x <= Math.floor(Math.max(...E) / 40); x++) for (let y = Math.floor(Math.min(...N) / 40); y <= Math.floor(Math.max(...N) / 40); y++) { const k = x * 4096 + y; (under.get(k) || under.set(k, []).get(k)).push({ p, h: h - 0.45 }); } } }
+function floors() { bases = 1; for (const b of BUILDINGS) { if (b.onPosts) continue; /* a roof on posts: one walks on the ground under it */ const h = floorOf(b), p = inset(b.p, 1.3), E = p.map((v) => v[0]), N = p.map((v) => v[1]); for (let x = Math.floor(Math.min(...E) / 40); x <= Math.floor(Math.max(...E) / 40); x++) for (let y = Math.floor(Math.min(...N) / 40); y <= Math.floor(Math.max(...N) / 40); y++) { const k = x * 4096 + y; (under.get(k) || under.set(k, []).get(k)).push({ p, h: h - 0.45 }); } } }
 
 function level(e, n, slab, raw) {
   const h = open(e, n, slab); if (raw) return h; if (!bases) floors(); const U = under.get(cellOf(e, n)); if (U) for (const u of U) if (h > u.h && inPoly(u.p, e, n)) return u.h; return h;
@@ -41,6 +41,10 @@ const PAVE = 32, laid = new Map(); for (const q of PAVES) { const p = [...(q.rim
 const paved = (e, n) => { const L = laid.get(Math.floor(e / PAVE) * 4096 + Math.floor(n / PAVE)); let h = 0; if (L) for (const q of L) if (q.h > h && inPoly(q.p, e, n)) h = q.h; return h; };
 /** Ground with the footpaths that roads.js knows, but without the pavements a place lays itself and without humps. For the code that lays such a pavement: what it puts there carries the height of the paving already. */
 export const belowPaving = (e, n) => level(e, n, true);
+
+/** How far the soil of a raised traffic island lies above the ground here, 0 elsewhere (`mounds` in the place's data). Only for who walks over it: what stands on an island was placed by the code that draws it. */
+const KERB = 0.1, heaps = MOUNDS.map((q) => { const E = q.p.map((v) => v[0]), N = q.p.map((v) => v[1]); return { p: q.p, h: q.h, b: [Math.min(...E) - KERB, Math.max(...E) + KERB, Math.min(...N) - KERB, Math.max(...N) + KERB] }; }), onRim = (p, e, n) => p.some((a, i) => { const b = p[(i + 1) % p.length], x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (x * x + y * y || 1))); return Math.hypot(e - a[0] - x * t, n - a[1] - y * t) < KERB; });
+export const mound = (e, n) => { for (const q of heaps) if (e >= q.b[0] && e <= q.b[1] && n >= q.b[2] && n <= q.b[3] && (inPoly(q.p, e, n) || onRim(q.p, e, n))) return q.h; return 0; };
 
 let flat = false;
 /** The same height without humps and raised crossings: for the ground meshes, which are too coarse for them (src/route/raise.js cuts the rise in), and for whoever adds rise(e, n) at the end. */

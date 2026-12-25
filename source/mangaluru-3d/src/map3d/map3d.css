@@ -16,3 +16,5 @@
 .m3 footer{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:11px;color:var(--faint)}.m3 footer a:hover{color:var(--ink)}
 @media (max-width:700px){.m3 header{left:18px;right:18px;top:60px}.m3-says{font-size:15px}.m3-top{right:8px;top:8px}.m3-mix{top:60px;right:18px;left:18px;padding:0}.m3:has(.m3-mix:not([hidden])) .m3-says{visibility:hidden}.m3 footer{right:0;left:0;text-align:center;bottom:4px;font-size:10px}.m3-views{bottom:max(24px,env(safe-area-inset-bottom));width:100%;justify-content:space-around;gap:0}.m3-views button{font-size:11.5px}}
 @media (prefers-reduced-motion:reduce){.m3,.m3 *{transition:none!important}}
+/* eight questions do not fit side by side on a phone: the row is pushed with the finger */
+@media (max-width:700px){.m3-views{left:0;right:0;transform:none;gap:4px;padding:0 14px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.m3-views::-webkit-scrollbar{display:none}.m3-views button{flex:none;min-width:78px;scroll-snap-align:center}}

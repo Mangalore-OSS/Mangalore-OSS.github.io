@@ -12,7 +12,7 @@ const places = async () => {
   const twice = (L, what) => { const s = new Set(); for (const x of L) { if (s.has(x)) bad.push(`${what} "${x}" is there twice`); s.add(x); } }; twice(BUILDINGS.map((b) => b.id), 'building'); twice(roads.map((r) => r.id), 'road');
   for (const p of PLACES) if (!SOURCES[p.id] && !Object.keys(SOURCES).some((k) => p.id.startsWith(k) || k.startsWith(p.id))) warn.push(`place "${p.id}" names no Street View or video source`);
   for (const l of LAMPS_ALL) { const q = around(l.e, l.n)[0]; if (q && !l.wash && !l.double && q.gap < -0.6 && q.over < 0.5 && !q.R.median && l.H > 0) warn.push(`lamp at ${l.e},${l.n} stands ${(-q.gap).toFixed(1)} m inside ${q.R.id}`); }
-  for (const R of roads) for (const [n, l, r] of R.widths || []) if (!(l > 2 && r > 2 && l < 14 && r < 14)) bad.push(`${R.id} has an impossible width at ${n}`);
+  for (const R of roads) for (const [n, l, r] of R.widths || []) if (!(l > 2 && r > 2 && l < 16 && r < 16 /* before the clock tower one side has 14.8 m */)) bad.push(`${R.id} has an impossible width at ${n}`);
   return `${PLACES.length} places, ${BUILDINGS.length} buildings, ${roads.length} roads, ${LAMPS_ALL.length} lamp entries`;
 };
 const t0 = Date.now(), [, count, fence, race, traffic, nearby, feet, imagined, cycles, phone, helpers, mall] = await Promise.all([parse(), places().catch((e) => (bad.push('places: ' + e.message), '')), run(['scripts/check-fence.mjs']), run(['scripts/check-race.mjs']), run(['scripts/check-traffic.mjs']), run(['scripts/check-nearby.mjs']), run(['scripts/check-feet.mjs']), run(['src/improve/check.js']), run(['scripts/check-cycles.mjs']), run(['scripts/check-phone.mjs']), run(['scripts/check-contributors.mjs']), run(['scripts/check-mall.mjs'])]);

@@ -37,4 +37,4 @@ register({
   bike: (o, s) => assemble(two('bike', o, s), o), scooter: (o, s) => assemble(two('scooter', o, s), o),
 });
 import { bus } from './bus.js';
-register({ bus: (o, s) => assemble(town('sea', o, s), { ...o, color: '#fff' }), busNight: (o, s) => assemble(town('night', o, s), { ...o, color: '#fff' }), busRose: (o, s) => assemble(town('rose', o, s), { ...o, color: '#fff' }) });
+register({ bus: (o, s) => assemble(town('sea', o, s), { ...o, color: '#fff' }), busNight: (o, s) => assemble(town('night', o, s), { ...o, color: '#fff' }), busRose: (o, s) => assemble(town('rose', o, s), { ...o, color: '#fff' }), busCollege: (o, s) => assemble(town('college', o, s), { ...o, color: '#fff' }) });

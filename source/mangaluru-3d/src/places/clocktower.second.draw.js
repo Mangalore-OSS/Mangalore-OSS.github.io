@@ -2,7 +2,7 @@
 // Lines: survey/statebank/s15, J19 heading 280 and W2 heading 330 (Street View, May 2025). Estimated: sizes against the floors, how the goods hang.
 import { rr, rnd, pick } from '../textures.js';
 import { tank } from '../route/parts.js';
-import { near, board, streak } from './mgroad.kit.js';
+import { near, board, streak, cyl } from './mgroad.kit.js';
 import { shutter, tarp, hung, heaps, tube, pipe } from './clocktower.things.js';
 
 /** Bars that stick out of the columns of a house that was never finished. */
@@ -15,7 +15,6 @@ export function bluerow(k, S, x0, x1, z, c = ['#2f6fc0', '#2b62a8', '#3a7fca']) 
     for (let i = 0; i < 4; i++) { const u = x + rr(0.2, w - 0.5), v = rr(1.2, 1.9); k.box('paint', u, v - 0.4, z + 1.95 + i * 0.013, rr(0.26, 0.38), rr(0.3, 0.44), 0.12, pick(['#2b2b2d', '#7a3a2a', '#c2356f', '#2f5a3c', '#d9a22e'])); } if (rnd() < 0.5) tube(k, S, x + w * 0.3, y - 0.06, z + 1.2, 0.9); }
 }
 export const SECOND = {
-  ctlongroof(k, S, L, H) { for (let x = 0.2; x < L; x += 0.5) k.box('wood', x, H - 0.14, 0, 0.06, 0.09, 0.68, '#4a3529'); shutter(k, L / 3 + 0.2, 0.25, L / 3 - 0.4, 2.6, 0.02, { c: '#6f5a4a' }); streak(k, 0.1, L - 0.1, H - 0.2, 1.2, 0.02, 40, ['#8a8374', '#6f685a']); void S; },
   ctbalcony(k, S, L, H) { for (const y of [4.6, 7.8]) for (let i = 0; i < 6; i++) k.box('paint', 0.9 + i * 0.9, y - rr(0, 0.3), 1.24, rr(0.35, 0.6), rr(0.6, 0.95), 0.02, pick(['#d9d2c4', '#8c2f2c', '#4a6f95', '#c9a04a', '#5d8a6a'])); streak(k, 0.2, L - 0.2, H, 3.4, 0.02, 60, ['#8f897b', '#78725f']); pipe(k, 0.3, 0, H - 0.4); bluerow(k, S, 0.2, L - 0.2, 1); },
   /** The board hides the whole house over its shops (J19, heading 280). */
   ctgreenboard(k, S, L, H) { board(S, k, -0.4, 3.7, 0.5, L + 0.8, 4.9, 'ಬಣ್ಣಗಳು', { art: 'ctcolour', word2: 'PAINTS', bg: '#2fa04a', bg2: '#2fa04a', fg: '#fff', fg2: '#f3f0dc', lit: true }); for (let x = 0; x < L; x += 2.4) k.tube('metal', [[x, H, -2.4], [x, 8.3, 0.36]], 0.035, '#5b5751', 5); bluerow(k, S, 0, L - 0.4, 1.4); void H; },

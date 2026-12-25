@@ -1,7 +1,7 @@
 // Where Hampankatta was read from: Street View of May 2025, looked at on 23 and 24 December 2026. More positions, about 10 m apart, stand in film-out/survey-statebank/.
 const pano = (id, lat, lon, heading) => `https://www.google.com/maps/@?api=1&map_action=pano&pano=${id}&viewpoint=${lat},${lon}&heading=${heading}`;
 export const HAMPAN = {
-  file: 'src/places/hampan.data.js, hampan.build.js, hampan.street.js, hampan.far.js, hampan.light.js, hampan.signal.js, hampan.records.js', what: 'Hampankatta Junction (many say Milagres Junction) with the lower end of Light House Hill Road, Balmatta Road and KS Rao Road', imagery: '2025-05', looked: '2026-12-23',
+  file: 'src/places/hampan.data.js, hampan.build.js, hampan.street.js, hampan.far.js, hampan.light.js, hampan.signal.js, hampan.records.js, ksr.corner.js, ksr.plot.js, ksr.west.js', what: 'Hampankatta Junction (many say Milagres Junction) with the lower end of Light House Hill Road, Balmatta Road and KS Rao Road', imagery: '2025-05', looked: '2026-12-23',
   views: [
     { at: 'A3: Light House Hill Road, below the hotel', link: pano('dLKLQvewPuwvXrkNq7wJBw', 12.8702276, 74.843947, 180), headings: [180, 75, 333] },
     { at: 'A5: Light House Hill Road, by the medical college', link: pano('nNuBhHkR24iI5mstOyvmaA', 12.8700375, 74.8439644, 185), headings: [185, 83, 340] },
@@ -18,8 +18,9 @@ export const HAMPAN = {
     { at: 'N6: Balmatta Road, south-east carriageway, along the retaining wall', link: pano('L8uiRHS4z3RlI7Xr6EHPpA', 12.8691136, 74.8437466, 245), headings: [245] },
     { at: 'B18: Balmatta Road, mouth of KS Rao Road', link: pano('1Up9pRZX5YFFW3_huq2iig', 12.8680565, 74.8423533, 60), headings: [60, 162, 263] },
     { at: 'C3: Balmatta Road, by the old restaurant', link: pano('llSqjj-22e5mDv3yIUGpcA', 12.8678443, 74.8421521, 330), headings: [330, 71, 170] },
-    { at: 'G1: KS Rao Road, west side, by the house being torn down', link: pano('B_hmR4R1Vxm3kuhqnd_WAQ', 12.8681082, 74.8421124, 345), headings: [345] },
-    { at: 'K1: KS Rao Road, by the cloth merchants', link: pano('4wiTqKdon6KBoc8HWU04Og', 12.8686241, 74.8420632, 170), headings: [170] },
+    { at: 'G1: KS Rao Road, west side, by the house being torn down', link: pano('B_hmR4R1Vxm3kuhqnd_WAQ', 12.8681082, 74.8421124, 345), headings: [345, 20] },
+    { at: 'G2: KS Rao Road, before the tea stall and the narrow hotel (looked at on 24 December 2026)', link: pano('efWg0EzeWff6RNZ6qopGRQ', 12.868164, 74.842145, 20), headings: [20] },
+    { at: 'K1: KS Rao Road, by the cloth merchants', link: pano('4wiTqKdon6KBoc8HWU04Og', 12.8686241, 74.8420632, 170), headings: [170, 185] },
     { at: 'T1: Mother Theresa Road, by the vegetarian hotel', link: pano('Y2QB70dfxiN0YFBIv_26yw', 12.8677845, 74.8425284, 95), headings: [95] },
     { at: 'C6: Balmatta Road, by the mouth of Market Road', link: pano('WDS8NAs_cvEvEwRgEjmanw', 12.8676176, 74.8419946, 222), headings: [222] },
     { at: 'D16: Balmatta Road, south-east carriageway, by the south-east island', link: pano('Kg1Yibc2OdkxjxSnzc4ITQ', 12.8678207, 74.8422605, 130), headings: [130, 232] },

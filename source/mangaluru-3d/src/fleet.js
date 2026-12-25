@@ -10,9 +10,13 @@ import { AIR } from './reveal.js';
 import { crewMaterial, RIDERS, TONES } from './people/riders.js';
 import { SHELTER } from './people/cross.js';
 import { curtains, curtainMats } from './vehicle/curtain.js';
+import { Herds } from './vehicle/herd.js';
+import { lesser } from './vehicle/lesser.js';
 import { Traffic, FLEET, crowdFleet, busy, parking, boxOf, AROUND, MOST } from './traffic.js';
 
-const FAR = LEAN.on ? 0.42 : 0.34, FULL = LEAN.on ? FAR : 1, NEAR_AT = 24, TINY_AT = LEAN.on ? 28 : 65, SLIM = LEAN.on ? 0.14 : 0.09, SEEN = LEAN.on ? 150 : 260, SEEN_MOVING = LEAN.on ? 230 : 420, TICK = LEAN.on ? 1 / 30 : 1 / 60, // beyond TINY_AT metres a light model loses every bit narrower than SLIM metres
+const FAR = LEAN.on ? 0.42 : 0.34, FULL = LEAN.on ? FAR : 1, NEAR_AT = 24, TINY_AT = LEAN.on ? 28 : 65, SLIM = LEAN.on ? 0.14 : 0.09, SEEN = LEAN.on ? 150 : 260, SEEN_MOVING = LEAN.on ? 230 : 420, TICK = LEAN.on ? 1 / 30 : 1 / 60, // phones: beyond TINY_AT metres a light model loses every bit narrower than SLIM metres
+  LESS = [[0.25, 0.022], [0.06, 0.08], [0.02, 0.2, true]], LESS_AT = [35, 90, 200], // computers: the light shape with a quarter of its triangles from 35 m, a very plain one from 90 m, a block with its colours from 200 m; corners move by at most so many metres, less than one point of the picture
+  WHOLE = typeof location === 'object' && ['bake', 'now'].some((k) => new URLSearchParams(location.search).has(k)), // things are taken out of the finished city: nothing may be missing because the camera looks elsewhere
   mats = new Set();
 const depthMats = new Map();
 /** Shadow that lets light through glass and open sides. */
@@ -51,23 +55,34 @@ const DRESS = { // back: people on the back seat of an auto
 
 const CLOSE = 30; // metres within which one is a full model with turning wheels
 export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 'auto', hour = 12, near = null }) { // near = [e, n, metres]: only what stands or drives there is built now, the rest by later() while the page is already open
-  const parked = parking(EDGE, LAMPS), boxes = [...parked.map((p) => Object.assign(boxOf(p.e, p.n, p.h, p.L, p.W), { of: p })), SHELTER], T = new Traffic(crowdFleet(MOST), boxes), root = new THREE.Group(); root.name = 'traffic'; scene.add(root);
+  const parked = parking(EDGE, LAMPS), boxes = [...parked.map((p) => Object.assign(boxOf(p.e, p.n, p.h, p.L, p.W), { of: p })), SHELTER], T = new Traffic(crowdFleet(MOST), boxes), root = new THREE.Group(); root.name = 'traffic'; scene.add(root); const herds3 = new Herds(scene, root, { all: WHOLE });
   const hang = (to, L) => { const k = curtains(); k.position.z = -L / 2; to.add(k); return k; }; for (const m of curtainMats()) mats.add(m);
   // ---- moving: full models only close by, handed from one vehicle to the next; the rest are light copies, one herd per kind and dress
   const seen = {}, kinds = new Map(), cars = T.cars, want = { level, hour, share: 1, n: 0 };
   const movers = cars.map((c) => {
     const i = (seen[c.kind] = (seen[c.kind] ?? -1) + 1), o = { color: PAINT[c.kind]?.[i % PAINT[c.kind].length], v: DRESS[c.kind]?.[i % DRESS[c.kind].length] }, key = c.kind + JSON.stringify(o); let K = kinds.get(key); if (!K) kinds.set(key, (K = { kind: c.kind, o, idle: [], n: 0, all: 0 })); K.all++;
-    const P = new THREE.Object3D(), body = new THREE.Object3D(); P.add(body); P.userData = { body }; return { c, K, g: P, far: P, own: null, pitch: 0, lean: 0, d: 0, hidden: true };
+    const P = new THREE.Object3D(), body = new THREE.Object3D(); P.add(body); P.userData = { body }; return { c, K, g: P, far: P, E: { m: P.matrix, cast: false }, own: null, pitch: 0, lean: 0, d: 0, hidden: true };
   });
   let env3 = null; const shine = () => { if (env3) for (const q of mats) if (!q.envMap) q.envMap = env3; }; // what is built later reflects the street too
+  const dressed = (I) => { I.material.userData.layer = 'traffic'; mats.add(I.material); };
+  /** One herd, moving or parked. light: { solid, glass }, near: the same in full for those close by. */
+  function herdOf({ light, near = null, nearAt = 0, crew = null, mats: { body: B, glass: G }, max, U, seen, two = false, tint = false }) {
+    const of = (q) => [[q.solid, B], [q.glass, G]], steps = near ? [{ to: nearAt, soft: two ? 0.8 : 1.5, mesh: [...of(near), [near.crew, crew]] }] : [], cast = [], H = { all: [] };
+    if (LEAN.on) { steps.push({ to: TINY_AT, mesh: of(light) }, { to: seen, mesh: of({ solid: slimmer(light.solid), glass: light.glass }) }); cast.push({ to: TINY_AT, mesh: [light.solid, B] }); }
+    else { const at = two ? LESS_AT.map((d) => d * 0.8) : LESS_AT; steps.push({ to: at[0], soft: 3, mesh: of(light) }, { to: at[1], soft: 6, mesh: of(light) }, { to: at[2], soft: 12, mesh: of(light) }, { to: seen, soft: 12, mesh: of(light) }); cast.push({ to: 26, mesh: [light.solid, B] }, { to: 60, mesh: [light.solid, B] }, { to: 170, mesh: [light.solid, B] }); }
+    const h = herds3.add({ steps, cast, max, r: Math.hypot(U.L, U.W, Math.max(U.H, two ? 1.8 : 0)) / 2 + 0.2, up: U.H / 2, tint, make: (I) => { I.receiveShadow = true; if (!I.material.transparent) I.customDepthMaterial = depthFor(I.material); } }); for (const q of [...h.steps, ...h.cast]) H.all.push(...q.I); H.h = h;
+    if (!LEAN.on) { const L = h.steps.slice(-3); lesser(light.solid, LESS).then((x) => { L.forEach((q, i) => q.I[0].geometry.setIndex(x[i])); h.cast[1].I[0].geometry.setIndex(x[0]); h.cast[2].I[0].geometry.setIndex(x[1]); herds3.stir(); }).catch(() => {}); if (light.glass) lesser(light.glass, LESS).then((x) => L.forEach((q, i) => q.I[1]?.geometry.setIndex(x[i]))).catch(() => {}); }
+    return H;
+  }
   function* kindSteps(K) {
-    const first = yield* lodSteps(K.kind, K.o); root.add(first); first.visible = false; if (K.kind === 'auto') hang(first.userData.body, first.userData.L); K.idle.push(first);
+    const first = yield* lodSteps(K.kind, K.o); root.add(first); first.visible = false; if (K.kind === 'auto') first.userData.hood = hang(first.userData.body, first.userData.L); lone(first); K.idle.push(first);
     yield null; const M = models.get(K.kind + JSON.stringify(K.o)), q = still(assemble(M.far, { color: M.color })); yield null; const U = assemble(M.near, { color: M.color }).userData; // light shape, but the close model's pictures: the light one's are thrown away
     K.U = { ...first.userData, lit: U.lit };
-    const herd = (list) => list.filter(([a]) => a).map(([geo, mat]) => { const I = new THREE.InstancedMesh(geo, mat, K.all); I.frustumCulled = false; I.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (mat.transparent) I.renderOrder = 2; dress(I); root.add(I); return I; }); K.far = herd([[q.solid, U.mats.body], [q.glass, U.mats.glass]]); K.tiny = herd([[slimmer(q.solid), U.mats.body], [q.glass, U.mats.glass]]); K.t = 0; if (LEAN.on) for (const I of K.tiny) I.castShadow = false;
+    K.herd = herdOf({ light: q, mats: U.mats, max: K.all, U: K.U, seen: SEEN_MOVING }); for (const I of K.herd.all) dressed(I); K.far = [{ geometry: q.solid }]; // also the shape of the ghosts in the race
     for (const m of movers) if (m.K === K) Object.assign(m.far.userData, K.U, { body: m.far.userData.body }); shine(); K.ready = true;
   }
-  const full = (m) => { const K = m.K; let g = K.idle.pop(); if (!g) { g = lodVehicle(K.kind, K.o); if (K.kind === 'auto') hang(g.userData.body, g.userData.L); root.add(g); if (env3) for (const q of g.userData.meshes) q.material.envMap = env3; } m.own = m.g = g; g.userData.onCar?.(m.c); g.visible = true; }, light = (m) => { m.own.visible = false; m.K.idle.push(m.own); m.own = null; m.g = m.far; };
+  /** Close by a full model is drawn, but the light shape casts its shadow: the same to the eye for a fifth of the work. */ const lone = (g) => { if (!LEAN.on) for (const q of g.userData.meshes) q.castShadow = false; };
+  const full = (m) => { const K = m.K; let g = K.idle.pop(); if (!g) { g = lodVehicle(K.kind, K.o); lone(g); if (K.kind === 'auto') g.userData.hood = hang(g.userData.body, g.userData.L); root.add(g); if (env3) for (const q of g.userData.meshes) q.material.envMap = env3; } m.own = m.g = g; g.userData.onCar?.(m.c); g.visible = true; }, light = (m) => { m.own.visible = false; m.K.idle.push(m.own); m.own = null; m.g = m.far; };
   // ---- parked: bikes as instances, everything else one mesh plus glass
   const herds = {}, P = new THREE.Group(), tones = ['#17181b', '#8e1c1e', '#1f3f8c', '#3b3d40', '#c9c9c6', '#5b1630', '#24507a', '#b5451c', '#101114', '#7d7f82'], O = new THREE.Object3D(); root.add(P); const lodded = [], hoods = [], cabins = []; // cabins: the light inside parked buses that stand with it on
   const DRIVERLESS = { driver: false }; for (const p of parked) { p.dress = p.two ? null : { color: p.color, ...(p.v || {}), ...(p.kind === 'auto' || p.kind === 'eauto' ? {} : { crew: false }), v: p.kind === 'auto' || p.kind === 'eauto' ? { ...(p.empty ? DRIVERLESS : {}), ...(p.kind === 'auto' ? DRESS.auto[(p.i || 0) % DRESS.auto.length] : {}), back: 0 } : p.v }; (herds[p.kind + (p.two ? '' : JSON.stringify(p.dress))] ||= []).push(p); }
@@ -75,18 +90,15 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
   let lx = 1e9, lz = 1e9; const flocks = [];
   function* flockSteps(list) {
     const { kind, two, dress: o } = list[0]; Q.k = FULL; const g = make(kind, two ? { color: '#ffffff' } : o); if (two) g.userData.mats.body.color.set('#ffffff'); else if (o.v?.lights && kind.startsWith('bus')) { const { uCab, uInZ, uTZ, uHL } = g.userData.lit, z = g.userData.L / 2; cabins.push(uCab); uInZ.value.x -= z; uInZ.value.y -= z; uTZ.value -= z; for (const h of uHL.value) h.z -= z; } /* the light is measured from the front of the vehicle; in these copies the shape is counted from its middle */ Q.k = 1; yield null; const near = still(g); yield null; Q.k = FAR; const f = make(kind, two ? {} : o); Q.k = 1; yield null; const far = still(f); unused(f, g); yield null;
-    const mk = (geo, mat) => { const I = new THREE.InstancedMesh(geo, mat, list.length); I.frustumCulled = false; for (let i = 0; i < list.length; i++) I.setColorAt(i, new THREE.Color(1, 1, 1)); if (mat.transparent) I.renderOrder = 2; dress(I); P.add(I); return I; }, B = g.userData.mats.body, W = g.userData.mats.glass;
-    const A = [mk(near.solid, B)], C = [mk(far.solid, B)], E = [mk(slimmer(far.solid), B)]; yield null; if (near.glass) { A.push(mk(near.glass, W)); C.push(mk(far.glass, W)); E.push(mk(far.glass, W)); } if (near.crew) { const I = mk(near.crew, crewMaterial(kind, true)); A.push(I); }
+    const B = g.userData.mats.body, W = g.userData.mats.glass, H = herdOf({ light: far, near, nearAt: two ? 11 : NEAR_AT, crew: near.crew && crewMaterial(kind, true), mats: g.userData.mats, max: list.length, U: g.userData, seen: SEEN, two, tint: two }); for (const I of H.all) dressed(I);
+    const A = [[near.solid, B], [near.glass, W], [near.crew, near.crew && H.h.steps[0].I.at(-1).material]].filter(([q]) => q).map(([geometry, material]) => ({ geometry, material, castShadow: !material.transparent, customDepthMaterial: material.transparent ? undefined : depthFor(material), renderOrder: material.transparent ? 2 : 0 })); yield null; // what a single one is made of, for src/game/crash
     const M = list.map((p) => { if (two) { const a = p.h, f = [Math.sin(a), Math.cos(a)], q = Math.atan2(height(p.e + f[0] * 0.65, p.n + f[1] * 0.65) - height(p.e - f[0] * 0.65, p.n - f[1] * 0.65), 1.3); O.position.set(p.e, height(p.e, p.n) + 0.012, -p.n); O.rotation.set(q, -a, 0.15 + ((p.i * 13) % 7 - 3) * 0.006, 'YXZ'); } else { O.userData = g.userData; seat(O, p.e, p.n, p.h, height); }
       if (!two) { const r = new THREE.Object3D(); r.userData = g.userData; seat(r, p.e, p.n, p.h, height); r.updateMatrixWorld(true); lodded.push(r); } // keeps rain off and out
       O.updateMatrix(); if (kind === 'auto') { const h = new THREE.Group(); hang(h, g.userData.L); h.applyMatrix4(O.matrix); P.add(h); hoods.push({ h, p }); } return { m: O.matrix.clone(), c: new THREE.Color(two ? tones[(p.i * 7) % tones.length] : '#fff'), p }; });
-    for (const I of [...A, ...C, ...E]) I.visible = false; if (LEAN.on) for (const I of E) I.castShadow = false; flocks.push({ A, B: C, C: E, M }); shine(); lx = 1e9;
+    for (const q of M) if (!two) q.c = null; H.h.items = M; flocks.push({ A, M }); shine(); lx = 1e9;
   }
-  const cam = new THREE.Vector3(), eye = new THREE.Vector3(), was = new THREE.Vector3();
-  /** Behind your back and too far off for its shadow to reach into view: no need to draw it. */
-  const seenFrom = (e, n, d) => d < 45 || (e - cam.x) * eye.x + (-n - cam.z) * eye.z > -0.1 * d;
-  function sortNear(camera) { camera.getWorldPosition(cam); camera.getWorldDirection(eye); const moved = (cam.x - lx) ** 2 + (cam.z - lz) ** 2 > 1 || eye.dot(was) < 0.995; if (moved) { was.copy(eye); lx = cam.x; lz = cam.z; for (const { A, B, C, M } of flocks) { let a = 0, b = 0, t = 0; for (const { m, c, p } of M) { const d = Math.hypot(p.e - cam.x, -p.n - cam.z); if (p.away || p.alone || d > SEEN || !seenFrom(p.e, p.n, d)) continue; const near = d < (p.two ? 11 : NEAR_AT), slim = d > (p.two ? 40 : TINY_AT), i = near ? a++ : slim ? t++ : b++; for (const I of near ? A : slim ? C : B) { I.setMatrixAt(i, m); I.setColorAt(i, c); } } for (const [L, n] of [[A, a], [B, b], [C, t]]) for (const I of L) { I.count = n; I.visible = n > 0; I.instanceMatrix.needsUpdate = true; I.instanceColor.needsUpdate = true; } } for (const { h, p } of hoods) h.visible = !p.away && !p.alone && Math.hypot(p.e - cam.x, -p.n - cam.z) < 90; }
-  }
+  const cam = new THREE.Vector3(); let down = false;
+  function sortNear(camera) { camera.getWorldPosition(cam); const wet = AIR.screen.value > 0.03; if ((cam.x - lx) ** 2 + (cam.z - lz) ** 2 < 1 && wet === down) return; lx = cam.x; lz = cam.z; down = wet; for (const { M } of flocks) for (const q of M) q.off = !!(q.p.away || q.p.alone); for (const { h, p } of hoods) h.visible = wet && !p.away && !p.alone && Math.hypot(p.e - cam.x, -p.n - cam.z) < 90; herds3.stir(); }
   if (LEAN.on) T.spare = true;
   let frame = 0;
   function pose(m, dt) {
@@ -100,12 +112,12 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
   /** Metres within which vehicles really drive: past what the street lets you see, and as far as they are drawn from up high or through a long lens. */
   const reach = (camera) => (whole ? Infinity : LEAN.on ? 240 : Math.min(SEEN_MOVING + 10, 300 * Math.max(1, Math.min(1.5, 45 / (camera.fov || 45))) + Math.max(0, camera.position.y - soft(cam.x, -cam.z) - 15) * 3));
   function moving(dt, camera) {
-    frame++; camera.getWorldPosition(cam); T.eye = { e: cam.x, n: -cam.z }; T.reach = reach(camera); const on = new Set(T.cars); for (const K of kinds.values()) K.n = K.t = 0; camera.getWorldDirection(eye);
+    frame++; camera.getWorldPosition(cam); T.eye = { e: cam.x, n: -cam.z }; T.reach = reach(camera); const on = new Set(T.cars); const wet = AIR.screen.value > 0.03; for (const K of kinds.values()) if (K.herd) K.herd.h.items.length = 0;
     for (const m of movers) {
       const { c } = m; m.hidden = !m.K.ready || !on.has(c); m.d = Math.hypot(c.e - cam.x, c.n + cam.z); const show = !m.hidden && !c.out && m.d < SEEN_MOVING; if (m.own && (!show || m.d > CLOSE + 5)) light(m); else if (!m.own && show && m.d < CLOSE) full(m); if (!show) continue;
-      pose(m, dt); if (!m.own && seenFrom(c.e, c.n, m.d)) { m.far.updateMatrix(); if (m.d > TINY_AT) { for (const I of m.K.tiny) I.setMatrixAt(m.K.t, m.far.matrix); m.K.t++; } else { for (const I of m.K.far) I.setMatrixAt(m.K.n, m.far.matrix); m.K.n++; } }
+      pose(m, dt); m.g.updateMatrix(); m.E.m = m.g.matrix; m.E.cast = !!m.own; m.K.herd.h.items.push(m.E); if (m.own?.userData.hood) m.own.userData.hood.visible = wet;
     }
-    for (const K of kinds.values()) if (K.ready) for (const [L, n] of [[K.far, K.n], [K.tiny, K.t]]) for (const I of L) { I.count = n; I.visible = n > 0; if (n) I.instanceMatrix.needsUpdate = true; } if (frame % 20 === 1) movers.sort((a, b) => a.d - b.d); // nearest first, so their lights are drawn first
+    herds3.stir(); if (frame % 20 === 1) movers.sort((a, b) => a.d - b.d); // nearest first, so their lights are drawn first
   }
   /** Every kind and every group of parked ones not built yet, the nearest to e, n first. */
   const todo = [...[...kinds.values()].map((K) => ({ steps: () => kindSteps(K), d: (e, n) => Math.min(...movers.filter((m) => m.K === K && T.cars.includes(m.c)).map((m) => Math.hypot(m.c.e - e, m.c.n - n)), 9e3) })), ...Object.values(herds).map((list) => ({ steps: () => flockSteps(list), d: (e, n) => Math.min(...list.map((p) => Math.hypot(p.e - e, p.n - n))) }))];
@@ -115,7 +127,7 @@ export function buildFleet(scene, { height, soft = height, EDGE, LAMPS, level = 
   for (const _ of near ? build(() => near[0], () => near[1], near[2]) : build(() => 0, () => 0)) void _;
   return {
     /** The vehicles that `near` left out. e() and n(): where the player is. Yields the root after each finished kind, null in between. */ later: (e, n, r) => build(e, n, r), get missing() { return todo.length; }, /** Is one of those left out within r metres? */ waits: (e, n, r) => todo.some((q) => q.d(e, n) < r),
-    T, movers, root, mats, flocks, boxes, lodded, /** Sort the parked vehicles again: some were taken away (p.away) or came back. */ look() { lx = 1e9; },
+    T, movers, root, mats, flocks, herds: herds3, boxes, lodded, /** Sort the parked vehicles again: some were taken away (p.away) or came back. */ look() { lx = 1e9; },
     update(dt, camera) { left = Math.min(0.12, left + dt); while (left >= TICK) { T.step(TICK); left -= TICK; } if ((since += dt) > 0.6) { since = 0; count(); } moving(dt, camera); sortNear(camera); if (cabins.length) { const k = Math.max(0, AIR.dim.value - 0.25) / 0.75; for (const u of cabins) u.value = k; } },
     want, /** How busy: 'auto' follows the time of day, or 'light', 'normal', 'heavy', 'jam'. */ setTraffic(level) { want.level = level; count(); }, setHour(h) { const jump = Math.abs(h - want.hour) > 1.5; want.hour = h; if (jump) count(); },
     /** Share of the vehicles a slower device draws, 0 to 1. */ setAmount(k) { if (k === want.share) return; want.share = k; count(true); },

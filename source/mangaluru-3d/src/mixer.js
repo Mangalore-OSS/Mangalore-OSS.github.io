@@ -6,8 +6,10 @@ import { canvas, hollow } from './textures.js';
 
 setPart(LEAN.mix); const SIZES = Object.fromEntries(Object.entries(FULL).map(([k, [N, m, M = N]]) => [k, [N * LEAN.mix, m, M * LEAN.mix]])); // smaller on phones
 const KINDS = ['map', 'normalMap', 'roughnessMap'];
-const blank = (name) => { const [N, metres, M = N] = SIZES[name]; return Object.fromEntries([...KINDS.map((k) => [k, hollow(Object.assign(canvas(N, M), { waiting: true }), k === 'map')]), ['metres', metres]]); };
-const fill = (T, name, q) => { const [N, , M = N] = SIZES[name]; for (const k of KINDS) T[k].image.getContext('2d').putImageData(new ImageData(q[k], N, M), 0, 0); for (const k of KINDS) T[k].image.waiting = false; };
+/** Until its picture is painted a surface is plain and matt: an empty picture would be black and perfectly smooth, a mirror of the sky. */
+const plain = (c, k, name) => { const x = c.getContext('2d'); x.fillStyle = k === 'normalMap' ? '#8080ff' : k === 'roughnessMap' ? '#ffffff' : name === 'soil' ? '#94664b' : '#8c867c'; x.fillRect(0, 0, c.width, c.height); return Object.assign(c, { waiting: true }); };
+const blank = (name) => { const [N, metres, M = N] = SIZES[name]; return Object.fromEntries([...KINDS.map((k) => [k, hollow(plain(canvas(N, M), k, name), k === 'map')]), ['metres', metres]]); };
+const fill = (T, name, q) => { const [N, , M = N] = SIZES[name]; for (const k of KINDS) T[k].image.getContext('2d').putImageData(new ImageData(q[k], N, M), 0, 0); for (const k of KINDS) { T[k].image.waiting = false; T[k].needsUpdate = true; /* whoever drew it too early has sent the empty picture to the chip; without this it stays there, and empty means a mirror of the sky */ } };
 /** One texture, now. */
 export const mixOne = (name) => { const T = blank(name); fill(T, name, surfaces[name]()); return T; };
 /** All of them. Returns { S: name -> {map, normalMap, roughnessMap, metres}, ready: a promise, count() -> how many are done }. */
