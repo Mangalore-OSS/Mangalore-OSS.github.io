@@ -216,7 +216,7 @@ A part never decides **where** something stands. That comes from your picture. N
 | Palm | `P.palm(e, n, height, lean, leafLength, leaves, kind)` | `coconut` `areca` `royal` `cane` | `src/flora/species.js` |
 | Leafy tree, by species | `P.plant(kind, e, n, height, { W, lean })` | `rain` `gulmohar` `copperpod` `mango` `jackfruit` `mast` `badam` | `src/flora/species.js` |
 | Leafy tree, species not known | `P.grow(kind, e, n, size)` | `broad` `fine` `tall` | `src/plantkit.js` |
-| Bush, tuft of grass | `P.shrub(e, n, radius, leaf)`, `P.tuft(e, n, size)` | leaf `broad` `fine` | `src/plantkit.js` |
+| Bush, tuft of grass | `P.shrub(e, n, radius, leaf)`, `P.tuft(e, n, size)`; `tufts: [{ e, n, s }]` in a place | leaf `broad` `fine` | `src/plantkit.js`, `src/route/build.js` |
 | Plant in a pot or a bed | `pot(k, P, x, y, z, size)`, `bush(P, e, y, n, radius)` | | `src/route/parts.js`, `src/route/shape.js` |
 | Footpath, kerb, divider along a road | `foot`, `edge`, `median` of the road | material, width, height, gaps | `src/route/props.js` |
 | Footpath of single tiles, sunk or broken | `tiles(k, A, B, { weak, holes })` | colours, bands | `src/route/shape.js` |

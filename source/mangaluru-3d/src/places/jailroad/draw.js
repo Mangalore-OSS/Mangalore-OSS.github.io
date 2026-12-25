@@ -10,6 +10,9 @@ const HIDDEN = { width_m: 0.5, length_m: 0.65 }, SHAPE = (r) => (r.form === 'gra
 /** How the two boxes hang on the mast at the side road. The records hold their sizes; this was worked out from positions F and G, 42 degrees apart: which way the doors face, how high, and how far to the side. The mast is about 8 m high, with small aerials above it. */
 const HANGS = { 'jailroad-s144': { deg: 30, up: 0.45, x: 0.41, z: 0.07, mast: 7.9 }, 'jailroad-s145': { deg: 10, up: 1.25, x: 0.04, z: 0.24, open: true, color: '#c4c6c1' } };
 
+/** The weeds on the island behind the brick kerb: where they grow was read from F and G; how each tuft stands is made up. */
+const WEEDS = { e: [-189.7, -187.8], n: [226.5, 233.2], step: 0.4 };
+
 /** Three broken lines part four lanes. Measured at 10 m (heading 0) and 40 m (heading 90) after the join: dashes of 1 m, gaps of 1 m, 3.2 m from line to line; the line at the kerb runs 0.3 m inside it. Fresh as far as the prison wall goes, worn under the trees. */
 const LANE = 3.2, DASH = 1, KERB = 0.3, WHITE = 'rgba(226,225,218,.82)', WORN = 'rgba(214,212,204,.5)';
 /** Where the line at the south kerb stops, by metres east: the mouth of the side road. */
@@ -20,10 +23,11 @@ const run = (pts, step, gap) => { const out = []; let s = 0; for (let i = 1; i <
 
 /** Takes the place as fromMap() gives it and adds what is drawn on top. */
 export function draw(P) {
-  P.marks = []; P.lids = []; P.bollards = []; P.cabinets = [];
+  P.marks = []; P.lids = []; P.bollards = []; P.cabinets = []; P.tufts = [];
   const line = P.roads.filter((R) => /^jail-\d$/.test(R.id)).flatMap((R) => R.pts.slice(1).map((q, i) => [R.pts[i], q])), alongRoad = (e, n) => { let best = Infinity, dir = null; for (const [i, [a, b]] of line.entries()) { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (x * x + y * y))), d = Math.hypot(a[0] + x * t - e, a[1] + y * t - n); if (d < best) { best = d; dir = i === line.length - 1 && t === 1 ? null : [x, y]; } } return dir; }; // null: past the end of what is built
   for (const r of RECORDS) if (r.kind === 'drain' && r.state === 'seen') { const [e, n] = toMetres(r.lon, r.lat), s = r.width_m ? r : HIDDEN, dir = alongRoad(e, n); if (dir) P.lids.push({ e, n, kind: SHAPE(r), w: s.width_m, l: s.length_m, dir }); }
   for (const r of RECORDS) if (r.kind === 'street-furniture' && r.state === 'seen') { const [e, n] = toMetres(r.lon, r.lat); if (r.item === 'bollard') { if (alongRoad(e, n)) P.bollards.push({ e, n, h: r.height_m, w: r.width_m }); } else if (HANGS[r.id]) P.cabinets.push({ e, n, w: r.width_m, d: r.length_m, h: r.height_m, ...HANGS[r.id] }); }
+  for (let n = WEEDS.n[0], i = 0; n < WEEDS.n[1]; n += WEEDS.step) for (let e = WEEDS.e[0]; e < WEEDS.e[1]; e += WEEDS.step, i++) { const odd = (q) => ((i * q) % 17) / 17 - 0.5; if (i % 5 !== 3 && !(n > 230.8 && Math.abs(e + 188.8) < 0.65)) P.tufts.push({ e: e + odd(7) * 0.5, n: n + odd(11) * 0.5, s: 0.48 + odd(5) * 0.3 }); }
   for (const R of P.roads) {
     if (!/^jail-[1-5]$/.test(R.id)) continue; const pts = R.pts.map((p) => [p[0], p[1]]), worn = /^jail-[45]$/.test(R.id), put = (q, o) => P.marks.push({ k: 'paint', pts: q, w: 0.12, a: worn ? 0.6 : 0.95, c: worn ? WORN : WHITE, ...o });
     for (const d of [-LANE, 0, LANE]) for (const q of run(side(pts, d), DASH, DASH)) put(q);
