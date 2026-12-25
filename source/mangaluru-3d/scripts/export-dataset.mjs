@@ -32,7 +32,7 @@ const LAYERS = [
   ['crossings-and-dividers', 'mlr-crossing-', 'LineString', 'Zebra crossings, road dividers and the island of the circle'],
   ['road-damage', 'mlr-damage-', 'Point|LineString', 'Potholes, broken road, broken footpaths and open drains, each with the date it was seen or reported'],
   ['road-humps', 'mlr-hump-', 'LineString', 'Speed humps, bumps, tables and rumble strips, as a line across the road, each with the date it was seen'],
-  ['street-things', 'mlr-thing-', 'Point|LineString', 'Parking places, overhead wires, widths of the walk, advertising, road markings, ages of buildings, drains and ground, each with the date it was seen'],
+  ['street-things', 'mlr-thing-', 'Point|LineString', 'Parking places, overhead wires, widths of the walk, advertising, road markings, ages of buildings, drains and lids, street furniture, help for walking and ground, each with the date it was seen'],
   ['street-lights', 'mlr-light-', 'Point', 'Street lights and other lamps on poles; one line is one pole'],
   ['poles', 'mlr-pole-', 'Point', 'Power and cable poles, transformers, traffic signals'],
   ['buildings', 'mlr-building-', 'Polygon', 'Outlines of the buildings that were modelled one by one'],
