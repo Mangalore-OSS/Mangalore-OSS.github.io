@@ -19,9 +19,11 @@ const LANES = [[15, -360, -946, -391, -975, -422, -997, -470, -1032], [12, -190,
   // Noor Masjid Road, Mangalore Railway Station Road, Nandigudda Road, rest of Market Road, Maidan 1st Cross, Bunder Road, Maidan Road, Railway Station Road, Balmatta Road to the clock tower
   [9, -193, -903, -161, -932, -120, -964, -85, -1005, -68, -1034, -62, -1080, -71, -1144], [9, -225, -1010, -216, -1057, -210, -1127, -207, -1150], [9, -207, -1148, -132, -1150, -73, -1144, -16, -1165], [8, -486, -930, -527, -958, -585, -1034, -609, -1063], [7, -594, -1063, -556, -1141], [12, -518, -1141, -548, -1153, -588, -1176], [14, -518, -1141, -524, -1220, -533, -1272], [10, -530, -1266, -452, -1290], [14, -469, -1057, -504, -1138]];
 /** Shapes that stand only here: [outline, floors, tiled, wall]. With 0 floors nothing is drawn, only the ground is kept free. The far town reads the list too, so that it puts no house of the open map on top of them.
- * The white church at the end of Mother Theresa Road is only its long roof (T4 and T7, heading 95, May 2025); its towers and gable are drawn in src/places/theresa/wall.js. The porch before them is on the open map, but trees hide it from the road. On the right before the church the white school block, about 15 m. */
+ * The white church at the end of Mother Theresa Road (T4 and T7, heading 95, May 2025) is drawn in src/places/theresa: towers and gable in wall.js, the long side in church.js. The porch before them is on the open map, but trees hide it from the road. On the right before the church the white school block, about 15 m. */
 export const OWN = [
-  [[-87, -924, -38, -920, -35, -937, -84, -941], 4, 1, '#f4f4f0'], // long roof
+  [[-90, -921.6, -50, -924.2, -50, -936.5, -90, -934.5], 0, 0, '#f6f6f2'], // nave
+  [[-74.5, -919.2, -60.2, -920.6, -60.2, -936, -74.5, -936], 0, 0, '#f6f6f2'], // its arm to the north
+  [[-82, -911.6, -68.8, -912, -68.8, -919, -82, -919], 0, 0, '#f6f6f2'], // low roof over the cars
   [[-91, -918.6, -86, -918.2, -85.6, -923.2, -90.6, -923.6], 0, 0, '#f6f6f2'], // north tower
   [[-89.6, -936.6, -84.6, -936.2, -84.2, -941.2, -89.2, -941.6], 0, 0, '#f6f6f2'], // south tower
   [[-218, -921, -196, -911, -169, -970, -201, -984], 4, 0, '#eeeee8'], // school block
