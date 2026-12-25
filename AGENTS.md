@@ -223,6 +223,8 @@ A part never decides **where** something stands. That comes from your picture. N
 | Kerb | `stones(k, pts, { gaps })`, `kerb(k, pts, { colors })` | worn stone, or painted blocks | `src/route/shape.js` |
 | Marks on the ground | `marks: [{ k, pts, w }]` | `joint` `crack` `drain` `paint` `silt` `stain` `patch` `break` `cover` | `src/route/ground.js` |
 | Drain grate, manhole lid | `lids: [{ e, n, kind, w, l, dir }]` | `grate` `plate` `round`; true to its size, on the road or on the footpath | `src/route/props.js` |
+| Bollard | `bollards: [{ e, n, h, w }]` | height, width; three rings under the cap | `src/route/props.js` |
+| Metal box for wires or meters | `cabinets: [{ e, n, w, d, h, up, deg, x, z }]` | size, how high it hangs, where the door faces; `open`; `mast` = height of the steel mast it hangs on | `src/route/props.js` |
 | Street light | `lamps: [{ e, n, H, arm, double, warm }]` | height, arm, one or two heads | `src/route/props.js` |
 | Poles with their wires | `poles: [[e, n], ...]` | in the order of the wires | `src/route/props.js` |
 | Wall, fence, hedge, railing, gate | `walls`, `rails`, `gates` | height, thickness, stone, cap, fence, hedge | `src/route/props.js` |

@@ -12,7 +12,7 @@ import { roads, around, road } from './roads.js';
 import { onDrive, onRow } from '../places/courts.line.js';
 import { Signs } from './signs.js';
 import { raise } from './facade.js';
-import { edges, lamp, line, hoarding, gate, rail, plotWall, shelter, lid, clutter } from './props.js';
+import { edges, lamp, line, hoarding, gate, rail, plotWall, shelter, lid, bollard, cabinet, clutter } from './props.js';
 import * as KSR from '../places/ksr.build.js';
 import * as KSR_NORTH from '../places/ksr.north.js';
 import * as BUNTS from '../places/bunts.build.js';
@@ -42,7 +42,7 @@ const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i
 export function squares() {
   const M = new Map(), at = (e, n) => { const i = Math.floor(e / CELL), j = Math.floor(n / CELL), k = i + ',' + j; if (!M.has(k)) M.set(k, { i, j, e: (i + 0.5) * CELL, n: (j + 0.5) * CELL, todo: [] }); return M.get(k).todo; }, add = (p, t, o) => at(p[0], p[1]).push([t, o]);
   for (const p of PLACES) {
-    for (const b of p.buildings || []) add(mid(b.p), 'building', b); for (const l of p.lamps || []) if (!l.drawn) add([l.e, l.n], 'lamp', l); for (const h of p.hoardings || []) add(h.a, 'hoarding', h); for (const g of p.gates || []) add(g.a, 'gate', g); for (const r of p.rails || []) add(r.pts[0], 'rail', r); for (const s of p.stands || []) add([s.e, s.n], 'shelter', s); for (const d of p.lids || []) add([d.e, d.n], 'lid', d); for (const t of p.trees || []) add([t.e, t.n], 'tree', t);
+    for (const b of p.buildings || []) add(mid(b.p), 'building', b); for (const l of p.lamps || []) if (!l.drawn) add([l.e, l.n], 'lamp', l); for (const h of p.hoardings || []) add(h.a, 'hoarding', h); for (const g of p.gates || []) add(g.a, 'gate', g); for (const r of p.rails || []) add(r.pts[0], 'rail', r); for (const s of p.stands || []) add([s.e, s.n], 'shelter', s); for (const d of p.lids || []) add([d.e, d.n], 'lid', d); for (const d of p.bollards || []) add([d.e, d.n], 'bollard', d); for (const d of p.cabinets || []) add([d.e, d.n], 'cabinet', d); for (const t of p.trees || []) add([t.e, t.n], 'tree', t);
     for (const w of p.walls || []) add(w.pts ? w.pts[0] : road(w.along).at((w.from + w.to) / 2), 'wall', w); if (p.poles?.length) for (let i = 0; i < p.poles.length; i += 1) add(p.poles[i], 'pole', { place: p, i });
   }
   // Woods: trees strewn over a bank, never on a road, a building, a wall or each other.
@@ -68,7 +68,7 @@ export function* buildRoute(scene, M, { off = (q) => Math.hypot(q.e, q.n), befor
     kb.signs = ks.signs = S; for (const b of of('building')) { const h = floorOf(b); (CUSTOM[b.id] || raise)(kb, S, b, h, P); if (b.id === 'fourwings') KSR_NORTH.scaffold(kb, S); if (b.id === 'redframe') { BUNTS.circlebits(kb, S, P); circle(kb, S, P); BUNTS.circledivider(kb, S, { line: [[283.5, 67.8], [297.4, 74.6], [309.0, 81.2]] }, h, P); } if (b.id === 'jplight') KRR.krrbits(kb, S, b, h, P); if (b.id === 'miniw') yard(kb, S, P); if (b.id === 'orra') WEST.westbits(kb, S, P); if (b.id === 'brickshed') northside(kb, S, P); if (b.id === 'redshed') southside(kb, S, P); if (!b.custom) { let lo = 1e9; for (const p of b.p) lo = Math.min(lo, groundHeight(...p)); if (h - lo > 1.2) b.p.forEach((a, i) => { const c = b.p[(i + 1) % b.p.length], L = Math.hypot(c[0] - a[0], c[1] - a[1]); kb.frame(a[0], h, a[1], Math.atan2(c[1] - a[1], c[0] - a[0])); kb.box('rubble', -0.02, lo - h - 0.8, -0.36, L + 0.04, h - lo + 0.72, 0.42, '#d6c8b4'); }); } yield null; }
     for (const b of of('building')) { clutter(ks, S, b, 0, (e, n, r) => { const a = around(e, n)[0]; return !(a && a.gap < 0.3 && a.over < 1) && !BUILDINGS.some((o) => o !== b && inPoly(o.p, e, n)) && !lamps.some((l) => Math.hypot(l.e - e, l.n - n) < r + 0.3) && !trees.some((t) => Math.hypot(t.e - e, t.n - n) < r + 0.6); }); yield null; }
     yield null;
-    for (const [R, a, b] of of('edge')) { edges(kw, R, a, b); yield null; } for (const o of of('wall')) plotWall(kw, P, o); for (const o of of('gate')) gate(kw, S, o); for (const o of of('hoarding')) hoarding(ks, S, o); for (const o of of('barrier')) barrier(ks, S, o); for (const o of of('rail')) rail(ks, o); for (const o of of('shelter')) shelter(ks, o); for (const o of of('lid')) lid(ks, o);
+    for (const [R, a, b] of of('edge')) { edges(kw, R, a, b); yield null; } for (const o of of('wall')) plotWall(kw, P, o); for (const o of of('gate')) gate(kw, S, o); for (const o of of('hoarding')) hoarding(ks, S, o); for (const o of of('barrier')) barrier(ks, S, o); for (const o of of('rail')) rail(ks, o); for (const o of of('shelter')) shelter(ks, o); for (const o of of('lid')) lid(ks, o); for (const o of of('bollard')) bollard(ks, o); for (const o of of('cabinet')) cabinet(ks, o);
     yield null;
     for (const l of of('lamp')) { const a = around(l.e, l.n)[0]; lamp(ks, l, a?.R.median && a.d < 0.6 ? a.R.median.h : 0); }
     for (const { place: p, i } of of('pole')) { const run = strung.get(p.id + i); if (run && !done.has(run)) { done.add(run); line(kp, run, p.buildings || []); } }

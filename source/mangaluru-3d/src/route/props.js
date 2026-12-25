@@ -31,6 +31,21 @@ export function lid(k, o) {
   if (o.kind === 'plate') { k.box('conc', -l / 2, -0.05, -w / 2, l, 0.05 + y, w, '#5d584f'); k.box('conc', -l / 2 + 0.035, 0, -w / 2 + 0.035, l - 0.07, y + 0.005, w - 0.07, '#8b857a'); return; }
   k.box('conc', -l / 2, -0.05, -w / 2, l, 0.05 + y, w, '#69645b'); const m = 0.06, p = (l - 2 * m) / 7, d = (w - 3 * m) / 2; for (const z of [-w / 2 + m, m / 2]) for (let i = 0; i < 7; i++) k.box('dark', -l / 2 + m + p * (i + 0.24), y - 0.004, z, p * 0.52, 0.007, d, '#15130f');
 }
+/** Cast bollard with three rings under its cap. h = height, w = width over the rings. It leans a little, always the same way at the same spot. */
+export function bollard(k, o) {
+  const { h = 0.77, w = 0.15, color = '#25272a' } = o, r = w * 0.41, R = w / 2, odd = (q) => ((Math.sin(o.e * 12.9 + o.n * 78.2 + q) * 43758.5) % 1) * 0.028; k.frame(o.e, groundHeight(o.e, o.n), o.n);
+  const rows = [[R, -0.05], [R, 0.025], [r, 0.04]]; for (const y of [0.19, 0.13, 0.07]) rows.push([r, h - y], [R, h - y + 0.006], [R, h - y + 0.034], [r, h - y + 0.04]); rows.push([r * 0.95, h - 0.015], [0, h]);
+  k.add('paint', new THREE.LatheGeometry(rows.map(([x, y]) => new THREE.Vector2(x, y)), 10), color, new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(odd(0), 0, odd(1))));
+}
+/** Metal box for wires or meters. w, d, h = its size; up = how high its underside hangs; deg = where its door faces, 0 north; x, z = how far its middle stands to the side and in front of the spot e, n. open: the left half of the door is missing. mast = height of a steel mast it hangs on, with small aerials on top. */
+export function cabinet(k, o) {
+  const { w, d, h, up = 0, x = 0, z = 0, color = '#dcdedb', mast: H } = o; k.frame(o.e, groundHeight(o.e, o.n), o.n, Math.PI - (o.deg || 0) * Math.PI / 180); const a = x - w / 2, f = z + d / 2;
+  k.box('paint', a, up, z - d / 2, w, h, d, color); k.box('paint', a - 0.02, up + h, z - d / 2 - 0.02, w + 0.04, 0.02, d + 0.05, color);
+  if (o.open) { k.box('dark', a + 0.03, up + 0.04, f, w / 2 - 0.04, h - 0.08, 0.004, '#3a3833'); k.box('paint', a + 0.07, up + 0.1, f, w / 2 - 0.13, h * 0.45, 0.03, '#a9a89f'); k.box('paint', x + 0.01, up + 0.03, f, w / 2 - 0.03, h - 0.06, 0.012, '#c9cac5'); k.box('dark', x + 0.05, up + h * 0.5, f + 0.012, 0.03, 0.05, 0.01, '#2a2a2a'); } else { k.box('paint', a + 0.025, up + 0.03, f, w - 0.05, h - 0.06, 0.01, '#d2d4d1'); k.box('dark', a + 0.05, up + h * 0.42, f + 0.01, 0.03, 0.1, 0.012, '#26302c'); }
+  if (!H) return; const G = '#a7aaa8';
+  k.tube('metal', [[0, -0.3, 0], [0, H, 0]], 0.115, G, 10, 0.09); for (const t of [0.35, 0.74, 0.995]) k.tube('metal', [[0, H * t - 0.03, 0], [0, H * t + 0.03, 0]], 0.145, '#8d908e', 10); k.tube('metal', [[0, H, 0], [0, H + 2.1, 0]], 0.04, G, 6); k.tube('metal', [[0, H + 2, 0], [0, H + 3, 0]], 0.012, G, 4);
+  for (const [s, y] of [[1, H + 0.7], [1, H + 1.6], [-1, H + 1.3]]) k.tube('metal', [[0, y, 0], [s * 0.3, y, 0]], 0.02, G, 4); k.tube('paint', [[0.3, H - 0.3, 0], [0.3, H + 1.9, 0]], 0.035, '#d5d7d4', 6); k.box('paint', -0.38, H + 1.05, -0.08, 0.16, 0.4, 0.16, '#cfd1ce'); k.tube('dark', [[-0.09, 0.05, 0.09], [-0.11, H * 0.5, 0.06], [-0.08, H + 1, 0.05]], 0.014, '#1b1b1c', 4);
+}
 /** Galvanised street light. arm = compass direction of the arm. */
 export function lamp(k, L, base = 0) {
   const h = groundHeight(L.e, L.n) + base; k.frame(L.e, h, L.n, -L.arm * Math.PI / 180 + Math.PI); k.tube('metal', [[0, -0.3 - base, 0], [0, L.H - 0.5, 0]], 0.085, '#9b9d9a', 8, 0.05); k.box('conc', -0.2, -0.25, -0.2, 0.4, 0.34, 0.4, '#968d80'); k.box('metal', -0.1, 1.2, 0.05, 0.2, 0.32, 0.09, '#b0aca2');
