@@ -18,6 +18,7 @@
 // }) -> { update(dt, camera), setAmount(0..1), root, people, stats }
 import * as THREE from 'three';
 import { AIR, place } from '../reveal.js';
+import { KEEP } from '../lean.js';
 import { person } from './record.js';
 import { buildBody, brolly, weights } from './body.js';
 import { outlineOf } from './outline.js';
@@ -61,6 +62,7 @@ export function* crowdSteps(scene, o) {
   yield null; const parts = []; for (const x of P) { yield null; const pose = x.still ? x.pose : null, first = pose ? (POSES[pose] || POSES.stand)({ ...boneless(x.rec) }, 0, x.r, x.p) : {}; const held = !!pose && !!x.rec.drape && !SEATED.has(pose) && across(first, boneless(x.rec).s), cling = (q) => (held ? lay(q, x.rec, outlineOf(x.rec), weights(q.J), first) : q); const mid = cling(buildBody(x.rec, 'mid', { curl: first.curl, phone: first.phone ?? (x.phone ? 1 : undefined), nobag: x.nobag, seated: SEATED.has(x.pose), held })), fr = cling(buildBody(x.rec, 'far', { nobag: x.nobag, seated: SEATED.has(x.pose), held })); x.J = mid.J; x.parts = [parts.push({ q: mid, id: x.id }) - 1, parts.push({ q: fr, id: x.id }) - 1]; if (x.wantsBrolly || x.sun) { const b = new Build(); brolly(b, x.rec); x.parts.push(parts.push({ q: b.done(), id: x.id }) - 1); } }
   yield null; const K = pack(parts), data = new Float32Array(W * 4 * n), tex = new THREE.DataTexture(data, W, n, THREE.RGBAFormat, THREE.FloatType); tex.minFilter = tex.magFilter = THREE.NearestFilter; const U = { value: tex }, mat = material({ bones: U }), depth = shadowMaterial(U);
   const wear = (m) => { place(m, 'traffic', { cast: true, receive: true }); m.customDepthMaterial = depth; m.frustumCulled = false; root.add(m); return m; }, many = wear(new THREE.Mesh(K.g, mat)); many.name = 'crowd'; scene.add(root);
+  if (!KEEP) for (const k in K.g.attributes) K.g.attributes[k].onUpload(function () { this.array = new this.array.constructor(0); }); // the bodies never change: once the graphics card has them, no second copy is held here (70 MB on a computer). Only the list of who is drawn is sent again
   const close = new Map(), out = new Float32Array(NB * 12), stats = { people: n, vertices: K.verts, near: 0, mid: 0, far: 0, triangles: 0, ms: 0 }; let amount = 1, frame = 0, key = [];
   const write = (x, sol, bones) => { const c = Math.cos(x.h), s = Math.sin(x.h), at = x.id * W * 4, X = x.e, Y = x.y, Z = -x.n; // turn by -h about the upright, then set down
     const one = (M, i, d) => { for (let k = 0; k < 4; k++) { const a = M[i + k], b = M[i + 4 + k], e = M[i + 8 + k]; data[d + k] = c * a - s * e; data[d + 4 + k] = b; data[d + 8 + k] = s * a + c * e; } data[d + 3] += X; data[d + 7] += Y; data[d + 11] += Z; }; for (let b = 0; b < NB; b++) one(bones, b * 12, at + b * 12);

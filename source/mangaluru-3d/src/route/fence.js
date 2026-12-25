@@ -62,8 +62,8 @@ const wide = (list) => list.map(({ pts, w }) => ({ P: pts, w: w / 2 + 2, E: Math
 export const southSquare = (e, n) => n < -840 || (n < -600 && e > -240), southTile = (e, n) => n < -700 || (n < -600 && e > -240), nearSouth = (n) => n < -505;
 /** The code for the houses and the life of the south (src/places/south.js): which squares need it, j = row of 120 m squares, and from where on it is fetched. A square there is not built before it has come. */
 export const southRow = (j) => j <= -6, southSoon = (n) => n < -240;
-/** The same for the far view of MG Road beyond the jail: from Bunts Hostel, Court Road and City Centre nobody sees it. */
-export const northSquare = (e, n) => n > 330 || (n > 110 && e < -230), nearNorth = (e, n) => n > -190 && e < -130;
+/** The same for Jail Road and the far view of MG Road beyond the jail: from Bunts Hostel, Court Road and City Centre nobody sees it. */
+export const northSquare = (e, n) => n > 330 || (n > 110 && e < 0), /** the ground there, laid within sight of whoever comes */ northTile = (e, n) => e < 0 && (n > 160 || (n > 110 && e < -400)), nearNorth = (e, n) => n > -190 && e < -130;
 /** Which 32 m squares of walls a page needs (scripts/bake-walls.mjs): 1 on the route of the phones, 2 only on computers, 0 nobody gets there. e, n = middle of the square. */
 export function wallsFor(e, n) { const D = 75, near = (o) => { const r = road(o.id), q = r.near(e, n); return q.d < D + Math.max(r.left, r.right) && q.s > (o.from ?? 0) - D && q.s < (o.to ?? r.length) + D; }; if (ALL.some((o) => PHONES(o) && near(o.id === 'ksr-2' ? { ...o, ...ENDS['ksr-2'] } : o))) return 1; /* the phones' part ends where it did before Hampankatta was opened */ return ALL.some(near) || onWay(e, n) > -D || onWay(e, n, V) > -D ? 2 : 0; }
 /** Metres left on the ways for feet; two metres more than their width, so that nobody sticks to the edge. */
