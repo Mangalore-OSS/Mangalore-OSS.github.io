@@ -14,16 +14,18 @@ const ALL = [
   { id: 'jyoti-n1' }, { id: 'jyoti-n2' }, { id: 'jyoti-n3' }, { id: 'jyoti-n4' }, { id: 'jyoti-hill3' }, { id: 'jyoti-hill2' }, { id: 'jyoti-hill1' }, { id: 'jyoti-link' }, { id: 'jyoti-sw', to: 86, shut: ['to'] }, { id: 'jyoti-e', to: 58, shut: ['to'] }, { id: 'jyoti-bridge', to: 24, shut: ['to'] },
   // KS Rao Road on to Hampankatta Junction, and from there up to Light House Hill; shut in Mother Theresa Road, Market Road and the lower Balmatta Road. For computers
   { id: 'ksr-3' }, { id: 'hampan-ksr' }, { id: 'hampan-ksr2' }, { id: 'hampan-mid' }, { id: 'hampan-bal' }, { id: 'hampan-hill4' }, { id: 'hampan-hill3' }, { id: 'hampan-hill2' }, { id: 'hampan-hill' }, { id: 'hampan-link' },
-  { id: 'hampan-east', from: 9, shut: ['from'] }, { id: 'hampan-mallya' }, { id: 'hampan-theresa', to: 104, shut: ['to'] }, { id: 'hampan-market', to: 52, shut: ['to'] },
+  { id: 'hampan-east', from: 1, shut: ['from'] }, { id: 'hampan-mallya' }, { id: 'hampan-theresa', to: 104, shut: ['to'] }, { id: 'hampan-market', to: 52, shut: ['to'] },
   // on to the clock tower, as far as the corner of Gandhi Park, a piece of Maidan Road, of Bunder Road and of Maidan 1st Cross Road. For computers
   { id: 'ct-bal0' }, { id: 'ct-bal' }, { id: 'ct-bal2' }, { id: 'ct-bal3' }, { id: 'ct-mid' }, { id: 'ct-maidan', to: 66, shut: ['to'] }, { id: 'ct-bunder', to: 118, shut: ['to'] }, { id: 'ct-cross', to: 34, shut: ['to'] },
+  // From Balmatta Road down Milagres Cross Road, as far as its corner with Mother Theresa Road. For computers. side: houses stand close by, so nobody gets further than that off the edge
+  { id: 'hampan-milagres', to: 157, shut: ['to'], side: 4 },
 ];
 /** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
 const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(pvs|orn|jyoti|hampan|ct-|ksr-3)/.test(o.id), ONE = LEAN.on ? ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })) : null;
 export const OPEN = ONE || ALL;
 /** Is this place left out on phones? */
 export const beyond = (e, n) => !!ONE && room(e, n, true) < -25;
-const R = OPEN.map((o) => { const r = road(o.id), a = o.from ?? 0, b = o.to ?? r.length, x = r.line.map((p) => p[0]), y = r.line.map((p) => p[1]); return { r, a, b, sa: !!o.shut?.includes('from'), sb: !!o.shut?.includes('to'), w: Math.max(r.left, r.right), box: [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)] }; });
+const R = OPEN.map((o) => { const r = road(o.id), a = o.from ?? 0, b = o.to ?? r.length, x = r.line.map((p) => p[0]), y = r.line.map((p) => p[1]); return { r, a, b, sa: !!o.shut?.includes('from'), sb: !!o.shut?.includes('to'), most: o.side ?? 99, w: Math.max(r.left, r.right), box: [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)] }; });
 /** At least this far is a point from the middle of a road whose line lies inside this box. */
 const off = (B, e, n) => Math.hypot(Math.max(B[0] - e, 0, e - B[1]), Math.max(B[2] - n, 0, n - B[3]));
 /** Ways for feet only, besides the open roads: the loop from City Centre up to Light House Hill, along St Aloysius College Road and down past the courts to Court Road. w = width in metres. Wheels have a list of their own (WHEELS), the barricades know nothing of them, and phones, which do not have the hill, have none.
@@ -72,8 +74,8 @@ export const LIMITS = { walk: { side: 14, short: 1, feet: true }, car: { side: 8
 for (const k of ['sedan', 'tall', 'suv', 'bigsuv', 'mpv', 'van']) LIMITS[k] = LIMITS.car; // the longest of them is 4.4 m: 3.5 m from the middle still keeps its nose off the barricades
 /** Metres left before the edge of the open area: above 0 inside, below 0 outside. how: 'walk' or a vehicle of LIMITS (or true for feet, false for any wheels). walks: count the ways for feet as well. */
 export function room(e, n, how = 'car', walks = null) {
-  const M = LIMITS[how === true ? 'walk' : how || 'car'] || LIMITS.car, feet = !!M.feet, { side, short } = M; let best = feet ? ((walks ?? true) ? onWay(e, n) : -1e9) : onWay(e, n, V); if (!feet && walks) best = Math.max(best, onWay(e, n));
-  for (const { r, a, b, sa, sb, w: half, box } of R) { if (half + side - off(box, e, n) <= best) continue; /* asked many times in every picture: a road that cannot be the nearest is not measured */ const q = r.near(e, n), w = (q.r > 0 ? r.right : r.left) + side; let d = w - q.d; if (d <= best) continue;
+  const M = LIMITS[how === true ? 'walk' : how || 'car'] || LIMITS.car, feet = !!M.feet, { side: wide, short } = M; let best = feet ? ((walks ?? true) ? onWay(e, n) : -1e9) : onWay(e, n, V); if (!feet && walks) best = Math.max(best, onWay(e, n));
+  for (const { r, a, b, sa, sb, most, w: half, box } of R) { const side = Math.min(wide, most); /* side of an open street: houses close by, so nobody gets further off its edge than that */ if (half + side - off(box, e, n) <= best) continue; /* asked many times in every picture: a road that cannot be the nearest is not measured */ const q = r.near(e, n), w = (q.r > 0 ? r.right : r.left) + side; let d = w - q.d; if (d <= best) continue;
     if (sa) d = Math.min(d, q.s - a - short - (q.s <= 0 ? q.over || 0 : 0)); if (sb) d = Math.min(d, b - short - q.s - (q.s >= r.length - 1e-6 ? q.over || 0 : 0)); if (d > best) best = d; }
   return best;
 }

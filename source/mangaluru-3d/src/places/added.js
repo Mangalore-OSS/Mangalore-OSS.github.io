@@ -2,5 +2,7 @@
 //   import corner from './corner/place.json' with { type: 'json' };
 //   export const ADDED = [corner].map(fromMap);
 import { fromMap } from './frommap.js';
+import milagres from './milagres/place.json' with { type: 'json' };
+import { withStreet } from './milagres/street.js';
 
-export const ADDED = [].map(fromMap);
+export const ADDED = [withStreet(fromMap(milagres))];

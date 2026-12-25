@@ -4,8 +4,9 @@ import { toMetres } from '../../geo.js';
 import court from './court.json' with { type: 'json' };
 import courts from './courts.json' with { type: 'json' };
 import hampankatta from './hampankatta.json' with { type: 'json' };
+import milagres from './milagres.json' with { type: 'json' };
 import clocktower from './clocktower.json' with { type: 'json' };
 import mgroad from './mgroad.json' with { type: 'json' };
 import maidan from './statebank-maidan.json' with { type: 'json' };
 /** All records, with e and n in metres added (and to: the other end, for a stretch). */
-export const STREET = [court, courts, hampankatta, clocktower, mgroad, maidan].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });
+export const STREET = [court, courts, hampankatta, milagres, clocktower, mgroad, maidan].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });
