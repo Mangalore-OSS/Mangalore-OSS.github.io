@@ -43,7 +43,7 @@ Vehicles dent and people bounce only while you play. That is part of the game, n
 
 ## What is real and what is not
 
-Roads, buildings, trees, lamps and walls follow pictures and videos of the place. Sources with links and dates are in `src/data/sources.js`, and for people in `src/people/SOURCES.js`. Many sizes are estimates. People, traffic, advertisements and bus names are invented. Trams and cycle lanes are ideas and are off unless you turn them on. The long tram line is described in [docs/TRAM-LINE.md](docs/TRAM-LINE.md); what it might do to the traffic, as a model with assumed numbers, in [docs/TRAM-SIM.md](docs/TRAM-SIM.md).
+Roads, buildings, trees, lamps and walls follow pictures and videos of the place. Sources with links and dates are in `src/data/sources.js`, and for people in `src/people/SOURCES.js`. Many sizes are estimates. People, traffic, advertisements and bus names are invented. Trams, metros and cycle lanes are ideas and are off unless you turn them on. The long tram line is described in [docs/TRAM-LINE.md](docs/TRAM-LINE.md); what it might do to the traffic, as a model with assumed numbers, in [docs/TRAM-SIM.md](docs/TRAM-SIM.md). Two metro lines for the same way, one on pillars and one under the street, are in [docs/METRO-LINES.md](docs/METRO-LINES.md), beside the tram so that the three can be compared. Nobody plans them. No pipes or cables are drawn under the street, because no plan of them is open to us.
 
 `docs/MEASUREMENTS.md` tells how things were measured, `docs/PLACE-FORMAT.md` how a place is described in code.
 
@@ -55,6 +55,7 @@ node scripts/check-contributors.mjs  # placards: filled in, beside a street, not
 node scripts/check-site.mjs       # roads, buildings, poles stand where they should
 node scripts/check-race.mjs       # the race can be driven from start to finish
 node scripts/check-traffic.mjs    # vehicles keep apart
+node scripts/check-metro.mjs      # imagined metro lines: bends, slopes, houses, pillars, trains apart
 node scripts/check-mall.mjs       # every stair, escalator and lift inside City Centre works
 node scripts/check-feet.mjs       # everybody stands on the ground, not on a wall
 node scripts/check-crash.mjs      # dents are where the knock was, and whoever is bumped into gets up again
