@@ -44,6 +44,8 @@ export const BANYAN = { e: -445.7, n: -1055.6 };
 export const PAVED = { upper: { ...paveLines(94, 150), h: 0.165 }, corner: CORNER, lower: { ...paveLines(150, 224), h: 0.165 } };
 /** A line through the kerb, d metres on the road side. */
 const kerbside = (d) => [...PAVED.upper.a, ...PAVED.lower.a.slice(1)].map(([e, n]) => [+(e + d * 0.875).toFixed(2), +(n - d * 0.485).toFixed(2)]);
+/** Palms on the divider of Balmatta Road. e, n and height of the stem where it was measured: from (-383.1, -961.6) and (-422.5, -997) heading 130 the stems are only 2 to 2.4 m high. */
+export const PALM = [[-379.4, -963.9, 1.9], [-382.6, -967.5, 1.7, true] /* few leaves, top at about 4.6 m */, [-391, -975.4, 2.2], [-406, -989.4, 2.3], [-416, -998.5, 2.2], [-420, -1001.7, 2.4], [-428.4, -1010.6, 2.4], [-440.4, -1023.2], [-446.7, -1027.4], [-449, -1032], [-451.4, -1036.4], [-453.4, -1040.9], [-458.2, -1049.4], [-464, -1059.4], [-468.6, -1067.2], [-471.3, -1072.8], [-473.8, -1077.2], [-481.2, -1090.4], [-500.4, -1121]];
 export default {
   id: 'clocktower', label: 'Clock tower', source: 'clocktower',
   paves: Object.values(PAVED), mounds: [{ p: ISLAND, h: 0.2 }],

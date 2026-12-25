@@ -266,7 +266,7 @@ A stair, escalator or lift that stands **outdoors** and belongs to the street (a
 | Race route | `content/routes/*.json` | points, start, finish, what may be driven | `src/game/race/course.js` |
 | How a vehicle handles | `content/vehicles.json` | power, gears, grip | `src/game/handling.js` |
 | Look of the picture | `content/looks/*.json` | light, colour, haze | `src/game/content/looks/race.json` |
-| Imagined tram, cycle lane, wider footpath | `layout({ tram, cycle, foot })` | `none` `one` `two` `reserved` | `src/improve/section.js` |
+| Imagined tram, cycle lane, wider footpath | `layout({ tram, cycle, foot })` | `none` `one` `two` `reserved` `long` (State Bank to KSRTC, with stops and trams of its own: `src/improve/long.js`) | `src/improve/section.js` |
 | Credit, and a placard | `by-<name>.json` | see [Credit](#credit-whose-work-this-is) | `src/contributors/placards.js` |
 
 **Hard mode** stands between the two: *where* a pothole is comes from the real records in `src/data/damage/`, how much it shakes the vehicle is play.

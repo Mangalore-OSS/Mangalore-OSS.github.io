@@ -43,7 +43,7 @@ Vehicles dent and people bounce only while you play. That is part of the game, n
 
 ## What is real and what is not
 
-Roads, buildings, trees, lamps and walls follow pictures and videos of the place. Sources with links and dates are in `src/data/sources.js`, and for people in `src/people/SOURCES.js`. Many sizes are estimates. People, traffic, advertisements and bus names are invented. Trams and cycle lanes are ideas and are off unless you turn them on.
+Roads, buildings, trees, lamps and walls follow pictures and videos of the place. Sources with links and dates are in `src/data/sources.js`, and for people in `src/people/SOURCES.js`. Many sizes are estimates. People, traffic, advertisements and bus names are invented. Trams and cycle lanes are ideas and are off unless you turn them on. The long tram line is described in [docs/TRAM-LINE.md](docs/TRAM-LINE.md); what it might do to the traffic, as a model with assumed numbers, in [docs/TRAM-SIM.md](docs/TRAM-SIM.md).
 
 `docs/MEASUREMENTS.md` tells how things were measured, `docs/PLACE-FORMAT.md` how a place is described in code.
 

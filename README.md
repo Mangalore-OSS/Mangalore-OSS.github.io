@@ -159,6 +159,7 @@ A true-scale 3D copy of one part of the city that you can drive, ride or walk th
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
 - Scope: 915 buildings, 411 street lights, 2,042 trees, 45 zebra crossings and a first list of potholes, broken footpaths, drains and manhole lids, each with its source and date. 3.3 km of road count as finished. Another 11.4 km are built but still count as begun, among them State Bank, Maidan Road, the clock tower and MG Road: they need more checking.
+- Imagined: [a tram from State Bank to KSRTC](visualization/mangaluru-3d/?at=-336.2_74_0_walk&tram=long) laid over today's road, with its [plan](source/mangaluru-3d/docs/TRAM-LINE.md) and [a model of what it might do to the traffic](source/mangaluru-3d/docs/TRAM-SIM.md), also when drivers cut into its lane. An idea and assumed numbers, not a real project and not a forecast.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout
