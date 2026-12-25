@@ -15,7 +15,8 @@ import campus from './campus.json' with { type: 'json' };
 import reported from './mangalore-potholes.json' with { type: 'json' };
 import balmattacross from './balmattacross.json' with { type: 'json' };
 import milagres from './milagres.json' with { type: 'json' };
+import theresa from './theresa.json' with { type: 'json' };
 import bejaikapikad from './bejaikapikad.json' with { type: 'json' };
 import kapikadroad from './kapikadroad.json' with { type: 'json' };
 /** All records, with e and n in metres added (and to: the other end, for a stretch). reported: from the list kept by the Mangalore Potholes project. */
-export const DAMAGE = [route, jyoti, hill, mgroad, maidan, market, hampankatta, clocktower, campus, balmatta, balmattacross, milagres, bejaikapikad, kapikadroad, reported].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });
+export const DAMAGE = [route, jyoti, hill, mgroad, maidan, market, hampankatta, clocktower, campus, balmatta, balmattacross, milagres, bejaikapikad, kapikadroad, theresa, reported].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });
