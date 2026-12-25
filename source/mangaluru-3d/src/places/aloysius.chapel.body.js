@@ -1,6 +1,6 @@
 // St Aloysius Chapel, the building from outside. Where each measurement comes from: aloysius.chapel.data.js.
 // Frame: x = metres from the long axis (to the right as seen from the forecourt), y = height above the porch floor, z = towards the forecourt (z = -t).
-// NOT SHOWN by any picture, so left plain: the walls round the east end, the north side behind the school.
+// NOT SHOWN by any picture, so ESTIMATED in aloysius.out.chapel.js: the walls round the east end, the north side behind the school.
 import * as THREE from 'three';
 import { rr } from '../textures.js';
 import { plate, arch, hexa, bush, worldOf } from '../route/shape.js';

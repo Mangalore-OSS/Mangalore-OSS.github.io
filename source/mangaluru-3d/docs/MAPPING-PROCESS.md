@@ -39,4 +39,4 @@ Models work on the real city only when they are Claude Opus 5.6 or GPT-6.3 Astra
 
 ## Going public
 
-Not after each step and not after each stretch, but when a whole area is finished: `docs/PUBLISHING.md`.
+Not after each step and not after each stretch, but when a whole area is finished and checked.

@@ -10,7 +10,11 @@ import { longhouse } from './aloysius.xavier.house.js';
 import { main } from './aloysius.xavier.main.js';
 import { yard } from './aloysius.xavier.yard.js';
 import { field } from './aloysius.xavier.field.js';
+import { setSeed } from '../textures.js';
+import { lcriSide, xavierSide, longSides, shedSides, lowSides, adminFoot } from './aloysius.out.xavier.js';
 
 /** The street lamp drawn in aloysius.xavier.ground.js. */
 export const LAMPS = [burns(...world(137.5, 16.5), 4.9, 0.6)];
-export function* build(K) { yield* ground(K); yield* xavier(K); shutXavier(K.kb); yield null; yield* lcri(K); yield* pool(K); yield* down(K); yield* longhouse(K); yield* main(K); yield* yard(K); yield* field(K); }
+export function* build(K) { yield* ground(K); yield* xavier(K); shutXavier(K.kb); yield null; yield* lcri(K); yield* pool(K); yield* down(K); yield* longhouse(K); yield* main(K); yield* yard(K); yield* field(K);
+  setSeed(41824); yield* lcriSide(K); yield* xavierSide(K); yield* longSides(K); yield* shedSides(K); yield* lowSides(K); yield* adminFoot(K); // what no picture shows comes last, with a seed of its own
+}

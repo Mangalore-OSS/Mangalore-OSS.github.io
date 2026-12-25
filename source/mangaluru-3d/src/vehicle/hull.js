@@ -4,6 +4,7 @@
 // Model space: z runs from the nose (0) to the tail (L), y up, +x is the vehicle's own right (driver's side).
 import * as THREE from 'three';
 import { lampShader } from './lights.js';
+import { melt } from './herd.js';
 import { coplanar } from '../zfix.js';
 import { LEAN, half } from '../lean.js';
 
@@ -153,12 +154,12 @@ export function glassOnly(g, atlas) { const c = document.createElement('canvas')
   const o = new THREE.BufferGeometry(); for (const [n, A, s] of [['position', P, 3], ['normal', N, 3], ['uv', U, 2]]) { const a = new Float32Array(keep.length * s); keep.forEach((j, i) => { for (let q = 0; q < s; q++) a[i * s + q] = A.array[j * s + q]; }); o.setAttribute(n, new THREE.BufferAttribute(a, s)); } return o; }
 
 // ---- Materials
-const patchBody = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `vec4 mp=texture2D(map,vMapUv); if(mp.a<.75) discard; float pt=smoothstep(0.,.4,texture2D(roughnessMap,vRoughnessMapUv).r); vec3 tint=diffuse;
+const patchBody = (sh) => { melt(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `vec4 mp=texture2D(map,vMapUv); if(mp.a<.75) discard; float pt=smoothstep(0.,.4,texture2D(roughnessMap,vRoughnessMapUv).r); vec3 tint=diffuse;
 #ifdef USE_COLOR
  tint*=vColor.rgb;
 #endif
  diffuseColor.rgb=mix(mp.rgb,mp.rgb*tint,pt); if(!gl_FrontFacing) diffuseColor.rgb=mix(vec3(.07,.07,.075),mp.rgb*.25,.3);`).replace('#include <color_fragment>', ''); };
-const patchGlass = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `vec4 mp=texture2D(map,vMapUv); if(mp.a>=.75||mp.a<.22) discard; diffuseColor=vec4(mp.rgb,opacity);`); };
+const patchGlass = (sh) => { melt(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `vec4 mp=texture2D(map,vMapUv); if(mp.a>=.75||mp.a<.22) discard; diffuseColor=vec4(mp.rgb,opacity);`); };
 export function materials(atlas, color = '#fff', env = null, lit = null) {
   const [map, mask] = atlas.textures();
   const body = new THREE.MeshPhysicalMaterial({ map, roughnessMap: mask, metalnessMap: mask, clearcoatMap: mask, color, roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, side: THREE.DoubleSide, envMap: env, envMapIntensity: 1 }); body.userData = lit ? { key: 'vbodylit', lit, patch: (sh) => { patchBody(sh); lampShader(sh, lit); } } : { key: 'vbody', patch: patchBody };

@@ -11,7 +11,7 @@ const AMBER = 4, COLORS = { red: '#ff2a1c', amber: '#ffb01f', green: '#1fe07a' }
 /** Which lamp is on at second x of the round, and how many seconds it stays. */
 export function lampAt(x, from, to, round) { if (x >= from && x < to - AMBER) return ['green', to - AMBER - x]; if (x >= to - AMBER && x < to) return ['amber', to - x]; return ['red', x < from ? from - x : round - x + from]; }
 /** phases: { bal: [from, to], ksr: [from, to] }, taken from SIGNALS by `phasesOf`. */
-export const phasesOf = (SIGNALS) => ({ bal: SIGNALS.find((q) => !(q[2] === 49))?.slice(2, 4) || [0, 44], ksr: SIGNALS.find((q) => q[2] === 49)?.slice(2, 4) || [49, 70] });
+export const phasesOf = (SIGNALS) => ({ bal: SIGNALS.find((q) => q[0] === 'hup')?.slice(2, 4) || [0, 42], ksr: SIGNALS.find((q) => q[0] === 'climb')?.slice(2, 4) || [46, 74] });
 /** The lamps in the scene, only while the street round them stands in full. o: {scene, traffic: the Traffic object, SIGNALS, ROUND, stands(e, n): does the street there stand in full?}. Returns what to call once a picture. */
 export function signalsHere({ scene, traffic, SIGNALS, ROUND, stands }) {
   let L = null, wait = 0, on = false; ROADS.traffic = traffic;

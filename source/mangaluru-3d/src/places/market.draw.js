@@ -12,18 +12,19 @@
 // What is there changes when the eye has moved 1.5 m, or when it starts or stops to rain: ready-made rows of numbers are copied, nothing is worked out anew.
 import * as THREE from 'three';
 import { place, AIR } from '../reveal.js';
-import { LEAN } from '../lean.js';
+import { LEAN, RICH } from '../lean.js';
 import { SHAPES } from './market.lot.js';
 import { shapes, material, shadow, useTiles, CASTS } from './market.shapes.js';
 import { tiles } from './market.tiles.js';
 import { corners } from './market.stalls.js';
+import { MORE } from '../quality.js';
 
 const PARTS = [['instanceMatrix', 16], ['instanceColor', 3], ['iA', 4], ['iB', 4], ['iL', 4], ['iS', 3]], LAYER = 'street';
-/** Metres from the eye at which the three versions of a stall end. */
+/** Metres from the eye at which the three versions of a stall end; at the level full MORE times further (src/quality.js). */
 export const REACH = LEAN.on ? [8, 24, 60] : [18, 46, 115];
 
 export class Market {
-  constructor({ height = () => 0, reach = REACH } = {}) { this.height = height; this.reach = reach; this.list = []; this.root = new THREE.Group(); this.root.name = 'market'; this.eye = new THREE.Vector3(1e9, 0, 0); this.state = -1; this.stats = { copies: 0, triangles: 0, shapes: 0 }; }
+  constructor({ height = () => 0, reach = REACH, full = reach.map((v) => v * MORE) } = {}) { this.height = height; this.reaches = [reach, full]; this.rich = false; this.list = []; this.root = new THREE.Group(); this.root.name = 'market'; this.eye = new THREE.Vector3(1e9, 0, 0); this.state = -1; this.stats = { copies: 0, triangles: 0, shapes: 0 }; }
   /** What row() gives back, or several of them. */
   add(placed) { for (const p of placed) this.set(p.stall, p.e, p.n, p.yaw); return this; }
   set(stall, e, n, yaw) { this.list.push({ stall, e, n, yaw, parts: null }); return this; }
@@ -42,17 +43,17 @@ export class Market {
     if (!SETS.tiles) { for (const t of tiles(LEAN.on ? 128 : 256)) { if (t) SETS.tiles = t; yield null; } useTiles(SETS.tiles); }
     for (const q of this.list) if (!q.parts) { this.lay(q); yield null; }
     const G = shapes(), most = SHAPES.map(() => 0); this.tris = SHAPES.map((n) => G[n].index.count / 3); // room for the fullest place to stand
-    for (const q of this.list) for (const f of [0, 6]) this.count(q.ce + Math.sin(q.yaw) * f, q.cn - Math.cos(q.yaw) * f).forEach((v, i) => { most[i] = Math.max(most[i], v); }); yield null;
+    for (const q of this.list) for (const f of [0, 6]) for (const R of new Set(this.reaches)) this.count(q.ce + Math.sin(q.yaw) * f, q.cn - Math.cos(q.yaw) * f, R).forEach((v, i) => { most[i] = Math.max(most[i], v); }); yield null;
     this.meshes = SHAPES.map((n, i) => { if (!most[i]) return null; const cap = Math.ceil(most[i] * 1.15) + 16, g = G[n], I = new THREE.InstancedMesh(g, material(n), cap); I.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(cap * 3), 3); for (const [a, s] of PARTS.slice(2)) g.setAttribute(a, new THREE.InstancedBufferAttribute(new Float32Array(cap * s), s)); I.userData.cap = cap; I.userData.arrays = PARTS.map(([a]) => (a in I ? I[a] : g.attributes[a])); for (const a of I.userData.arrays) a.setUsage(THREE.DynamicDrawUsage);
       g.userData.trim = true; I.name = `market ${n}`; I.count = 0; I.visible = false; I.frustumCulled = false; const solid = n !== 'sprite' && n !== 'decal'; place(I, LAYER, { cast: CASTS.has(n) && !(LEAN.on && n !== 'cloth'), receive: solid || n === 'decal' }); if (CASTS.has(n)) I.customDepthMaterial = shadow(n, LAYER); if (n === 'decal') I.renderOrder = 1; if (n === 'sprite') I.renderOrder = 5; this.root.add(I); return I; }); yield null;
     // a point far too small to see: whoever draws it tells us where the eye is, so nobody has to call update()
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); g.userData.trim = true; const tick = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, depthTest: false })); tick.name = 'market tick'; tick.frustumCulled = false; tick.renderOrder = 997; const eye = new THREE.Vector3(); tick.onAfterRender = (r, s, c) => { if (c.isPerspectiveCamera && !r.getRenderTarget()?.isWebGLCubeRenderTarget) this.update(c.getWorldPosition(eye)); }; this.root.add(place(tick, LAYER, { cast: false, receive: false }));
   }
   /** Metres from a stall, and which version stands there: 0 near, 1 middle, 2 far, 3 none. */
-  level(q, x, n) { const d = Math.max(0, Math.hypot(q.ce - x, q.cn - n) - q.r); return this.reach.findIndex((v) => d < v) < 0 ? 3 : this.reach.findIndex((v) => d < v); }
-  count(x, n) { const c = SHAPES.map(() => 0); for (const q of this.list) { const f = this.level(q, x, n); if (f < 3) q.parts.forEach((three, i) => { c[i] += (three[0]?.n[f] || 0) + Math.max(three[1]?.n[f] || 0, three[2]?.n[f] || 0); }); } return c; }
+  level(q, x, n, R = this.reaches[+this.rich]) { const d = Math.max(0, Math.hypot(q.ce - x, q.cn - n) - q.r), f = R.findIndex((v) => d < v); return f < 0 ? 3 : f; }
+  count(x, n, R) { const c = SHAPES.map(() => 0); for (const q of this.list) { const f = this.level(q, x, n, R); if (f < 3) q.parts.forEach((three, i) => { c[i] += (three[0]?.n[f] || 0) + Math.max(three[1]?.n[f] || 0, three[2]?.n[f] || 0); }); } return c; }
   update(eye) {
-    if (!this.meshes) return; const state = AIR.rain.value > 0.12 ? 1 : 2; if (state === this.state && eye.distanceToSquared(this.eye) < 2.25) return; this.state = state; this.eye.copy(eye); const at = SHAPES.map(() => 0); let copies = 0, triangles = 0, drawn = 0;
+    if (!this.meshes) return; const state = AIR.rain.value > 0.12 ? 1 : 2; if (state === this.state && this.rich === RICH.on && eye.distanceToSquared(this.eye) < 2.25) return; this.state = state; this.rich = RICH.on; this.eye.copy(eye); const at = SHAPES.map(() => 0); let copies = 0, triangles = 0, drawn = 0;
     for (const q of this.list) { const f = this.level(q, eye.x, -eye.z); if (f > 2) continue; q.parts.forEach((three, i) => { const I = this.meshes[i]; if (!I) return; for (const w of [0, state]) { const o = three[w]; if (!o) continue; const n = Math.min(o.n[f], I.userData.cap - at[i]); if (n <= 0) continue; PARTS.forEach(([, s], j) => I.userData.arrays[j].array.set(n === o.n[0] ? o.arrays[j] : o.arrays[j].subarray(0, n * s), at[i] * s)); at[i] += n; } }); }
     this.meshes.forEach((I, i) => { if (!I) return; const n = at[i]; I.count = n; I.visible = n > 0; if (!n) return; drawn++; copies += n; triangles += n * this.tris[i]; PARTS.forEach(([, s], j) => { const a = I.userData.arrays[j]; a.clearUpdateRanges(); a.addUpdateRange(0, n * s); a.needsUpdate = true; }); }); this.stats = { copies, triangles, shapes: drawn };
   }

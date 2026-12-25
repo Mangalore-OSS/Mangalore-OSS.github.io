@@ -2,11 +2,12 @@
 import * as THREE from 'three';
 import { at } from './parts.js';
 import { groundHeight } from '../terrain.js';
-import { trestle } from '../places/hampan.street.js';
 
 const KIND = [['#d9a91f', 'ಮಂಗಳೂರು', 'ಸಂಚಾರ ಪೊಲೀಸ್', '#e8e6df', '#1f3f8f'], ['#d9a91f', 'ರಸ್ತೆ ಬಂದ್', 'ROAD CLOSED', '#c4282c', '#ffffff'], ['#2f5fa8', 'POLICE', 'GO SLOW', '#f0c52c', '#1b1b1d']];
+/** The brown ones that stand at Hampankatta itself: src/places/hampan.street.js hands over how they are drawn when it is fetched, so that the first page does not carry the whole street. The squares there are not built before that (southRow in fence.js). */
+let trestle = null; export const brown = (f) => { trestle = f; };
 export function barrier(k, S, b) {
-  if (/^hampan/.test(b.road)) { trestle(k, S, b.e, b.n, 180 - b.yaw * 180 / Math.PI, false, b.w / 2); return; } // the brown ones that stand at the junction itself
+  if (trestle && /^hampan/.test(b.road)) { trestle(k, S, b.e, b.n, 180 - b.yaw * 180 / Math.PI, false, b.w / 2); return; }
   const [c, a, t, bg, fg] = KIND[b.kind], w = b.w; k.frame(b.e, groundHeight(b.e, b.n), b.n, b.yaw); const m0 = k.m; k.m = at(k, -w / 2, 0, 0, 0);
   for (const x of [0, w]) { k.tube('metal', [[x, 0.05, 0], [x, 1.3, 0]], 0.026, c, 7); k.tube('metal', [[x, 0.05, -0.3], [x, 0.05, 0.3]], 0.028, c, 7); for (const z of [-0.29, 0.29]) k.box('dark', x - 0.02, 0, z - 0.04, 0.04, 0.06, 0.08, '#1c1c1d'); }
   for (const y of [0.22, 1.3]) k.tube('metal', [[0, y, 0], [w, y, 0]], 0.023, c, 6); for (let x = 0.24; x < w - 0.1; x += 0.3) k.tube('metal', [[x, 0.22, 0], [x, 1.3, 0]], 0.011, c, 5);

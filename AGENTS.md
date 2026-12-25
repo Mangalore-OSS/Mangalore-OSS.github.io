@@ -104,7 +104,7 @@ Keep passwords and keys out of that environment: whatever runs in it can then re
 - Build only what your person asked for. Do not fill the gap in between with streets that nobody looked at.
 - Does the shared code not show your place properly because it lies far out? Say so in the pull request. Do not rebuild the shared code for it.
 
-We are building the main route ourselves: State Bank, Maidan Road, Hampankatta, City Centre, Bunts Hostel, PVS Circle, MG Road to Lalbagh, and on to the junction at Bharath Mall. Please choose something beside it or beyond it.
+**What stands already:** the main road from State Bank past the clock tower, Hampankatta, City Centre, PVS Circle and MG Road to Lalbagh and the junction at Bharath Mall, with Maidan Road, Bunts Hostel, KRR Road, Court Road and Light House Hill. We go on working on it, on the lanes of Central Market and on Balmatta Road ourselves. Please choose something beside it or beyond it. Did you find something wrong on it? Send that, with the picture.
 
 ## The way, in this order
 
@@ -348,6 +348,8 @@ node scripts/check-cost.mjs against before.json   # after it: says what grew, fa
 ```
 
 It needs Chrome, takes a few minutes, and only compares well on one computer with nothing else busy. **Put what it prints into the pull request.** What one contribution may add (the larger of the two numbers counts):
+
+**These limits hold for the levels `balanced` and `phone`,** and `check-cost` measures there. **The level `full` has no limit on triangles: detail comes first.** Draw the street as closely as the pictures show it, and let the lighter levels leave out what is small or far away.
 
 | | Computer | Phone |
 | --- | --- | --- |

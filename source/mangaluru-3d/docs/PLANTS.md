@@ -24,7 +24,8 @@ A place is not finished before its plants have been compared, just like its fron
 | Royal palm, *Roystonea regia* | `royal` | thick pale stem like a column, long green sheath |
 | Golden cane palm, *Dypsis lutescens* | `cane` | many thin yellowish stems from one foot, in beds and pots. Sold as "areca", but another plant |
 | Brush palm on the divider of Balmatta Road, **species not settled** | `brush`, `brush2` (`src/places/clocktower.palm.js`) | about 5 m, smooth grey stem, leaves full like a brush because the leaflets stand out all round the stalk. Foxtail palm, *Wodyetia bifurcata*, is possible; it is not areca. Needs a near picture of one leaf and of the fruit (Street View `vUR5OoydQYd07JlPLheK_w`, heading 300, May 2025) |
-| Sealing-wax palm, *Cyrtostachys renda* | `sealing` (in `src/places/mgroad.palm.js`) | scarlet sleeves under the crowns, a clump of thin ringed stems, stiff upright leaves. In the planter of the hotel on MG Road |
+| The same palm as it stands on the divider from Hampankatta to the clock tower, **species not settled** | `brushlow`, `brushlow2` (`lowpalm` in `src/places/clocktower.palm.js`) | short and thick, 3 to 3.5 m in all, dense drooping crown, leaves only 1.3 m long (s19, lines 6 and 7) |
+| Sealing-wax palm, *Cyrtostachys renda* | `sealing` | scarlet sleeves under the crowns, a clump of thin ringed stems, stiff upright leaves. In the planter of the hotel on MG Road |
 
 **Kinds to look for along these streets.** General knowledge, to help naming from a picture; it is not a record that they stand here.
 
@@ -38,7 +39,7 @@ A place is not finished before its plants have been compared, just like its fron
 | Indian almond (badam), *Terminalia catappa* | branches in flat storeys; big leaves, some turning red |
 | Gulmohar, *Delonix regia* | flat light crown, feathery leaves, red flowers from about April to June, long woody pods |
 | Copperpod, *Peltophorum pterocarpum* | feathery leaves, upright yellow flowers, flat copper-brown pods |
-| Mast tree (false ashoka), *Monoon longifolium* | narrow column, long hanging leaves with waved edges |
+| Mast tree (false ashoka), *Monoon longifolium* | narrow column, long hanging leaves with waved edges. Old and uncut it is up to 6 m wide, ragged, with leaves down to 2 m: `mastfull` (`src/places/clocktower.trees.js`) |
 | Pongam, *Pongamia pinnata* | round crown, shining leaves in fives to sevens, small flat pods |
 | Neem, *Azadirachta indica* | leaves divided into toothed sickle-shaped leaflets, light airy crown |
 | Tamarind, *Tamarindus indica* | dense round crown of very small leaflets, brown curved pods |

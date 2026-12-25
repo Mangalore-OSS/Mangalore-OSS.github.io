@@ -146,7 +146,8 @@ export function circle(k, S, P) {
     for (let i = 0; i < 64; i++) { const t = rnd() * 3.98, a = Math.floor(t), f = t - a, q = i % 3 ? rr(0.35, 0.95) : rr(0.05, 0.9), mix = (p) => (A[a][p] + (A[a + 1][p] - A[a][p]) * f) * (1 - q) + (B[a][p] + (B[a + 1][p] - B[a][p]) * f) * q, e = mix(0), n = mix(1); if (i % 3) P.tuft(e, n, rr(0.35, 0.8)); else { k.frame(e, g(e, n) + 0.06, n, rr(0, 6)); k.box('paint', 0, 0, 0, rr(0.06, 0.22), rr(0.015, 0.07), rr(0.05, 0.16), pick(['#d9d4c6', '#c9b89a', '#8aa3b8', '#b86a4a', '#e6e3da', '#5f7a52']), [rr(-0.3, 0.3), 0, rr(-0.3, 0.3)]); } } }
   // hospital side: low wall with a rail between piers, sign plates, stone kerb of its forecourt
   { const pts = [[418.6, -373.8], [408, -377.4], [396, -382.2], [388.6, -385.6]]; for (let i = 0; i < 3; i++) { const L = on(k, pts[i], pts[i + 1], g(...pts[i])); for (let x = 0; x < L - 1; x += 3.4) { k.box('plaster', x, 1, -0.2, 0.3, 0.55, 0.36, '#e4dfd2'); for (const y of [1.18, 1.38]) k.box('metal', x + 0.3, y, -0.05, 3.1, 0.05, 0.05, '#a9acab'); } } }
-  railing(k, [[437, -345.8], [450, -340.4], [468, -332.6]], { panels: 0 }); kerbline(k);
+  // no railing on the road from here to Bunts Hostel: a painted wall and an open footpath stand there (Street View May 2025, pano 9rN6r8TEPhmvtMClEWbqAA, headings 60 and 330)
+  kerbline(k);
 }
 /** Kerbs round the open sheet of the circle, where no road carries its own. */
 function kerbline(k) { for (const [pts, colors] of [[[[391.8, -335], [393, -342], [397, -346.5], [404, -349.6], [412, -349.2], [419, -349.2]], ['#8f7650', '#75664f', '#9a8462', '#655a4c']], [[[418, -372.6], [402, -377], [390, -382], [380, -385.6]], ['#a39a8b', '#968d7e']], [[[367.6, -353], [361.2, -361], [358.6, -363.1]], ['#8d8476', '#a59c8d']]]) kerb(k, pts, { h: 0.17, w: 0.22, len: 0.85, colors }); }
