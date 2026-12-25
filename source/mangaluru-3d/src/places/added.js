@@ -9,5 +9,6 @@ import bejaikapikad from './bejaikapikad/place.json' with { type: 'json' };
 import kapikadroad from './kapikadroad/place.json' with { type: 'json' };
 import lalbaghbejai from './lalbaghbejai/place.json' with { type: 'json' };
 import bejaikavoor from './bejaikavoor/place.json' with { type: 'json' };
+import bejaijunction from './bejaijunction/place.json' with { type: 'json' };
 
-export const ADDED = [fromMap(balmattacross), withStreet(fromMap(milagres)), ...[bejaikapikad, kapikadroad, lalbaghbejai, bejaikavoor].map(fromMap)];
+export const ADDED = [fromMap(balmattacross), withStreet(fromMap(milagres)), ...[bejaikapikad, kapikadroad, lalbaghbejai, bejaikavoor, bejaijunction].map(fromMap)];
