@@ -3,5 +3,6 @@
 //   export const ADDED = [corner].map(fromMap);
 import { fromMap } from './frommap.js';
 import bejaikapikad from './bejaikapikad/place.json' with { type: 'json' };
+import kapikadroad from './kapikadroad/place.json' with { type: 'json' };
 
-export const ADDED = [bejaikapikad].map(fromMap);
+export const ADDED = [bejaikapikad, kapikadroad].map(fromMap);

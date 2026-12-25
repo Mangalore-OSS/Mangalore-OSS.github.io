@@ -2,15 +2,15 @@
  "about": "How far each area has come. Made by scripts/passes.mjs from src/data/passes.js; do not edit by hand.",
  "streets": {
   "of_the_city_km": 1255.9,
-  "coarse_or_better_km": 12.09,
-  "coarse_or_better_percent": 0.963,
+  "coarse_or_better_km": 12.24,
+  "coarse_or_better_percent": 0.975,
   "detailed_km": 0,
   "detailed_percent": 0
  },
  "counted": {
-  "street_light_poles": 284,
-  "lamp_heads": 393,
-  "trees_one_by_one": 1943,
+  "street_light_poles": 290,
+  "lamp_heads": 405,
+  "trees_one_by_one": 2003,
   "wooded_patches": 22
  },
  "coarse": [
@@ -43,7 +43,7 @@
   }
  },
  "buildings_outside_the_campus": {
-  "modelled": 850,
+  "modelled": 870,
   "blocks": 41,
   "outline_only": 559
  },
@@ -813,6 +813,29 @@
    "night": "no",
    "inside": "no",
    "open": "No picture shows this road at night or in the rain. Backs and depths of the buildings, tree species, and how far the two building sites have come since May 2025 are open.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "kapikadroad",
+   "name": "Kapikad road",
+   "stage": "coarse, details begun",
+   "buildings": 20,
+   "street_lights": 6,
+   "trees_one_by_one": 60,
+   "roads": "yes",
+   "lights": "yes",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "No picture shows this road at night or in the rain. Backs and depths of the buildings, tree species, and what lies behind the walls and in the lanes are open.",
    "collection": "V2",
    "missing_for_v2": [],
    "begun_for_v2": []

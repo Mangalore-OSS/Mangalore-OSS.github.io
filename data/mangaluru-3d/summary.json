@@ -1,9 +1,9 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 284,
-  "lamp_heads": 393,
-  "poles_with_two_heads": 109,
+  "poles": 290,
+  "lamp_heads": 405,
+  "poles_with_two_heads": 115,
   "poles_whose_existence_is_a_guess": 108,
   "other_lights": {
    "floodlight": 85,
@@ -553,23 +553,23 @@
     "last_light_to_road_end_m": 91.6
    },
    "Bejai Kavoor Road": {
-    "poles": 6,
-    "heads": 12,
-    "lights_per_100_m": 3.95,
-    "spacing_median_m": 24.4,
+    "poles": 12,
+    "heads": 24,
+    "lights_per_100_m": 3.99,
+    "spacing_median_m": 24.6,
     "longest_dark_gap_m": 25.3,
     "longest_dark_gap_between": [
      "mlr-light-0428",
      "mlr-light-0429"
     ],
     "road_start_to_first_light_m": 16.8,
-    "last_light_to_road_end_m": 12.7
+    "last_light_to_road_end_m": 12.8
    }
   },
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 14.875,
+  "named_roads_km": 15.023,
   "lanes_and_drives_km": 0.972,
   "by_road": {
    "Court Road": {
@@ -996,50 +996,50 @@
     "no_footpath_recorded_m": 263.2
    },
    "Bejai Kavoor Road": {
-    "length_m": 152,
-    "width_min_m": 14.8,
+    "length_m": 300.4,
+    "width_min_m": 14.7,
     "width_median_m": 14.8,
     "width_max_m": 17.9,
     "width_measured_share": 1,
-    "footpath_recorded_m": 38.9,
-    "no_footpath_recorded_m": 265.1
+    "footpath_recorded_m": 164.8,
+    "no_footpath_recorded_m": 436
    }
   },
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 169,
-  "recorded_m": 9030.2
+  "stretches": 175,
+  "recorded_m": 9156.1
  },
  "crossings_and_dividers": {
   "zebra_crossings": 38,
   "raised_crossings": 1,
   "speed_humps_and_bumps": 2,
-  "divider_m": 4850
+  "divider_m": 4998.3
  },
  "other_street_things": {
-  "drain": 163,
-  "street-furniture": 102,
-  "advert": 78,
-  "parking-place": 78,
-  "ground": 73,
-  "footpath-width": 59,
-  "road-marking": 48,
-  "overhead-wires": 28,
+  "drain": 183,
+  "street-furniture": 105,
+  "ground": 91,
+  "advert": 90,
+  "parking-place": 90,
+  "footpath-width": 68,
+  "road-marking": 59,
+  "overhead-wires": 40,
   "access-aid": 11
  },
  "buildings": {
-  "count": 923,
+  "count": 943,
   "height_median_m": 9.9,
   "height_max_m": 79,
-  "footprint_m2": 273285
+  "footprint_m2": 276643
  },
  "trees": {
-  "counted_one_by_one": 1943,
+  "counted_one_by_one": 2003,
   "by_kind": {
-   "broad": 1127,
-   "palm": 464,
-   "fine": 139,
+   "broad": 1148,
+   "palm": 496,
+   "fine": 146,
    "rain": 106,
    "banyan": 62,
    "mast": 24,
@@ -1053,7 +1053,7 @@
   "wooded_patches": 22
  },
  "poles": {
-  "line-pole": 233,
+  "line-pole": 250,
   "bench": 15,
   "transformer": 13,
   "traffic-signal": 5,
@@ -1062,8 +1062,8 @@
   "sculpture": 1
  },
  "walls_and_fences": {
-  "count": 255,
-  "length_m": 8543
+  "count": 274,
+  "length_m": 8795.6
  },
  "signs_and_hoardings": {
   "hoarding": 143,
@@ -1085,19 +1085,19 @@
   "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.125,
+  "share_measured": 0.126,
   "share_mapped": 0.001,
-  "share_estimated": 0.874,
+  "share_estimated": 0.873,
   "values": {
-   "measured": 1267,
+   "measured": 1330,
    "mapped": 12,
-   "estimated": 8889
+   "estimated": 9241
   },
   "by_layer": {
    "roads": {
-    "measured": 261,
+    "measured": 267,
     "mapped": 0,
-    "estimated": 141
+    "estimated": 144
    },
    "road-widths": {
     "measured": 70,
@@ -1105,19 +1105,19 @@
     "estimated": 0
    },
    "footpaths": {
-    "measured": 22,
+    "measured": 28,
     "mapped": 0,
-    "estimated": 316
+    "estimated": 322
    },
    "crossings-and-dividers": {
-    "measured": 65,
+    "measured": 68,
     "mapped": 0,
     "estimated": 41
    },
    "road-damage": {
     "measured": 1,
     "mapped": 0,
-    "estimated": 69
+    "estimated": 76
    },
    "road-humps": {
     "measured": 0,
@@ -1127,27 +1127,27 @@
    "street-things": {
     "measured": 16,
     "mapped": 0,
-    "estimated": 858
+    "estimated": 978
    },
    "street-lights": {
-    "measured": 258,
+    "measured": 262,
     "mapped": 0,
-    "estimated": 544
+    "estimated": 552
    },
    "poles": {
-    "measured": 38,
+    "measured": 52,
     "mapped": 0,
-    "estimated": 328
+    "estimated": 348
    },
    "buildings": {
-    "measured": 277,
+    "measured": 291,
     "mapped": 12,
-    "estimated": 2480
+    "estimated": 2526
    },
    "trees": {
-    "measured": 53,
+    "measured": 60,
     "mapped": 0,
-    "estimated": 3302
+    "estimated": 3415
    },
    "woods": {
     "measured": 0,
@@ -1180,9 +1180,9 @@
     "estimated": 33
    },
    "walls": {
-    "measured": 30,
+    "measured": 39,
     "mapped": 0,
-    "estimated": 467
+    "estimated": 496
    },
    "signs-and-hoardings": {
     "measured": 176,
