@@ -19,9 +19,9 @@
    "what": "Centre lines of roads, lanes and drives, with width, surface and height",
    "idPrefix": "mlr-road-",
    "geometry": "LineString",
-   "count": 138,
-   "lines": 139,
-   "hash": "574409588dcd2ddc"
+   "count": 143,
+   "lines": 144,
+   "hash": "9e06eecdfd70b5b1"
   },
   {
    "name": "road-widths",
@@ -39,9 +39,9 @@
    "what": "Stretches of footpath, as the middle line of the walk",
    "idPrefix": "mlr-footpath-",
    "geometry": "LineString",
-   "count": 180,
-   "lines": 194,
-   "hash": "ee43d18753823b0b"
+   "count": 184,
+   "lines": 197,
+   "hash": "9074e5bb6ca8b40a"
   },
   {
    "name": "crossings-and-dividers",
@@ -49,9 +49,9 @@
    "what": "Zebra crossings, road dividers and the island of the circle",
    "idPrefix": "mlr-crossing-",
    "geometry": "LineString",
-   "count": 103,
-   "lines": 114,
-   "hash": "d960e4dad68c27d4"
+   "count": 109,
+   "lines": 120,
+   "hash": "24b54eb9f4cd054c"
   },
   {
    "name": "road-damage",
@@ -59,9 +59,9 @@
    "what": "Potholes, broken road, broken footpaths and open drains, each with the date it was seen or reported",
    "idPrefix": "mlr-damage-",
    "geometry": "Point|LineString",
-   "count": 64,
-   "lines": 64,
-   "hash": "371019232d8353dd"
+   "count": 86,
+   "lines": 86,
+   "hash": "2854d818740af35b"
   },
   {
    "name": "road-humps",
@@ -69,19 +69,19 @@
    "what": "Speed humps, bumps, tables and rumble strips, as a line across the road, each with the date it was seen",
    "idPrefix": "mlr-hump-",
    "geometry": "LineString",
-   "count": 1,
-   "lines": 1,
-   "hash": "8bc6d89ad2961ea2"
+   "count": 2,
+   "lines": 2,
+   "hash": "3dce824602ebce8b"
   },
   {
    "name": "street-things",
    "file": "layers/street-things.geojson",
-   "what": "Parking places, overhead wires, widths of the walk, advertising, road markings, ages of buildings, drains and ground, each with the date it was seen",
+   "what": "Parking places, overhead wires, widths of the walk, advertising, road markings, ages of buildings, drains and lids, street furniture, help for walking and ground, each with the date it was seen",
    "idPrefix": "mlr-thing-",
    "geometry": "Point|LineString",
-   "count": 717,
-   "lines": 717,
-   "hash": "9856c42ca7678981"
+   "count": 892,
+   "lines": 892,
+   "hash": "56f7b313e0f001c2"
   },
   {
    "name": "street-lights",
@@ -91,7 +91,7 @@
    "geometry": "Point",
    "count": 412,
    "lines": 428,
-   "hash": "9d836ff72f36edf7"
+   "hash": "b05e91d3f94c4f2e"
   },
   {
    "name": "poles",
@@ -99,9 +99,9 @@
    "what": "Power and cable poles, transformers, traffic signals",
    "idPrefix": "mlr-pole-",
    "geometry": "Point",
-   "count": 268,
-   "lines": 287,
-   "hash": "5d59fde81c8951aa"
+   "count": 302,
+   "lines": 321,
+   "hash": "d7c1fa1f14102f8e"
   },
   {
    "name": "buildings",
@@ -109,9 +109,9 @@
    "what": "Outlines of the buildings that were modelled one by one",
    "idPrefix": "mlr-building-",
    "geometry": "Polygon",
-   "count": 922,
-   "lines": 927,
-   "hash": "bc5430fccbe318fb"
+   "count": 967,
+   "lines": 972,
+   "hash": "75de6b3dd6856f7b"
   },
   {
    "name": "trees",
@@ -119,9 +119,9 @@
    "what": "Trees that were placed one by one",
    "idPrefix": "mlr-tree-",
    "geometry": "Point",
-   "count": 1927,
-   "lines": 2071,
-   "hash": "f9803c9bdb761e69"
+   "count": 2045,
+   "lines": 2189,
+   "hash": "7e1541dac83b38de"
   },
   {
    "name": "woods",
@@ -189,9 +189,9 @@
    "what": "Walls, fences, rails and gates",
    "idPrefix": "mlr-wall-",
    "geometry": "LineString",
-   "count": 254,
-   "lines": 281,
-   "hash": "badd795796e8d5da"
+   "count": 293,
+   "lines": 320,
+   "hash": "4e5281572d8a70da"
   },
   {
    "name": "signs-and-hoardings",
@@ -201,7 +201,7 @@
    "geometry": "Point|LineString",
    "count": 187,
    "lines": 217,
-   "hash": "51ce5d23d41b7f5f"
+   "hash": "923577824cad670b"
   },
   {
    "name": "parking",

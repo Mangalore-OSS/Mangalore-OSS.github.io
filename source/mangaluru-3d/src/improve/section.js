@@ -9,24 +9,22 @@ import { Road, roads as ROADS } from '../route/roads.js';
 import { PLACES, BUILDINGS, LAMPS_ALL, REPLACES } from '../places/index.js';
 import { SOUTH_WALL, KRR_ITI_WALL, COURT_LEFT_WALL, COURT_RIGHT_WALL, COURT_RIGHT_WALL_2 } from '../site.js';
 import { groundHeight } from '../terrain.js';
+import { longLine, longTracks, longLayout } from './long.js';
 import AROUND from '../data/around.json' with { type: 'json' };
 
-/** Real sizes, metres. */
-export const SIZE = {
-  gauge: 1.435, tramW: 2.4, envelope: 0.3, minRadius: 25, track: 1.75, floor: 0.35, platformH: 0.3, platformMin: 2, platform: 2.6, gap: 0.07,
-  lane: 3, laneGood: 3.25, laneBest: 3.5, cycleOne: 2, cycleTwo: 3, buffer: 0.5, planter: 1.1, foot: 1.8, footGood: 2.5, footBest: 3.4, footCap: 4.6, footHeart: 7, bay: 2.2, kerb: 0.14, median: 0.3, shoulder: 3.6,
-};
-export const STATES = { tram: ['none', 'one', 'two', 'reserved'], cycle: [false, true], foot: [false, true] };
-export const norm = (s = {}) => ({ tram: STATES.tram.includes(s.tram) ? s.tram : 'none', cycle: !!s.cycle, foot: !!s.foot });
+import { SIZE, swing } from './sizes.js';
+export { SIZE, swing };
+export const STATES = { tram: ['none', 'one', 'two', 'reserved', 'long'], cycle: [false, true], foot: [false, true] };
+export const norm = (s = {}) => ({ tram: STATES.tram.includes(s.tram) ? s.tram : 'none', cycle: !!s.cycle && s.tram !== 'long', foot: !!s.foot && s.tram !== 'long' }); // the long line is planned without cycle lanes and footpaths so far
 export const keyOf = (s) => `${s.tram}${s.cycle ? '+cycle' : ''}${s.foot ? '+foot' : ''}`;
 
 // Two short links through the open middle of PVS Circle and Inland Ornate, where no single road runs: they join the measured roads on both sides.
 export const LINK = { id: 'krr-west', name: 'KRR Road, west', basis: { line: 'joined', width: 'estimated', height: 'measured beside it' } };
-const LINKS = [{ ...LINK, left: 8.5, right: 8.5, pts: [[-314, 12.9], [-323, 11.6], [-332, 8.8], [-341, 4.6]] }, { ...LINK, name: 'Govinda Pai circle', left: 7.6, right: 7.6, pts: [[-512, -118.2], [-518, -124.6], [-521.6, -132], [-523.8, -139.6], [-526, -147]] }];
+export const ROUND = { name: 'Govinda Pai circle', pts: [[-512, -118.2], [-518, -124.6], [-521.6, -132], [-523.8, -139.6], [-526, -147]] };
+const LINKS = [{ ...LINK, left: 8.5, right: 8.5, pts: [[-314, 12.9], [-323, 11.6], [-332, 8.8], [-341, 4.6]] }, { ...LINK, ...ROUND, left: 7.6, right: 7.6 }];
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 /** Lateral move of d metres spread over a length, shaped like a real reverse curve. */
-export const swing = (a, b, x) => (1 - Math.cos(Math.PI * clamp((x - a) / (b - a), 0, 1))) / 2;
 const blur = (A, w) => { const n = A.length, o = new Float64Array(n), P = new Float64Array(n + 1); for (let i = 0; i < n; i++) P[i + 1] = P[i] + A[i]; for (let i = 0; i < n; i++) { const a = Math.max(0, i - w), b = Math.min(n, i + w + 1); o[i] = (P[b] - P[a]) / (b - a); } return o; };
 const erode = (A, w) => A.map((_, i) => { let m = Infinity; for (let k = Math.max(0, i - w); k <= Math.min(A.length - 1, i + w); k++) m = Math.min(m, A[k]); return m; });
 export const inPoly = (p, e, n) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > n) !== (p[j][1] > n) && e < (p[j][0] - p[i][0]) * (n - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
@@ -95,6 +93,8 @@ export function lines(list = ROADS) {
     { id: 'ksr', en: 'KS Rao Road', kn: 'ಕೆ.ಎಸ್. ರಾವ್ ರಸ್ತೆ', x: at('ksr-1', 50) }, { id: 'city', en: 'City Centre', kn: 'ಸಿಟಿ ಸೆಂಟರ್', x: at('ksr-2', 214), end: true } ];
   main.medians = [[0, 36], ...main.map.filter((m) => /^(pvs|orn)-/.test(m.R.id) && m.R.median).map((m) => [m.R.median.from ?? 0, m.R.median.to ?? m.R.length].map((v) => at(m.R.id, v)).sort((p, q) => p - q)), [at('ksr-1', 0), at('ksr-1', 107)], [at('ksr-2', 3), main.L]]; return (cache = { main, court, all });
 }
+/** The line a choice is planned on: the old short one from Bunts Hostel to City Centre, or the long one from State Bank to KSRTC (long.js). */
+export const lineOf = (tram) => (tram === 'long' ? longLine() : lines().main);
 export const inMedian = (L, x) => (L.medians || []).some(([a, b]) => x >= a && x <= b);
 
 // ---- where the rails lie
@@ -103,7 +103,7 @@ export const inMedian = (L, x) => (L.medians || []).some(([a, b]) => x >= a && x
  *  tram's line. With cycle lanes as well, the last stretch to City Centre has one line (the tail): on the side toward City Centre,
  *  shared with the cars going that way. A signal holds those cars back while a tram comes the other way. */
 export function tracks(mode, cycle = false) {
-  if (mode === 'none') return null; const { main: L } = lines(), S = L.stops, last = S[S.length - 1], one = mode === 'one', res = mode === 'reserved', lp = one ? 24 : 36, T = SIZE.track, K = L.ksr, tail = one || cycle ? { a: Math.round(L.centre) - 40, b: Math.round(L.centre) - 2 } : null;
+  if (mode === 'none') return null; if (mode === 'long') return longTracks(); const { main: L } = lines(), S = L.stops, last = S[S.length - 1], one = mode === 'one', res = mode === 'reserved', lp = one ? 24 : 36, T = SIZE.track, K = L.ksr, tail = one || cycle ? { a: Math.round(L.centre) - 40, b: Math.round(L.centre) - 2 } : null;
   const x0 = S[0].x - lp / 2 - 3, x1 = last.x + lp / 2 + 3, loops = one ? S.filter((s) => !s.end).map((s) => ({ stop: s, a: s.x - lp / 2 - 6, b: s.x + lp / 2 + 6 })) : [], G = 22; // G: length of a turnout or a shift of the line
   // Single track: middle of the road where there is no divider, just east of the divider where there is one.
   const single = (x) => -T * Math.max(1 - swing(S[0].x + lp / 2 + 8, S[0].x + lp / 2 + 8 + G, x), swing(K + 4, K + 4 + G, x));
@@ -115,7 +115,7 @@ export function tracks(mode, cycle = false) {
   const platforms = []; for (const s of S) { const a = s.x - lp / 2, b = s.x + lp / 2, m = SIZE.tramW / 2 + SIZE.gap; if (!one && s.end && !(tail && s === last)) platforms.push({ stop: s, a, b, side: 1, q0: qu(s.x) + m, dir: 0 }); else if ((one && s.end) || (tail && s === last)) platforms.push({ stop: s, a, b, side: 0, q1: qd(s.x) - m, dir: 0 }); else { platforms.push({ stop: s, a, b, side: 0, q1: qd(s.x) - m, dir: 1 }); platforms.push({ stop: s, a, b, side: 1, q0: qu(s.x) + m, dir: -1 }); } }
   /** Where cars going toward City Centre (g 0) wait at a signal: before the single line. */
   const gates = [...(tail ? [{ id: 'tail', x: tail.a - 3, g: 0, to: tail.b + 20 }] : [])];
-  return { mode, lp, x0, x1, gates, qd, qu, pathDown, pathUp, cross, loops, platforms, modules: one ? 3 : 5, own, tail, single };
+  return { mode, line: L, lp, x0, x1, gates, qd, qu, pathDown, pathUp, cross, loops, platforms, modules: one ? 3 : 5, own, tail, single };
 }
 
 // ---- the cross-section
@@ -124,7 +124,7 @@ const narrow = (A, k) => { const o = Float64Array.from(A); for (let i = 1; i < o
 const EMPTY = ['plat', 'lane', 'rest', 'bay', 'buf', 'cyc', 'foot'], plans = new Map();
 /** Edges of every strip, once a metre, for one line and one choice. side 0 = left (toward City Centre), 1 = right. */
 export function layout(state, which = 'main') {
-  const st = norm(state), key = which + keyOf(st); if (plans.has(key)) return plans.get(key); const L = lines()[which], N = L.n, T = which === 'main' ? tracks(st.tram, st.cycle) : null, S = SIZE, F = [], on = (x) => T && x >= T.x0 - 3 && x <= T.x1 + 3;
+  const st = norm(state); if (st.tram === 'long' && which === 'main') return longLayout(); const key = which + keyOf(st); if (plans.has(key)) return plans.get(key); const L = lines()[which], N = L.n, T = which === 'main' ? tracks(st.tram, st.cycle) : null, S = SIZE, F = [], on = (x) => T && x >= T.x0 - 3 && x <= T.x1 + 3;
   const tram = [0, 1].map((g) => Array.from({ length: N }, (_, x) => { if (!on(x)) return inMedian(L, x) ? S.median : 0; const a = T.qd(x), b = T.qu(x), h = S.tramW / 2 + S.envelope + 0.05; return Math.max(inMedian(L, x) ? S.median : 0, g ? Math.max(a, b) + h : -Math.min(a, b) + h); }));
   if (T) for (const A of tram) { const a = Math.ceil(T.x0 - 3), b = Math.floor(T.x1 + 3), R = 16; for (let i = 1; i < R; i++) for (const [x, e] of [[a - i, a], [b + i, b]]) if (x >= 0 && x < N) A[x] = A[x] + (A[e] - A[x]) * (1 - swing(0, R, i)); } // cars ease back to the middle past the last stop
   if (T?.tail && T.mode !== 'one') for (let x = Math.ceil(T.tail.a); x < T.tail.b + 12; x++) { const f = clamp((x + 10 - T.tail.b) / 19, 0, 1); tram[1][x] = (S.tramW / 2 + S.envelope + 0.05 + S.track) * (1 - f) + S.median * f; } // the side the line leaves keeps its kerb where it was
@@ -143,7 +143,7 @@ export function layout(state, which = 'main') {
   const w = [0, 1].map(() => Object.fromEntries(EMPTY.map((k) => [k, new Float64Array(N)])));
   for (const c of cells) { c.w = [0, 1].map((g) => {
     const cy = c.cyc === 'both' ? S.cycleOne : (c.cyc === 'left' && !g) || (c.cyc === 'right' && g) ? S.cycleTwo : 0, bf = cy ? S.buffer : 0, f = c.fits(g, cy + bf) || { l: on(c.mid) ? 0 : clamp(c.room[g], 0, S.lane) /* a pinch between two walls: cars keep what there is */, f: st.foot ? Math.min(S.foot, Math.max(0, c.room[g] - (on(c.mid) ? 0 : S.lane))) : 0, bad: true }, o = { lane: f.l, cyc: cy, buf: bf, foot: f.f, bay: 0, rest: 0 }; let e = Math.max(0, c.room[g] - f.l - cy - bf - f.f), hard = c.hard[g] - f.l - cy - bf; const give = (k, to, solid) => { const d = clamp(to - o[k], 0, solid ? Math.min(e, Math.max(0, hard)) : e); o[k] += d; e -= d; if (solid) hard -= d; };
-    if (f.bad) F.push({ kind: 'tight', a: c.a, b: c.b, side: g }); c.tight = c.tight || f.bad; if (f.l && f.l < 5) give('lane', S.laneGood, true); if (f.f) give('foot', S.footGood); if (cy) give('buf', S.planter, true); if (f.f) give('foot', S.footBest); if (st.foot && !c.plat[g] && f.l && !pass(c.mid, g) && Math.min(e, hard) >= S.bay ) give('bay', S.bay, true); if (f.l && f.l < 5) give('lane', S.laneBest, true); if (f.f) give('foot', heart(c.mid) ? S.footHeart : S.footCap); o.rest = e; return o; });
+    if (f.bad) F.push({ kind: 'tight', a: c.a, b: c.b, side: g }); c.tight = c.tight || f.bad; if (f.l && f.l < 5) give('lane', S.laneGood, true); if (f.f) give('foot', S.footGood); if (cy) give('buf', S.planter, true); if (f.f) give('foot', S.footBest); if (st.foot && st.tram === 'none' /* no parking at the roadside in any plan with a tram: there is no space for it */ && !c.plat[g] && f.l && !pass(c.mid, g) && Math.min(e, hard) >= S.bay ) give('bay', S.bay, true); if (f.l && f.l < 5) give('lane', S.laneBest, true); if (f.f) give('foot', heart(c.mid) ? S.footHeart : S.footCap); o.rest = e; return o; });
     for (const g of [0, 1]) for (const k in c.w[g]) for (let x = c.a; x < c.b + (c.b === N - 1 ? 1 : 0); x++) w[g][k][x] = c.w[g][k]; }
   // Edges: ease every width from one cell to the next, then stack them outward.
   const stack = (wide) => [0, 1].map((g) => { const W = w[g]; if (!wide) for (const k of ['lane', 'bay', 'buf', 'cyc', 'foot', 'rest']) W[k] = blur(W[k], 9); const o = { tram: tram[g], plat: [], lane: [], bay: [], rest: [], buf: [], cyc: [], foot: [], X: out[g] };
@@ -166,7 +166,7 @@ export function steepest(R, run = 20) { let m = 0, at = 0; for (let s = 0; s + r
 const span = (P, test) => { const o = []; for (let x = 0; x < P.line.n; x++) if (test(x)) { const l = o[o.length - 1]; if (l && x - l.b <= 8) l.b = x; else o.push({ a: x, b: x }); } return o.filter((s) => s.b - s.a > 5).map((s) => { const m = P.line.onRoad((s.a + s.b) / 2); return { ...s, road: m.id, name: m.R.name, metres: Math.round(s.b - s.a) }; }); };
 /** Where the choice did not fit and what was done instead: [{kind, road, name, metres, text}]. */
 /** Posts and lamps standing today where a tram would pass: they have to move. [{e, n, kind, x, gap}] gap = free space to the tram's side in metres. */
-export function inTheWay(state) { const { tram, cycle } = norm(state), T = tracks(tram, cycle), { main } = lines(); if (!T) return []; let P0 = null; return POSTS.flatMap(([e, n, r, kind]) => { const o = main.road.near(e, n), x = o.s; if (o.d > 9 || x < T.x0 || x > T.x1) return []; const gap = Math.min(...[T.qd(x), T.qu(x), T.pathDown(x), T.pathUp(x)].map((q) => Math.abs(q - o.r))) - SIZE.tramW / 2 - Math.min(r, 0.12); const g = o.r > 0 ? 1 : 0, P = P0 ||= layout(state), inLane = kind !== 'tree' && x > main.ksr && o.d + r > P.at(x, g, 'plat') + 0.1 && o.d - r < P.at(x, g, 'lane') - 0.1; /* a pole near the divider, where the one lane for deliveries now runs */ return gap < 0.2 || inLane ? [{ e, n, kind, x: round(x), gap: round(gap) }] : []; }); }
+export function inTheWay(state) { const { tram, cycle } = norm(state), T = tracks(tram, cycle), main = lineOf(tram); if (!T) return []; let P0 = null; return POSTS.flatMap(([e, n, r, kind]) => { const o = main.road.near(e, n), x = o.s; if (o.d > 9 || x < T.x0 || x > T.x1) return []; const gap = Math.min(...[T.qd(x), T.qu(x), T.pathDown(x), T.pathUp(x)].map((q) => Math.abs(q - o.r))) - SIZE.tramW / 2 - Math.min(r, 0.12); const g = o.r > 0 ? 1 : 0, P = P0 ||= layout(state), inLane = kind !== 'tree' && (T.mode === 'long' || x > main.ksr) && o.d + r > P.at(x, g, 'plat') + 0.1 && o.d - r < P.at(x, g, 'lane') - 0.1; /* a pole near the divider, where the one lane for deliveries now runs */ return gap < 0.2 || inLane ? [{ e, n, kind, x: round(x), gap: round(gap) }] : []; }); }
 export function findings(state) {
   const st = norm(state), F = [], say = (kind, s, text) => F.push({ kind, road: s.road, name: s.name, a: s.a, b: s.b, metres: s.metres, text });
   const { all, court } = lines(), g = ['court-1', 'court-2', 'court-3', 'court-4'].map((id) => steepest(byId(all, id))), top = Math.max(...g.map((v) => v.percent)), narrow = Math.min(...court.W[0].map((v, i) => v + court.W[1][i]));

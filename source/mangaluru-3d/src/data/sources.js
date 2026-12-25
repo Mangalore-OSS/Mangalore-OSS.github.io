@@ -125,6 +125,9 @@ export const SOURCES = {
     { at: 'KS Rao Road, 75 m from the circle', link: pano('CNeLjY4IhsIR_tElVHs4-Q', 12.8755011, 74.8413343, 253), headings: [50, 88, 125, 168, 210, 253, 326] },
     { at: 'MG Road, 35 m from the circle', link: pano('EDBOVN7BLX3LujNSH1CmbA', 12.8762544, 74.8420052, 350), headings: [111, 198, 225, 282, 322, 350] },
     { at: 'MG Road, 65 m from the circle', link: pano('CebWcf7-mFZxB5Op-jnUdg', 12.8765421, 74.8419914, 350), headings: [91, 179, 264, 350] },
+    { at: 'MG Road, Manasa Towers from the south-east (looked again 2026-12-25)', link: pano('huJgZ7P73bo2S9vk2F6LCw', 12.8766005, 74.8420426, 290), headings: [290] },
+    { at: 'MG Road, Manasa Towers from the front (looked 2026-12-25)', link: pano('j3hliNdEyp56ZnhRKag1HQ', 12.8766386, 74.8419678, 270), headings: [240, 270, 277, 312] },
+    { at: 'MG Road, Manasa Towers from the north-east (looked again 2026-12-25)', link: pano('7_Nv9BoBoMbrh9hWr6hHbQ', 12.8767822, 74.8419767, 240), headings: [240, 295] },
   ], newer: [
     { kind: 'video', at: 'MG Road down to PVS Circle, on foot, by day', title: 'MANGALORE CITY WALK, MG Road Walking Tour from Lalbagh to PVS Circle', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=GzZp6qIv7Ds', posted: '2026-12-20', looked: '2026-12-22', times: ['13:00', '14:00', '14:20', '14:40', '15:00', '15:18', '15:32'] },
     { kind: 'video', at: 'KS Rao Road, the circle and KRR Road to Citi Plaza, at night: which lamps, windows and boards are lit', title: 'Mangaluru City Night Drive, City centre, PVS Circle, Kadri, Nanthoor, Bikarnakatte', by: 'WALK IN CITY', link: 'https://www.youtube.com/watch?v=s8zZgIvnL3s', posted: '2026-10-29', looked: '2026-12-23', times: ['1:00', '2:01', '2:06', '2:12', '2:18', '2:24', '2:29', '2:34', '2:38', '2:40', '2:42', '2:46', '2:50', '2:51', '2:55', '2:56'] },

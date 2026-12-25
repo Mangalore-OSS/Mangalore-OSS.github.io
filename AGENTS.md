@@ -42,6 +42,8 @@ pnpm install          # Node 22 or newer. pnpm, not npm
 pnpm dev              # then open the address it prints, with ?race or ?view=krrwest
 ```
 
+**On Windows** the checks that open a hidden browser need two settings: `CHROME` = the full path of your Chrome, and `FLAGS=--use-angle=d3d11`.
+
 Then read, in this order: [the code's README](source/mangaluru-3d/README.md), [FILE-GUIDE.md](source/mangaluru-3d/docs/FILE-GUIDE.md) (every kind of file with an example), and the [schemas](source/mangaluru-3d/schemas), which hold every field with its unit and limits. [`templates/place/`](source/mangaluru-3d/templates/place) is a small invented street to copy.
 
 ## Can you open the pictures? Test it first
@@ -269,7 +271,7 @@ A stair, escalator or lift that stands **outdoors** and belongs to the street (a
 | Race route | `content/routes/*.json` | points, start, finish, what may be driven | `src/game/race/course.js` |
 | How a vehicle handles | `content/vehicles.json` | power, gears, grip | `src/game/handling.js` |
 | Look of the picture | `content/looks/*.json` | light, colour, haze | `src/game/content/looks/race.json` |
-| Imagined tram, cycle lane, wider footpath | `layout({ tram, cycle, foot })` | `none` `one` `two` `reserved` | `src/improve/section.js` |
+| Imagined tram, cycle lane, wider footpath | `layout({ tram, cycle, foot })` | `none` `one` `two` `reserved` `long` (State Bank to KSRTC, with stops and trams of its own: `src/improve/long.js`) | `src/improve/section.js` |
 | Credit, and a placard | `by-<name>.json` | see [Credit](#credit-whose-work-this-is) | `src/contributors/placards.js` |
 
 **Hard mode** stands between the two: *where* a pothole is comes from the real records in `src/data/damage/`, how much it shakes the vehicle is play.
@@ -309,6 +311,10 @@ node scripts/check-contributors.mjs  # the credit is filled in
 node scripts/check-parts.mjs      # the lists of ready-made parts still fit the code
 node scripts/export-dataset.mjs && node scripts/check-dataset.mjs
 ```
+
+**Send only what you wrote.** Files that are made by a script stay out of the pull request: the dataset (`data/mangaluru-3d/layers`, `id_ledger.csv`, `summary.json`), `src/places/light/` and `src/places/walls.*.js`. Two people who change them at the same time get in each other's way. We make them again when we take your street in.
+
+**Does it show?** Open `?view=<id>&detail=full` once by day and once with `&hour=20.5`, without `&desk`. If you see grey blocks or a dark road under burning lamps, say so in the pull request.
 
 ---
 

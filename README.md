@@ -12,9 +12,11 @@ Everything we make here is free to use under the [MIT licence](LICENSE). Build y
 
 ### How far we are
 
-[![Map of Mangaluru in black and white. A few streets in the middle glow: the part that stands in 3D so far.](assets/mangaluru-3d/contributions.png)](visualization/mangaluru-3d/contributions/)
+[![Map of Mangaluru in black and white. A few streets in the middle glow: the part that stands in 3D so far. Names stand beside the streets that others built.](assets/mangaluru-3d/contributions.png)](visualization/mangaluru-3d/contributions/)
 
-0.27 % of the streets and 0.61 % of the area. Streets that glow are built, dimmer ones are begun: they stand in 3D from State Bank to Lalbagh, but are not checked everywhere yet. Whoever adds a street gets their own colour.
+0.27 % of the streets and 0.64 % of the area. Streets that glow are built, dimmer ones are begun: they stand in 3D from State Bank to Lalbagh, but are not checked everywhere yet. Whoever adds a street gets their own colour, and their name beside it.
+
+**Built by others so far:** [manasshettyn](https://github.com/manasshettyn): [Milagres Cross Road](visualization/mangaluru-3d/?view=milagres). [sarwin89](https://github.com/sarwin89): [Balmatta Cross Road](visualization/mangaluru-3d/?view=balmattacross) and 300 m of Bejai-Kapikad road ([first part](visualization/mangaluru-3d/?view=bejaikapikad), [second part](visualization/mangaluru-3d/?view=kapikadroad)). Thank you!
 
 ### Mangaluru in 3D has two parts
 
@@ -158,7 +160,8 @@ A true-scale 3D copy of one part of the city that you can drive, ride or walk th
 
 - View: [`visualization/mangaluru-3d/`](visualization/mangaluru-3d/), and the race to City Centre: [`visualization/mangaluru-3d/race/`](visualization/mangaluru-3d/race/)
 - Data, kept apart from the game: [`data/mangaluru-3d/`](data/mangaluru-3d/) · code: [`source/mangaluru-3d/`](source/mangaluru-3d/)
-- Scope: 915 buildings, 411 street lights, 2,042 trees, 45 zebra crossings and a first list of potholes, broken footpaths, drains and manhole lids, each with its source and date. 3.3 km of road count as finished. Another 11.4 km are built but still count as begun, among them State Bank, Maidan Road, the clock tower and MG Road: they need more checking.
+- Scope: 972 buildings, 428 street lights, 2,189 trees, 45 zebra crossings and a first list of potholes, broken footpaths, drains and manhole lids, each with its source and date. 3.3 km of road count as finished. Another 12 km are built but still count as begun, among them State Bank, Maidan Road, the clock tower and MG Road: they need more checking.
+- Imagined: [a tram from State Bank to KSRTC](visualization/mangaluru-3d/?at=-336.2_74_0_walk&tram=long) laid over today's road, with its [plan](source/mangaluru-3d/docs/TRAM-LINE.md) and [a model of what it might do to the traffic](source/mangaluru-3d/docs/TRAM-SIM.md), also when drivers cut into its lane. An idea and assumed numbers, not a real project and not a forecast.
 - Note: about three quarters of the values are estimates read from pictures, not measured on the street. People and traffic are simulated, trams and cycle lanes are ideas. The data says for every part which is which, and how to correct it.
 
 ## Repository layout

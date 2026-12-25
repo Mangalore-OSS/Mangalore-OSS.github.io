@@ -72,7 +72,7 @@ export default {
     { id: 'tiledhall', name: 'Tiled hall behind the wall', p: [[-287, 33], [-272, 31.4], [-270, 47], [-285, 48.6]], custom: true, fl: 1, gh: 4.4, fh: 3, basis: 'seen' },
     { id: 'tasva', name: 'Corner block with the patterned shop front', p: [[-341.1, 19.8], [-338.8, 43.4], [-357, 45], [-360, 21.4]], custom: true, fl: 5, gh: 4.8, fh: 3, basis: 'measured' },
     { id: 'srirama', name: 'Hotel Sri Rama', p: [[-341.9, 48.4], [-341.6, 58.2], [-356, 59], [-356.4, 49]], custom: true, fl: 2, gh: 4.8, fh: 3.4, basis: 'measured' },
-    { id: 'manasa', name: 'Manasa Towers', p: [[-354.1, 71.2], [-352.4, 104], [-380, 106], [-381, 72]], custom: true, fl: 9, gh: 4.6, fh: 3.4, basis: 'measured' },
+    { id: 'manasa', name: 'Manasa Towers', p: [[-355.6, 71.3], [-357.6, 110.1], [-384.4, 107.6], [-382.4, 70.6]], custom: true, fl: 9, gh: 4.6, fh: 3.4, basis: 'measured' },
     { id: 'swglass', name: 'Glass building with the supermarket', p: [[-361.6, 7.8], [-375.2, -1], [-383.2, 12], [-369.6, 20.8]], custom: true, fl: 5, gh: 4.8, fh: 3.2, basis: 'measured' },
     { id: 'abhimancom', name: 'Abhiman Commercial', p: [[-379.2, -2.9], [-393, -7.8], [-397.4, 6], [-383, 11]], custom: true, fl: 5, gh: 5, fh: 3.2, basis: 'measured' },
     { id: 'ayodhya', name: 'Hotel Ayodhya', p: [[-396.1, -11.8], [-411, -20.6], [-418, -8.6], [-403, 0.4]], custom: true, fl: 5, gh: 4, fh: 3, basis: 'measured' },
@@ -112,7 +112,9 @@ export default {
     // autos wait along the wall, nose to tail but never quite in line
     ['auto', -278.6, 22.4, 262], ['auto', -281.9, 22, 270], ['auto', -285, 22.9, 256], ['eauto', -288.3, 22.8, 272], ['auto', -291.6, 23.6, 259], ['auto', -296.5, 21.6, 281], ['auto', -299.8, 20.4, 268], ['auto', -303.4, 21, 289], ['auto', -294.2, 24.2, 266],
     // a long row of two-wheelers in front of Manasa Towers, a second one behind it
-    ...Array.from({ length: 24 }, (_, i) => [i % 3 ? 'scooter' : 'bike', -348.6 + (i % 5) * 0.14, 73 + i * 0.86, 78 + (i * 47 % 23)]), ...Array.from({ length: 13 }, (_, i) => [i % 2 ? 'scooter' : 'bike', -351.3 - (i % 4) * 0.1, 73.4 + i * 0.9, 264 + (i * 31 % 19)]),
+    // (Street View, May 2025: two rows south of the porch, a gap before it, slanted rows north of it as far as the lane; measured on 25 Dec 2026)
+    ...Array.from({ length: 13 }, (_, i) => [i % 3 ? 'scooter' : 'bike', -345.6 - i * 0.07 + (i % 4) * 0.12, 73.2 + i * 0.8, 80 + (i * 47 % 19)]), ...Array.from({ length: 16 }, (_, i) => [i % 4 === 1 ? 'scooter' : 'bike', -349.6 - (i % 5) * 0.13, 72.8 + i * 0.84, 76 + (i * 31 % 23)]), ...[0, 1, 2, 4, 5, 7, 8, 10].map((i) => [i % 2 ? 'bike' : 'scooter', -353.1 - (i % 3) * 0.12, 73.4 + i * 0.95, 262 + (i * 37 % 17)]),
+    ['bike', -346.2, 84.6, 88], ['bike', -346.6, 85.7, 80], ...Array.from({ length: 12 }, (_, i) => [i % 3 === 1 ? 'scooter' : 'bike', -349.8 - i * 0.12 + (i % 3) * 0.15, 96.4 + i * 0.78, 58 + (i * 41 % 21)]), ...Array.from({ length: 9 }, (_, i) => [i % 2 ? 'scooter' : 'bike', -353.6 - i * 0.05, 97 + i * 0.95, 66 + (i * 29 % 18)]),
     // forecourt of the PVS building
     ['scooter', -337.3, -5.2, 264], ['bike', -337.6, -6.3, 272], ['bike', -337.4, -7.4, 258], ['scooter', -337.6, -8.5, 268], ['bike', -338.6, -12.6, 281], ['scooter', -338.2, -13.8, 262], ['bike', -338.7, -15, 274], ['scooter', -338.4, -16.1, 255], ['bike', -339, -18.6, 290], ['scooter', -339.4, -19.9, 268], ['auto', -346.4, -15.4, 325], ['auto', -349, -18.4, 318],
     // taxis under the shelter

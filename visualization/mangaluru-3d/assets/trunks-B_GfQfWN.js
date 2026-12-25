@@ -1,0 +1,1 @@
+var e=new Map,t=(t,n,r,i=[0,0])=>{e.set(`${t.toFixed(1)},${n.toFixed(1)}`,[t,n,r,i[0],i[1]])},n=()=>[...e.values()];export{n,t};

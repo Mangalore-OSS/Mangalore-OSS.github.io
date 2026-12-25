@@ -204,6 +204,6 @@ export const TRAFFIC = {
   give: [{ P: 'heast', with: ['hdown', 'hksr'], at: [-196, -779], r: 12, back: 7.4 }, { P: 'htheresa', with: ['hdown', 'hksr'], at: [-196, -779], r: 12, back: 7.4 }, /* 7.4: whoever stands far right there would reach into the way of those who come round the end of the divider */ { P: 'hksr', with: ['hup'], at: [-293, -860], r: 12 }, { P: 'hksrh', with: ['hup'], at: [-293, -860], r: 12 },
     { P: 'hdown', with: ['hup', 'hksrh'], at: [-186.4, -761], r: 7 }, { P: 'hksr', with: ['hdown'], at: [-184.4, -767], r: 8 }, // the upper end of the divider
     { P: 'hlink', with: ['hdown', 'hup', 'hksrh'], at: [-162.6, -727], r: 7 }, // out of the lane into the hill road
-    // Jyoti Circle: into the hill road across those who come up from the south-west, and out of it into the circle
-    { P: 'hdown', with: ['jya', 'balm'], at: [348, -399], r: 9 }, ...['hup', 'hksrh', 'hlink'].flatMap((P) => [{ P, with: ['balm'], at: [375, -361], r: 6 }, { P, with: ['jya', 'out'], at: [392, -357.5], r: 8 }])],
+    // Jyoti Circle: out of the hill road into the circle, past those who turn towards Bunts Hostel. Nobody comes up from the south-west: Balmatta Cross Road is one-way
+    ...['hup', 'hksrh', 'hlink'].flatMap((P) => [{ P, with: ['balm'], at: [375, -361], r: 6 }, { P, with: ['out'], at: [392, -357.5], r: 8 }])],
 };

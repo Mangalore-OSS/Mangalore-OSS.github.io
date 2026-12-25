@@ -2,15 +2,15 @@
 //   node scripts/check-files.mjs                       every file
 //   node scripts/check-files.mjs src/places/corner     only this folder or file
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { against } from './against.mjs';
-const HOME = join(dirname(fileURLToPath(import.meta.url)), '..'), rd = (f) => JSON.parse(readFileSync(f, 'utf8')), rel = (f) => relative(HOME, f), bad = [], warn = [];
+const HOME = join(dirname(fileURLToPath(import.meta.url)), '..'), rd = (f) => JSON.parse(readFileSync(f, 'utf8')), rel = (f) => relative(HOME, f).split(sep).join('/'), bad = [], warn = [];
 const schema = (n) => rd(join(HOME, 'schemas', n)), read = (f) => { try { return rd(f); } catch (e) { bad.push(`${rel(f)}: this is not valid JSON. ${e.message}`); return null; } };
 
 const form = (f, S, v) => { const L = against(S, v); for (const [at, t] of L.slice(0, 25)) { const i = /^features\[(\d+)\]/.exec(at), n = i && v.features?.[+i[1]]?.properties; bad.push(`${rel(f)}: ${at}${n ? ` (${n.layer} ${n.code_id || n.name || ''})`.replace(' )', ')') : ''}: ${t}`.trim()); } if (L.length > 25) bad.push(`${rel(f)}: and ${L.length - 25} more`); return !L.length; };
 
-const only = process.argv[2] && resolve(process.argv[2]), want = (f) => !only || f === only || f.startsWith(only + '/');
+const only = process.argv[2] && resolve(process.argv[2]), want = (f) => !only || f === only || f.startsWith(only + sep);
 const { toMetres } = await import('../src/geo.js'), { fromMap } = await import('../src/places/frommap.js'), { PLACES } = await import('../src/places/index.js');
 const CITY = { lon: [74.78, 74.93], lat: [12.8, 12.96] }, area = (P) => P.reduce((s, a, i) => { const b = P[(i + 1) % P.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0) / 2, deep = (c) => (typeof c[0] === 'number' ? [c] : c.flatMap(deep));
 

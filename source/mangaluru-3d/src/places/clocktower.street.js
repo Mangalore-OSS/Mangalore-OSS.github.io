@@ -9,7 +9,7 @@ import { bush, kerb } from '../route/shape.js';
 import { ART } from '../route/art.js';
 import { on, ball, mast } from '../route/parts.js';
 import { near, cyl, board } from './mgroad.kit.js';
-import DATA, { TOWER, ISLAND, GAP, PARK, BANYAN } from './clocktower.data.js';
+import DATA, { TOWER, ISLAND, GAP, PARK, BANYAN, PALM } from './clocktower.data.js';
 import { KERB } from './clocktower.kerb.js';
 import { BAL, earth, within, tarp, hung, heaps, tube, coil } from './clocktower.things.js';
 import { earthside, cage, litter, gatefoot } from './clocktower.wall.js';
@@ -63,8 +63,6 @@ function ring(k, S, P) {
 }
 const walk = (k, side, a, b) => BAL.each(a, b, (R, id, x, y) => footway(k, id, side, x, y));
 /** Divider of Balmatta Road from s0 to s1: red earth, weeds, black mesh fence, palms, lamps. */
-/** e, n and height of the stem where it was measured: from (-383.1, -961.6) and (-422.5, -997) heading 130 the stems are only 2 to 2.4 m high. */
-const PALM = [[-379.4, -963.9, 1.9], [-382.6, -967.5, 1.7, true] /* few leaves, top at about 4.6 m */, [-391, -975.4, 2.2], [-406, -989.4, 2.3], [-416, -998.5, 2.2], [-420, -1001.7, 2.4], [-428.4, -1010.6, 2.4], [-440.4, -1023.2], [-446.7, -1027.4], [-449, -1032], [-451.4, -1036.4], [-453.4, -1040.9], [-458.2, -1049.4], [-464, -1059.4], [-468.6, -1067.2], [-471.3, -1072.8], [-473.8, -1077.2], [-481.2, -1090.4], [-500.4, -1121]];
 /** From here to the tower the kerb is freshly painted, black and yellow, with a chip here and there ((-487.2, -1114.2) heading 300); the mesh fence ends just before. */
 const CLEAN = 197;
 const divider = (s0, s1) => (k, S, P) => { const R = BAL, a = s0, b = Math.min(s1, R.length - 0.5), mid = (i) => R.at(i, 0); BAL.each(a, b, (Q, id, x, y) => ribbon(k, 'conc', Q, { a: x, b: y, l: -0.9, r: 0.9, lift: 0.385, color: '#6f5646', step: 1.6, wob: 0.008 })); setSeed(9720 + s0);
