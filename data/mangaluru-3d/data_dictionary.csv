@@ -88,7 +88,9 @@ street-things,seen_count,number,,no,0 to 400,parking-place: how many stood there
 street-things,spaces,number,,no,1 to 5000,"parking-place: how many fit. Counted if bays are painted, else worked out from the length."
 street-things,basis_spaces,text,,no,counted|estimated,parking-place: how spaces is known.
 street-things,wires,text,,no,few|many|tangle,"overhead-wires: few = up to about five; many = more, still in order; tangle = bundles and loops."
-street-things,width_m,number,m,no,0.1 to 30,footpath-width: from the kerb to the wall.
+street-things,width_m,number,m,no,0.05 to 30,"footpath-width: from the kerb to the wall. drain: across the opening, the grate or the lid; for a round lid its diameter."
+street-things,length_m,number,m,no,0.05 to 3000,drain: how long it is. For a grate or a lid: along the road.
+street-things,basis_size,text,,no,measured|estimated,How the sizes are known. measured = worked out from two pictures or read against something of known size.
 street-things,clear_m,number,m,no,0 to 30,footpath-width: what is left to walk on at the narrowest spot there.
 street-things,blocked_by,text,,no,,"footpath-width: what stands in the way: pole, goods, parked bikes."
 street-things,languages,text,,no,,"advert: languages on the board: Kannada, English."
@@ -97,6 +99,8 @@ street-things,marking,text,,no,lane-line|edge-line|stop-line|arrow|word|parking-
 street-things,year,number,,no,1500 to 2100,building-age: the year as written.
 street-things,read_from,text,,no,painted|carved|board|record,"building-age: where the year stands. record = not on the building but in a source, which source then links to. Never a guess from the style."
 street-things,form,text,,no,open|covered|grate|manhole|culvert,drain: which sort. An open one that people can step into is also an open-drain in road-damage.
+street-things,lid,text,,no,round|square|slabs|none,drain: shape of the cover. square = with four corners; slabs = concrete plates in a row.
+street-things,carries,text,,no,rainwater|sewage|stream|water-supply|telephone|electricity|not-seen,"drain: what runs in it or what the lid belongs to, only if one can see or read it. Otherwise not-seen."
 street-things,surface,text,,no,asphalt|concrete|pavers|tiles|laterite|gravel|earth|sand|grass,ground: what one stands on.
 street-things,condition,text,,no,good|worn|broken|blocked|not-seen,"road-marking, drain, ground: its state. blocked: a drain filled with soil or rubbish."
 street-things,seen_on,text,,yes,,"Date of the picture, not the day of looking."

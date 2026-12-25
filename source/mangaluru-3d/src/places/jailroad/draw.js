@@ -1,6 +1,12 @@
 // What the pictures of Jail Road show and the form of place.json has no word for: the painted lines, the lattice on the wall of the institute, and mast trees.
 // Only for the picture. The lines are recorded in src/data/street/jailroad.json, walls and trees in place.json. Street View, May 2025, looked at 2026-12-24 and 2026-12-25.
 
+import { toMetres } from '../../geo.js';
+import RECORDS from '../../data/street/jailroad.json' with { type: 'json' };
+
+/** Grates and lids are drawn from their records, each where it was seen and as large as it was read. Those half hidden by a car or a pot have no size on record; they are drawn as large as the others of their kind. */
+const HIDDEN = { width_m: 0.5, length_m: 0.65 }, SHAPE = (r) => (r.form === 'grate' ? 'grate' : r.lid === 'round' ? 'round' : 'plate');
+
 /** Three broken lines part four lanes. Measured at 10 m (heading 0) and 40 m (heading 90) after the join: dashes of 1 m, gaps of 1 m, 3.2 m from line to line; the line at the kerb runs 0.3 m inside it. Fresh as far as the prison wall goes, worn under the trees. */
 const LANE = 3.2, DASH = 1, KERB = 0.3, WHITE = 'rgba(226,225,218,.82)', WORN = 'rgba(214,212,204,.5)';
 /** Where the line at the south kerb stops, by metres east: the mouth of the side road. */
@@ -11,7 +17,9 @@ const run = (pts, step, gap) => { const out = []; let s = 0; for (let i = 1; i <
 
 /** Takes the place as fromMap() gives it and adds what is drawn on top. */
 export function draw(P) {
-  P.marks = [];
+  P.marks = []; P.lids = [];
+  const line = P.roads.filter((R) => /^jail-\d$/.test(R.id)).flatMap((R) => R.pts.slice(1).map((q, i) => [R.pts[i], q])), alongRoad = (e, n) => { let best = Infinity, dir = null; for (const [i, [a, b]] of line.entries()) { const x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (x * x + y * y))), d = Math.hypot(a[0] + x * t - e, a[1] + y * t - n); if (d < best) { best = d; dir = i === line.length - 1 && t === 1 ? null : [x, y]; } } return dir; }; // null: past the end of what is built
+  for (const r of RECORDS) if (r.kind === 'drain' && r.state === 'seen') { const [e, n] = toMetres(r.lon, r.lat), s = r.width_m ? r : HIDDEN, dir = alongRoad(e, n); if (dir) P.lids.push({ e, n, kind: SHAPE(r), w: s.width_m, l: s.length_m, dir }); }
   for (const R of P.roads) {
     if (!/^jail-[1-5]$/.test(R.id)) continue; const pts = R.pts.map((p) => [p[0], p[1]]), worn = /^jail-[45]$/.test(R.id), put = (q, o) => P.marks.push({ k: 'paint', pts: q, w: 0.12, a: worn ? 0.6 : 0.95, c: worn ? WORN : WHITE, ...o });
     for (const d of [-LANE, 0, LANE]) for (const q of run(side(pts, d), DASH, DASH)) put(q);

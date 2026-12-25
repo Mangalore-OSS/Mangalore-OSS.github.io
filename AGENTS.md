@@ -222,6 +222,7 @@ A part never decides **where** something stands. That comes from your picture. N
 | Footpath of single tiles, sunk or broken | `tiles(k, A, B, { weak, holes })` | colours, bands | `src/route/shape.js` |
 | Kerb | `stones(k, pts, { gaps })`, `kerb(k, pts, { colors })` | worn stone, or painted blocks | `src/route/shape.js` |
 | Marks on the ground | `marks: [{ k, pts, w }]` | `joint` `crack` `drain` `paint` `silt` `stain` `patch` `break` `cover` | `src/route/ground.js` |
+| Drain grate, manhole lid | `lids: [{ e, n, kind, w, l, dir }]` | `grate` `plate` `round`; true to its size, on the road or on the footpath | `src/route/props.js` |
 | Street light | `lamps: [{ e, n, H, arm, double, warm }]` | height, arm, one or two heads | `src/route/props.js` |
 | Poles with their wires | `poles: [[e, n], ...]` | in the order of the wires | `src/route/props.js` |
 | Wall, fence, hedge, railing, gate | `walls`, `rails`, `gates` | height, thickness, stone, cap, fence, hedge | `src/route/props.js` |
