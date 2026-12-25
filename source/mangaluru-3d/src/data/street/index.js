@@ -7,6 +7,12 @@ import hampankatta from './hampankatta.json' with { type: 'json' };
 import clocktower from './clocktower.json' with { type: 'json' };
 import mgroad from './mgroad.json' with { type: 'json' };
 import maidan from './statebank-maidan.json' with { type: 'json' };
+import stand from './statebank-stand.json' with { type: 'json' };
+import balmatta from './balmatta.json' with { type: 'json' };
+import groundMgroad from './ground-mgroad.json' with { type: 'json' };
+import groundKsrao from './ground-ksrao.json' with { type: 'json' };
+import groundJyoti from './ground-jyoti.json' with { type: 'json' };
+import groundBunts from './ground-bunts.json' with { type: 'json' };
 import balmattacross from './balmattacross.json' with { type: 'json' };
 /** All records, with e and n in metres added (and to: the other end, for a stretch). */
-export const STREET = [court, courts, hampankatta, clocktower, mgroad, maidan, balmattacross].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });
+export const STREET = [court, courts, hampankatta, clocktower, mgroad, maidan, stand, balmatta, groundMgroad, groundKsrao, groundJyoti, groundBunts, balmattacross].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, ...(d.to && { to: toMetres(...d.to) }) }; });

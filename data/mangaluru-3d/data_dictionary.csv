@@ -2,7 +2,7 @@ layer,field,type,unit,required,allowed_values,meaning
 *,id,text,,yes,,Name of this thing for good. Never changed and never given to another thing.
 *,code_id,text,,no,,The id the app code uses for the same thing; only roads, buildings, floors, rooms and ways have one.
 *,name,text,,no,,Name on the sign or a plain description. No names of private persons.
-*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|hampan|clocktower|statebank|balmattacross|elsewhere,Part of the route: hampan = Hampankatta junction (being built); statebank = State Bank with bus stand and market streets (being built); balmattacross = Balmatta Cross Road below Jyoti Circle (being built); junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; elsewhere = in the city, but not on a street that is built yet.
+*,area,text,,yes,junction|bunts|krrwest|court|bishop|ksr|pvs|ornate|aloysius|lobo|jyoti|mgroad|courts|hampan|clocktower|statebank|balmatta|balmattacross|elsewhere,Part of the route: hampan = Hampankatta junction; clocktower = clock tower and the road to Hampankatta; statebank = State Bank with bus stand and market streets (lanes of the market being built); balmatta = Balmatta Road to Collector's Gate Circle (being built); junction = foot of Court Road; bunts = Bunts Hostel circle; krrwest = KRR Road by the hotel; court = Court Road over the hill; bishop = Bishop's House and KS Rao Road north; ksr = KS Rao Road and City Centre; lobo = Lobo Prabhu Court on Light House Hill Road; jyoti = Jyoti Circle with Light House Hill Road and Balmatta Road on both sides of it; mgroad = MG Road from PVS Circle to Lalbagh; courts = grounds of the District and Sessions Court on Court Road; balmattacross = Balmatta Cross Road from Jyoti Circle 150 m south-west; elsewhere = in the city, but not on a street that is built yet.
 *,kind,text,,yes,,What sort of thing it is inside this layer; the values are listed for each layer below.
 *,status,text,,yes,present|removed|proposed,present = it stands there. removed = it is gone or was never there; the line stays so that the id is not used again. proposed = only for files in proposals/.
 *,seen,text,,yes,yes|no|unknown,Has the thing itself been seen in a picture? no = it was filled in and may not exist. unknown = the code does not say.
@@ -77,7 +77,7 @@ road-humps,seen_on,text,,yes,,"Date of the picture, not the day of looking."
 road-humps,looked,date,,yes,,The day the picture was looked at.
 road-humps,source,text,,yes,,Link that opens the picture.
 road-humps,basis_position,text,,yes,measured|estimated,measured = sighted from two places; estimated = judged from one picture.
-street-things,kind,text,,yes,parking-place|overhead-wires|footpath-width|advert|road-marking|building-age|drain|ground|street-furniture|access-aid,"parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with. street-furniture: a small fixed thing for everybody, one record each. access-aid: what helps somebody who walks badly, sees badly or uses a wheelchair."
+street-things,kind,text,,yes,parking-place|overhead-wires|footpath-width|advert|road-marking|building-age|drain|ground|street-furniture|access-aid,"parking-place: a place where vehicles are parked or may park. overhead-wires: wires over the street, from pole to pole. footpath-width: one reading of how wide the walk is, across it. advert: a poster, banner or board that advertises. road-marking: paint or studs on the road, except crossings and humps. building-age: a year that can be read on a building. drain: a drain, grate or manhole. ground: what a stretch of ground is laid with. street-furniture: benches, bins, bollards, railings, cabinets and the like. access-aid: what helps people who walk badly or see badly."
 street-things,road,text,,yes,,Road it lies on or beside.
 street-things,what,text,,yes,,"Where it is and what it looks like, in plain words."
 street-things,name,text,,no,,"building-age: the name of the building, as written on it. Leave it out if it is the name of a shop or of a private person."
@@ -88,7 +88,13 @@ street-things,seen_count,number,,no,0 to 400,parking-place: how many stood there
 street-things,spaces,number,,no,1 to 5000,"parking-place: how many fit. Counted if bays are painted, else worked out from the length."
 street-things,basis_spaces,text,,no,counted|estimated,parking-place: how spaces is known.
 street-things,wires,text,,no,few|many|tangle,"overhead-wires: few = up to about five; many = more, still in order; tangle = bundles and loops."
-street-things,width_m,number,m,no,0.05 to 30,"footpath-width: from the kerb to the wall. drain: across the opening, the grate or the lid; for a round lid its diameter. street-furniture, access-aid: how wide it is."
+street-things,width_m,number,m,no,0.1 to 30,"footpath-width: from the kerb to the wall. drain: across the opening, the grate or the lid; for a round lid its diameter. street-furniture, access-aid: how wide it is."
+street-things,length_m,number,m,no,0.05 to 500,"drain, street-furniture, access-aid: how long it is."
+street-things,height_m,number,m,no,0 to 10,"street-furniture, access-aid: how high it is, or how high the step is that a ramp takes away."
+street-things,basis_size,text,,no,measured|estimated,How the sizes are known. measured = worked out from two pictures or read against something of known size.
+street-things,lid,text,,no,round|square|slabs|none,drain: shape of the cover. slabs = concrete plates in a row.
+street-things,carries,text,,no,rainwater|sewage|stream|water-supply|telephone|electricity|not-seen,"drain: what runs in it or what the lid belongs to, only if one can see or read it on the lid. Otherwise not-seen."
+street-things,item,text,,no,bench|bin|bollard|railing|hydrant|cabinet|water-tap|post-box|notice-board|kerb-ramp|tactile-paving|handrail,"street-furniture: bench to notice-board. access-aid: kerb-ramp, tactile-paving or handrail."
 street-things,clear_m,number,m,no,0 to 30,footpath-width: what is left to walk on at the narrowest spot there.
 street-things,blocked_by,text,,no,,"footpath-width: what stands in the way: pole, goods, parked bikes."
 street-things,languages,text,,no,,"advert: languages on the board: Kannada, English."
@@ -97,13 +103,6 @@ street-things,marking,text,,no,lane-line|edge-line|stop-line|arrow|word|parking-
 street-things,year,number,,no,1500 to 2100,building-age: the year as written.
 street-things,read_from,text,,no,painted|carved|board|record,"building-age: where the year stands. record = not on the building but in a source, which source then links to. Never a guess from the style."
 street-things,form,text,,no,open|covered|grate|manhole|culvert,drain: which sort. An open one that people can step into is also an open-drain in road-damage.
-street-things,item,text,,no,bench|bin|bollard|railing|hydrant|cabinet|water-tap|post-box|notice-board|kerb-ramp|tactile-paving|handrail,"street-furniture: bench to notice-board. access-aid: kerb-ramp, tactile-paving or handrail."
-street-things,lid,text,,no,round|square|slabs|none,drain: shape of the cover. slabs = concrete plates in a row.
-street-things,length_m,number,m,no,0.05 to 3000,"drain, street-furniture, access-aid: how long it is. For a drain along a street give both ends (to) as well."
-street-things,depth_m,number,m,no,0 to 10,"drain: how deep an open one is, only if a picture shows its floor."
-street-things,height_m,number,m,no,0 to 10,"street-furniture, access-aid: how high it is, or how high the step is that a ramp takes away."
-street-things,carries,text,,no,rainwater|sewage|stream|water-supply|telephone|electricity|not-seen,"drain: what runs in it or what the lid belongs to, only if one can see or read it on the lid. Otherwise not-seen."
-street-things,basis_size,text,,no,measured|estimated,How the sizes are known. measured = worked out from two pictures or read against something of known size.
 street-things,surface,text,,no,asphalt|concrete|pavers|tiles|laterite|gravel|earth|sand|grass,ground: what one stands on.
 street-things,condition,text,,no,good|worn|broken|blocked|not-seen,"road-marking, drain, ground: its state. blocked: a drain filled with soil or rubbish."
 street-things,seen_on,text,,yes,,"Date of the picture, not the day of looking."

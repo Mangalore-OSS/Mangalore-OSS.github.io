@@ -13,6 +13,11 @@ export function box(w, h, d) {
   for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const k = f * 4 + i; u.setXY(k, u.getX(k) * S[f][0], u.getY(k) * S[f][1]); }
   return g;
 }
+/** How a tube or a cylinder is wound, [rows, sides, caps], for its version from afar (src/fine.js); 0 for every other shape. */
+const gridOf = (q) => { const a = q.parameters; if (!a) return 0; const t = q.type === 'TubeGeometry' && !a.closed, R = t ? a.tubularSegments : q.type === 'CylinderGeometry' ? a.heightSegments : 0, S = a.radialSegments, caps = t || a.openEnded ? 0 : (a.radiusTop > 0) + (a.radiusBottom > 0); return R && q.index.count === R * S * 6 + caps * S * 3 ? [R, S, caps && (a.radiusTop > 0 ? 1 : 0) + (a.radiusBottom > 0 ? 2 : 0)] : 0; };
+/** What stands on the same `side` x `side` metres of ground becomes one mesh, so that what lies beside or behind the picture, or outside the shadows, is not drawn. Only for a material with many triangles: every mesh more is a draw call more, once for the picture and once for the shadows. */
+const MANY = 45000; // corners in the list, three to a triangle
+const lots = (L, side) => { if (!side || L.reduce((s, q) => s + q.index.count, 0) < MANY) return [L]; const M = new Map(); for (const q of L) { const P = q.attributes.position.array, k = Math.floor(P[0] / side) + ',' + Math.floor(P[2] / side); if (M.has(k)) M.get(k).push(q); else M.set(k, [q]); } return [...M.values()]; };
 export class Kit {
   constructor(mats) { this.mats = mats; this.bins = {}; this.m = new THREE.Matrix4(); }
   frame(e = 0, h = 0, n = 0, yaw = 0) { this.m = new THREE.Matrix4().makeRotationY(yaw).setPosition(e, h, -n); return this; }
@@ -42,7 +47,7 @@ export class Kit {
   }
   build(scene, layer, opt) { for (const _ of this.steps(scene, layer, opt)) void _; }
   /** One material at a time, with a pause after each. */
-  *steps(scene, layer, opt) { for (const k in this.bins) { if (!this.mats[k]) throw new Error(`there is no material called "${k}"`); const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const g = mergeGeometries(this.bins[k]); let at = 0; g.userData = { pieces: this.bins[k].map((q) => { const v = at; at += q.index.count; return v; }) }; const m = new THREE.Mesh(g, mat); { let v = 0; for (const q of this.bins[k]) { const n = q.attributes.position.count, t = q.userData.tag; if (t) { const l = t.parts[t.parts.length - 1]; if (l && l.mesh === m && l.start + l.count === v) l.count += n; else t.parts.push({ mesh: m, start: v, count: n }); } v += n; } } m.userData.solid = 'kit'; m.userData.mat = k; scene.add(place(m, layer, opt)); yield null; } this.bins = {}; }
+  *steps(scene, layer, opt, lot = 0) { for (const k in this.bins) { if (!this.mats[k]) throw new Error(`there is no material called "${k}"`); const mat = this.mats[k].clone(); mat.userData = { ...this.mats[k].userData }; const all = this.bins[k]; for (const L of lots(all, lot)) { const g = mergeGeometries(L); let at = 0; g.userData = { pieces: L.map((q) => { const v = at; at += q.index.count; return v; }), grids: L.map(gridOf), ...(L === all ? {} : { share: L.length / all.length }) }; const m = new THREE.Mesh(g, mat); { let v = 0; for (const q of L) { const n = q.attributes.position.count, t = q.userData.tag; if (t) { const l = t.parts[t.parts.length - 1]; if (l && l.mesh === m && l.start + l.count === v) l.count += n; else t.parts.push({ mesh: m, start: v, count: n }); } v += n; } } m.userData.solid = 'kit'; m.userData.mat = k; scene.add(place(m, layer, opt)); yield null; } } this.bins = {}; }
 }
 
 /** Wall that follows the ground along a polyline. o: {top(i,s,e,n) absolute height, base(e,n), thick, mat, color} */

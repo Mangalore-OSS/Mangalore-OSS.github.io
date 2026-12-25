@@ -11,6 +11,7 @@
 // [team]  .../2026/06/DSC_0045, 0037, 0021 .jpg (June 2026): colours of the arcade close up.
 import { terrainHeight, groundHeight } from '../terrain.js';
 import { AREAS as PU } from './aloysius.pu.data.js';
+import { AREAS as BACK, POOLSIDE } from './aloysius.out.data.js';
 import { AREAS as CHAPEL, CLEAR as C1 } from './aloysius.chapel.data.js';
 import { AREAS as XAVIER, CLEAR as C2 } from './aloysius.xavier.data.js';
 import { AREAS as HILL, CLEAR as C3 } from './aloysius.hill.data.js';
@@ -25,7 +26,7 @@ export const TOP = [[-25, -52], [3, -52], [15, -49.5], [24, -45.6], [43, -40], [
 /** Metres from the level top: 0 on it. */
 export const beyond = (e, n) => { const [x, y] = local(e, n); if (inside(TOP, x, y)) return 0; let d = 1e9; for (let i = 0; i < TOP.length; i++) { const a = TOP[i], b = TOP[(i + 1) % TOP.length], u = b[0] - a[0], v = b[1] - a[1], q = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v))); d = Math.min(d, Math.hypot(a[0] + u * q - x, a[1] + v * q - y)); } return d; };
 /** Ground with its own height, part by part. d and h take s, t where st is set, else e, n. */
-const GROUND = { school: PU.map((a) => ({ ...a, st: true })), chapel: CHAPEL, xavier: XAVIER, hill: HILL, road: ROAD }, ALL = Object.values(GROUND).flat();
+const GROUND = { school: [...PU, ...BACK].map((a) => ({ ...a, st: true })), chapel: CHAPEL, xavier: [...POOLSIDE, ...XAVIER], hill: HILL, road: ROAD }, ALL = Object.values(GROUND).flat();
 /** Metres outside the walls of Court Road, where it climbs below the high school: 0 on the road and its footpaths, 99 far away. The campus ends at that wall; its own height eases out over the last WALL metres before it. */
 const WALL = 6, street = (e, n) => { if (e < -215 || e > -60 || n < -125 || n > -30) return 99; const { r } = courtFrame(e, n); return Math.max(0, r < 0 ? EDGE.wallL - 0.25 - r : r - EDGE.pathR - 0.5); };
 const blend = (k, h, base) => (k >= 1 ? base : h + (base - h) * k * k * (3 - 2 * k));

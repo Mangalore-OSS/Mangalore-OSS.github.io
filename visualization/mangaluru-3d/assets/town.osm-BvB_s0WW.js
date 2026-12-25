@@ -1,0 +1,1 @@
+import{t as e}from"./town-CE641JL5.js";function t(t){let n=[];for(let r of t.buildings||[]){let t=Array.isArray(r)?r.slice(1):r.p,i=Array.isArray(r)?r[0]:r.l,a=!Array.isArray(r)&&!!r.k,o=[];for(let n=0;n+1<t.length;n+=2)o.push([t[n]+e[0],t[n+1]+e[1]]);o.length>2&&n.push({p:o,l:a?i:0,known:a,kind:r.t||r.c||``})}return n}export{t as read};

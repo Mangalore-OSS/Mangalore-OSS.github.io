@@ -1,15 +1,7 @@
-// Two palms-by-numbers that the common list (src/flora/species.js) does not have yet: the sealing-wax palm in the planter of the hotel on MG Road, and the banana.
-// They stand here in the same form as in the common list, so src/flora/palm.js grows them like every other palm; the entries can be moved there word for word.
+// The banana as numbers, in the same form as the palms of the common list (src/flora/species.js), so that src/flora/palm.js grows it like a palm; it is none, therefore it stands here.
+// The sealing-wax palm in the planter of the hotel stood here too; it is in the common list now.
 import { PALMS } from '../flora/species.js';
 
-/** Cyrtostachys renda: thin green stems in a clump, a scarlet sleeve under each crown, few stiff leaves that stand up and arch only a little. */
-export const SEALING = {
-  name: 'Cyrtostachys renda', common: 'Sealing-wax palm, lipstick palm',
-  leaves: [6, 9], L: [1.05, 1.35], half: 0.31, pairs: 23, open: [0.92, 0.36], blade: 25, green: [[94, 112], [40, 54], [20, 34]], stalk: 0.12,
-  bend: [0.14, 0.36, 0.62], tilt: [0.1, 0.98], fold: [[-0.55, -0.3], [-0.4, -0.12], [-0.2, 0.1]],
-  trunk: { foot: 0.042, r: 0.034, top: 0.029, rise: 0.15, tone: ['#7f9457', '#8b9c62', '#73874f'], scar: 0, rings: '#d3d2b0', gap: [0.13, 0.24] }, sheath: { L: 0.76, r: 0.041, tone: '#c4202b' }, dead: [0, 1], spathes: [0, 0],
-  seen: [{ at: 'MG Road, planter of the hotel north of the panelled house', imagery: '2025-05', looked: '2026-12-23', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=MtPNoL9DK-isJXSEC5xUEA&heading=58&pitch=5&fov=60', what: 'clumps along the wall for about 14 m, 3 to 5 m high, stems 5 to 8 cm thick, scarlet sleeve of 0.6 to 0.9 m, stiff leaves of 1 to 1.3 m with 20 to 25 pairs of leaflets' }],
-};
 /** Banana as a palm in numbers: a thick soft stem and few very large leaves whose blade is torn along the veins into strips that nearly touch. */
 export const BANANA = {
   name: 'Musa', common: 'Banana', kannada: 'ಬಾಳೆ',
@@ -18,4 +10,8 @@ export const BANANA = {
   trunk: { foot: 0.13, r: 0.1, top: 0.07, rise: 0.3, tone: ['#8c9156', '#7a7d4a', '#9a8d5c'], scar: 0 }, dead: [1, 2], spathes: [0, 0],
   seen: [{ at: 'MG Road, west wall south of Empire Mall', imagery: '2025-05', looked: '2026-12-24', link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=mtROhuuSBILT_YeHE9YJGA&heading=215&pitch=0&fov=60', what: 'about 3.5 m high, very large torn leaves' }],
 };
-PALMS.sealing ||= SEALING; PALMS.musa ||= BANANA;
+PALMS.musa ||= BANANA;
+
+/** Palm before the convention centre, kind not settled: short crown about 4 m wide on a thin stem, a long skirt of dead leaves hanging under it. */
+PALMS.skirted ||= { ...PALMS.coconut, name: 'palm, kind not settled', common: 'Palm with a skirt of dead leaves', kannada: '', tulu: '', leaves: [15, 19], L: [2.1, 2.6], half: 0.55, pairs: 60, tilt: [0.05, 1.45], nuts: null, spathes: [0, 1], dead: [7, 10], trunk: { ...PALMS.coconut.trunk, foot: 0.17, r: 0.12, top: 0.1 },
+  seen: [{ at: 'MG Road, garden of the convention centre', imagery: '2025-05', looked: '2026-12-24', what: 'seen from (-501.1, 497.1) looking 283' }] };

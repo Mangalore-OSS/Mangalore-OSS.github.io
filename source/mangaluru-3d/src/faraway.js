@@ -1,13 +1,13 @@
-// What stands far off is drawn with less. Three things, all by how far away they are, none of them within 150 m:
-//  - the ground: beyond 150 m one larger square stands for up to 64 small ones where it is flat to 3 cm and the road runs straight through it, beyond 400 m where it is flat to 10 cm (userData.grid, from src/route/ground.js and src/ground.js);
+// What stands far off is drawn with less. Three things, all by how far away they are, none of them within 150 m at the level full (below it the ground from 36 m on):
+//  - the ground: beyond that one larger square stands for up to 64 small ones where it is flat to 3 cm and the road runs straight through it, beyond 400 m where it is flat to 10 cm (userData.grid, from src/route/ground.js and src/ground.js);
 //  - the light versions of streets and places (src/light.js): bits narrower than a pixel at that distance are left out, the way src/fine.js does it for the streets that stand in full;
 //  - small things that lie in one part of the city only, gravel, litter, kerb stones: not drawn from further off than `userData.within` metres.
 // Knows nothing about the city. For computers; phones have their own thrift (src/lean.js). Not used while something is baked from the scene.
 import * as THREE from 'three';
-import { flatten } from './lean.js';
+import { flatten, RICH } from './lean.js';
 import { widthOf } from './fine.js';
 
-const LEVELS = [[150, 0.03], [400, 0.1]], EASE = 12, BUDGET = 3; // metres from the edge of a tile and how flat; metres back before it changes again; milliseconds a picture for working out new lists
+const FULL = [[150, 0.03], [400, 0.1]], LESS = [[36, 0.03], [400, 0.1]], EASE = 12, BUDGET = 3; // metres from the edge of a tile and how flat, at the level full and below it; metres back before it changes again; milliseconds a picture for working out new lists
 const small = (list, corners) => new THREE.BufferAttribute(corners < 65536 ? Uint16Array.from(list) : Uint32Array.from(list), 1);
 
 /** Corners for a grid of ground with fewer triangles. The edge of the grid keeps every corner, so neighbours always fit. */
@@ -36,7 +36,7 @@ export class Faraway {
     for (const t = performance.now(); this.todo.length && performance.now() - t < BUDGET;) this.todo.shift()();
   }
   look() {
-    const e = this.eye.x, n = -this.eye.z, y = this.eye.y, off = ([a, b, c, d]) => Math.hypot(Math.max(0, a - e, e - b), Math.max(0, c - n, n - d)); this.todo.length = 0; const jobs = [];
+    const e = this.eye.x, n = -this.eye.z, y = this.eye.y, off = ([a, b, c, d]) => Math.hypot(Math.max(0, a - e, e - b), Math.max(0, c - n, n - d)); this.todo.length = 0; const jobs = [], LEVELS = RICH.on ? FULL : LESS;
     for (const o of this.scene.children) {
       const U = o.userData;
       if (U.grid) { const d = off(U.grid.box) * this.zoom, now = U.level || 0; let k = 0; while (k < LEVELS.length && d > LEVELS[k][0] + (k >= now ? EASE : 0)) k++; if (k !== now || (k && U.made !== o.geometry.attributes.position.version)) jobs.push([d, () => this.ground(o, k)]); }
@@ -47,7 +47,7 @@ export class Faraway {
   }
   ground(o, k) {
     const U = o.userData, g = o.geometry, v = g.attributes.position.version; if (U.made !== v || !U.lists) { U.lists = [U.lists?.[0] || g.index]; U.made = v; } // a place that opened has pressed the ground down: work it out anew
-    U.lists[k] ||= coarse(g, U.grid, LEVELS[k - 1][1]); if (g.index !== U.lists[k]) g.setIndex(U.lists[k]); U.level = k;
+    U.lists[k] ||= coarse(g, U.grid, FULL[k - 1][1]); if (g.index !== U.lists[k]) g.setIndex(U.lists[k]); U.level = k;
   }
   thin(m, d) { const { ends, widths } = m.userData.bits, w = Math.max(0, d) * this.px * 2 * 0.577 / this.high; let a = 0, b = widths.length; while (a < b) { const q = (a + b) >> 1; if (widths[q] >= w) a = q + 1; else b = q; } m.geometry.setDrawRange(0, a ? ends[a - 1] : 0); }
   /** px: thinnest thing still drawn, in pixels; high: height of the picture in pixels. */
