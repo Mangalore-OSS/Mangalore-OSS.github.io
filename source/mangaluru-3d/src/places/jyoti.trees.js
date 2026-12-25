@@ -11,5 +11,5 @@ export const SHAPES = {
   /** Trees on the bank behind the stone wall of the college (L3 headings 65, 245 and 335): thin trunks, the crowns run together above the wall and reach a little over the footpath; nothing hangs below 5 m. */
   bank: { r: 0.22, fork: 5.4, leaf: 'broad', size: 1.2, density: 3.4, twigs: 8, tone: 0.8, bark: '#7b6c5b', crown: [[0, 9.8, 0.8, 3.7, 2.9], [2.8, 8.2, 0.4, 2.9, 2.3], [-2.8, 8.4, 0.6, 2.9, 2.3], [0.3, 7.7, -1.2, 2.5, 1.9]] },
 };
-/** Draws a tree by its outline, or by its species where `plant` names one (H metres to the top, W crown radius). */
-export function own(P, t) { if (t.plant) return P.plant(t.plant, t.e, t.n, t.H, { W: t.W }); const S = SHAPES[t.shape], q = t.s2 || 1; return P.tree(t.e, t.n, q === 1 ? S : { ...S, r: S.r * q, fork: S.fork * q, crown: S.crown.map((c) => c.map((v) => v * q)) }); }
+/** Draws a tree by its outline (a name in SHAPES, or an outline of the place's own), or by its species where `plant` names one (H metres to the top, W crown radius). */
+export function own(P, t) { if (t.plant) return P.plant(t.plant, t.e, t.n, t.H, { W: t.W }); const S = t.shape.crown ? t.shape : SHAPES[t.shape], q = t.s2 || 1; return P.tree(t.e, t.n, q === 1 ? S : { ...S, r: S.r * q, fork: S.fork * q, crown: S.crown.map((c) => c.map((v) => v * q)) }); }
