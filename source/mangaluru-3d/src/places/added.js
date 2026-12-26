@@ -3,9 +3,11 @@
 //   export const ADDED = [corner].map(fromMap);
 import { fromMap } from './frommap.js';
 import { withStreet } from './milagres/street.js';
+import { withRoad } from './theresa/street.js';
 import balmattacross from './balmattacross/place.json' with { type: 'json' };
 import milagres from './milagres/place.json' with { type: 'json' };
 import bejaikapikad from './bejaikapikad/place.json' with { type: 'json' };
 import kapikadroad from './kapikadroad/place.json' with { type: 'json' };
+import theresa from './theresa/place.json' with { type: 'json' };
 
-export const ADDED = [fromMap(balmattacross), withStreet(fromMap(milagres)), ...[bejaikapikad, kapikadroad].map(fromMap)];
+export const ADDED = [fromMap(balmattacross), withStreet(fromMap(milagres)), ...[bejaikapikad, kapikadroad].map(fromMap), withRoad(fromMap(theresa))];
