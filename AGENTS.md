@@ -218,12 +218,15 @@ A part never decides **where** something stands. That comes from your picture. N
 | Palm | `P.palm(e, n, height, lean, leafLength, leaves, kind)` | `coconut` `areca` `royal` `cane` | `src/flora/species.js` |
 | Leafy tree, by species | `P.plant(kind, e, n, height, { W, lean })` | `rain` `gulmohar` `copperpod` `mango` `jackfruit` `mast` `badam` | `src/flora/species.js` |
 | Leafy tree, species not known | `P.grow(kind, e, n, size)` | `broad` `fine` `tall` | `src/plantkit.js` |
-| Bush, tuft of grass | `P.shrub(e, n, radius, leaf)`, `P.tuft(e, n, size)` | leaf `broad` `fine` | `src/plantkit.js` |
+| Bush, tuft of grass | `P.shrub(e, n, radius, leaf)`, `P.tuft(e, n, size)`; `tufts: [{ e, n, s }]` in a place | leaf `broad` `fine` | `src/plantkit.js`, `src/route/build.js` |
 | Plant in a pot or a bed | `pot(k, P, x, y, z, size)`, `bush(P, e, y, n, radius)` | | `src/route/parts.js`, `src/route/shape.js` |
 | Footpath, kerb, divider along a road | `foot`, `edge`, `median` of the road | material, width, height, gaps | `src/route/props.js` |
 | Footpath of single tiles, sunk or broken | `tiles(k, A, B, { weak, holes })` | colours, bands | `src/route/shape.js` |
 | Kerb | `stones(k, pts, { gaps })`, `kerb(k, pts, { colors })` | worn stone, or painted blocks | `src/route/shape.js` |
 | Marks on the ground | `marks: [{ k, pts, w }]` | `joint` `crack` `drain` `paint` `silt` `stain` `patch` `break` `cover` | `src/route/ground.js` |
+| Drain grate, manhole lid | `lids: [{ e, n, kind, w, l, dir }]` | `grate` `plate` `round`; true to its size, on the road or on the footpath | `src/route/props.js` |
+| Bollard | `bollards: [{ e, n, h, w }]` | height, width; three rings under the cap | `src/route/props.js` |
+| Metal box for wires or meters | `cabinets: [{ e, n, w, d, h, up, deg, x, z }]` | size, how high it hangs, where the door faces; `open`; `mast` = height of the steel mast it hangs on | `src/route/props.js` |
 | Street light | `lamps: [{ e, n, H, arm, double, warm }]` | height, arm, one or two heads | `src/route/props.js` |
 | Poles with their wires | `poles: [[e, n], ...]` | in the order of the wires | `src/route/props.js` |
 | Wall, fence, hedge, railing, gate | `walls`, `rails`, `gates` | height, thickness, stone, cap, fence, hedge | `src/route/props.js` |
