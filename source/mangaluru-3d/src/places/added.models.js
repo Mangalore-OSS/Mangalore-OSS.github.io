@@ -7,5 +7,6 @@ import * as lalbaghbejai from './lalbaghbejai/build.js';
 import * as bejaikavoor from './bejaikavoor/build.js';
 import * as bejaijunction from './bejaijunction/build.js';
 import * as stationroad from './stationroad/build.js';
+import * as kapikadnorth from './kapikadnorth/build.js';
 
-export const ADDED_MODELS = { ...balmattacross, ...milagres, ...bejaikapikad, ...kapikadroad, ...lalbaghbejai, ...bejaikavoor, ...bejaijunction, ...stationroad };
+export const ADDED_MODELS = { ...balmattacross, ...milagres, ...bejaikapikad, ...kapikadroad, ...lalbaghbejai, ...bejaikavoor, ...bejaijunction, ...stationroad, ...kapikadnorth };
