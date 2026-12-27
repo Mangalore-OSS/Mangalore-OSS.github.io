@@ -9,6 +9,8 @@ export class Background {
   constructor() { this.jobs = []; this.done = 0; this.slow = 0; this.worst = 0; }
   /** job: a generator. each(value) gets whatever it yields that is not null; end() runs when it is finished. Jobs run one after the other. */
   add(name, job, { each, end, weight = 1 } = {}) { this.jobs.push({ name, job, each, end, weight, seed: 7 }); return this; }
+  /** The same, but before everything else that waits. */
+  first(name, job, o) { this.add(name, job, o); this.jobs.unshift(this.jobs.pop()); return this; }
   get busy() { return this.jobs.length > 0; }
   /** One pause to pause step of the first job. Returns false when nothing is left. */
   step() { const J = this.jobs[0]; if (!J) return false; const outer = getSeed(); setSeed(J.seed); let r; try { r = J.job.next(); if (!r.done && r.value) J.each?.(r.value); } finally { J.seed = getSeed(); setSeed(outer); } if (r.done) { this.jobs.shift(); this.done += J.weight; J.end?.(); } return this.jobs.length > 0; }

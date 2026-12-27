@@ -132,6 +132,11 @@ export function driver({data:{world},get}) {
       api.looking=false;
     },
     get route(){return route;},
+    // Could one stand here without touching a wall, a vehicle or a person?
+    free({e,n,h}){
+      const b=own(e,n,h);
+      return !(wall(e,n)||hits(b)||limits.hit(b,b)||parked.some(q=>overlap(q,b))||nearby.some(q=>overlap(q,b)));
+    },
     place({e,n,h}){reset();Object.assign(me,{e,n,h});checkStart=true;},
     step(input,dt){
       if(api.looking&&!input.x&&!input.y)return;

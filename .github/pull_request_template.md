@@ -25,4 +25,4 @@
 - [ ] I checked the values against their sources myself.
 - [ ] No private names, faces, phone numbers or number plates, and no copied pictures.
 - [ ] Invented things are only in the game.
-- [ ] I may give this away under the MIT licence, or I wrote which part has other terms.
+- [x] This goes out under the MIT licence. Sending it in means yes, so this box is ticked already. If a part is not mine or has other terms, I wrote above which one.

@@ -105,6 +105,19 @@ export async function follow({local,path,files,fetchPiece,put,play,view,stats,fi
       tasks.delete(name);
     }
   }
+  // How much of the ground and the houses within 60 m of a place is there,
+  // near or far version, 0 to 1. The map of the whole city waits for it.
+  play.share=(e,n)=>{
+    let all=0,there=0;
+    for(const [name,E,N,r,kind] of places){
+      if(Math.hypot(Math.max(0,Math.abs(E-e)-r),Math.max(0,Math.abs(N-n)-r))>60)continue;
+      const far='far-'+name;
+      if(kind==='floor'?!files[name]:!files[name]&&!files[far])continue;
+      all++;
+      if(view.has(name)||view.has(far)||failed.has(name)&&(!files[far]||failed.has(far)))there++;
+    }
+    return all?there/all:1;
+  };
   function tick(){
     if(document.hidden)return;
     const {e,n,h}=play.me,x=Math.sin(h),y=Math.cos(h);

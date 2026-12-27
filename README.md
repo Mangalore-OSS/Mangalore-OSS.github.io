@@ -79,7 +79,7 @@ The model alone does not get work in. For a 3D place, also send:
 3. No names, faces, phone numbers or number plates of private people. No insides of schools, offices or homes unless they agreed.
 4. No copied photos, videos or map pictures, only links to them. Do not let an agent collect data from Google Maps or Street View in bulk.
 5. One pull request for one street, one dataset or one change to the game.
-6. What you send goes out under the same MIT licence. Send only what is yours to give, and say so if a part has other terms.
+6. What you send goes out under the same MIT licence: sending it in means that you agree. Send only what is yours to give, and say so if a part has other terms.
 
 ### How to send a pull request
 

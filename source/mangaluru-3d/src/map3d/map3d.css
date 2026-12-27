@@ -10,7 +10,7 @@
 .m3-mix{position:absolute;right:max(28px,env(safe-area-inset-right));top:84px;display:grid;justify-items:end;gap:2px;font-size:14px}.m3-mix[hidden]{display:none}.m3-mix button{padding:6px 0}
 .m3-views{position:absolute;left:50%;bottom:max(36px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:clamp(10px,2.4vw,42px)}.m3-views button{display:grid;justify-items:center;gap:4px;min-width:64px;padding:4px 0;color:var(--faint);font-size:12.5px;font-weight:500;white-space:nowrap}.m3-views button:hover{color:var(--quiet)}.m3-views button[aria-checked=true]{color:var(--ink)}.m3-views svg{width:26px;height:26px}
 .m3 svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.m3-names :is(button,span){position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:500;opacity:0;pointer-events:none;color:hsla(40,14%,88%,.92);transition:opacity .25s,color .18s}.m3-names .on{opacity:1}.m3-names button.on{pointer-events:auto}.m3-names button:hover{color:hsla(42,90%,72%,1)}
+.m3-names :is(button,span){position:absolute;left:0;top:0;white-space:nowrap;font-size:12px;font-weight:500;opacity:0;pointer-events:none;color:hsla(40,14%,88%,.92);text-shadow:0 0 2px hsla(220,30%,5%,1),0 0 3px hsla(220,30%,5%,1),0 0 5px hsla(220,30%,5%,1),0 0 8px hsla(220,30%,5%,.9),0 0 12px hsla(220,30%,5%,.8);transition:opacity .25s,color .18s}.m3-names .on{opacity:1}.m3-names button.on{pointer-events:auto}.m3-names button:hover{color:hsla(42,90%,72%,1)}
 .m3-me{position:absolute;left:-8px;top:-10px;width:16px;height:20px;background:var(--ink);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%);transform-origin:8px 10px}.m3-me[hidden]{display:none}
 .m3-card{position:absolute;left:50%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 78px);transform:translateX(-50%);width:min(430px,calc(100vw - 40px));text-align:center}.m3-card h2{margin:0;font-size:17px;font-weight:600;line-height:1.3;color:hsl(var(--c))}.m3-card p{margin:3px 0 0;color:var(--ink)}.m3-card p+p{color:var(--quiet)}.m3-card a{display:inline-block;margin-top:7px;color:hsla(42,90%,72%,1)}.m3-card a:hover{color:var(--ink)}
 .m3 footer{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));font-size:11px;color:var(--faint)}.m3 footer a:hover{color:var(--ink)}
@@ -18,3 +18,22 @@
 @media (prefers-reduced-motion:reduce){.m3,.m3 *{transition:none!important}}
 /* eight questions do not fit side by side on a phone: the row is pushed with the finger */
 @media (max-width:900px){.m3-views{left:0;right:0;transform:none;gap:4px;padding:0 14px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.m3-views::-webkit-scrollbar{display:none}.m3-views button{flex:none;min-width:78px;scroll-snap-align:center}}
+/* names of whole areas, for high up */
+.m3-names .far{font-size:14px;font-weight:600;color:var(--ink)}
+/* the pin and the question. The pin's point is the place; it drops softly once */
+.m3-pin{position:absolute;left:-19px;top:-34px;width:38px;height:38px;pointer-events:none;color:hsla(42,90%,72%,1)}.m3-pin[hidden]{display:none}.m3-pin.no{color:var(--quiet)}.m3 .m3-pin svg{display:block;width:100%;height:100%;stroke-width:1.6;filter:drop-shadow(0 2px 5px var(--dark))}.m3-pin svg path{fill:hsla(220,16%,7%,.94)}.m3-pin svg circle{fill:currentColor;stroke:none}
+.m3-pin.drop svg{animation:m3-drop .46s cubic-bezier(.2,.75,.3,1) both}@keyframes m3-drop{from{opacity:0;transform:translateY(-22px)}60%{opacity:1}}
+.m3-go{position:absolute;left:0;top:0;z-index:2;min-width:184px;max-width:290px;padding:15px 20px 8px;border-radius:20px;background:hsla(220,14%,11%,.97);box-shadow:0 8px 30px hsla(220,30%,2%,.6);text-align:center;text-shadow:none;animation:m3-in .2s ease-out}@keyframes m3-in{from{opacity:0}}.m3-go[hidden],.m3-wait[hidden]{display:none}
+.m3-go h2{margin:0;font-size:15.5px;font-weight:600;line-height:1.3;text-wrap:balance}.m3-go p{margin:2px 0 0;color:var(--quiet)}.m3-go strong{display:block;margin-top:9px;font-size:14px;font-weight:500}.m3-go div{display:flex;justify-content:center;gap:10px;margin-top:1px}
+.m3-go div button{min-width:76px;height:44px;text-align:center;font-size:15px;color:var(--quiet)}.m3-go div .yes{font-weight:600;color:hsla(42,90%,72%,1)}@media(hover:hover){.m3-go div button:hover{color:var(--ink)}}.m3-go:not(:has(div)){padding-bottom:15px}
+/* on the way down everything else steps back */
+.m3 :is(header,.m3-top,.m3-views,.m3-mix,footer){transition:opacity .3s}.m3.leaving :is(header,.m3-top,.m3-views,.m3-mix,footer){opacity:0;pointer-events:none}.m3.leaving :is(header,.m3-top,.m3-views,.m3-mix,footer) *{pointer-events:none}
+.m3-wait{position:absolute;left:0;right:0;bottom:max(12vh,80px);text-align:center;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;pointer-events:none;animation:m3-in .4s ease-out}
+/* the last picture of the map lies over the street and gives way to it */
+.m3-veil{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;transition:opacity .9s ease-in-out}.m3-veil.gone{opacity:0}
+@media (max-width:700px){.m3-go{left:14px;right:14px;top:auto;bottom:calc(max(24px,env(safe-area-inset-bottom)) + 70px);max-width:none;padding:14px 20px 8px}.m3-go div button{min-width:110px;height:48px}.m3-names .far{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.m3-pin.drop svg,.m3-go,.m3-wait{animation:none}}
+/* what the street offers waits until the map is shut */
+body:has(.m3.on) .town-get{visibility:hidden}
+/* The map is drawn on the city's own canvas, below everything else: what the race writes on the screen waits meanwhile. */
+body:has(.m3.on) :is(.race,.town-get){visibility:hidden}

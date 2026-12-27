@@ -191,7 +191,29 @@ export async function start({path,manifest,screen,initial,pending,race:timed}) {
       interior(kind,token);
     }catch(error){if(token===selection)screen.unavailable(error);}
   }
-  const {ui,race,update}=drivingUI({choose,screen,canvas,play,view,world:pieces[0].data.world,stats,refresh:refreshView});
+  // The map of the whole city takes over the picture. The street stands
+  // still meanwhile, but its files go on arriving.
+  let city=null, asked=null;
+  async function openMap(){
+    if(!active||asked)return;
+    try{
+      asked=import('./map.js');
+      const {cityMap}=await asked;
+      city??=cityMap({play,view,choose,share:(e,n)=>play.share?.(e,n)??0,refresh:refreshView,
+        leaveRace(){if(play.racing||play.race)race.toggle();},
+        pause(){active=false;clear();ui.show(false);},
+        resume(){active=true;ui.show(true);refreshView();last=since=performance.now();count=0;movingUntil=last+1200;requestAnimationFrame(loop);}});
+      city.show(true);
+      let t=performance.now();
+      requestAnimationFrame(function turn(ms){
+        if(!city.on)return;
+        city.frame(Math.min(.05,Math.max(0,ms-t)*.001));t=ms;
+        requestAnimationFrame(turn);
+      });
+    }catch(error){console.error(error);ui.hint('The map needs a connection');}
+    finally{asked=null;}
+  }
+  const {ui,race,update,clear}=drivingUI({choose,openMap,screen,canvas,play,view,world:pieces[0].data.world,stats,refresh:refreshView});
   let active=false, last=0, since=0, count=0, movingUntil=0;
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden){last=since=performance.now();count=0;refresh=true;}
@@ -206,7 +228,7 @@ export async function start({path,manifest,screen,initial,pending,race:timed}) {
       play.traffic?.step(dt);
       play.people?.step(dt);
       if(e!==play.me.e || n!==play.me.n || h!==play.me.h || lift!==play.me.lift || steer!==play.me.steer)movingUntil=ms+1200;
-      if(refresh || play.traffic || ms<movingUntil) {
+      if(refresh || view.hooked || play.traffic || ms<movingUntil) {
         view.draw(play,dt);stats.frames++;count++;refresh=false;
         if(stats.frontInstalled&&!stats.frontDraw){
           stats.frontDraw=Math.round(performance.now());

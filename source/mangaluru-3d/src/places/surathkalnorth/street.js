@@ -35,13 +35,13 @@ const C = ['#a83a34', '#2f5f9e', '#33363a', '#d9d8d2'], W = '#e6e7e5', G = '#8f9
 
 export function withStreet(p) {
   for (const R of p.roads) Object.assign(R, /^surathkalnorth-\d$/.test(R.id) ? { flatL: 60, flatR: 60, blend: 60 } : {});
-  p.walls = p.walls.filter((w) => !(w.fence || w.map.material === 'concrete' || w.map.material === 'laterite' && w.h > 1.5)); /* railings, gates and the old wall under creepers: street.models.js; walls of the ramp and piers: ../surathkal/flyover.js */
+  const own = (w) => w.fence || w.map.material === 'concrete' || w.map.material === 'laterite' && w.h > 1.5; p.drawnWalls = p.walls.filter(own); /* still records: scripts/export-dataset.mjs */ p.walls = p.walls.filter((w) => !own(w)); /* railings, gates and the old wall under creepers: street.models.js; walls of the ramp and piers: ../surathkal/flyover.js */
   for (const w of p.walls) { const m = w.map.material; if (m === 'laterite') w.mat = 'plaster'; /* the picture of the blocks turns nearly black in the shade */ w.color = m === 'plaster' ? '#ddd3bd' : m === 'laterite' ? '#a8604c' : w.color; }
   for (const l of p.lamps) l.drawn = true; /* these stand on the flyover, or are masts with several lamps; the models draw them */
   /* The survey of heights ends 800 m from the middle of the city; see ../honnakatte/street.js. Beside the road the ground takes its height (flatL, flatR), further out it lies in steps along the road, behind the houses and trees. The road here is the northbound carriageway only, 5.6 m west of the line. */
   const L = p.roads.filter((R) => /^surathkalnorth-\d$/.test(R.id)).flatMap((R) => R.pts);
   const rise = (s) => { const [e, n] = place(s, -5.6); let best = [1e9, 0]; for (let i = 1; i < L.length; i++) { const a = L[i - 1], b = L[i], x = b[0] - a[0], y = b[1] - a[1], u = Math.max(0, Math.min(1, ((e - a[0]) * x + (n - a[1]) * y) / (x * x + y * y || 1))), d = Math.hypot(a[0] + x * u - e, a[1] + y * u - n); if (d < best[0]) best = [d, a[2] + (b[2] - a[2]) * u]; } return best[1]; };
-  const flat = (S, h) => ({ p: [...S.map((s) => place(s, -240)), ...S.slice().reverse().map((s) => place(s, 240))], h }), pads = [flat([2858, 2880, 2900, 2930], rise(2858))];
+  const flat = (S, h) => ({ p: [...S.map((s) => place(s, -240)), ...S.slice().reverse().map((s) => place(s, 240))], h }), pads = [flat([2858, 2880, 2900, 2930, 3100, 3300, 3500, 3800], rise(2858))]; /* as far as one can see from the barricades */
   for (let s = 2358; s < 2857.9;) { const q = Math.min(2858, s + 25); for (const [a, b] of [[-240, -62], [62, 240]]) pads.push({ p: [[s, a], [s, b], [q + 0.1, b], [q + 0.1, a]].map(([u, t]) => place(u, t)), h: rise((s + q) / 2) }); s = q; }
-  return Object.assign(p, { marks, standing, pads });
+  return Object.assign(p, { marks, standing, pads, seed: 6605 /* parked vehicles: src/traffic.js */ });
 }

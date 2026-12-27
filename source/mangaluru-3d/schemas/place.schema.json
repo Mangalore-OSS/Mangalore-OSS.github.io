@@ -1298,7 +1298,7 @@
     },
     "walls": {
       "type": "object",
-      "description": "A wall, a fence or a rail.",
+      "description": "A wall, a fence, a rail or a gate.",
       "required": [
         "type",
         "geometry",
@@ -1387,9 +1387,10 @@
               "enum": [
                 "wall",
                 "fence",
-                "rail"
+                "rail",
+                "gate"
               ],
-              "description": "What it is."
+              "description": "What it is. gate: a line from one end to the other, left to right as one stands on the road before it."
             },
             "height_m": {
               "type": "number",
@@ -1432,7 +1433,7 @@
             },
             "draw": {
               "type": "object",
-              "description": "Colour. Only for the picture, never counted as data.",
+              "description": "Colour, and for a gate its look. Only for the picture, never counted as data.",
               "required": [],
               "additionalProperties": false,
               "properties": {
@@ -1445,6 +1446,36 @@
                   "type": "string",
                   "description": "Colour as #rrggbb, as it looks in soft daylight.",
                   "pattern": "^#[0-9a-f]{6}$"
+                },
+                "leaf": {
+                  "enum": [
+                    "bars",
+                    "planks",
+                    "sheet",
+                    "none"
+                  ],
+                  "description": "Gate: what it is made of. none: it stands open or its leaves were not seen; only the pillars are drawn."
+                },
+                "post": {
+                  "type": "string",
+                  "description": "Gate: colour of its pillars as #rrggbb.",
+                  "pattern": "^#[0-9a-f]{6}$"
+                },
+                "pillars_m": {
+                  "type": "number",
+                  "description": "Gate: height of its pillars, 0 for none. In metres.",
+                  "minimum": 0,
+                  "maximum": 8
+                },
+                "arch_m": {
+                  "type": "number",
+                  "description": "Gate: how much higher it is in the middle. In metres.",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "spikes": {
+                  "type": "boolean",
+                  "description": "Gate: points along its upper edge."
                 }
               }
             }

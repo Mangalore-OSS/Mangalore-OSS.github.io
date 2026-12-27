@@ -2,7 +2,7 @@ import { createUI } from '../ui/index.js';
 
 import { phoneRace } from './race.js';
 
-export function drivingUI({choose,canvas,play,view,world,stats,screen,refresh}){
+export function drivingUI({choose,openMap,canvas,play,view,world,stats,screen,refresh}){
   const keys=new Set(), quality={preset:'phone',shadow:true};
   const regular=new URL(location.href);
   regular.searchParams.delete('fast');regular.searchParams.set('slow','');
@@ -14,6 +14,7 @@ export function drivingUI({choose,canvas,play,view,world,stats,screen,refresh}){
     settings:['detail','controls','about'],
     shortcuts:[['W A S D','move'],['Shift','run'],['Space','brake or jump'],['C','next view'],['R','back on the road'],['Drag','look'],['Scroll','zoom']],
   },actions:{
+    openMap,
     setMode:choose,
     race:()=>{
       if(!stats.area)return race.toggle();
@@ -51,7 +52,7 @@ export function drivingUI({choose,canvas,play,view,world,stats,screen,refresh}){
   });
   addEventListener('keyup',e=>keys.delete(e.code));
   addEventListener('blur',()=>{keys.clear();controls.cancel();});
-  return {ui,race,update(dt,elapsed){
+  return {ui,race,clear(){keys.clear();ui.controls.cancel();},update(dt,elapsed){
     const input=controls.read(dt);
     if(keys.has('ArrowUp')||keys.has('KeyW'))input.y=1;
     if(keys.has('ArrowDown')||keys.has('KeyS'))input.y=-1;

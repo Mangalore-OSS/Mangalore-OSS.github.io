@@ -432,6 +432,8 @@ export function renderer(canvas) {
       gl.bindVertexArray(vao); gl.drawElementsInstanced(gl.TRIANGLES,count,type,0,copies);
     }
   }
+  // Set while the picture comes down from the map of the whole city.
+  let hook=null;
   let racing=false,finished=false,looking=false,poses,walking=false,poseKey,playerKey,cabinKey,passengerKey;
   function draw({me,height,traffic,kind='auto',body,racing:on=false,race,looking:inspect,named},dt,fixed) {
     walking=kind==='walk';
@@ -485,6 +487,7 @@ export function renderer(canvas) {
       camera.lookAt(e+Math.sin(h),camera.position.y,-n-Math.cos(h));
     }
     camera.fov=fixed?70:looking?(named?80:70)/zoom:!finished&&mode==='in'?72/zoom:56; camera.updateProjectionMatrix();
+    if(hook&&!fixed)hook();
     gl.uniform2f(u.footprintSize,vehicle.L*.5,vehicle.W*.5);
     gl.uniform4f(u.car,fixed||looking?1e5:e,-n,fx,-fy);
     camera.updateMatrixWorld();gl.uniform3fv(u.eye,camera.position.toArray());
@@ -531,7 +534,7 @@ export function renderer(canvas) {
     gl.deleteSync(fence);
     if(gl.isContextLost())throw Error('Graphics unavailable');
   }
-  return {draw,present,turn,upload,drop,has:k=>parts.has(k),count:()=>parts.size,list:()=>[...parts.keys()],reset,getPixelRatio:()=>canvas.width/innerWidth,
+  return {draw,present,turn,upload,drop,camera,reset,hook(f){hook=f;},get hooked(){return !!hook;},has:k=>parts.has(k),count:()=>parts.size,list:()=>[...parts.keys()],getPixelRatio:()=>canvas.width/innerWidth,
     get mode(){return mode;},get heading(){return heading;},
     changeMode(){mode='back';reset();},
     nextView(){

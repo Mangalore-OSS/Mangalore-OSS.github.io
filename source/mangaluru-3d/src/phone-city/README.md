@@ -30,6 +30,14 @@ In tall portrait views only the 3D surface scales to keep about the
 same pixel count as a 1:1.7 screen of the same width. Text and touch
 controls stay at browser resolution. Detail can raise the 3D resolution.
 
+The round map opens the map of the whole city (`map.js`, `src/map3d/`).
+It loads on the first press, about 290 KB packed, with a canvas of its
+own that shrinks to one point when the map is shut. Tap a street of the
+phone's part, say Yes, and the picture flies there and comes down. The
+street stands still under the map while its files go on arriving. Other
+streets say "On a computer for now". What a phone can reach comes from
+`ON_PHONES` in `src/route/fence.js` through `scripts/bake-mapgo.mjs`.
+
 ## Make the files
 
 Before rebuilding, unlink the previous build’s phone-city symlink if present.

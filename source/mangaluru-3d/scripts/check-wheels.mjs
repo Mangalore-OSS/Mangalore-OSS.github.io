@@ -7,10 +7,12 @@ import { readFileSync } from 'node:fs';
 import { PARTS } from '../src/places/parts.js';
 import { hidden, sleep } from './hidden.mjs';
 import { toMetres } from '../src/geo.js';
-import { makePaths } from '../src/traffic.js';
+import { makePaths } from '../src/traffic.js'; import { OPEN } from '../src/route/fence.js'; import { road } from '../src/route/roads.js';
 const only = process.argv[2], part = process.argv[3], bad = [];
 /** A lane of the traffic as points about 7 m apart, from near one place to near another. */
 const PATHS = makePaths(), along = (k, a, b) => { const P = PATHS[k], s0 = P.nearest(...a).s, s1 = P.nearest(...b).s, o = []; for (let s = s0; s < s1; s += 7) o.push(P.at(s)); return [...o, P.at(s1)]; };
+/** Beside the flyover only the northbound carriageway stays on the ground, under a name of its own: whoever drives north goes on there, whoever comes south begins at the foot of the ramp. */
+const highway = (side) => { const R = OPEN.map((o) => road(o.id)).filter((q) => q.name === 'NH 66' || (side < 0 && q.name.startsWith('NH 66, northbound'))), o = []; for (const q of R) for (let s = q === R[0] ? 14 : 4; s < q.length - (q === R.at(-1) ? 14 : 3); s += 7) o.push(q.at(s, side * (side < 0 ? q.left : q.right) / 2).slice(0, 2)); return o; };
 // A bus turns into College Road as a bus must: out to the far side of the hill road first, then between the car at the west kerb (-47.2, -452.2) and the rickshaw across from it (-41.9, -452.6). There are 2.9 m between them, and a bus is 2.5 m wide.
 // The line for cars passes the middle of that parked car at 1.6 m; a bus on it had to drive through the car. [there, back]
 const REST = [[-35.4, -441], [-29.6, -433.4], [-18.8, -417.5], [-9, -406], [2, -404], [16, -406.5], [33, -410.5], [46, -417.5], [52.4, -426.6], [56.7, -435], [59.8, -441], [62.6, -446.6], [68.6, -458], [84, -474], [110, -470.5]], BUS = [[[-20, -467], [-28, -466], [-40, -470.5], [-47, -464], [-44.9, -452.6], [-40.3, -446.7], ...REST], [...[...REST].reverse(), [-43.4, -451], [-48.4, -457.6], [-48, -461.6], [-38, -465.4], [-20, -466]]];
@@ -34,6 +36,9 @@ const HILL = [[150, -462], [121, -468], [100, -474], [78, -475.5], [40, -472], [
   { name: 'Maidan Road: out of Service Bus Stand Road and round Hamilton Circle', one: true, by: ['auto', 'car', 'bus'], at: along('sbservice', [-790, -1580], [-893.6, -1530]) },
   { name: 'Bejai: from the mall over Lalbagh Road and Bejai Kavoor Road to Kapikad', one: true, by: ['auto', 'car', 'bus'], at: along('gfs', [-404, 1138], [-381, 1944]) },
   { name: 'Bejai: from Kapikad down to the mall', one: true, by: ['auto', 'car', 'bus'], at: along('gft', [-374, 1944], [-396, 1140]) },
+  // no traffic runs there: the middle of each carriageway, from barricade to barricade
+  { name: 'NH 66 at Surathkal, to the north', one: true, by: ['auto', 'car', 'bus'], at: highway(-1) },
+  { name: 'NH 66 at Surathkal, back to the south', one: true, by: ['auto', 'car', 'bus'], at: highway(1).reverse() },
   { name: 'Hampankatta: round the end of the bank', one: true, by: ['auto', 'car'], at: along('hlink', [-99, -727], [-140, -692]) },
 ];
 const tools = () => { const P = __drive.play, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), keys = (w, s, a, d) => { P.press('KeyW', w); P.press('KeyS', s); P.press('KeyA', a); P.press('KeyD', d); };

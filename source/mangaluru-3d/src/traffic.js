@@ -219,7 +219,9 @@ export function parking(EDGE, lamps = LAMPS_ALL, paths = null, raw = false /* as
   add('mpv', 23.6, 5.5, 88 * deg, 4.395, 1.735, { color: '#e9eae9' }); 
   // ---- along the routes: [road, side, from, to, what] from the place data
   const CARS = [['hatch', 3.85, 1.735], ['suv', 4, 1.79], ['tall', 3.655, 1.62], ['sedan', 3.995, 1.735], ['hatch', 3.85, 1.735], ['mpv', 4.395, 1.735], ['bigsuv', 4.33, 1.82]], TONE = ['#dfe1e0', '#8b9298', '#23262b', '#8e1c1e', '#d9dbdb', '#5f7f9e'];
-  for (const p of PLACES) for (const [id, side, a, b, what] of p.parked || []) {
+  /** A place with a seed of its own (hosabettu/street.js) draws its vehicles from that, so that adding it moves no vehicle anywhere else. On phones, where it is closed, its vehicles are left out. */
+  const drawn = function* () { for (const p of PLACES) { if (p.seed && LEAN.on) continue; const kept = seed; if (p.seed) seed = p.seed; yield p; if (p.seed) seed = kept; } };
+  for (const p of drawn()) for (const [id, side, a, b, what] of p.parked || []) {
     const R = road(id), sg = side === 'L' ? -1 : 1, half = sg < 0 ? R.left : R.right, foot = sg < 0 ? R.foot.l : R.foot.r, kept = foot && a < (foot.to ?? 1e9);
     for (let s = a; s < b;) {
       const w = what === 'mixed' ? ['cars', 'bikes', 'bikes', 'autos', 'cars'][Math.floor(rnd() * 5)] : what; let kind, L, W, tilt = 0, o = {}, step;
@@ -231,7 +233,7 @@ export function parking(EDGE, lamps = LAMPS_ALL, paths = null, raw = false /* as
     }
   }
   // Vehicles stood off the road, each where a photograph shows one: [kind, e, n, compass degrees, extras]
-  for (const p of PLACES) for (const [kind, e, n, deg0, o = {}] of p.standing || []) { const [L, W] = kind === 'mpv' ? [4.395, 1.735] : kind === 'van' ? [3.37, 1.41] : SIZE[kind === 'eauto' ? 'auto' : kind], h = (deg0 + rr(-4, 4)) * deg, x = e + rr(-0.12, 0.12), y = n + rr(-0.12, 0.12); if (free(x, y, h, L, W, 0.1) && !near(x, y, h, L, W)) add(kind, x, y, h, L, W, { ...(kind === 'bike' || kind === 'scooter' ? { two: true, i: Math.floor(rnd() * 97) } : kind === 'auto' || kind === 'eauto' ? { empty: rnd() < 0.7, i: Math.floor(rnd() * 5) } : { color: TONE[Math.floor(rnd() * TONE.length)] }), ...o }); }
+  for (const p of drawn()) for (const [kind, e, n, deg0, o = {}] of p.standing || []) { const [L, W] = kind === 'mpv' ? [4.395, 1.735] : kind === 'van' ? [3.37, 1.41] : SIZE[kind === 'eauto' ? 'auto' : kind], h = (deg0 + rr(-4, 4)) * deg, x = e + rr(-0.12, 0.12), y = n + rr(-0.12, 0.12); if (free(x, y, h, L, W, 0.1) && !near(x, y, h, L, W)) add(kind, x, y, h, L, W, { ...(kind === 'bike' || kind === 'scooter' ? { two: true, i: Math.floor(rnd() * 97) } : kind === 'auto' || kind === 'eauto' ? { empty: rnd() < 0.7, i: Math.floor(rnd() * 5) } : { color: TONE[Math.floor(rnd() * TONE.length)] }), ...o }); }
   if (raw) return out; // where a floor was built at a parking place: on it, beside it, or not at all (scripts/settle-parked.mjs)
   return out.filter((p) => { const q = SETTLED.vehicles.find((q) => Math.abs(q.e - p.e) < 0.02 && Math.abs(q.n - p.n) < 0.02); if (q?.to) [p.e, p.n] = q.to; if (q?.up !== undefined) p.y = q.up; return !q?.off; });
 }
