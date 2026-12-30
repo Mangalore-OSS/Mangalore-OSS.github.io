@@ -1,9 +1,9 @@
 {
  "about": "Worked out from the layer files by the scripts. Do not edit by hand. Only things with status \"present\" are counted.",
  "street_lights": {
-  "poles": 1334,
-  "lamp_heads": 2062,
-  "poles_with_two_heads": 728,
+  "poles": 1385,
+  "lamp_heads": 2153,
+  "poles_with_two_heads": 768,
   "poles_whose_existence_is_a_guess": 180,
   "other_lights": {
    "ball-lamp": 14,
@@ -27,10 +27,10 @@
     "last_light_to_road_end_m": 78.7
    },
    "KRR Road": {
-    "poles": 33,
-    "heads": 34,
-    "lights_per_100_m": 5.05,
-    "spacing_median_m": 14.9,
+    "poles": 32,
+    "heads": 33,
+    "lights_per_100_m": 4.9,
+    "spacing_median_m": 15,
     "longest_dark_gap_m": 38,
     "longest_dark_gap_between": [
      "mlr-light-0001",
@@ -66,9 +66,9 @@
     "last_light_to_road_end_m": 53.4
    },
    "KS Rao Road": {
-    "poles": 40,
-    "heads": 76,
-    "lights_per_100_m": 3.63,
+    "poles": 41,
+    "heads": 78,
+    "lights_per_100_m": 3.72,
     "spacing_median_m": 24.9,
     "longest_dark_gap_m": 51.3,
     "longest_dark_gap_between": [
@@ -112,9 +112,9 @@
     "last_light_to_road_end_m": null
    },
    "MG Road": {
-    "poles": 52,
-    "heads": 103,
-    "lights_per_100_m": 3.01,
+    "poles": 51,
+    "heads": 101,
+    "lights_per_100_m": 2.96,
     "spacing_median_m": 30,
     "longest_dark_gap_m": 130.3,
     "longest_dark_gap_between": [
@@ -122,7 +122,7 @@
      "mlr-light-1121"
     ],
     "road_start_to_first_light_m": 17,
-    "last_light_to_road_end_m": 17.8
+    "last_light_to_road_end_m": 54.5
    },
    "Govinda Pai Circle": {
     "poles": 2,
@@ -326,13 +326,13 @@
     "last_light_to_road_end_m": null
    },
    "George Fernandes Road": {
-    "poles": 50,
-    "heads": 99,
-    "lights_per_100_m": 2.57,
-    "spacing_median_m": 26.3,
-    "longest_dark_gap_m": 446.4,
+    "poles": 63,
+    "heads": 125,
+    "lights_per_100_m": 3.24,
+    "spacing_median_m": 26.1,
+    "longest_dark_gap_m": 126.4,
     "longest_dark_gap_between": [
-     "mlr-light-1240",
+     "mlr-light-1481",
      "mlr-light-1175"
     ],
     "road_start_to_first_light_m": 0,
@@ -3157,16 +3157,16 @@
     "last_light_to_road_end_m": null
    },
    "Kuloor Ferry Road": {
-    "poles": 2,
-    "heads": 4,
-    "lights_per_100_m": 1.18,
-    "spacing_median_m": 25.4,
-    "longest_dark_gap_m": 25.4,
+    "poles": 33,
+    "heads": 62,
+    "lights_per_100_m": 2.28,
+    "spacing_median_m": 30,
+    "longest_dark_gap_m": 112.1,
     "longest_dark_gap_between": [
-     "mlr-light-1128",
-     "mlr-light-1129"
+     "mlr-light-1442",
+     "mlr-light-1440"
     ],
-    "road_start_to_first_light_m": 131.6,
+    "road_start_to_first_light_m": 152.9,
     "last_light_to_road_end_m": 11.9
    },
    "Urwa Market Road": {
@@ -3764,12 +3764,245 @@
     ],
     "road_start_to_first_light_m": 14.8,
     "last_light_to_road_end_m": 25.1
+   },
+   "Lane to Kudroli temple": {
+    "poles": 6,
+    "heads": 6,
+    "lights_per_100_m": 3.53,
+    "spacing_median_m": 20,
+    "longest_dark_gap_m": 27,
+    "longest_dark_gap_between": [
+     "mlr-light-1436",
+     "mlr-light-1434"
+    ],
+    "road_start_to_first_light_m": 29.4,
+    "last_light_to_road_end_m": 40.7
+   },
+   "Side street to the west": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Lane to the flats": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Lane beside the white front": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Concrete lane by the gate hut": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 3.27,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 1.4,
+    "last_light_to_road_end_m": 29.2
+   },
+   "Lane north of the football court": {
+    "poles": 1,
+    "heads": 1,
+    "lights_per_100_m": 3.02,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": 2.3,
+    "last_light_to_road_end_m": 30.9
+   },
+   "Bhoja Rao Lane": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Krishna Kutir Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "B S Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "PVS Kalakunja Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Lane between the rows of shops": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 2nd Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Lane beside the banyan": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Mukhya Prana Temple Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Mannagudda 3rd Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Mannagudda 2nd Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Mannagudda 1st Cross Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Shri M Lokayya Shetty Road": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 7th Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 6th Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 5th Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 4th Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
+   },
+   "Gandhinagar 3rd Cross": {
+    "poles": 0,
+    "heads": 0,
+    "lights_per_100_m": 0,
+    "spacing_median_m": null,
+    "longest_dark_gap_m": null,
+    "longest_dark_gap_between": null,
+    "road_start_to_first_light_m": null,
+    "last_light_to_road_end_m": null
    }
   },
   "note": "A dark gap is the distance along the road between two neighbouring lights in this file. It is not a light reading. The road before the first and after the last light is given apart, because the ends were often not looked at. KRR Road west of Court Road was not surveyed for lights."
  },
  "roads": {
-  "named_roads_km": 115.024,
+  "named_roads_km": 117.616,
   "lanes_and_drives_km": 0.972,
   "by_road": {
    "Court Road": {
@@ -4007,22 +4240,22 @@
     "no_footpath_recorded_m": 274.6
    },
    "Nehru Avenue": {
-    "length_m": 81.8,
+    "length_m": 526.4,
     "width_min_m": 9,
     "width_median_m": 9,
-    "width_max_m": 9,
+    "width_max_m": 10.4,
     "width_measured_share": 0,
     "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 163.6
+    "no_footpath_recorded_m": 1052.9
    },
    "George Fernandes Road": {
-    "length_m": 1945,
-    "width_min_m": 12.5,
-    "width_median_m": 15.2,
+    "length_m": 1946,
+    "width_min_m": 13.6,
+    "width_median_m": 15,
     "width_max_m": 20.2,
     "width_measured_share": 0.47,
-    "footpath_recorded_m": 1186.9,
-    "no_footpath_recorded_m": 2703.1
+    "footpath_recorded_m": 1588.1,
+    "no_footpath_recorded_m": 2303.9
    },
    "Lalbagh Road": {
     "length_m": 156.1,
@@ -6464,13 +6697,13 @@
     "no_footpath_recorded_m": 170.4
    },
    "Kuloor Ferry Road": {
-    "length_m": 168.9,
-    "width_min_m": 15.8,
-    "width_median_m": 15.8,
-    "width_max_m": 18,
-    "width_measured_share": 0,
-    "footpath_recorded_m": 0,
-    "no_footpath_recorded_m": 337.7
+    "length_m": 1449.5,
+    "width_min_m": 14.8,
+    "width_median_m": 18.1,
+    "width_max_m": 18.1,
+    "width_measured_share": 0.87,
+    "footpath_recorded_m": 913.2,
+    "no_footpath_recorded_m": 1985.8
    },
    "Urwa Market Road": {
     "length_m": 39.5,
@@ -6975,45 +7208,252 @@
     "width_measured_share": 0,
     "footpath_recorded_m": 0,
     "no_footpath_recorded_m": 1223.9
+   },
+   "Lane to Kudroli temple": {
+    "length_m": 170.1,
+    "width_min_m": 6.2,
+    "width_median_m": 6.8,
+    "width_max_m": 7.2,
+    "width_measured_share": 0.59,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 340.1
+   },
+   "Side street to the west": {
+    "length_m": 27.7,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 55.5
+   },
+   "Lane to the flats": {
+    "length_m": 26.6,
+    "width_min_m": 4.4,
+    "width_median_m": 4.4,
+    "width_max_m": 4.4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 53.2
+   },
+   "Lane beside the white front": {
+    "length_m": 24.6,
+    "width_min_m": 4,
+    "width_median_m": 4,
+    "width_max_m": 4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 49.2
+   },
+   "Concrete lane by the gate hut": {
+    "length_m": 30.6,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 61.2
+   },
+   "Lane north of the football court": {
+    "length_m": 33.2,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 66.3
+   },
+   "Bhoja Rao Lane": {
+    "length_m": 32.7,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 65.4
+   },
+   "Krishna Kutir Road": {
+    "length_m": 31.2,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 62.3
+   },
+   "B S Road": {
+    "length_m": 32.9,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 65.7
+   },
+   "PVS Kalakunja Road": {
+    "length_m": 31.9,
+    "width_min_m": 5.4,
+    "width_median_m": 5.4,
+    "width_max_m": 5.4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 63.7
+   },
+   "Lane between the rows of shops": {
+    "length_m": 26.6,
+    "width_min_m": 3.8,
+    "width_median_m": 3.8,
+    "width_max_m": 3.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 53.2
+   },
+   "Gandhinagar 2nd Cross": {
+    "length_m": 32.4,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 64.9
+   },
+   "Lane beside the banyan": {
+    "length_m": 30.7,
+    "width_min_m": 4,
+    "width_median_m": 4,
+    "width_max_m": 4,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 61.5
+   },
+   "Mukhya Prana Temple Road": {
+    "length_m": 45.6,
+    "width_min_m": 6,
+    "width_median_m": 6,
+    "width_max_m": 6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 91.2
+   },
+   "Mannagudda 3rd Cross": {
+    "length_m": 30.6,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 61.2
+   },
+   "Mannagudda 2nd Cross": {
+    "length_m": 30.6,
+    "width_min_m": 4.8,
+    "width_median_m": 4.8,
+    "width_max_m": 4.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 61.2
+   },
+   "Mannagudda 1st Cross Road": {
+    "length_m": 38,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 76.1
+   },
+   "Shri M Lokayya Shetty Road": {
+    "length_m": 38.2,
+    "width_min_m": 7.6,
+    "width_median_m": 7.6,
+    "width_max_m": 7.6,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 76.3
+   },
+   "Gandhinagar 7th Cross": {
+    "length_m": 32.4,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 64.8
+   },
+   "Gandhinagar 6th Cross": {
+    "length_m": 30.4,
+    "width_min_m": 5.2,
+    "width_median_m": 5.2,
+    "width_max_m": 5.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 60.8
+   },
+   "Gandhinagar 5th Cross": {
+    "length_m": 30.4,
+    "width_min_m": 4.8,
+    "width_median_m": 4.8,
+    "width_max_m": 4.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 60.8
+   },
+   "Gandhinagar 4th Cross": {
+    "length_m": 30.4,
+    "width_min_m": 6.8,
+    "width_median_m": 6.8,
+    "width_max_m": 6.8,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 60.8
+   },
+   "Gandhinagar 3rd Cross": {
+    "length_m": 28.4,
+    "width_min_m": 7.2,
+    "width_median_m": 7.2,
+    "width_max_m": 7.2,
+    "width_measured_share": 0,
+    "footpath_recorded_m": 0,
+    "no_footpath_recorded_m": 56.8
    }
   },
   "note": "Width is from kerb to kerb (or road edge to road edge) with the divider in it. \"No footpath recorded\" counts both sides of the road and means that no footpath is in this file. It does not prove that there is none."
  },
  "footpaths": {
-  "stretches": 450,
-  "recorded_m": 17240.5
+  "stretches": 499,
+  "recorded_m": 18554.9
  },
  "crossings_and_dividers": {
-  "zebra_crossings": 63,
+  "zebra_crossings": 66,
   "raised_crossings": 12,
   "speed_humps_and_bumps": 17,
-  "divider_m": 19385.8
+  "divider_m": 20301.1
  },
  "other_street_things": {
-  "ground": 1385,
-  "advert": 1127,
-  "overhead-wires": 996,
-  "drain": 785,
-  "parking-place": 753,
-  "street-furniture": 619,
-  "road-marking": 536,
-  "footpath-width": 408,
-  "access-aid": 37
+  "ground": 1453,
+  "advert": 1181,
+  "overhead-wires": 1027,
+  "drain": 863,
+  "parking-place": 789,
+  "street-furniture": 663,
+  "road-marking": 551,
+  "footpath-width": 434,
+  "access-aid": 40
  },
  "buildings": {
-  "count": 2850,
+  "count": 2975,
   "height_median_m": 8,
   "height_max_m": 140,
-  "footprint_m2": 717117
+  "footprint_m2": 744988
  },
  "trees": {
-  "counted_one_by_one": 8937,
+  "counted_one_by_one": 9128,
   "by_kind": {
-   "broad": 5133,
-   "palm": 2609,
-   "fine": 709,
-   "rain": 373,
-   "banyan": 71,
+   "broad": 5251,
+   "palm": 2669,
+   "fine": 713,
+   "rain": 380,
+   "banyan": 73,
    "mast": 20,
    "banana": 10,
    "mango": 7,
@@ -7025,8 +7465,8 @@
   "wooded_patches": 131
  },
  "poles": {
-  "line-pole": 1681,
-  "transformer": 40,
+  "line-pole": 1758,
+  "transformer": 41,
   "bench": 15,
   "traffic-signal": 5,
   "blinker": 1,
@@ -7034,8 +7474,8 @@
   "sculpture": 1
  },
  "walls_and_fences": {
-  "count": 2019,
-  "length_m": 49151.8
+  "count": 2131,
+  "length_m": 50780.6
  },
  "signs_and_hoardings": {
   "hoarding": 150,
@@ -7057,19 +7497,19 @@
   "police-kiosk": 3
  },
  "basis": {
-  "share_measured": 0.176,
+  "share_measured": 0.178,
   "share_mapped": 0.012,
-  "share_estimated": 0.812,
+  "share_estimated": 0.811,
   "values": {
-   "measured": 8967,
+   "measured": 9464,
    "mapped": 617,
-   "estimated": 41417
+   "estimated": 43188
   },
   "by_layer": {
    "roads": {
-    "measured": 1237,
+    "measured": 1284,
     "mapped": 10,
-    "estimated": 1547
+    "estimated": 1668
    },
    "road-widths": {
     "measured": 74,
@@ -7077,19 +7517,19 @@
     "estimated": 0
    },
    "footpaths": {
-    "measured": 318,
+    "measured": 364,
     "mapped": 0,
-    "estimated": 582
+    "estimated": 634
    },
    "crossings-and-dividers": {
-    "measured": 277,
+    "measured": 303,
     "mapped": 0,
     "estimated": 73
    },
    "road-damage": {
-    "measured": 42,
+    "measured": 45,
     "mapped": 0,
-    "estimated": 1004
+    "estimated": 1028
    },
    "road-humps": {
     "measured": 10,
@@ -7097,29 +7537,29 @@
     "estimated": 7
    },
    "street-things": {
-    "measured": 1519,
+    "measured": 1720,
     "mapped": 0,
-    "estimated": 6756
+    "estimated": 7177
    },
    "street-lights": {
-    "measured": 754,
+    "measured": 765,
     "mapped": 0,
-    "estimated": 2016
+    "estimated": 2107
    },
    "poles": {
-    "measured": 548,
+    "measured": 576,
     "mapped": 0,
-    "estimated": 2743
+    "estimated": 2871
    },
    "buildings": {
-    "measured": 1877,
+    "measured": 1928,
     "mapped": 607,
-    "estimated": 6066
+    "estimated": 6390
    },
    "trees": {
-    "measured": 828,
+    "measured": 848,
     "mapped": 0,
-    "estimated": 16484
+    "estimated": 16854
    },
    "woods": {
     "measured": 0,
@@ -7127,9 +7567,9 @@
     "estimated": 131
    },
    "open-ground": {
-    "measured": 261,
+    "measured": 285,
     "mapped": 0,
-    "estimated": 726
+    "estimated": 782
    },
    "monuments": {
     "measured": 0,
@@ -7152,9 +7592,9 @@
     "estimated": 33
    },
    "walls": {
-    "measured": 1048,
+    "measured": 1088,
     "mapped": 0,
-    "estimated": 2977
+    "estimated": 3161
    },
    "signs-and-hoardings": {
     "measured": 174,

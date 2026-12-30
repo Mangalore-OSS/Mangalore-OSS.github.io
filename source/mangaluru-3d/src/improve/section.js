@@ -43,7 +43,7 @@ const HEDGES = PLACES.flatMap((P) => (P.walls || []).filter((w) => w.pts && w.he
 /** Metres from the middle to the kerb where a road has them point by point: [[metres along, metres], ...]; nothing outside these points. */
 const kerbAt = (K, s) => { if (s < K[0][0] || s > K[K.length - 1][0]) return 0; const i = Math.max(1, K.findIndex((p) => p[0] >= s)), a = K[i - 1], b = K[i]; return a[1] + (b[1] - a[1]) * (s - a[0]) / (b[0] - a[0]); };
 /** Trunks, poles and lamp posts: footpaths may flow round them, wheels may not. */
-export const POSTS = [...PLACES.flatMap((p) => [...(p.trees || []).map((t) => [t.e, t.n, 0.35, 'tree']), ...(p.poles || []).map((t) => [t[0], t[1], 0.25, 'pole'])]), ...LAMPS_ALL.map((l) => [l.e, l.n, 0.25, 'lamp'])];
+export const POSTS = [...PLACES.flatMap((p) => [...(p.trees || []).map((t) => [t.e, t.n, 0.35, 'tree']), ...(p.poles || []).map((t) => [t[0], t[1], 0.25, 'pole'])]), ...LAMPS_ALL.map((l) => [l.e, l.n, 0.25, 'lamp', l.divider])];
 
 /** A line made of road pieces laid end to end. pieces: [[road, from, to], ...]; from > to = driven backwards. */
 export class Line {
@@ -67,7 +67,7 @@ export class Line {
     const put = (A, e, n, r, only) => { if (e < box[0][0] || e > box[0][1] || n < box[1][0] || n > box[1][1]) return; const o = this.road.near(e, n); if (o.over > 0.5 || o.d > 18 || (only && this.piece(o.s).R.id !== only)) return; const i = Math.round(o.s), S = A[o.r > 0 ? 1 : 0]; for (let k = Math.max(0, Math.floor(i - r - 1)); k <= Math.min(this.n - 1, i + r + 1); k++) S[k] = Math.min(S[k], o.d - r); };
     // The map lies about 6 m off the surveyed roads, so mapped blocks only count where the road itself comes from the map.
     const trace = (P, only) => { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L)); for (let k = 0; k <= n; k++) put(raw, a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, 0, only); } }; for (const P of solids(list)) trace(P); for (const P of MAPPED) trace([...P, P[0]], LINK.id);
-    for (const [e, n, r] of POSTS) { const o = this.road.near(e, n); if (o.d > 1.2) put(post, e, n, r); } // posts on the divider do not count
+    for (const [e, n, r, , divider] of POSTS) { const o = this.road.near(e, n); if (o.d > 1.2 && !divider) put(post, e, n, r); } // posts on the divider do not count, nor one that says so, where another road's divider begins
     // A steep bank counts as a wall: no footpath is dug into a slope. The rough map heights of the link are left out.
     for (let x = 0; x < this.n; x++) if (this.piece(x).R.id !== LINK.id) for (const k of [0, 1]) { const y = (q) => { const p = this.at(x, k ? q : -q); return groundHeight(p[0], p[1]); }, W = this.W[k][x], h = y(W - 2.4); for (let q = W - 2.2; q < Math.min(raw[k][x], W + 5); q += 0.3) if (y(q) - h > 0.42 + 0.06 * Math.max(0, q - W)) { raw[k][x] = q - 0.3; break; } }
     this.clear = raw; this.posts = post;

@@ -3,12 +3,70 @@
 // Without the files: counts again what has been built and keeps the numbers of the city.
 // The answer comes from https://overpass-api.de with: way["highway"~"^(trunk|primary|secondary|tertiary|trunk_link|primary_link|secondary_link|tertiary_link|unclassified|residential|living_street)$"](12.80,74.77,13.07,75.01);out geom;
 // Streets and wards: OpenStreetMap contributors, ODbL. Writes dataset/progress.json (the numbers) and src/data/city.json (the drawing).
-import { readFileSync, writeFileSync } from 'node:fs'; import { landBuilt, BESIDE, ROUND } from './coverage.mjs'; import { roads as ROADS } from '../src/route/roads.js'; import { AREAS, stage } from '../src/data/passes.js'; import { ADDED } from '../src/places/added.js';
-/** What stands in 3D: every street whose area had its first full pass (all six coarse steps at least in part). "Finished" is less: compared by day, night and in rain, everywhere. */
-const standing = () => { const area = Object.fromEntries(JSON.parse(readFileSync(new URL('../../../data/mangaluru-3d/layers/roads.geojson', import.meta.url))).features.map((f) => [f.properties.code_id, f.properties.area])); let m = 0; for (const r of ROADS) { const a = AREAS[area[r.id]] || ADDED.find((p) => p.id === area[r.id])?.passes; if (a && stage(a) !== 'blocks') m += r.cum[r.cum.length - 1]; } return m / 1000; };
+import { readFileSync, writeFileSync } from 'node:fs';
+import { landBuilt, BESIDE, ROUND } from './coverage.mjs';
+import { roads as ROADS } from '../src/route/roads.js';
+import { AREAS, stage } from '../src/data/passes.js';
+import { LEVELS, comparison, level } from '../src/data/compared.js';
+import { PLACES } from '../src/places/index.js';
+
+const progress = new URL('../../../data/mangaluru-3d/progress.json', import.meta.url);
+const read = file => JSON.parse(readFileSync(new URL('../../../data/mangaluru-3d/' + file, import.meta.url)));
+const round = v => +v.toFixed(2);
+
+// Round the total once. Give the last hundredths to the largest remainders.
+function distribute(values, total) {
+  const units = values.map(v => Math.floor(v * 100));
+  const order = values.map((v, i) => ({ i, fraction: v * 100 - units[i] })).sort((a, b) => b.fraction - a.fraction);
+  const left = Math.round(total * 100) - units.reduce((a, b) => a + b, 0);
+  for (const { i } of order.slice(0, left)) units[i]++;
+  return units.map(v => v / 100);
+}
+
+function writeProgress(city) {
+  const area = new Map(read('layers/roads.geojson').features.filter(f => f.properties.status !== 'removed')
+    .map(({ properties: p }) => [p.code_id, p.area]));
+  const places = new Map(PLACES.map(p => [p.id, p]));
+  const metres = Object.fromEntries(LEVELS.map(key => [key, 0]));
+  const standing = [];
+  for (const road of ROADS) {
+    const id = area.get(road.id), pass = AREAS[id];
+    if (!pass) throw new Error(road.id + ': no road area or pass');
+    if (stage(pass) === 'blocks') continue;
+    standing.push(road);
+    const compared = comparison(id, places.get(id), pass);
+    if (!compared) throw new Error(id + ': missing comparison record');
+    const key = level(compared, road.id);
+    metres[key] += road.cum.at(-1);
+  }
+  const lengths = LEVELS.map(key => metres[key] / 1000);
+  const total = lengths.reduce((a, b) => a + b, 0);
+  const km = distribute(lengths, total);
+  const shares = distribute(lengths.map(v => total ? v * 100 / total : 0), total ? 100 : 0);
+  const land = landBuilt(standing), lights = read('summary.json').street_lights;
+  const out = {
+    about: 'How much of Mangaluru is in the 3D city so far. Made by scripts/export-progress.mjs.',
+    state: 'work in progress',
+    ...city,
+    streets_in_3d_km: round(total),
+    in_3d_percent: +(total / city.streets_of_the_city_km * 100).toFixed(1),
+    checked: LEVELS.map((level, i) => ({ level, km: km[i], percent_of_built: shares[i] })),
+    checked_how: 'Ground routes past the blocks stage, grouped by road. Each road uses its area’s record unless listed separately. Part counts the full length even when only some spots were compared. See passes.json.',
+    area_built_km2: +(land / 1e6).toFixed(3),
+    area_share_percent: round(land / 1e4 / city.area_km2),
+    area_how: `Land within ${BESIDE} m of the middle of a street counted in 3D or within ${ROUND} m of a listed building, including its footprint.`,
+    street_lights_listed: lights.poles, lamps_listed: lights.lamp_heads,
+  };
+  writeFileSync(progress, JSON.stringify(out, null, 1) + '\n');
+  console.log(`In 3D ${out.streets_in_3d_km} km (${out.in_3d_percent}%), land ${out.area_built_km2} km²`, out.checked);
+}
+
 const [osmFile, wardFile] = process.argv.slice(2), LAT = 12.87586, LON = 74.8450592, KX = 108530, KY = 110620;
-if (!osmFile) { // without the two files: the city's own numbers and the drawing stay, what has been built is counted again
-  const P = new URL('../../../data/mangaluru-3d/progress.json', import.meta.url), o = JSON.parse(readFileSync(P)), Q = JSON.parse(readFileSync(new URL('../../../data/mangaluru-3d/summary.json', import.meta.url))).roads.by_road, len = (L) => L.reduce((s, k) => s + (Q[k]?.length_m || 0), 0) / 1000; o.streets_built_km = +len(o.streets_built).toFixed(2); o.begun_only = Object.keys(Q).filter((k) => !o.streets_built.includes(k)); o.streets_begun_km = +len(o.begun_only).toFixed(2); o.share_percent = +(o.streets_built_km / o.streets_of_the_city_km * 100).toFixed(2); o.streets_in_3d_km = +standing().toFixed(1); o.in_3d_percent = +(o.streets_in_3d_km / o.streets_of_the_city_km * 100).toFixed(1); const land = landBuilt(o.streets_built); o.area_built_km2 = +(land / 1e6).toFixed(3); o.area_share_percent = +(land / 1e4 / o.area_km2).toFixed(2); writeFileSync(P, JSON.stringify(o, null, 1) + '\n'); console.log(`in 3D ${o.streets_in_3d_km} km = ${o.in_3d_percent} %; streets finished ${o.streets_built_km} km = ${o.share_percent} %, begun ${o.streets_begun_km} km; land ${o.area_built_km2} km2 = ${o.area_share_percent} %`); process.exit(0); }
+if (!osmFile) {
+  const { streets_of_the_city_km, wards, area_km2, length_by_kind_km, as_drawn_on_the_map_km, how, source, map_date } = read('progress.json');
+  writeProgress({ streets_of_the_city_km, wards, area_km2, length_by_kind_km, as_drawn_on_the_map_km, how, source, map_date });
+  process.exit(0);
+}
 const osm = JSON.parse(readFileSync(osmFile)), wards = JSON.parse(readFileSync(wardFile)).features.filter((f) => f.properties.layer === 'ward' || f.properties.map_layer === 'ward');
 const xy = ([lon, lat]) => [(lon - LON) * KX, (lat - LAT) * KY], rings = wards.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => p[0].map(xy)));
 const boxes = rings.map((r) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [1e9, 1e9, -1e9, -1e9]));
@@ -20,12 +78,13 @@ for (const w of ways) { w.in = false; const one = w.t.oneway === 'yes' && w.t.ju
 // The two sides of a divided road are two lines on the map but one street: each counts half where the other side runs beside it the other way.
 const C = 30, cell = new Map(); for (const p of pieces) if (p.one) { const k = Math.floor(p.x / C) + ',' + Math.floor(p.y / C); (cell.get(k) || cell.set(k, []).get(k)).push(p); }
 let total = 0, raw = 0, halved = 0; const kinds = {}; for (const p of pieces) { let half = false; if (p.one) for (let i = -1; i <= 1 && !half; i++) for (let j = -1; j <= 1 && !half; j++) half = (cell.get((Math.floor(p.x / C) + i) + ',' + (Math.floor(p.y / C) + j)) || []).some((q) => q.w !== p.w && q.dx * p.dx + q.dy * p.dy < -0.8 && Math.hypot(q.x - p.x, q.y - p.y) < 30); const L = half ? p.L / 2 : p.L; raw += p.L; total += L; if (half) halved += p.L; const k = p.w.t.highway.replace('_link', ''); kinds[k] = (kinds[k] || 0) + L; }
-// what stands: the roads of the data set
-const S = JSON.parse(readFileSync(new URL('../../../data/mangaluru-3d/summary.json', import.meta.url))), R = S.roads.by_road, route = ['KRR Road', 'Court Road', 'KS Rao Road', 'Light House Hill Road'], done = route.reduce((s, k) => s + R[k].length_m, 0) / 1000, ends = Object.keys(R).filter((k) => !route.includes(k));
-const lights = S.street_lights, km = (v) => +(v / 1000).toFixed(1), out = { about: 'How much of Mangaluru is in the 3D city so far. Worked out by scripts/export-progress.mjs; do not edit by hand.', state: 'work in progress', streets_built_km: +done.toFixed(2), streets_built: route, begun_only: ends, streets_of_the_city_km: km(total), share_percent: +(done / (total / 1000) * 100).toFixed(2), wards: rings.length, area_km2: +area.toFixed(1), area_built_km2: +(landBuilt(route) / 1e6).toFixed(3), area_share_percent: +(landBuilt(route) / 1e4 / area).toFixed(2), area_how: `Land within ${BESIDE} m of the middle of a finished street or ${ROUND} m of a building of the dataset. Streets only begun are not counted. With 15 or 50 m instead, the share moves by a few hundredths of a percent.`, length_by_kind_km: Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, km(v)])), as_drawn_on_the_map_km: km(raw), street_lights_listed: lights.poles, lamps_listed: lights.lamp_heads,
-  how: 'All public streets of OpenStreetMap from trunk road down to residential, inside the 60 wards. Service lanes, private drives, tracks and footpaths are left out. The two sides of a divided road count once. Lanes missing from the map are missing here too, so the real share is a little lower.', source: 'OpenStreetMap contributors, ODbL', map_date: osm.osm3s.timestamp_osm_base.slice(0, 10) };
-writeFileSync(new URL('../../../data/mangaluru-3d/progress.json', import.meta.url), JSON.stringify(out, null, 1) + '\n'); console.log(out);
+const km = v => +(v / 1000).toFixed(1);
+writeProgress({
+  streets_of_the_city_km: km(total), wards: rings.length, area_km2: +area.toFixed(1),
+  length_by_kind_km: Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, km(v)])),
+  as_drawn_on_the_map_km: km(raw),
+  how: 'All public streets of OpenStreetMap from trunk road down to residential, inside the 60 wards. Service lanes, private drives, tracks and footpaths are left out. The two sides of a divided road count once. Lanes missing from the map are missing here too, so the real share is a little lower.', source: 'OpenStreetMap contributors, ODbL', map_date: osm.osm3s.timestamp_osm_base.slice(0, 10) });
 // the drawing: whole metres / 5, every line simplified to 12 m, first point then steps
 const simple = (p, tol) => { if (p.length < 3) return p; let m = 0, k = 0; const [a, b] = [p[0], p[p.length - 1]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9; for (let i = 1; i < p.length - 1; i++) { const d = L < 1 ? Math.hypot(p[i][0] - a[0], p[i][1] - a[1]) : Math.abs((p[i][0] - a[0]) * (b[1] - a[1]) - (p[i][1] - a[1]) * (b[0] - a[0])) / L; if (d > m) { m = d; k = i; } } return m < tol ? [a, b] : [...simple(p.slice(0, k + 1), tol).slice(0, -1), ...simple(p.slice(k), tol)]; };
 const pack = (p, tol) => { const q = simple(p, tol).map((v) => v.map((x) => Math.round(x / 5))), o = [...q[0]]; for (let i = 1; i < q.length; i++) o.push(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); return o; }, big = (h) => (/trunk|primary/.test(h) ? 0 : /secondary|tertiary/.test(h) ? 1 : 2), roads = [[], [], []]; for (const w of ways) if (w.in) roads[big(w.t.highway)].push(pack(w.p, 12));
-writeFileSync(new URL('../src/data/city.json', import.meta.url), JSON.stringify({ about: 'Streets and wards of Mangaluru for the progress map. Metres / 5 from the Court Road junction, first point then steps. OpenStreetMap contributors, ODbL', roads, wards: rings.map((r) => pack(r, 25)) }));
+writeFileSync(new URL('../src/data/city.json', import.meta.url), JSON.stringify({ about: 'Streets and wards of Mangaluru for the progress map. Metres / 5 from the model origin, first point then steps. OpenStreetMap contributors, ODbL', roads, wards: rings.map((r) => pack(r, 25)) }));

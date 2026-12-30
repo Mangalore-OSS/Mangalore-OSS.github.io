@@ -1,16 +1,16 @@
 {
- "about": "How far each area has come. Made by scripts/passes.mjs from src/data/passes.js; do not edit by hand.",
+ "about": "How far each area has come. Made by scripts/passes.mjs from src/data/passes.js and src/data/compared.js; do not edit by hand.",
  "streets": {
   "of_the_city_km": 1255.9,
-  "coarse_or_better_km": 23.47,
-  "coarse_or_better_percent": 1.869,
+  "coarse_or_better_km": 25.27,
+  "coarse_or_better_percent": 2.012,
   "detailed_km": 0,
   "detailed_percent": 0
  },
  "counted": {
-  "street_light_poles": 1334,
-  "lamp_heads": 2062,
-  "trees_one_by_one": 8937,
+  "street_light_poles": 1385,
+  "lamp_heads": 2153,
+  "trees_one_by_one": 9128,
   "wooded_patches": 131
  },
  "coarse": [
@@ -43,7 +43,7 @@
   }
  },
  "buildings_outside_the_campus": {
-  "modelled": 2777,
+  "modelled": 2902,
   "blocks": 38,
   "outline_only": 551
  },
@@ -51,6 +51,22 @@
   {
    "id": "junction",
    "name": "Court Road junction",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/sources.js “The climb past the ITI, compared with the scene at the same place and heading”",
+    "roads": {
+     "krr-1": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 17,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 17,
@@ -94,6 +110,28 @@
   {
    "id": "bunts",
    "name": "Bunts Hostel",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js bunts, roads “y” (“yes = done and compared with pictures”)",
+    "roads": {
+     "krr-2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     },
+     "krr-3": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 47,
    "stage": "coarse, details begun",
    "buildings": 35,
    "street_lights": 14,
@@ -137,6 +175,13 @@
   {
    "id": "krrwest",
    "name": "KRR Road by AJ Grand Hotel",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js krrwest, roads “y” (“yes = done and compared with pictures”)"
+   },
+   "level": "part",
    "stage": "coarse, details begun",
    "buildings": 5,
    "street_lights": 2,
@@ -180,6 +225,14 @@
   {
    "id": "court",
    "name": "Court Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “City Centre and its lane, Court Road, PVS Circle, the south end of MG Road: buildings, boards and kerbs match”"
+   },
+   "level": "part",
+   "metres_per_picture": 22,
    "stage": "coarse, details begun",
    "buildings": 9,
    "street_lights": 15,
@@ -223,6 +276,14 @@
   {
    "id": "bishop",
    "name": "Bishop's House road",
+   "compared": {
+    "day": "part",
+    "night": "part",
+    "rain": "none",
+    "why": "src/data/passes.js bishop “yypyyy”, “pppyn” (roads and night, “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 32,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 9,
@@ -256,6 +317,22 @@
   {
    "id": "ksr",
    "name": "KS Rao Road and City Centre",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “City Centre and its lane, Court Road, PVS Circle, the south end of MG Road: buildings, boards and kerbs match”",
+    "roads": {
+     "ksr-2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 19,
    "stage": "coarse, details begun",
    "buildings": 39,
    "street_lights": 30,
@@ -289,6 +366,100 @@
   {
    "id": "mgroad",
    "name": "MG Road, PVS to Lalbagh and the mall",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js “side streets beyond their first metres, backs and yards estimated”",
+    "roads": {
+     "pvs-mg-2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-3": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-4": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-5": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-6": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-7": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-8": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-9": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-10": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-11": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-12": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-13": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-14": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     },
+     "pvs-mg-15": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road compared by day with pictures along its whole length (four views in five fit)”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 44,
    "stage": "coarse, details begun",
    "buildings": 124,
    "street_lights": 61,
@@ -322,6 +493,13 @@
   {
    "id": "road",
    "name": "College Road and inner roads of the Aloysius campus",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/CAMPUS-GAPS.md “The model was walked at eye height” “and laid beside the pictures below”"
+   },
+   "level": "part",
    "stage": "blocks",
    "roads": "part",
    "lights": "part",
@@ -354,6 +532,13 @@
   {
    "id": "courts",
    "name": "District and Sessions Court",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/CAMPUS-GAPS.md “Pictures of the model were compared with The Hindu (February 2026)”"
+   },
+   "level": "part",
    "stage": "blocks",
    "roads": "yes",
    "lights": "part",
@@ -384,6 +569,88 @@
   {
    "id": "hampan",
    "name": "Hampankatta Junction",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “(-373.5, -910.3, 265): shapes there, but far too wide and tidy”",
+    "roads": {
+     "hampan-hill": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-hill2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-hill3": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-hill4": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-link": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-east": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-bal": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-mid": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-mallya": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-ksr": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-ksr2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, walked and driven” · src/places/hampan.records.js “the lower end of Light House Hill Road, Balmatta Road and KS Rao Road”"
+     },
+     "hampan-theresa": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/HAMPANKATTA-NEXT.md “Not compared yet: rain, newer pictures by day, Mother Theresa Road”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 31,
    "stage": "coarse, details begun",
    "buildings": 46,
    "street_lights": 13,
@@ -417,6 +684,58 @@
   {
    "id": "clocktower",
    "name": "Clock tower",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “(-576.4, -1095.6, 65, 245 and 335), Maidan 1st Cross Road: lane too wide”",
+    "roads": {
+     "ct-bal0": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-bal": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-bal2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-bal3": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-mid": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-maidan": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     },
+     "ct-bunder": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “by day compared with pictures of May 2025, by night with the written lines of a film” · src/places/clocktower.records.js “Balmatta Road from Hampankatta, and the first metres of Maidan Road and Bunder Road”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 34,
    "stage": "coarse, details begun",
    "buildings": 47,
    "street_lights": 40,
@@ -450,6 +769,70 @@
   {
    "id": "statebank",
    "name": "State Bank and Central Market",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “Market Road and the market: what is left” “the model was looked at beside the picture”",
+    "roads": {
+     "sb-maidan": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road, the bus stand, Maidan Road and Bunder Road compared by day with pictures (four views in five fit on the main road)”"
+     },
+     "sb-service": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road, the bus stand, Maidan Road and Bunder Road compared by day with pictures (four views in five fit on the main road)”"
+     },
+     "sb-bunder": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road, the bus stand, Maidan Road and Bunder Road compared by day with pictures (four views in five fit on the main road)”"
+     },
+     "sb-rao": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road, the bus stand, Maidan Road and Bunder Road compared by day with pictures (four views in five fit on the main road)”"
+     },
+     "sb-west": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "src/data/passes.js “the main road, the bus stand, Maidan Road and Bunder Road compared by day with pictures (four views in five fit on the main road)”"
+     },
+     "sb-mangala": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/statebank.mall.records.js “Not compared yet: our own rendering beside them.”"
+     },
+     "sb-mallside": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/statebank.mall.records.js “Not compared yet: our own rendering beside them.”"
+     },
+     "sb-circle-w": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/STRETCH-LOOK.md “Hamilton Circle from outside and the mall: no picture there.”"
+     },
+     "sb-southwest": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/STRETCH-LOOK.md “Hamilton Circle from outside and the mall: no picture there.”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 60,
    "stage": "coarse, details begun",
    "buildings": 376,
    "street_lights": 101,
@@ -483,6 +866,14 @@
   {
    "id": "balmatta",
    "name": "Balmatta Road to Collector's Gate Circle",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js “compared once with seven pictures from five positions”"
+   },
+   "level": "part",
+   "metres_per_picture": 173,
    "stage": "blocks",
    "buildings": 59,
    "street_lights": 15,
@@ -516,6 +907,14 @@
   {
    "id": "jyoti",
    "name": "Jyoti Circle and Balmatta Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/GROUND-RECORDS.md, jyoti “Taken out,” “because the pictures show plain ground there or nothing at the spot”"
+   },
+   "level": "part",
+   "metres_per_picture": 31,
    "stage": "coarse, details begun",
    "buildings": 26,
    "street_lights": 27,
@@ -549,10 +948,44 @@
   {
    "id": "pvs",
    "name": "PVS Circle",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/STRETCH-LOOK.md “City Centre and its lane, Court Road, PVS Circle, the south end of MG Road: buildings, boards and kerbs match”",
+    "roads": {
+     "pvs-krr-1": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     },
+     "pvs-krr-2": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     },
+     "pvs-krr-3": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     },
+     "pvs-krr-4": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 16,
    "stage": "coarse, details begun",
    "buildings": 25,
-   "street_lights": 17,
-   "trees_one_by_one": 59,
+   "street_lights": 16,
+   "trees_one_by_one": 60,
    "roads": "yes",
    "lights": "yes",
    "trees": "part",
@@ -592,10 +1025,32 @@
   {
    "id": "ornate",
    "name": "Inland Ornate",
+   "compared": {
+    "day": "part",
+    "night": "part",
+    "rain": "none",
+    "why": "src/data/passes.js “By day and at night only about half of the views were compared with pictures”",
+    "roads": {
+     "orn-1": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     },
+     "orn-4": {
+      "day": "once",
+      "night": "none",
+      "rain": "none",
+      "why": "docs/COMPARE-ROUTE.md “compared once with pictures along the whole road, by day”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 37,
    "stage": "coarse, details begun",
    "buildings": 8,
-   "street_lights": 17,
-   "trees_one_by_one": 21,
+   "street_lights": 18,
+   "trees_one_by_one": 22,
    "roads": "yes",
    "lights": "yes",
    "trees": "part",
@@ -632,6 +1087,13 @@
   {
    "id": "school",
    "name": "St Aloysius High School",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js school: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "coarse, details begun",
    "roads": "yes",
    "lights": "part",
@@ -662,6 +1124,13 @@
   {
    "id": "chapel",
    "name": "St Aloysius Chapel",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js chapel: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "coarse, details begun",
    "roads": "yes",
    "lights": "part",
@@ -692,6 +1161,13 @@
   {
    "id": "xavier",
    "name": "Xavier Block",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js xavier: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "coarse, details begun",
    "roads": "yes",
    "lights": "part",
@@ -722,6 +1198,13 @@
   {
    "id": "hill",
    "name": "Light House Hill",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js hill: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "coarse, details begun",
    "roads": "yes",
    "lights": "yes",
@@ -752,6 +1235,13 @@
   {
    "id": "lobo",
    "name": "Lobo Prabhu Court",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js lobo, roads “y” (“yes = done and compared with pictures”)"
+   },
+   "level": "part",
    "stage": "coarse, details begun",
    "roads": "yes",
    "lights": "part",
@@ -782,6 +1272,13 @@
   {
    "id": "courtaround",
    "name": "Around the courts and the Gonzaga school",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js courtaround: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "blocks",
    "roads": "part",
    "lights": "no",
@@ -812,6 +1309,13 @@
   {
    "id": "hillaround",
    "name": "Below Light House Hill: Balmatta Road and the medical college",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/data/passes.js hillaround: the record does not say whether roads here were compared."
+   },
+   "level": "built",
    "stage": "blocks",
    "roads": "part",
    "lights": "no",
@@ -842,6 +1346,14 @@
   {
    "id": "balmattacross",
    "name": "Balmatta Cross Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/balmattacross/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 16,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 5,
@@ -865,6 +1377,14 @@
   {
    "id": "milagres",
    "name": "Milagres Cross Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/milagres/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 0,
@@ -888,6 +1408,14 @@
   {
    "id": "bejaikapikad",
    "name": "Bejai-Kapikad road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/bejaikapikad/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 7,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 6,
@@ -911,6 +1439,14 @@
   {
    "id": "kapikadroad",
    "name": "Kapikad road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kapikadroad/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 5,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 6,
@@ -934,6 +1470,14 @@
   {
    "id": "lalbaghbejai",
    "name": "Lalbagh to Bejai",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #15 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 5,
    "stage": "coarse, details begun",
    "buildings": 17,
    "street_lights": 6,
@@ -957,6 +1501,14 @@
   {
    "id": "bejaikavoor",
    "name": "Bejai Kavoor Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #18 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 5,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 5,
@@ -980,6 +1532,14 @@
   {
    "id": "bejaijunction",
    "name": "Bejai junction",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #21 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 5,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 7,
@@ -1003,6 +1563,14 @@
   {
    "id": "stationroad",
    "name": "Railway Station Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #25 “street true; turned back by 2.2 degrees and lowered by 1.6 m”"
+   },
+   "level": "part",
+   "metres_per_picture": 14,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 5,
@@ -1026,6 +1594,14 @@
   {
    "id": "kapikadnorth",
    "name": "Kapikad north",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #26 “street true; one pole moved by 3.5 m”"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 4,
@@ -1049,6 +1625,14 @@
   {
    "id": "carstreetcross",
    "name": "Car Street Cross Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/carstreetcross/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 19,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 0,
@@ -1072,6 +1656,14 @@
   {
    "id": "carstreetnorth",
    "name": "Car Street Cross Road, to Temple Square",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/carstreetnorth/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 19,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 6,
@@ -1095,6 +1687,14 @@
   {
    "id": "theresa",
    "name": "Mother Theresa Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #24 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 6,
    "stage": "coarse, details begun",
    "buildings": 1,
    "street_lights": 4,
@@ -1118,6 +1718,14 @@
   {
    "id": "jailroad",
    "name": "Jail Road, Kodialbail",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #23 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
    "stage": "blocks",
    "buildings": 12,
    "street_lights": 17,
@@ -1141,6 +1749,14 @@
   {
    "id": "jailroadwest",
    "name": "Jail Road from MG Road to the grove",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/jailroadwest/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 4,
    "stage": "coarse, details begun",
    "buildings": 1,
    "street_lights": 11,
@@ -1164,6 +1780,14 @@
   {
    "id": "honnakatte",
    "name": "Honnakatte, Surathkal",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #20 “street true, 26 Dec, day, night and rain”"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
    "stage": "coarse, details begun",
    "buildings": 23,
    "street_lights": 4,
@@ -1187,6 +1811,14 @@
   {
    "id": "honnakattenorth",
    "name": "Honnakatte north, Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/honnakattenorth/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 13,
    "stage": "coarse, details begun",
    "buildings": 22,
    "street_lights": 6,
@@ -1210,6 +1842,14 @@
   {
    "id": "hosabettu",
    "name": "Hosabettu, Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/hosabettu/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 21,
    "stage": "coarse, details begun",
    "buildings": 53,
    "street_lights": 16,
@@ -1233,6 +1873,14 @@
   {
    "id": "regentpark",
    "name": "Regent Park, Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/regentpark/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 25,
    "stage": "coarse, details begun",
    "buildings": 36,
    "street_lights": 17,
@@ -1256,6 +1904,14 @@
   {
    "id": "iddya",
    "name": "Iddya, Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/iddya/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 29,
    "stage": "coarse, details begun",
    "buildings": 33,
    "street_lights": 18,
@@ -1279,6 +1935,14 @@
   {
    "id": "surathkal",
    "name": "Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/surathkal/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 30,
    "stage": "coarse, details begun",
    "buildings": 60,
    "street_lights": 18,
@@ -1302,6 +1966,14 @@
   {
    "id": "surathkalnorth",
    "name": "Surathkal north",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/surathkalnorth/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 43,
    "stage": "coarse, details begun",
    "buildings": 53,
    "street_lights": 31,
@@ -1325,6 +1997,14 @@
   {
    "id": "jailroadeast",
    "name": "Jail Road towards Pio Mall, Kodialbail",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #43 “compared with Street View on 27 Dec at the shrine and the hall”"
+   },
+   "level": "part",
+   "metres_per_picture": 34,
    "stage": "coarse, details begun",
    "buildings": 17,
    "street_lights": 7,
@@ -1348,6 +2028,14 @@
   {
    "id": "templesquare",
    "name": "Temple Square",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #44 “NOT yet compared with Street View”. Despite roads “yes” in src/places/templesquare/place.json, the record does not say where a comparison was made."
+   },
+   "level": "built",
+   "metres_per_picture": 37,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 7,
@@ -1369,8 +2057,140 @@
    "begun_for_v2": []
   },
   {
+   "id": "kudrolilane",
+   "name": "Lane to Kudroli temple and the square at its gate",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #128 and 136 “Ten spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 48,
+   "stage": "coarse, details begun",
+   "buildings": 8,
+   "street_lights": 6,
+   "trees_one_by_one": 12,
+   "roads": "yes",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "The temple behind the wall is a place of its own and still to be built. The houses between the lane and the square were seen from one picture each. The road north of the square was only seen from afar, and no picture was looked at for night. Banners and the writing on the gate are left out.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "kuloorferry3",
+   "name": "Kuloor Ferry Road, Lokayya Shetty Road to the temple arch",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #128 and 136 “Ten spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 52,
+   "stage": "coarse, details begun",
+   "buildings": 42,
+   "street_lights": 10,
+   "trees_one_by_one": 27,
+   "roads": "yes",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "No picture was looked at for night or for the backs of the houses. The side roads are only drawn for their first metres. Most houses are placed from one picture each, to a few metres. The writing on the arch is left out.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "kuloorferry2",
+   "name": "Kuloor Ferry Road, Nehru Avenue to Lokayya Shetty Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #128 and 136 “Ten spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 85,
+   "stage": "coarse, details begun",
+   "buildings": 31,
+   "street_lights": 11,
+   "trees_one_by_one": 35,
+   "roads": "yes",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "No picture was looked at for night or for the backs of the houses. The side roads are only drawn for their first metres. The houses between two standpoints on the east side are placed from one picture each, to a few metres.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "kuloorferry1",
+   "name": "Kuloor Ferry Road, Ladyhill to Nehru Avenue",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #128 and 136 “Ten spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 44,
+   "stage": "coarse, details begun",
+   "buildings": 17,
+   "street_lights": 11,
+   "trees_one_by_one": 37,
+   "roads": "yes",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "No picture was looked at for night or for the backs of the houses. The five lanes on the west side and Nehru Avenue are only drawn for their first metres. A blue and white arch that stood before the sports ground for an event was left out.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
    "id": "balmattaroad",
    "name": "Balmatta Road to Hampankatta",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #117 “Balmatta Road 6, Karangalpady 6, five of these pictures were blurred, Bridge Road 2”"
+   },
+   "level": "part",
+   "metres_per_picture": 51,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 6,
@@ -1394,6 +2214,14 @@
   {
    "id": "bridgeroad",
    "name": "Bridge Road, Balmatta",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #117 “Balmatta Road 6, Karangalpady 6, five of these pictures were blurred, Bridge Road 2”"
+   },
+   "level": "part",
+   "metres_per_picture": 30,
    "stage": "coarse, details begun",
    "buildings": 4,
    "street_lights": 1,
@@ -1417,6 +2245,14 @@
   {
    "id": "karangalpady",
    "name": "Karangalpady Cross Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #117 “Balmatta Road 6, Karangalpady 6, five of these pictures were blurred, Bridge Road 2”"
+   },
+   "level": "part",
+   "metres_per_picture": 77,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 9,
@@ -1440,6 +2276,14 @@
   {
    "id": "ladyhill",
    "name": "MG Road to Ladyhill Circle",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/ladyhill/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 60,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 10,
@@ -1463,6 +2307,14 @@
   {
    "id": "subhashitanagar",
    "name": "Subhashitanagar",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/subhashitanagar/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 59,
    "stage": "coarse, details begun",
    "buildings": 32,
    "street_lights": 21,
@@ -1486,6 +2338,14 @@
   {
    "id": "thadambail",
    "name": "Thadambail",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/thadambail/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 53,
    "stage": "coarse, details begun",
    "buildings": 41,
    "street_lights": 22,
@@ -1509,6 +2369,14 @@
   {
    "id": "munchur",
    "name": "Munchur",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/munchur/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 52,
    "stage": "coarse, details begun",
    "buildings": 49,
    "street_lights": 22,
@@ -1532,6 +2400,22 @@
   {
    "id": "nitkhostels",
    "name": "NITK hostels",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nitkhostels/place.json “The model was compared with Street View once only.”",
+    "roads": {
+     "nitkhostels-oldroad2": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/nitkhostels/place.json “The old road west of the bank was not seen”"
+     }
+    }
+   },
+   "level": "once",
+   "metres_per_picture": 63,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 21,
@@ -1555,6 +2439,14 @@
   {
    "id": "srinivasnagar",
    "name": "Srinivasnagar",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/srinivasnagar/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 68,
    "stage": "coarse, details begun",
    "buildings": 25,
    "street_lights": 20,
@@ -1578,6 +2470,14 @@
   {
    "id": "munchurroad",
    "name": "Munchur Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/munchurroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 46,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 0,
@@ -1601,6 +2501,14 @@
   {
    "id": "beachroad",
    "name": "NITK Beach Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/beachroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 43,
    "stage": "coarse, details begun",
    "buildings": 2,
    "street_lights": 1,
@@ -1624,6 +2532,14 @@
   {
    "id": "subhashitaroad",
    "name": "Subhashitanagar Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/subhashitaroad/place.json “The model was compared with Street View once only.” Last listed view “130 m from NH 66”, road “as far as 176 m”."
+   },
+   "level": "once",
+   "metres_per_picture": 40,
    "stage": "coarse, details begun",
    "buildings": 8,
    "street_lights": 1,
@@ -1647,6 +2563,14 @@
   {
    "id": "fieldroad",
    "name": "Road across the low land near NITK",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/fieldroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 63,
    "stage": "coarse, details begun",
    "buildings": 3,
    "street_lights": 2,
@@ -1670,6 +2594,14 @@
   {
    "id": "marketroad",
    "name": "Market Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/marketroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 47,
    "stage": "coarse, details begun",
    "buildings": 28,
    "street_lights": 7,
@@ -1693,6 +2625,14 @@
   {
    "id": "vidyanagar",
    "name": "Vidya Nagar Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/vidyanagar/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 52,
    "stage": "coarse, details begun",
    "buildings": 27,
    "street_lights": 4,
@@ -1716,6 +2656,14 @@
   {
    "id": "shivagiri",
    "name": "Shivagiri Nagar Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/shivagiri/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 57,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 2,
@@ -1739,6 +2687,14 @@
   {
    "id": "cross2nd",
    "name": "2nd Cross Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/cross2nd/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 38,
    "stage": "coarse, details begun",
    "buildings": 9,
    "street_lights": 1,
@@ -1762,6 +2718,14 @@
   {
    "id": "fisheries",
    "name": "Fisheries Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/fisheries/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 45,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 2,
@@ -1785,6 +2749,14 @@
   {
    "id": "regentroad",
    "name": "Regent Park Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/regentroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 51,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 1,
@@ -1808,6 +2780,14 @@
   {
    "id": "marutiroad",
    "name": "Road to Maruti Nagar",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/marutiroad/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 61,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 1,
@@ -1831,6 +2811,14 @@
   {
    "id": "campusroad",
    "name": "Road beside the college campus, Surathkal",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/campusroad/place.json “The model was compared with Street View once only.” Last listed view “127 m from NH 66”, road “as far as 163 m”."
+   },
+   "level": "once",
+   "metres_per_picture": 37,
    "stage": "coarse, details begun",
    "buildings": 6,
    "street_lights": 1,
@@ -1854,6 +2842,14 @@
   {
    "id": "lcpairoad",
    "name": "L C Pai Road, from Jail Road past Pinto's Lane",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #69 “Our own model compared with Street View at ten positions by day”"
+   },
+   "level": "part",
+   "metres_per_picture": 13,
    "stage": "coarse, details begun",
    "buildings": 16,
    "street_lights": 9,
@@ -1877,6 +2873,14 @@
   {
    "id": "lcpairoadnorth",
    "name": "L C Pai Road, past Kodialguttu Road",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #69 “Our own model compared with Street View at ten positions by day”"
+   },
+   "level": "part",
+   "metres_per_picture": 14,
    "stage": "coarse, details begun",
    "buildings": 16,
    "street_lights": 4,
@@ -1900,6 +2904,14 @@
   {
    "id": "lcpaibend",
    "name": "L C Pai Road, the bend over the stream",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #69 “Our own model compared with Street View at ten positions by day”"
+   },
+   "level": "part",
+   "metres_per_picture": 16,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 6,
@@ -1923,6 +2935,14 @@
   {
    "id": "lcpaipark",
    "name": "L C Pai Road, past the park",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #69 “Our own model compared with Street View at ten positions by day”"
+   },
+   "level": "part",
+   "metres_per_picture": 14,
    "stage": "coarse, details begun",
    "buildings": 16,
    "street_lights": 5,
@@ -1946,6 +2966,14 @@
   {
    "id": "lcpaibejai",
    "name": "L C Pai Road, up to the junction at Bejai",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #69 “Our own model compared with Street View at ten positions by day”"
+   },
+   "level": "part",
+   "metres_per_picture": 27,
    "stage": "coarse, details begun",
    "buildings": 19,
    "street_lights": 7,
@@ -1969,6 +2997,14 @@
   {
    "id": "georgefernandes",
    "name": "George Fernandes Road past the bus station",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #114 “the corner house at 198 m west, from 101, is dark grey here and white with red bands in reality”"
+   },
+   "level": "part",
+   "metres_per_picture": 8,
    "stage": "coarse, details begun",
    "buildings": 15,
    "street_lights": 7,
@@ -1992,6 +3028,14 @@
   {
    "id": "georgefernandes2",
    "name": "George Fernandes Road over the stream",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #114 “Six spots beside Street View”"
+   },
+   "level": "part",
+   "metres_per_picture": 12,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 5,
@@ -2013,8 +3057,78 @@
    "begun_for_v2": []
   },
   {
+   "id": "georgefernandes3",
+   "name": "George Fernandes Road at the tall flats and the dark office building",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #132 “Two spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 9,
+   "stage": "coarse, details begun",
+   "buildings": 13,
+   "street_lights": 7,
+   "trees_one_by_one": 43,
+   "roads": "part",
+   "lights": "yes",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "part",
+   "inside": "no",
+   "open": "The north half of the road was only seen across the divider, no picture was taken from it: its width, walk and drains are estimated. Rain: no picture found. Night: one film of the lamps; windows and boards are estimated. Backs and depths of all houses, the lane and the side road beyond their mouths, the building site behind its gates, how many floors the cream, the brown and the grey flats have, and which species several trees are. A dark block of flats and two white towers far off down the lane and the side road are left out.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "georgefernandes4",
+   "name": "George Fernandes Road at the market and the corner bank",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #139 “Three spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
+   "stage": "coarse, details begun",
+   "buildings": 14,
+   "street_lights": 6,
+   "trees_one_by_one": 35,
+   "roads": "part",
+   "lights": "yes",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "part",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "part",
+   "inside": "no",
+   "open": "The north half of the road was only seen across the divider, no picture was taken from it: its width, walk and drains are partly estimated. Rain: no picture found. Night: one film of the lamps; windows and boards are estimated. Backs and depths of all houses, the lane and the side road beyond their mouths, the garden behind the purple wall and which species several trees are. Tall blocks of flats behind the white house and beside the market are left out.",
+   "collection": "V2",
+   "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
    "id": "georgefernandeschurch",
    "name": "George Fernandes Road at Bejai",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #106 “five spots beside Street View”"
+   },
+   "level": "part",
+   "metres_per_picture": 16,
    "stage": "coarse, details begun",
    "buildings": 18,
    "street_lights": 5,
@@ -2038,6 +3152,14 @@
   {
    "id": "georgefernandesnorth",
    "name": "George Fernandes Road, the climb",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #106 “five spots beside Street View”"
+   },
+   "level": "part",
+   "metres_per_picture": 20,
    "stage": "coarse, details begun",
    "buildings": 26,
    "street_lights": 15,
@@ -2061,6 +3183,14 @@
   {
    "id": "kadriparkeast",
    "name": "Kadri Park Road up to NH 66",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #119 “11 spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 28,
    "stage": "coarse, details begun",
    "buildings": 34,
    "street_lights": 59,
@@ -2084,6 +3214,14 @@
   {
    "id": "kadriparkmiddle",
    "name": "Kadri Park Road at the gates of the park",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #119 “11 spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 25,
    "stage": "coarse, details begun",
    "buildings": 16,
    "street_lights": 66,
@@ -2107,6 +3245,14 @@
   {
    "id": "georgefernandeskpt",
    "name": "George Fernandes Road at KPT Junction",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #106 “five spots beside Street View”"
+   },
+   "level": "part",
+   "metres_per_picture": 22,
    "stage": "coarse, details begun",
    "buildings": 14,
    "street_lights": 12,
@@ -2130,6 +3276,14 @@
   {
    "id": "kadriparkroad",
    "name": "Kadri Park Road at KPT circle",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #106 “five spots beside Street View”"
+   },
+   "level": "part",
+   "metres_per_picture": 18,
    "stage": "coarse, details begun",
    "buildings": 6,
    "street_lights": 10,
@@ -2153,6 +3307,14 @@
   {
    "id": "honnakattesouth",
    "name": "Kulai, Honnakatte south",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/honnakattesouth/place.json “The model was compared with Street View in two rounds, the second at 25 of the 48 positions.”"
+   },
+   "level": "once",
+   "metres_per_picture": 22,
    "stage": "coarse, details begun",
    "buildings": 55,
    "street_lights": 15,
@@ -2176,6 +3338,14 @@
   {
    "id": "gokulanagar",
    "name": "Gokula Nagara, Kulai",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/gokulanagar/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 58,
    "stage": "coarse, details begun",
    "buildings": 48,
    "street_lights": 16,
@@ -2199,6 +3369,14 @@
   {
    "id": "baikampady",
    "name": "Baikampady, market yard",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/baikampady/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 63,
    "stage": "coarse, details begun",
    "buildings": 49,
    "street_lights": 17,
@@ -2222,6 +3400,14 @@
   {
    "id": "thokurbridge",
    "name": "Baikampady, bridge over the railway at Thokur",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/thokurbridge/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 55,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 15,
@@ -2245,6 +3431,14 @@
   {
    "id": "baikampadysouth",
    "name": "Baikampady, Road No. 3",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/baikampadysouth/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 111,
    "stage": "coarse, details begun",
    "buildings": 23,
    "street_lights": 28,
@@ -2268,6 +3462,14 @@
   {
    "id": "panambur",
    "name": "Panambur",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/panambur/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 105,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 19,
@@ -2291,6 +3493,14 @@
   {
    "id": "panambursouth",
    "name": "Panambur, Beach Road",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/panambursouth/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 111,
    "stage": "coarse, details begun",
    "buildings": 23,
    "street_lights": 27,
@@ -2314,6 +3524,14 @@
   {
    "id": "panamburport",
    "name": "Panambur, conveyor bridge",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/panamburport/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 102,
    "stage": "coarse, details begun",
    "buildings": 22,
    "street_lights": 27,
@@ -2337,6 +3555,14 @@
   {
    "id": "panamburgate",
    "name": "Panambur, gates of the port",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/panamburgate/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 106,
    "stage": "coarse, details begun",
    "buildings": 26,
    "street_lights": 22,
@@ -2360,6 +3586,22 @@
   {
    "id": "panamburyard",
    "name": "Panambur, yard of the boxes",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/panamburyard/place.json “The model was compared with Street View once only.”",
+    "roads": {
+     "panamburyard-yardmouth": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/panamburyard/place.json “Seen from above.” Only the aerial picture is listed."
+     }
+    }
+   },
+   "level": "once",
+   "metres_per_picture": 85,
    "stage": "coarse, details begun",
    "buildings": 6,
    "street_lights": 11,
@@ -2383,6 +3625,14 @@
   {
    "id": "kulurbridge",
    "name": "Kulur Bridge",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kulurbridge/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 54,
    "stage": "coarse, details begun",
    "buildings": 7,
    "street_lights": 20,
@@ -2406,6 +3656,14 @@
   {
    "id": "kulur",
    "name": "Kulur",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kulur/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 75,
    "stage": "coarse, details begun",
    "buildings": 40,
    "street_lights": 31,
@@ -2429,6 +3687,14 @@
   {
    "id": "kulursouth",
    "name": "Kulur, south of the flyover",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kulursouth/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 81,
    "stage": "coarse, details begun",
    "buildings": 20,
    "street_lights": 13,
@@ -2452,6 +3718,28 @@
   {
    "id": "fourthmile",
    "name": "4th Mile Bridge",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/fourthmile/place.json “The model was compared with Street View once only.”",
+    "roads": {
+     "fourthmile-canallane": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/fourthmile/place.json “Seen from above only.”"
+     },
+     "fourthmile-telelane": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/fourthmile/place.json “Seen from above only.”"
+     }
+    }
+   },
+   "level": "once",
+   "metres_per_picture": 73,
    "stage": "coarse, details begun",
    "buildings": 19,
    "street_lights": 13,
@@ -2475,6 +3763,14 @@
   {
    "id": "kottara",
    "name": "Kottara Chowki",
+   "compared": {
+    "day": "once",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kottara/place.json “The model was compared with Street View once only.”"
+   },
+   "level": "once",
+   "metres_per_picture": 101,
    "stage": "coarse, details begun",
    "buildings": 26,
    "street_lights": 11,
@@ -2498,6 +3794,14 @@
   {
    "id": "kodialguttu",
    "name": "Kodialguttu Road",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kodialguttu/place.json: the record does not say whether the road was compared with pictures."
+   },
+   "level": "built",
+   "metres_per_picture": 16,
    "stage": "blocks",
    "buildings": 40,
    "street_lights": 7,
@@ -2521,6 +3825,14 @@
   {
    "id": "pintoslane",
    "name": "Pinto's Lane",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #120 “Ten spots beside Street View of May 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 22,
    "stage": "coarse, details begun",
    "buildings": 50,
    "street_lights": 4,
@@ -2544,6 +3856,14 @@
   {
    "id": "kadrikambala",
    "name": "Kadri Kambala Road",
+   "compared": {
+    "day": "several",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kadrikambala/place.json “Built and compared with the pictures in three rounds, all from the road.” “with the mouths of two side roads”"
+   },
+   "level": "several",
+   "metres_per_picture": 18,
    "stage": "coarse, details begun",
    "buildings": 19,
    "street_lights": 5,
@@ -2567,6 +3887,14 @@
   {
    "id": "anegundi1",
    "name": "Anegundi Road, west end",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/anegundi1/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 18,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 2,
@@ -2590,6 +3918,14 @@
   {
    "id": "anegundi2",
    "name": "Anegundi Road, second part",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/anegundi2/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 20,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 1,
@@ -2613,6 +3949,14 @@
   {
    "id": "anegundi3",
    "name": "Anegundi Road, at the foot of the hill",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/anegundi3/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 21,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 0,
@@ -2636,6 +3980,14 @@
   {
    "id": "anegundi4",
    "name": "Anegundi Road, east end",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/anegundi4/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 23,
    "stage": "coarse, details begun",
    "buildings": 15,
    "street_lights": 3,
@@ -2659,6 +4011,14 @@
   {
    "id": "mullerscourt",
    "name": "Mathais Mullers Court",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/mullerscourt/place.json: the record does not say whether the road was compared with pictures."
+   },
+   "level": "built",
+   "metres_per_picture": 8,
    "stage": "coarse, details begun",
    "buildings": 4,
    "street_lights": 1,
@@ -2682,6 +4042,14 @@
   {
    "id": "mullerslane",
    "name": "Lane over the hill at Kapikad",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/mullerslane/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 14,
    "stage": "coarse, details begun",
    "buildings": 18,
    "street_lights": 2,
@@ -2705,6 +4073,14 @@
   {
    "id": "bejainew",
    "name": "Bejai New Road, north end",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/bejainew/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 21,
    "stage": "coarse, details begun",
    "buildings": 26,
    "street_lights": 5,
@@ -2728,6 +4104,13 @@
   {
    "id": "kapikadhill",
    "name": "Slope of the hill at Kapikad",
+   "compared": {
+    "day": "none",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kapikadhill/place.json: the record does not say whether the road was compared with pictures."
+   },
+   "level": "built",
    "stage": "blocks",
    "buildings": 12,
    "street_lights": 0,
@@ -2751,6 +4134,14 @@
   {
    "id": "kuntikan1",
    "name": "Bejai Kavoor Road north of Kapikad",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikan1/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 13,
    "stage": "coarse, details begun",
    "buildings": 19,
    "street_lights": 7,
@@ -2774,6 +4165,14 @@
   {
    "id": "kuntikan2",
    "name": "The junction below Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikan2/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 27,
    "stage": "coarse, details begun",
    "buildings": 17,
    "street_lights": 3,
@@ -2797,6 +4196,14 @@
   {
    "id": "kuntikan3",
    "name": "Kuntikan Road, the bend",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikan3/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 16,
    "stage": "coarse, details begun",
    "buildings": 4,
    "street_lights": 4,
@@ -2820,6 +4227,14 @@
   {
    "id": "kuntikan4",
    "name": "Kuntikan Road, the middle",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikan4/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 19,
    "stage": "coarse, details begun",
    "buildings": 8,
    "street_lights": 4,
@@ -2843,6 +4258,14 @@
   {
    "id": "kuntikan5",
    "name": "Kuntikan, up to the bridge of NH 66",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikan5/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 21,
    "stage": "coarse, details begun",
    "buildings": 11,
    "street_lights": 3,
@@ -2866,6 +4289,14 @@
   {
    "id": "kuntikanfly1",
    "name": "Under the open spans of the flyover, Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly1/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 12,
    "stage": "coarse, details begun",
    "buildings": 8,
    "street_lights": 1,
@@ -2889,6 +4320,14 @@
   {
    "id": "kuntikanfly2",
    "name": "NH 66 before AJ Hospital, Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly2/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 28,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 6,
@@ -2912,6 +4351,14 @@
   {
    "id": "kuntikanfly3",
    "name": "NH 66 at the north-west foot of the flyover, Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly3/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 60,
    "stage": "coarse, details begun",
    "buildings": 7,
    "street_lights": 3,
@@ -2935,6 +4382,14 @@
   {
    "id": "policelane",
    "name": "Police Lane",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/policelane/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 10,
    "stage": "coarse, details begun",
    "buildings": 22,
    "street_lights": 5,
@@ -2958,6 +4413,22 @@
   {
    "id": "kuntikanfly4",
    "name": "Beside the north-west ramp of the flyover, Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly4/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)",
+    "roads": {
+     "kuntikanfly4-east": {
+      "day": "none",
+      "night": "none",
+      "rain": "none",
+      "why": "src/places/kuntikanfly4/place.json “Hidden behind the parapet in every picture”"
+     }
+    }
+   },
+   "level": "part",
+   "metres_per_picture": 49,
    "stage": "coarse, details begun",
    "buildings": 9,
    "street_lights": 0,
@@ -2981,6 +4452,14 @@
   {
    "id": "kuntikanfly5",
    "name": "NH 66 before the hotel, Kuntikan",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly5/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 72,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 3,
@@ -3004,6 +4483,14 @@
   {
    "id": "kuntikanfly6",
    "name": "NH 66 on the way to Kottara, Lohith Nagar",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/kuntikanfly6/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 68,
    "stage": "coarse, details begun",
    "buildings": 7,
    "street_lights": 4,
@@ -3027,6 +4514,14 @@
   {
    "id": "nhkottara1",
    "name": "NH 66 down the green bank",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara1/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 29,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 2,
@@ -3050,6 +4545,14 @@
   {
    "id": "nhkottara2",
    "name": "NH 66 by the gabled hall",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara2/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 44,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 5,
@@ -3073,6 +4576,14 @@
   {
    "id": "nhkottara3",
    "name": "NH 66 by the stone yard",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara3/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 55,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 2,
@@ -3096,6 +4607,14 @@
   {
    "id": "nhkottara4",
    "name": "NH 66 by the truck yard",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara4/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 34,
    "stage": "coarse, details begun",
    "buildings": 10,
    "street_lights": 4,
@@ -3119,6 +4638,14 @@
   {
    "id": "nhkottara5",
    "name": "NH 66 at the south ramp",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara5/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 92,
    "stage": "coarse, details begun",
    "buildings": 9,
    "street_lights": 3,
@@ -3142,6 +4669,14 @@
   {
    "id": "nhkottara6",
    "name": "NH 66 under the first spans at Kottara Chowki",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "src/places/nhkottara6/place.json roads “yes” (src/data/passes.js “yes = done and compared with pictures”)"
+   },
+   "level": "part",
+   "metres_per_picture": 63,
    "stage": "coarse, details begun",
    "buildings": 9,
    "street_lights": 0,
@@ -3165,6 +4700,14 @@
   {
    "id": "pumpwell",
    "name": "Pumpwell flyover, NH 66",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #124 to 127 “Nine spots beside Street View of April to June 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 54,
    "stage": "coarse, details begun",
    "buildings": 49,
    "street_lights": 39,
@@ -3188,6 +4731,14 @@
   {
    "id": "pumpwellbypass",
    "name": "Kankanady Bypass Road at Pumpwell",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #124 to 127 “Nine spots beside Street View of April to June 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 38,
    "stage": "coarse, details begun",
    "buildings": 13,
    "street_lights": 5,
@@ -3211,6 +4762,14 @@
   {
    "id": "pumpwelloldroad",
    "name": "Kankanady Old Road at Pumpwell",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #124 to 127 “Nine spots beside Street View of April to June 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 41,
    "stage": "coarse, details begun",
    "buildings": 12,
    "street_lights": 0,
@@ -3234,6 +4793,14 @@
   {
    "id": "pumpwelleast",
    "name": "Capitanio School Road at Pumpwell",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/PULL-REQUESTS.md #124 to 127 “Nine spots beside Street View of April to June 2025”"
+   },
+   "level": "part",
+   "metres_per_picture": 39,
    "stage": "coarse, details begun",
    "buildings": 17,
    "street_lights": 0,
@@ -3252,6 +4819,43 @@
    "open": "No picture shows the road at night or in rain. Heights come from altitudes in whole metres and are good to about half a metre. Backs and depths of the houses are from the aerial picture only.",
    "collection": "V2",
    "missing_for_v2": [],
+   "begun_for_v2": []
+  },
+  {
+   "id": "aloysius",
+   "name": "College Road and inner roads of the Aloysius campus",
+   "compared": {
+    "day": "part",
+    "night": "none",
+    "rain": "none",
+    "why": "docs/CAMPUS-GAPS.md “The model was walked at eye height” “and laid beside the pictures below”"
+   },
+   "level": "part",
+   "stage": "blocks",
+   "roads": "part",
+   "lights": "part",
+   "trees": "part",
+   "shapes": "part",
+   "heights": "part",
+   "conditions": "no",
+   "windows": "part",
+   "boards": "part",
+   "surfaces": "part",
+   "night": "no",
+   "inside": "no",
+   "open": "which lamps burn at night is estimated, backs of buildings, rain: one picture of the Science Block on a wet day is there but not compared yet, insides",
+   "collection": "V1",
+   "missing_for_v2": [
+    "humps",
+    "parking",
+    "wires",
+    "footpath_widths",
+    "advertising",
+    "road_markings",
+    "building_ages",
+    "drains",
+    "ground"
+   ],
    "begun_for_v2": []
   }
  ]

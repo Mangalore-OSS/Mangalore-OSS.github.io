@@ -29,7 +29,8 @@ export default {
     { id: 'advocates', name: 'Advocates’ house with a tea shop', p: [[144.4, 20], [155.6, 22.2], [152.7, 36.9], [141.5, 34.7]], custom: true, fl: 3, gh: 3.4, fh: 2.95, basis: 'measured' },
   ],
   trees: [
-    { e: 92, n: 17.6, kind: 'broad', s: 1.7 }, { e: 95.8, n: 20, kind: 'fine', s: 1.5 }, { e: 91.4, n: 25, kind: 'broad', s: 1.8 }, { e: 96, n: 27, kind: 'broad', s: 1.3 }, { e: 125, n: 29, kind: 'broad', s: 1 }, { e: 123.4, n: 34, kind: 'palm', s: 1.1 },
+    // behind the sheet fence by the pizza sign: low, the cream tower at (56, 33) stands clear above them (pano mXILPJx3yuxCCKa8RmpuhQ (110.5, 6.6) heading 265, May 2025, looked 2026-12-30); sizes 1.3 to 1.8 before
+    ...[[92, 17.6, 'broad', 0.6, 7], [95.8, 20, 'fine', 0.3, 3.5], [91.4, 25, 'broad', 0.42, 4.9], [96, 27, 'broad', 0.55, 6.4]].map(([e, n, kind, s, H]) => ({ e, n, kind, s, link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=mXILPJx3yuxCCKa8RmpuhQ&heading=305', map: { height_m: H, basis_height: 'estimated', seen: 'yes', looked: '2026-12-30', note: 'low tree behind the sheet fence; its top read against the cream tower behind it, May 2025; species not settled' } })), { e: 125, n: 29, kind: 'broad', s: 1 }, { e: 123.4, n: 34, kind: 'palm', s: 1.1 },
     // dark trees close behind the low college wall, leaning over the road
     { e: 100.6, n: -13.4, kind: 'broad', s: 2 }, { e: 97.4, n: -8.4, kind: 'fine', s: 2 }, { e: 93.4, n: -9.6, kind: 'broad', s: 2.1 }, { e: 102.2, n: -19, kind: 'fine', s: 1.9 },
   ],
