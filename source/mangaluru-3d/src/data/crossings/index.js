@@ -34,9 +34,10 @@ import kuntikan5 from './kuntikan5.json' with { type: 'json' };
 import ladyhill from './ladyhill.json' with { type: 'json' };
 import georgefernandes from './georgefernandes.json' with { type: 'json' };
 import georgefernandes2 from './georgefernandes2.json' with { type: 'json' };
+import georgefernandes4 from './georgefernandes4.json' with { type: 'json' };
 import georgefernandesnorth from './georgefernandesnorth.json' with { type: 'json' };
 import kadriparkroad from './kadriparkroad.json' with { type: 'json' };
 import kadriparkmiddle from './kadriparkmiddle.json' with { type: 'json' };
 import kadriparkeast from './kadriparkeast.json' with { type: 'json' };
 /** All records; e, n: this side of the road in metres, to: the other side. */
-export const CROSSINGS = [route, jyoti, hill, mgroad, maidan, stand, hampankatta, clocktower, campus, balmatta, hosabettu, surathkal, jailroadwest, jailroadeast, ladyhill, subhashitanagar, subhashitaroad, marketroad, campusroad, lcpairoad, pintoslane, kadrikambala, lcpairoadnorth, lcpaipark, lcpaibejai, honnakattesouth, panambur, fourthmile, kottara, georgefernandes, georgefernandes2, georgefernandesnorth, kadriparkroad, kadriparkmiddle, kadriparkeast, kuntikan2, kuntikan5].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, to: toMetres(...d.to) }; });
+export const CROSSINGS = [route, jyoti, hill, mgroad, maidan, stand, hampankatta, clocktower, campus, balmatta, hosabettu, surathkal, jailroadwest, jailroadeast, ladyhill, subhashitanagar, subhashitaroad, marketroad, campusroad, lcpairoad, pintoslane, kadrikambala, lcpairoadnorth, lcpaipark, lcpaibejai, honnakattesouth, panambur, fourthmile, kottara, georgefernandes, georgefernandes2, georgefernandes4, georgefernandesnorth, kadriparkroad, kadriparkmiddle, kadriparkeast, kuntikan2, kuntikan5].flat().map((d) => { const [e, n] = toMetres(d.lon, d.lat); return { ...d, e, n, to: toMetres(...d.to) }; });

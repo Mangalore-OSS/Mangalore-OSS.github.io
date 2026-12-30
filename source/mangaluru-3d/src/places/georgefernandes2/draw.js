@@ -24,12 +24,11 @@ const CLEARED = [-204, -190, -176, -162, -148, -134, -120, -106, -92, -78, -64].
 const mid = (e) => (e < -185 ? 1099.25 + (-185 - e) * 0.042 : e < -109 ? 1099.05 : 1099 - (e + 109) * 0.0135);
 
 /** The land around: the survey stands 7 m too high here, the pictures show gardens, drives and houses on both sides level with the road as far as one can see. ESTIMATED. Rises gently to the north and the south. */
-const LAND = (() => { const o = { e: -262, n: 960, step: 15, nx: 18, ny: 21, edge: 45, h: [] }; for (let j = 0; j < o.ny; j++) for (let i = 0; i < o.nx; i++) o.h.push(+(-11.1 + Math.max(0, Math.abs(o.n + j * o.step - 1098) - 70) * 0.035).toFixed(2)); return o; })();
+// The grid with these heights stands in ../georgefernandes3/draw.js: one grid for both pieces, so that the land goes on without a step.
 
 /** Takes the place as fromMap() gives it and adds what is drawn on top. */
 export function draw(P) {
   Object.assign(P, { computers: true /* closed on phones: they do not build it */, seed: 7850 /* a dice of its own, so that no parked vehicle elsewhere moves */, cleared: CLEARED, standing: STANDING, boards: [], marks: [], lids: [], bollards: [], cabinets: [], tufts: [], shrubs: [], pots: [], zebras: [] /* its bars bend over the rise, so they are painted below */ });
-  P.lands = [LAND];
   // bed of the stream on both sides of the bridge, how deep is ESTIMATED; the sunken ways before the shops below the street
   P.dips = [{ at: [-136, 1109.2], deg: 358, drop: 3.4, run: 0.8, keep: 58, back: 8, wide: 4.4, edge: 1.4 }, { at: [-138, 1087.9], deg: 201, drop: 3.2, run: 0.8, keep: 42, back: 8, wide: 3, edge: 1.2 },
     { at: [-203.4, 1086.2], deg: 90, drop: 1.7, run: 1, keep: 18, back: 1, wide: 0.9, edge: 0.6 }, { at: [-181.8, 1086], deg: 90, drop: 1.7, run: 1, keep: 13.6, back: 1, wide: 0.9, edge: 0.6 }, { at: [-110, 1085.4], deg: 275.5, drop: 1.9, run: 1, keep: 20.4, back: 1, wide: 0.8, edge: 0.6 }];

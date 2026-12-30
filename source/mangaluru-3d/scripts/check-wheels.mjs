@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { PARTS } from '../src/places/parts.js';
 import { hidden, sleep } from './hidden.mjs';
 import { toMetres } from '../src/geo.js';
-import { makePaths } from '../src/traffic.js'; import { OPEN } from '../src/route/fence.js'; import { road } from '../src/route/roads.js'; import { DECKS } from '../src/route/decks.js'; import { freeLine } from './free-line.mjs';
+import { makePaths } from '../src/traffic.js'; import { OPEN } from '../src/route/fence.js'; import { road } from '../src/route/roads.js'; import { DECKS } from '../src/route/decks.js'; import { freeLine, way } from './free-line.mjs';
 const only = process.argv[2], part = process.argv[3], bad = [];
 /** A lane of the traffic as points about 7 m apart, from near one place to near another. */
 const PATHS = makePaths(), along = (k, a, b) => { const P = PATHS[k], s0 = P.nearest(...a).s, s1 = P.nearest(...b).s, o = []; for (let s = s0; s < s1; s += 7) o.push(P.at(s)); return [...o, P.at(s1)]; };
@@ -59,10 +59,10 @@ const gfRoad = (back) => { const n = (w, ...i) => i.map((k) => `${w}-${k}`), ids
 /** Contributions of 29 December 2026: along these roads on the left, at most x metres from the middle, there and back. "<" is driven from its end to its beginning. */
 const tour = (name, ids, x, by = ['auto', 'car'], most = 0) => [false, true].map((home) => { const o = [], L = home ? [...ids].reverse().map((w) => w[0] === '<' ? w.slice(1) : '<' + w) : ids; L.forEach((w, i) => { const turned = w[0] === '<', R = road(w.replace('<', '')), S = []; if (!R) throw Error('no road ' + w); const end = (w.replace('<', '') === ids.at(-1).replace('<', '')) ? most || R.length - 2 : R.length - 2; for (let q = 3; q < end; q += 6) S.push(q); if (turned) S.reverse(); for (const q of S) o.push(R.at(q, (turned ? 1 : -1) * Math.min(x, (turned ? R.right : R.left) - 1.3)).slice(0, 2)); }); return { name: `${name}, ${home ? 'back' : 'out'}`, one: true, by, at: o, line: { ids, x, home, most } }; });
 /** The same points, but past what is parked there (scripts/free-line.mjs): from the wanted side only as far as needed. */
-const round = async ({ ids, x, home, most }, type) => { const L = await freeLine(ids, x, home, type), o = []; for (const id of home ? [...ids].reverse() : ids) { const R = road(id), S = [], end = id === ids.at(-1) ? (most || R.length - 2) - (type === 'bus' ? 5 : 0) /* a bus is longer in front */ : R.length - 2; for (let q = 3; q < end; q += 3) S.push(q); if (home) S.reverse(); for (const q of S) o.push(R.at(q, L[id][q]).slice(0, 2)); } return o; };
+const round = async ({ ids, x, home, most }, type) => { const L = await freeLine(ids, x, home, type), o = []; for (const id of home ? [...ids].reverse() : ids) { const R = way(id), S = [], end = id === ids.at(-1) ? (most || R.length - 2) - (type === 'bus' ? 5 : 0) /* a bus is longer in front */ : R.length - 2; for (let q = 3; q < end; q += 3) S.push(q); if (home) S.reverse(); for (const q of S) o.push(R.at(q, L[id][q]).slice(0, 2)); } return o; };
 const upTo = (id, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `${id}-${a + i}`);
 const DECEMBER = () => [
-  ...tour('George Fernandes Road, the next stretch past the garden wall to the barricades', ['georgefernandes-6', 'georgefernandes-7', ...upTo('georgefernandes2', 1, 6)], 2.4, ['auto', 'car', 'bus']),
+  ...tour('George Fernandes Road, the next stretches past the garden wall, the tall flats and the market to the junction at Bejai church', ['georgefernandes-6', 'georgefernandes-7', ...upTo('georgefernandes2', 1, 6), ...upTo('georgefernandes3', 1, 6), ...upTo('georgefernandes4', 1, 7), '<lcpaie-west'], 2.4, ['auto', 'car', 'bus']),
   ...tour('Kadri Park Road, from KPT to the barricades at NH 66', [...upTo('kpr', 1, 4), ...upTo('kpm', 1, 9), ...upTo('kpe', 1, 14)], 1.9, ['auto', 'car', 'bus'], 4),
   ...tour("Pinto's Lane from L C Pai Road and Kadri Kambala Road", ['lcpai-pinto', ...upTo('pintoslane', 1, 10), 'pintoslane-kambala-n', ...upTo('kadrikambala', 1, 5)], 1.5, ['auto', 'car'], 18),
   ...tour('Karangalpady Cross Road, from KRR Road by the north arm to Jail Road', [...upTo('karangalpady', 1, 4), ...upTo('karangalpady-north', 1, 2).map((w) => w.replace('north-', 'north'))], 1.6),

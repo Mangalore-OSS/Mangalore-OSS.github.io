@@ -2,25 +2,16 @@
 // y is the height over the common zero of the city: the road lies at G, and every height was read against the eye of the camera over it.
 // Only what can be seen from the road is built; there are no insides. The words on the boards are general ones, not the names that hang there; pictures, brands, faces and signs of companies are left out. The north side was seen across the divider. Sizes were read from one to three pictures: about 0.3 m on the fronts, the rest ESTIMATED.
 import * as THREE from 'three';
-import { on, side, word, win, slope, glaze, ac, tank, shop, mast } from '../../route/parts.js';
+import { on, side, win, slope, glaze, ac, tank, shop, mast } from '../../route/parts.js';
 import { plate, prism, steps, handrail } from '../../route/shape.js';
 import { road } from '../../route/roads.js';
 import { LAMPS, DATES, CANES } from './draw.js';
 import { groundHeight } from '../../terrain.js';
 import { rr, pick, setSeed } from '../../surfaces.js';
 import { depth, left, hole, cyl, coil, stand, piece, clump, posts } from '../lcpairoad/kit.js';
+import { B, streaks, rail, roll, inner, net, frame, crane, sign } from './kit.js';
 
 const G = -11, begin = (k, b, seed) => { setSeed(seed); return [on(k, b.p[0], b.p[1], G), depth(b)]; }; // y = 0 is the road
-const B = (S, k, x, y, z, w, h, t, bg, fg = '#f2f0ea', s) => word(S, k, x, y, z, w, h, t, { bg, fg, ...(s && { s }) });
-/** Streaks of dirt that run down a wall. */
-const streaks = (k, x0, x1, y, h, z, m, c = '#5b574f') => { for (let i = 0; i < m; i++) { const l = rr(0.2, 1) * h; k.box('dark', rr(x0, x1), y - l, z, rr(0.03, 0.14), l, 0.004, c); } };
-const rail = (k, x0, x1, y, z, h, c, gap = 0.16) => handrail(k, [[x0, y, z], [x1, y, z]], h, { color: c, bars: [1, 0.12], gap, r: 0.022 });
-/** Roller shutter: slats with dark joints between them. */
-const roll = (k, x, y, w, h, z = 0, c = '#8f9091') => { const C = new THREE.Color(c), dark = '#' + C.clone().multiplyScalar(0.5).getHexString(), up = '#' + C.clone().multiplyScalar(1.12).getHexString(); k.box('metal', x, y, z - 0.04, w, h, 0.05, c); for (let q = y + 0.1; q < y + h - 0.05; q += 0.135) { k.box('metal', x, q, z + 0.01, w, 0.022, 0.004, dark); k.box('metal', x, q + 0.05, z + 0.01, w, 0.05, 0.016, up); } };
-/** Works for f() in a frame shifted and turned within the one that is set. */
-const inner = (k, x, y, z, a, f) => { const m = k.m; k.m = m.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z)).multiply(new THREE.Matrix4().makeRotationY(a)); f(); k.m = m; };
-/** Green net in folds before a floor, both faces, with a sagging lower edge. */
-function net(k, x0, x1, y0, y1, z, c) { const n = Math.max(4, Math.round((x1 - x0) / 0.9)), v = [], id = [], f = rr(0, 6); for (let i = 0; i <= n; i++) for (let q = 0; q <= 4; q++) { const u = i / n, w = q / 4; v.push(x0 + u * (x1 - x0), y0 + (y1 - y0) * w - (1 - w) * 0.2 * Math.sin(u * Math.PI * 3 + f) ** 2, z + 0.07 * Math.sin(i * 1.4 + f + w * 2) + 0.2 * Math.sin(w * Math.PI)); } for (let i = 0; i < n; i++) for (let q = 0; q < 4; q++) { const o = i * 5 + q, e = o + 5; id.push(o, e, o + 1, e, e + 1, o + 1); } for (const back of [0, 1]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(v.flatMap((_, i) => (i % 3 ? [] : [v[i], v[i + 1]])), 2)); g.setIndex(back ? id.flatMap((_, i) => (i % 3 ? [] : [id[i], id[i + 2], id[i + 1]])) : id); g.computeVertexNormals(); k.add('paint', g, c); } }
 
 /** Tall flats: shops, a band of green glass, eight floors with a bowed middle, a strip of dark green glass, round balconies at the east corner. */
 export function gfflats(k, S, b, h, P) {
@@ -56,14 +47,10 @@ export function gfflatsback(k, S, b) {
   for (let f = 1; f < N; f++) for (const x of [16.4]) win(k, x, F(f) + 1, 0.9, 1.1, { z: 0.02 }); left(k, d, () => { for (let f = 0; f < N; f++) for (let x = 2; x < d - 2; x += 4) win(k, x, F(f) + 1, 1.3, 1.3, { z: 0.02 }); });
 }
 
-/** A concrete frame: slabs on columns, dark between them. */
-function frame(k, L, d, F, { c = '#9a968d', step = 7, over = 0.5, z0 = 0 } = {}) { for (const [i, y] of F.entries()) { k.box('conc', -over, y - 0.45, -d - over, L + 2 * over, 0.45, d + 2 * over, c); streaks(k, 0, L, y, 0.4, over + 0.004, Math.round(L / 3), '#6f6a60'); if (i === F.length - 1) continue; const h = F[i + 1] - y; const nx = Math.max(1, Math.round(L / step)), nd = Math.max(1, Math.round(d / step)); for (let q = 0; q <= nx; q++) { k.box('conc', q * (L - 0.6) / nx, y, -0.8 + z0, 0.6, h - 0.45, 0.6, c); k.box('conc', q * (L - 0.6) / nx, y, -d + 0.2, 0.6, h - 0.45, 0.6, c); } for (let q = 1; q < nd; q++) for (const x of [0, L - 0.6]) k.box('conc', x, y, -d * q / nd, 0.6, h - 0.45, 0.6, c); k.box('dark', 3, y, -d + 3, L - 6, h - 0.45, d - 7.5, '#403d39'); } }
 
 /** Bare frame behind the grey gate, far back. */
 export function gfsiteframe(k, S, b) { const [L, d] = begin(k, b, 7853); frame(k, L, d, [0.2, 3.6, 6.8, 10, 13.2, 16.4, 19.6, 22], { step: 5.5 }); net(k, 4, 15, 13, 21, 0.9, '#3f8f6c'); crane(k, L * 0.4, -d / 2, 40, 0.6); }
 
-/** Tower crane: mast, jib, counterweight. */
-function crane(k, x, z, H, a, c = '#cf9a35') { inner(k, x, 0, z, a, () => { for (const [u, v] of [[-0.7, -0.7], [0.7, -0.7], [0.7, 0.7], [-0.7, 0.7]]) k.box('metal', u - 0.07, 0, v - 0.07, 0.14, H, 0.14, c); for (let y = 1; y < H; y += 1.5) { k.box('metal', -0.7, y, 0.66, 1.4, 0.07, 0.07, c); k.tube('metal', [[-0.7, y, 0.7], [0.7, y + 1.5, 0.7]], 0.04, c, 4); k.tube('metal', [[0.7, y, 0.7], [0.7, y + 1.5, -0.7]], 0.04, c, 4); } for (const [y, v] of [[H, -0.5], [H, 0.5], [H + 1.1, 0]]) k.box('metal', -10, y, v - 0.05, 42, 0.12, 0.1, c); for (let u = -10; u < 31; u += 1.5) k.tube('metal', [[u, H, 0.5], [u + 0.75, H + 1.1, 0], [u + 1.5, H, 0.5]], 0.035, c, 4); k.box('conc', -9.8, H - 1.6, -0.7, 2.4, 1.6, 1.4, '#8f8a80'); k.tube('metal', [[0, H + 6, 0], [-9, H + 1.1, 0]], 0.05, c, 4); k.tube('metal', [[0, H + 6, 0], [20, H + 1.1, 0]], 0.05, c, 4); k.box('metal', -0.1, H, -0.1, 0.2, 6, 0.2, c); }); }
 
 /** Building site: open floors on tall piers behind the red wall, nets before the upper ones, three towers far behind. */
 export function gfpodium(k, S, b) {
@@ -73,11 +60,12 @@ export function gfpodium(k, S, b) {
   // white walls with small windows between the slabs near the west end, cloth along the edge below
   for (const [x0, x1] of [[11, 19.6], [20.6, 30.4]]) { k.box('plaster', x0, 11, -1.6, x1 - x0, 3.6, 0.2, '#e3e1da'); for (const x of [x0 + 1.4, x0 + 5.8]) win(k, x, 12.6, 1.4, 1.1, { nx: 2, z: -1.36, frame: '#2f3133' }); } for (let x = 2; x < L - 8; x += 10) net(k, x, x + 7.4, 10.4, 11.5, 0.5, pick(['#3f7061', '#457766', '#386456']));
   // nets with yellow poles
-  const NET = ['#3f6f5a', '#4a7a64', '#386350', '#446f5b']; for (let x = 0; x < L - 6; x += 12) { net(k, x - 1, x + 11.5, 16.4 + rr(0, 0.5), 19.6, 2, pick(NET)); net(k, x - 0.6, x + 11.8, 19.6 + rr(-0.2, 0.3), 23.4, 1.6, pick(NET)); if (x < 60) net(k, x + 1, x + 10, 23.4, 26.6 + rr(-0.6, 0.6), 1.2, pick(NET)); } for (let x = 0; x < L; x += 2.6) { k.tube('metal', [[x, 16, 1.5], [x + rr(-0.3, 0.3), 27.4, 1.1]], 0.035, '#b98f3a', 4); } for (const y of [18, 21.4, 25]) k.tube('metal', [[0, y, 1.45], [L, y + 0.2, 1.45]], 0.035, '#b98f3a', 4);
+  const NET = ['#3f6f5a', '#4a7a64', '#386350', '#446f5b']; for (let x = 0; x < L - 6; x += 12) { if (x > L - 26) { for (const y of [16.1, 19.4, 22.9]) net(k, x - 0.6, Math.min(L, x + 11.6), y, y + 0.95, 1.1, pick(NET)); continue; } net(k, x - 1, x + 11.5, 16.4 + rr(0, 0.5), 19.6, 2, pick(NET)); net(k, x - 0.6, x + 11.8, 19.6 + rr(-0.2, 0.3), 23.4, 1.6, pick(NET)); if (x < 60) net(k, x + 1, x + 10, 23.4, 26.6 + rr(-0.6, 0.6), 1.2, pick(NET)); } for (let x = 0; x < L; x += 2.6) { k.tube('metal', [[x, 16, 1.5], [x + rr(-0.3, 0.3), 27.4, 1.1]], 0.035, '#b98f3a', 4); } for (const y of [18, 21.4, 25]) k.tube('metal', [[0, y, 1.45], [L, y + 0.2, 1.45]], 0.035, '#b98f3a', 4);
   net(k, -6.5, -0.4, 15.6, 21.4, 0.6, '#3a8f7a'); k.tube('metal', [[-0.2, 16, 0.4], [-6.6, 21.6, 0.6]], 0.05, '#6b5f4c', 4); // the net that hangs out over the corner
   left(k, d, () => { for (const y of [19.5, 23]) for (let x = y > 20 ? 2 : 15; x < d - 9; x += 26) net(k, x, x + 11, y, y + 1.4, 0.8, pick(NET)); for (let x = 4; x < d; x += 8) k.box('dark', x, 0, -2.6, 5, 6.5, 0.1, '#33302c'); });
   // towers: many equal floors, green at the top
   for (const [x, z, w, q, H] of [[2, -26, 21, 21, 77], [2.6, -62, 21, 20, 77], [58, -24, 36, 22, 75]]) { k.box('dark', x + 0.6, 26, z - q + 0.6, w - 1.2, H - 27, q - 1.2, '#5a5750'); for (let y = 26.5; y < H; y += 3.05) { k.box('conc', x, y, z - q, w, 0.42, q, '#a19b90'); for (let u = 0; u < w - 1; u += 3.5) k.box('conc', x + u, y, z - 0.5, 1.5, 3, 0.5, '#8f8a80'); for (let u = 1; u < q - 1; u += 3.5) for (const v of [x, x + w - 0.5]) k.box('conc', v, y, z - u - 1.5, 0.5, 3, 1.5, '#8f8a80'); } net(k, x - 0.5, x + w + 0.5, H - 9, H + 2, z + 0.6, '#3c8468'); inner(k, x - 0.7, 0, z - q, -Math.PI / 2, () => net(k, 0, q, H - 8, H + 2, 0, '#3c8468')); }
+  side(k, L, () => { for (const y of [7.6, 11]) for (let x = 0.5; x < d - 8; x += 12) net(k, x, x + 9, y, y + 0.9, 0.7, pick(NET)); k.box('conc', -1.8, 15, 0, d + 2, 1, 1.4, '#8d877b'); streaks(k, 0, d, 15.95, 0.9, 1.404, 50, '#5d574c'); for (let x = 0; x < d - 8; x += 12) for (const y of [16, 19.4, 22.9]) net(k, x, x + 11, y, y + 1.1, 1.3, pick(NET)); for (let x = 0; x < d; x += 2.6) k.tube('metal', [[x, 0, 1.6], [x, 27, 1.5]], 0.035, '#8a5a3c', 4); for (const y of [13, 18, 22, 25.5]) k.tube('metal', [[0, y, 1.6], [d, y, 1.6]], 0.035, '#8a5a3c', 4); }); // the east side as seen from the next stretch: cloth along every edge, brown poles
   crane(k, 27, -40, 88, 0.5, '#b9a072'); crane(k, 55, -30, 86, 2.4, '#b9a072');
 }
 
@@ -162,8 +150,6 @@ function kerbs(k) { let c = 0; for (const [id, sg] of [[5, -1], [6, -1], [6, 1]]
 /** Sheets of a site fence, one beside the other, with ribs. */
 function sheets(k, a, b, h, C) { const L = on(k, a, b, G), n = Math.max(1, Math.round(L / 1.05)); for (let i = 0; i < n; i++) { const t = rr(-0.05, 0.05), c = pick(C); k.box('sheet', i * L / n, -0.2, rr(-0.02, 0.02), L / n - 0.01, h + 0.2 + t, 0.03, c); for (let q = 0.12; q < L / n - 0.05; q += 0.21) for (const z of [0.03, -0.03]) k.box('sheet', i * L / n + q, -0.2, z, 0.05, h + 0.2 + t, 0.03, c); } for (let x = 0; x <= L; x += 3) k.box('metal', x, -0.3, -0.12, 0.07, h + 0.3, 0.07, '#6f6a5f'); }
 
-/** Boards on posts: faces a compass direction a in the frame of stand(). */
-const sign = (k, S, e, n, r, y, w, h, t, bg, fg, c = '#8f9496', s) => { stand(k, e, n, r); for (const x of [-w / 2 + 0.06, w / 2 - 0.06]) k.tube('metal', [[x, -0.3, 0], [x, y + h, 0]], 0.03, c, 6); word(S, k, -w / 2, y, 0.14, w, h, t, { bg, fg, unlit: true, ...(s && { s }) }); };
 
 /** What stands in the street and is no building. */
 function street(k, S, P) {

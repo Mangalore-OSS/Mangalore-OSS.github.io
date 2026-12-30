@@ -28,7 +28,8 @@ export function edges(k, R, a, b) {
 }
 /** A grate or a lid let into the ground. kind: grate (two rows of slots), plate (four corners), round. w = across the road, or the diameter; l = along it; dir = which way the road runs there, [east, north]. It lies on whatever is there, road or footpath. */
 export function lid(k, o) {
-  const { w, l = w } = o, y = 0.012; k.frame(o.e, groundHeight(o.e, o.n), o.n, o.dir ? Math.atan2(o.dir[1], o.dir[0]) : 0);
+  const { w, l = w } = o, y = 0.012; k.frame(o.e, groundHeight(o.e, o.n) + (o.up || 0), o.n, o.dir ? Math.atan2(o.dir[1], o.dir[0]) : 0);
+  if (o.lay) { const a = o.dir ? Math.atan2(o.dir[1], o.dir[0]) : 0, c = Math.cos(a), s = Math.sin(a), H = (x, z) => groundHeight(o.e + c * x + s * z, o.n + s * x - c * z); k.m = k.m.clone().multiply(new THREE.Matrix4().makeRotationZ(Math.atan(H(0.5, 0) - H(-0.5, 0)))); if (o.lay !== 'along') k.m.multiply(new THREE.Matrix4().makeRotationX(-Math.atan(H(0, 0.5) - H(0, -0.5)))); } // lay: follows the slope of a steep road, 'along' only the way the road runs (beside a kerb the slope across is the step of the kerb); up: it lies that much higher
   if (o.kind === 'round') { for (const [r, h, c] of [[w / 2 + 0.06, y, '#8f897e'], [w / 2, y + 0.006, '#5f5a53']]) { const g = new THREE.CylinderGeometry(r, r, 0.1, 24); g.translate(0, h - 0.05, 0); k.add('conc', g, c); } for (const s of [-1, 1]) k.box('dark', s * w * 0.3 - 0.05, y, -0.02, 0.1, 0.009, 0.04, '#1c1916'); return; }
   if (o.kind === 'plate') { k.box('conc', -l / 2, -0.05, -w / 2, l, 0.05 + y, w, '#5d584f'); k.box('conc', -l / 2 + 0.035, 0, -w / 2 + 0.035, l - 0.07, y + 0.005, w - 0.07, o.color || '#8b857a'); return; }
   k.box('conc', -l / 2, -0.05, -w / 2, l, 0.05 + y, w, '#69645b'); const m = 0.06, p = (l - 2 * m) / 7, d = (w - 3 * m) / 2; for (const z of [-w / 2 + m, m / 2]) for (let i = 0; i < 7; i++) k.box('dark', -l / 2 + m + p * (i + 0.24), y - 0.004, z, p * 0.52, 0.007, d, '#15130f');
