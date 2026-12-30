@@ -1,0 +1,6597 @@
+{
+  "$schema": "../../../schemas/place.schema.json",
+  "type": "FeatureCollection",
+  "name": "industrialroad2",
+  "place": {
+    "id": "industrialroad2",
+    "name": "Industrial Area Road: The cement yards",
+    "status": "built",
+    "made": {
+      "by": "sharaj-shreyas",
+      "with": "Claude Opus 5.6",
+      "setting": "high",
+      "date": "2026-12-29"
+    },
+    "about": "Industrial Area Road from 303 to 602 m from NH 66 at Baikampady, both sides, with the first metres of 2 side roads: The cement yards. Fronts from Street View.",
+    "views": [
+      {
+        "id": "industrialroad2",
+        "name": "The cement yards, looking along the road",
+        "lon": 74.8115705,
+        "lat": 12.955538,
+        "heading_deg": 81
+      }
+    ],
+    "sources": [
+      {
+        "id": "sv-q300",
+        "type": "street-view",
+        "title": "Street View on Industrial Area Road, 300 m from NH 66 at Baikampady",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=12.955485,74.811383&heading=80&pitch=0&fov=90",
+        "date_of_image": "2025-11",
+        "date_looked": "2026-12-29",
+        "headings_deg": [
+          80
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "sv-q450",
+        "type": "street-view",
+        "title": "Street View on Industrial Area Road, 450 m from NH 66 at Baikampady",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=12.955578,74.81276&heading=92&pitch=0&fov=90",
+        "date_of_image": "2025-11",
+        "date_looked": "2026-12-29",
+        "headings_deg": [
+          92
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "sv-q600",
+        "type": "street-view",
+        "title": "Street View on Industrial Area Road, 600 m from NH 66 at Baikampady",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=12.955612,74.814132&heading=71&pitch=0&fov=90",
+        "date_of_image": "2025-11",
+        "date_looked": "2026-12-29",
+        "headings_deg": [
+          71
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "aerial-1",
+        "type": "map",
+        "title": "Aerial pictures in Google Maps along the road; used for the outlines of houses, trees and open ground",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@12.95558,74.81278,300m/data=!3m1!1e3",
+        "date_looked": "2026-12-29",
+        "licence": "Only positions were read; no picture is kept. The date of the picture is not shown."
+      },
+      {
+        "id": "osm-1",
+        "type": "map",
+        "title": "OpenStreetMap: lines of the road and of the side roads",
+        "author": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/#map=18/12.95558/74.81278",
+        "date_looked": "2026-12-29",
+        "licence": "ODbL 1.0"
+      },
+      {
+        "id": "sv-x511l",
+        "type": "street-view",
+        "title": "Street View from the road at 511 m, looking to the left",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=12.955538,74.813317&heading=5&pitch=3&fov=80",
+        "date_of_image": "2025-11",
+        "date_looked": "2026-12-30",
+        "headings_deg": [
+          5
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "sv-x530r",
+        "type": "street-view",
+        "title": "Street View from the road at 530 m, looking to the right",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=12.955531,74.813495&heading=180&pitch=3&fov=80",
+        "date_of_image": "2025-11",
+        "date_looked": "2026-12-30",
+        "headings_deg": [
+          180
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      }
+    ],
+    "passes": {
+      "roads": "part",
+      "lights": "part",
+      "trees": "part",
+      "shapes": "part",
+      "heights": "part",
+      "conditions": "part",
+      "windows": "part",
+      "boards": "part",
+      "surfaces": "part",
+      "night": "no",
+      "inside": "no",
+      "open": "The whole road was looked at in Street View about every 150 m, mostly along the road, with a look to the side where shops stand (November 2025): fronts, floors, colours, shops, walls and great trees are from there, by eye; outlines are from the aerial picture. Houses are drawn by the general builder, so balconies, railings and ornaments differ. Sizes and heights are estimated. Boards that could not be read say only what is sold. Poles and lamps stand at even distances. The side roads were seen at their mouths only. No pictures of night, none of rain."
+    },
+    "collected": {
+      "humps": "yes",
+      "parking": "yes",
+      "wires": "yes",
+      "footpath_widths": "yes",
+      "advertising": "yes",
+      "building_ages": "yes",
+      "drains": "yes",
+      "ground": "yes",
+      "road_markings": "yes"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8114101,
+            12.9554908
+          ],
+          [
+            74.811488,
+            12.9555036
+          ],
+          [
+            74.8115608,
+            12.9555146
+          ],
+          [
+            74.8116336,
+            12.9555259
+          ],
+          [
+            74.8117064,
+            12.9555374
+          ],
+          [
+            74.8117792,
+            12.955548
+          ],
+          [
+            74.8118523,
+            12.9555561
+          ],
+          [
+            74.8119257,
+            12.955561
+          ],
+          [
+            74.8119993,
+            12.9555638
+          ],
+          [
+            74.812073,
+            12.9555658
+          ],
+          [
+            74.8121467,
+            12.9555677
+          ],
+          [
+            74.8122204,
+            12.9555695
+          ],
+          [
+            74.8122941,
+            12.9555714
+          ],
+          [
+            74.8123505,
+            12.9555728
+          ],
+          [
+            74.8124416,
+            12.955575
+          ],
+          [
+            74.8125153,
+            12.9555768
+          ],
+          [
+            74.812589,
+            12.9555782
+          ],
+          [
+            74.8126627,
+            12.9555787
+          ],
+          [
+            74.8127364,
+            12.955578
+          ],
+          [
+            74.8127828,
+            12.9555769
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "industrialroad2-1",
+        "name": "Industrial Area Road",
+        "kind": "road",
+        "surface": "worn",
+        "width_left_m": 4.8,
+        "width_right_m": 4.8,
+        "line_heights_m": [
+          -12.27,
+          -12.22,
+          -12.18,
+          -12.13,
+          -12.09,
+          -12.04,
+          -12.0,
+          -11.96,
+          -11.91,
+          -11.87,
+          -11.82,
+          -11.78,
+          -11.73,
+          -11.7,
+          -11.67,
+          -11.65,
+          -11.62,
+          -11.6,
+          -11.57,
+          -11.56
+        ],
+        "basis_line": "estimated",
+        "basis_width": "estimated",
+        "basis_heights": "estimated",
+        "draw": {},
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1",
+          "osm-1"
+        ],
+        "note": "Heights: the altitudes in Street View (whole metres, minus 41); a smooth line was laid through them, so slopes are rough."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8127828,
+            12.9555769
+          ],
+          [
+            74.8128838,
+            12.9555736
+          ],
+          [
+            74.8129574,
+            12.95557
+          ],
+          [
+            74.8130309,
+            12.955565
+          ],
+          [
+            74.8131043,
+            12.9555586
+          ],
+          [
+            74.8131777,
+            12.9555513
+          ],
+          [
+            74.813251,
+            12.955544
+          ],
+          [
+            74.8133244,
+            12.9555376
+          ],
+          [
+            74.8133979,
+            12.9555332
+          ],
+          [
+            74.8134715,
+            12.955531
+          ],
+          [
+            74.8135452,
+            12.9555305
+          ],
+          [
+            74.8136189,
+            12.9555315
+          ],
+          [
+            74.8136924,
+            12.9555349
+          ],
+          [
+            74.8137658,
+            12.9555409
+          ],
+          [
+            74.8138389,
+            12.9555494
+          ],
+          [
+            74.8139118,
+            12.9555597
+          ],
+          [
+            74.8139841,
+            12.9555726
+          ],
+          [
+            74.8140555,
+            12.9555893
+          ],
+          [
+            74.8141499,
+            12.9556182
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "industrialroad2-2",
+        "name": "Industrial Area Road",
+        "kind": "road",
+        "surface": "worn",
+        "width_left_m": 4.8,
+        "width_right_m": 4.8,
+        "line_heights_m": [
+          -11.56,
+          -11.52,
+          -11.5,
+          -11.47,
+          -11.45,
+          -11.42,
+          -11.4,
+          -11.38,
+          -11.35,
+          -11.33,
+          -11.3,
+          -11.28,
+          -11.25,
+          -11.23,
+          -11.2,
+          -11.17,
+          -11.15,
+          -11.12,
+          -11.08
+        ],
+        "basis_line": "estimated",
+        "basis_width": "estimated",
+        "basis_heights": "estimated",
+        "draw": {},
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1",
+          "osm-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8122332,
+            12.9555409
+          ],
+          [
+            74.8122481,
+            12.9552373
+          ],
+          [
+            74.8122401,
+            12.9550281
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "industrialroad2-side1",
+        "name": "Road to the houses behind the stores",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 2.7,
+        "width_right_m": 2.7,
+        "line_heights_m": [
+          -11.77,
+          -11.77,
+          -11.77
+        ],
+        "basis_line": "estimated",
+        "basis_width": "estimated",
+        "basis_heights": "estimated",
+        "draw": {},
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1",
+          "osm-1"
+        ],
+        "note": "Its line is from the aerial picture; only its mouth was seen from the road. Built for its first metres only."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8135896,
+            12.9555022
+          ],
+          [
+            74.8136149,
+            12.9551322
+          ],
+          [
+            74.8136294,
+            12.9549904
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "industrialroad2-side2",
+        "name": "2nd lane between the stores",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 2.7,
+        "width_right_m": 2.7,
+        "line_heights_m": [
+          -11.29,
+          -11.29,
+          -11.29
+        ],
+        "basis_line": "estimated",
+        "basis_width": "estimated",
+        "basis_heights": "estimated",
+        "draw": {},
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1",
+          "osm-1"
+        ],
+        "note": "Its line is from the aerial picture; only its mouth was seen from the road. Built for its first metres only."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8113923,
+              12.955707
+            ],
+            [
+              74.8115758,
+              12.9557356
+            ],
+            [
+              74.8115628,
+              12.9558159
+            ],
+            [
+              74.8113788,
+              12.9557872
+            ],
+            [
+              74.8113923,
+              12.955707
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h1",
+        "name": "Low white sheds of a lorry yard with a green edge",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.9,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#dcd8cc",
+          "trim": "#3a6a4a",
+          "roofc": "#8a8078",
+          "old": 0.8,
+          "shops": [
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            }
+          ]
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.811611,
+              12.9557054
+            ],
+            [
+              74.8117227,
+              12.9557225
+            ],
+            [
+              74.8117119,
+              12.955794
+            ],
+            [
+              74.8115992,
+              12.9557768
+            ],
+            [
+              74.811611,
+              12.9557054
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h2",
+        "name": "Small house at the lorry yard",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.1,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#c9b8a4",
+          "trim": "#8a8d8c",
+          "roofc": "#8a8078",
+          "old": 0.3
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8122278,
+              12.9556827
+            ],
+            [
+              74.8128248,
+              12.9556888
+            ],
+            [
+              74.8128335,
+              12.9559236
+            ],
+            [
+              74.8122217,
+              12.9559176
+            ],
+            [
+              74.8122278,
+              12.9556827
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h3",
+        "name": "Long hall with sheets in yellow and grey behind a high fence of sheets",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.9,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#d9a53a",
+          "trim": "#4a443c",
+          "roofc": "#8a8078",
+          "old": 0.8,
+          "shops": [
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            },
+            {
+              "open": true
+            }
+          ]
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8128126,
+              12.9553609
+            ],
+            [
+              74.8124941,
+              12.9553611
+            ],
+            [
+              74.8125008,
+              12.9550901
+            ],
+            [
+              74.8128026,
+              12.95509
+            ],
+            [
+              74.8128126,
+              12.9553609
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h4",
+        "name": "White store with a pointed roof, small windows high up and roller doors",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.9,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "pilaster",
+          "roof": "gable",
+          "wall": "#dfe0dc",
+          "trim": "#7a8a94",
+          "roofc": "#8a8078",
+          "old": 0.3
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.812994,
+              12.9554416
+            ],
+            [
+              74.8128861,
+              12.9554478
+            ],
+            [
+              74.8128814,
+              12.9553575
+            ],
+            [
+              74.8129876,
+              12.9553514
+            ],
+            [
+              74.812994,
+              12.9554416
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h5",
+        "name": "Gate in orange beside the stores",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 4.4,
+        "floor_height_m": 3,
+        "height_m": 6,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "model": true,
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#c9683a",
+          "trim": "#8a3a2a"
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132452,
+              12.9553993
+            ],
+            [
+              74.8130247,
+              12.9554204
+            ],
+            [
+              74.8130116,
+              12.9552763
+            ],
+            [
+              74.8132322,
+              12.9552553
+            ],
+            [
+              74.8132452,
+              12.9553993
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h6",
+        "name": "White shop house with blue sheets on its roof",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 7.3,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "sheet",
+          "wall": "#e0dfd8",
+          "trim": "#4a7aa8",
+          "roofc": "#8a8078",
+          "old": 0.3
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8137389,
+              12.9556748
+            ],
+            [
+              74.8142046,
+              12.955781
+            ],
+            [
+              74.8141356,
+              12.9559679
+            ],
+            [
+              74.8137218,
+              12.9558729
+            ],
+            [
+              74.8137389,
+              12.9556748
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h7",
+        "name": "Long white store under trees behind a grey wall",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.9,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "pilaster",
+          "roof": "gable",
+          "wall": "#e2e2dc",
+          "trim": "#b5b0a4",
+          "roofc": "#8a8078",
+          "old": 0.3
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8140669,
+              12.9554703
+            ],
+            [
+              74.8138352,
+              12.9554298
+            ],
+            [
+              74.8138546,
+              12.9552682
+            ],
+            [
+              74.8141056,
+              12.9553121
+            ],
+            [
+              74.8140669,
+              12.9554703
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h8",
+        "name": "Grey store with a pointed roof and a blue canopy",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.2,
+        "height_m": 4.9,
+        "basis_front": "measured",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#a8b0b0",
+          "trim": "#3a6a8a",
+          "roofc": "#8a8078",
+          "old": 0.3
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132649,
+              12.955717
+            ],
+            [
+              74.8134013,
+              12.9557069
+            ],
+            [
+              74.8134101,
+              12.9558476
+            ],
+            [
+              74.8132795,
+              12.9558573
+            ],
+            [
+              74.8132649,
+              12.955717
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h9",
+        "name": "Low hall behind a fence of sheets",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.4,
+        "floor_height_m": 3.1,
+        "height_m": 6.6,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#c8c8c4",
+          "trim": "#8a9098",
+          "roofc": "#9aa0a0",
+          "old": 0.4
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-x511l",
+          "aerial-1"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.812426,
+              12.9552962
+            ],
+            [
+              74.812297,
+              12.955293
+            ],
+            [
+              74.8123004,
+              12.9551629
+            ],
+            [
+              74.8124293,
+              12.9551661
+            ],
+            [
+              74.812426,
+              12.9552962
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h12",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#d9ceb8",
+          "trim": "#a08a70",
+          "old": 0.58
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8129593,
+              12.9552909
+            ],
+            [
+              74.8128287,
+              12.9552971
+            ],
+            [
+              74.8128239,
+              12.955167
+            ],
+            [
+              74.8129501,
+              12.955161
+            ],
+            [
+              74.8129593,
+              12.9552909
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h13",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#d9ceb8",
+          "trim": "#a08a70",
+          "old": 0.65
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8130872,
+              12.9552532
+            ],
+            [
+              74.8129666,
+              12.9552632
+            ],
+            [
+              74.8129601,
+              12.9551721
+            ],
+            [
+              74.8130778,
+              12.9551624
+            ],
+            [
+              74.8130872,
+              12.9552532
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h14",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.38
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132308,
+              12.9552391
+            ],
+            [
+              74.8130964,
+              12.9552523
+            ],
+            [
+              74.813087,
+              12.9551615
+            ],
+            [
+              74.8132226,
+              12.9551482
+            ],
+            [
+              74.8132308,
+              12.9552391
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h15",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.29
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8133926,
+              12.9552549
+            ],
+            [
+              74.8132424,
+              12.9552653
+            ],
+            [
+              74.8132308,
+              12.9551357
+            ],
+            [
+              74.8133885,
+              12.9551248
+            ],
+            [
+              74.8133926,
+              12.9552549
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h16",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.23
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132996,
+              12.9558827
+            ],
+            [
+              74.8134118,
+              12.9558746
+            ],
+            [
+              74.813418,
+              12.955973
+            ],
+            [
+              74.8133084,
+              12.9559808
+            ],
+            [
+              74.8132996,
+              12.9558827
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h17",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.25
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8134147,
+              12.9558473
+            ],
+            [
+              74.8134987,
+              12.9558453
+            ],
+            [
+              74.8134997,
+              12.9559863
+            ],
+            [
+              74.8134235,
+              12.955988
+            ],
+            [
+              74.8134147,
+              12.9558473
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h18",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.38
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8138539,
+              12.9551817
+            ],
+            [
+              74.8137243,
+              12.9551693
+            ],
+            [
+              74.8137319,
+              12.955081
+            ],
+            [
+              74.8138644,
+              12.9550937
+            ],
+            [
+              74.8138539,
+              12.9551817
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h19",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#e4dccb",
+          "trim": "#7a5a44",
+          "roofc": "#a5583c",
+          "old": 0.44
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8139363,
+              12.9552198
+            ],
+            [
+              74.8138598,
+              12.9552096
+            ],
+            [
+              74.8138749,
+              12.955084
+            ],
+            [
+              74.8139547,
+              12.9550946
+            ],
+            [
+              74.8139363,
+              12.9552198
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h20",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#e6d2b0",
+          "trim": "#7a5a44",
+          "roofc": "#b04f42",
+          "old": 0.6
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8122432,
+              12.9559407
+            ],
+            [
+              74.8123575,
+              12.9559436
+            ],
+            [
+              74.8123555,
+              12.9560195
+            ],
+            [
+              74.8122413,
+              12.9560166
+            ],
+            [
+              74.8122432,
+              12.9559407
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h21",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.31
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.813551,
+              12.9551564
+            ],
+            [
+              74.8134375,
+              12.9551577
+            ],
+            [
+              74.8134345,
+              12.9550637
+            ],
+            [
+              74.8135524,
+              12.9550624
+            ],
+            [
+              74.813551,
+              12.9551564
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h22",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#dfe0da",
+          "trim": "#7a5a44",
+          "roofc": "#9a4f3a",
+          "old": 0.24
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8141272,
+              12.9552084
+            ],
+            [
+              74.8139577,
+              12.9551754
+            ],
+            [
+              74.8139729,
+              12.9550716
+            ],
+            [
+              74.8141522,
+              12.9551065
+            ],
+            [
+              74.8141272,
+              12.9552084
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h23",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#dfe0da",
+          "trim": "#7a5a44",
+          "roofc": "#9a4f3a",
+          "old": 0.25
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.81243,
+              12.955139
+            ],
+            [
+              74.81229,
+              12.9551355
+            ],
+            [
+              74.812292,
+              12.9550569
+            ],
+            [
+              74.8124321,
+              12.9550604
+            ],
+            [
+              74.81243,
+              12.955139
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h24",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#e6e5e0",
+          "trim": "#a08a70",
+          "old": 0.5
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8129481,
+              12.955134
+            ],
+            [
+              74.8128229,
+              12.9551399
+            ],
+            [
+              74.8128205,
+              12.9550767
+            ],
+            [
+              74.8129436,
+              12.9550709
+            ],
+            [
+              74.8129481,
+              12.955134
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h25",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.67
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8130766,
+              12.9551507
+            ],
+            [
+              74.8129593,
+              12.9551604
+            ],
+            [
+              74.8129531,
+              12.9550739
+            ],
+            [
+              74.8130677,
+              12.9550644
+            ],
+            [
+              74.8130766,
+              12.9551507
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h26",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.21
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132216,
+              12.9551364
+            ],
+            [
+              74.8130858,
+              12.9551498
+            ],
+            [
+              74.813078,
+              12.9550743
+            ],
+            [
+              74.8132148,
+              12.9550608
+            ],
+            [
+              74.8132216,
+              12.9551364
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h27",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.64
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8122411,
+              12.956022
+            ],
+            [
+              74.8123554,
+              12.9560249
+            ],
+            [
+              74.8123526,
+              12.9561333
+            ],
+            [
+              74.8122383,
+              12.9561305
+            ],
+            [
+              74.8122411,
+              12.956022
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h28",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.27
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8133355,
+              12.9559939
+            ],
+            [
+              74.8134189,
+              12.9559883
+            ],
+            [
+              74.8134277,
+              12.956129
+            ],
+            [
+              74.8133481,
+              12.9561344
+            ],
+            [
+              74.8133355,
+              12.9559939
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h29",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.66
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8134252,
+              12.9560151
+            ],
+            [
+              74.8135331,
+              12.9560132
+            ],
+            [
+              74.8135338,
+              12.9561117
+            ],
+            [
+              74.8134314,
+              12.9561134
+            ],
+            [
+              74.8134252,
+              12.9560151
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h30",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#d9ceb8",
+          "trim": "#a08a70",
+          "old": 0.36
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8138657,
+              12.9550829
+            ],
+            [
+              74.8137109,
+              12.9550689
+            ],
+            [
+              74.813717,
+              12.9549389
+            ],
+            [
+              74.8138813,
+              12.9549537
+            ],
+            [
+              74.8138657,
+              12.9550829
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h31",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "gable",
+          "wall": "#d9c9a8",
+          "trim": "#7a5a44",
+          "roofc": "#b04f42",
+          "old": 0.43
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8134009,
+              12.9550521
+            ],
+            [
+              74.8132665,
+              12.95506
+            ],
+            [
+              74.8132562,
+              12.9549448
+            ],
+            [
+              74.8133972,
+              12.9549365
+            ],
+            [
+              74.8134009,
+              12.9550521
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h32",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#dcd9ce",
+          "trim": "#a08a70",
+          "old": 0.24
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8132567,
+              12.9550536
+            ],
+            [
+              74.8131564,
+              12.9550629
+            ],
+            [
+              74.8131452,
+              12.954955
+            ],
+            [
+              74.813247,
+              12.9549456
+            ],
+            [
+              74.8132567,
+              12.9550536
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h33",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#e6e5e0",
+          "trim": "#a08a70",
+          "old": 0.63
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8141443,
+              12.9550767
+            ],
+            [
+              74.8139623,
+              12.9550427
+            ],
+            [
+              74.8139729,
+              12.9549703
+            ],
+            [
+              74.8141617,
+              12.9550056
+            ],
+            [
+              74.8141443,
+              12.9550767
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h34",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#e4dccb",
+          "trim": "#7a5a44",
+          "roofc": "#a5583c",
+          "old": 0.47
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8131402,
+              12.9550499
+            ],
+            [
+              74.8129875,
+              12.9550643
+            ],
+            [
+              74.8129809,
+              12.9549705
+            ],
+            [
+              74.8131306,
+              12.9549564
+            ],
+            [
+              74.8131402,
+              12.9550499
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h35",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "balcony",
+          "roof": "flat",
+          "wall": "#e6e5e0",
+          "trim": "#a08a70",
+          "old": 0.66
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8129776,
+              12.9550541
+            ],
+            [
+              74.8128348,
+              12.9550617
+            ],
+            [
+              74.8128317,
+              12.9549786
+            ],
+            [
+              74.8129717,
+              12.9549711
+            ],
+            [
+              74.8129776,
+              12.9550541
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h36",
+        "name": "House with a flat roof, 2 floors",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.1,
+        "height_m": 6.9,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "flat",
+          "wall": "#cfd3d0",
+          "trim": "#a08a70",
+          "old": 0.45
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8124476,
+              12.9550291
+            ],
+            [
+              74.8123113,
+              12.9550257
+            ],
+            [
+              74.8123126,
+              12.9549752
+            ],
+            [
+              74.8124489,
+              12.9549786
+            ],
+            [
+              74.8124476,
+              12.9550291
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h37",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 4.8,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#dfe0da",
+          "trim": "#7a5a44",
+          "roofc": "#9a4f3a",
+          "old": 0.25
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8125842,
+              12.9550321
+            ],
+            [
+              74.8124562,
+              12.9550294
+            ],
+            [
+              74.8124574,
+              12.9549788
+            ],
+            [
+              74.8125852,
+              12.9549815
+            ],
+            [
+              74.8125842,
+              12.9550321
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h38",
+        "name": "House with a roof of red tiles",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.1,
+        "floor_height_m": 3.1,
+        "height_m": 4.8,
+        "basis_front": "estimated",
+        "basis_depth": "mapped",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "punched",
+          "roof": "tile",
+          "wall": "#e4dccb",
+          "trim": "#7a5a44",
+          "roofc": "#b56a4a",
+          "old": 0.21
+        },
+        "seen": "yes",
+        "sources": [
+          "aerial-1"
+        ],
+        "note": "Outline and roof are from the aerial picture; its front was not seen from near."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8134675,
+              12.9556667
+            ],
+            [
+              74.8135241,
+              12.9556662
+            ],
+            [
+              74.8135245,
+              12.9557204
+            ],
+            [
+              74.8134692,
+              12.9557209
+            ],
+            [
+              74.8134675,
+              12.9556667
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h39",
+        "name": "Old pink shop with a shutter",
+        "kind": "building",
+        "basis_depth": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "sheet",
+          "wall": "#c89a90",
+          "trim": "#6a5a50",
+          "roofc": "#7a6a5a",
+          "old": 0.7,
+          "shops": [
+            {
+              "open": false
+            }
+          ]
+        },
+        "sources": [
+          "sv-x511l"
+        ],
+        "storeys": 1,
+        "ground_floor_height_m": 3.4,
+        "floor_height_m": 3.1,
+        "height_m": 3.2,
+        "basis_front": "estimated",
+        "seen": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8135659,
+              12.9553771
+            ],
+            [
+              74.813406,
+              12.9553793
+            ],
+            [
+              74.8134009,
+              12.9552167
+            ],
+            [
+              74.8135682,
+              12.9552145
+            ],
+            [
+              74.8135659,
+              12.9553771
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "ij2h40",
+        "name": "Red store for cement with two high doors under a gabled roof",
+        "kind": "building",
+        "basis_depth": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#b8483c",
+          "trim": "#e0d8d0",
+          "roofc": "#8a8478",
+          "old": 0.5,
+          "shops": [
+            {
+              "open": false
+            },
+            {
+              "open": true,
+              "name": "CEMENT",
+              "board": "#c8302a",
+              "letters": "#ffffff"
+            },
+            {
+              "open": false
+            }
+          ]
+        },
+        "sources": [
+          "sv-x530r"
+        ],
+        "storeys": 1,
+        "ground_floor_height_m": 3.4,
+        "floor_height_m": 3.1,
+        "height_m": 8.6,
+        "basis_front": "estimated",
+        "seen": "yes"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117989,
+          12.9557448
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.81,
+        "height_m": 7.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134981,
+          12.9556338
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.73,
+        "height_m": 6.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136859,
+          12.9553256
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.95,
+        "height_m": 12.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117459,
+          12.9556427
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.96,
+        "height_m": 8.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118526,
+          12.9556548
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.15,
+        "height_m": 14.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811489,
+          12.9553883
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.98,
+        "height_m": 12.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118236,
+          12.9553928
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.97,
+        "height_m": 12.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118267,
+          12.9554386
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.8,
+        "height_m": 7.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117056,
+          12.9556442
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.56,
+        "height_m": 5.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.812741,
+          12.9556738
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.8,
+        "height_m": 10.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138517,
+          12.9556626
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.71,
+        "height_m": 6.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811682,
+          12.9554164
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.57,
+        "height_m": 5.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120428,
+          12.9557268
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.88,
+        "height_m": 8.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129717,
+          12.9557258
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.06,
+        "height_m": 13.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8130278,
+          12.9557736
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.0,
+        "height_m": 13.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116599,
+          12.9553259
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.66,
+        "height_m": 6.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8130214,
+          12.9557106
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.98,
+        "height_m": 12.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118036,
+          12.9553716
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.03,
+        "height_m": 13.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117097,
+          12.9556978
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.66,
+        "height_m": 6.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116004,
+          12.9556415
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.02,
+        "height_m": 9.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.813699,
+          12.9553615
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.78,
+        "height_m": 10.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115166,
+          12.9556085
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.74,
+        "height_m": 6.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134494,
+          12.9556754
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.05,
+        "height_m": 13.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116971,
+          12.95533
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.71,
+        "height_m": 6.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129621,
+          12.9557797
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.0,
+        "height_m": 9.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136416,
+          12.9553064
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.61,
+        "height_m": 5.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8137742,
+          12.9556593
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.54,
+        "height_m": 5.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118448,
+          12.9556996
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.92,
+        "height_m": 11.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119285,
+          12.9553909
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.88,
+        "height_m": 8.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117881,
+          12.9553319
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.04,
+        "height_m": 13.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136374,
+          12.9553759
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.95,
+        "height_m": 8.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115567,
+          12.9556228
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.89,
+        "height_m": 11.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128875,
+          12.9557625
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.02,
+        "height_m": 9.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129182,
+          12.9557873
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.96,
+        "height_m": 13.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118653,
+          12.955383
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.87,
+        "height_m": 7.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114554,
+          12.9554104
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.89,
+        "height_m": 11.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8131414,
+          12.9557683
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.89,
+        "height_m": 8.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8139387,
+          12.9557059
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.95,
+        "height_m": 12.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8132338,
+          12.9557383
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.69,
+        "height_m": 9.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129276,
+          12.9557371
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.7,
+        "height_m": 6.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118764,
+          12.9553303
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.55,
+        "height_m": 5.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116161,
+          12.9556797
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.9,
+        "height_m": 12.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8140254,
+          12.9557041
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.77,
+        "height_m": 10.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8139825,
+          12.9555052
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.78,
+        "height_m": 10.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8122907,
+          12.9553552
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.91,
+        "height_m": 8.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115629,
+          12.9553375
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.91,
+        "height_m": 8.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8122016,
+          12.9554859
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.69,
+        "height_m": 6.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119403,
+          12.9553419
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 1.01,
+        "height_m": 9.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117173,
+          12.9554678
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.92,
+        "height_m": 8.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119027,
+          12.9557171
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.82,
+        "height_m": 7.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114497,
+          12.9556439
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.87,
+        "height_m": 11.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128727,
+          12.9557359
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.74,
+        "height_m": 6.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138191,
+          12.955649
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.63,
+        "height_m": 5.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134411,
+          12.9557353
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 1.09,
+        "height_m": 9.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116463,
+          12.955398
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.75,
+        "height_m": 7.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117384,
+          12.9553712
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.74,
+        "height_m": 6.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8127741,
+          12.9556712
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.08,
+        "height_m": 14.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121201,
+          12.9554992
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.95,
+        "height_m": 8.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121415,
+          12.9554907
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.95,
+        "height_m": 12.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119099,
+          12.9556804
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.56,
+        "height_m": 5.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8124015,
+          12.9556699
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.97,
+        "height_m": 12.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117927,
+          12.955444
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.94,
+        "height_m": 8.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8130231,
+          12.9556824
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.74,
+        "height_m": 6.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8122024,
+          12.9553476
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.01,
+        "height_m": 13.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119662,
+          12.9553555
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.56,
+        "height_m": 5.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116518,
+          12.9556332
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.73,
+        "height_m": 9.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116585,
+          12.9556718
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.7,
+        "height_m": 6.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116694,
+          12.9553512
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.78,
+        "height_m": 10.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134568,
+          12.9556472
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.7,
+        "height_m": 6.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128612,
+          12.9556739
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.7,
+        "height_m": 9.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116391,
+          12.9554426
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.81,
+        "height_m": 10.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.812918,
+          12.9556932
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 1.01,
+        "height_m": 9.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811795,
+          12.955658
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.04,
+        "height_m": 9.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114699,
+          12.9555959
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.14,
+        "height_m": 14.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129752,
+          12.9556712
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.55,
+        "height_m": 5.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8135016,
+          12.9557332
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.82,
+        "height_m": 7.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116914,
+          12.9554554
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.71,
+        "height_m": 6.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8123036,
+          12.9554631
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.71,
+        "height_m": 6.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136878,
+          12.9554035
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 1.02,
+        "height_m": 14.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.813909,
+          12.9556795
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.89,
+        "height_m": 8.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8131701,
+          12.9557591
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.96,
+        "height_m": 8.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115622,
+          12.9556758
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.11,
+        "height_m": 14.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118778,
+          12.9554418
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.66,
+        "height_m": 6.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115917,
+          12.9553547
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.97,
+        "height_m": 12.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128254,
+          12.9559772
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.73,
+        "height_m": 6.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120673,
+          12.9553116
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.83,
+        "height_m": 7.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117258,
+          12.9558317
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.65,
+        "height_m": 6.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121643,
+          12.9552164
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.85,
+        "height_m": 7.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128811,
+          12.9559138
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.14,
+        "height_m": 14.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8131848,
+          12.9558022
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.03,
+        "height_m": 9.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121029,
+          12.9552004
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.94,
+        "height_m": 12.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119322,
+          12.9553124
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.87,
+        "height_m": 12.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8132284,
+          12.955856
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.7,
+        "height_m": 6.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114742,
+          12.9559075
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.1,
+        "height_m": 14.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128884,
+          12.9559614
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.83,
+        "height_m": 7.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117967,
+          12.9558046
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.85,
+        "height_m": 7.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811521,
+          12.9559128
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.83,
+        "height_m": 10.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134949,
+          12.9558263
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.9,
+        "height_m": 8.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116869,
+          12.9552222
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.96,
+        "height_m": 13.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116369,
+          12.9551796
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.9,
+        "height_m": 11.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114364,
+          12.9558332
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.78,
+        "height_m": 10.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115453,
+          12.9551547
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.74,
+        "height_m": 6.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117997,
+          12.9552924
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.9,
+        "height_m": 8.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120268,
+          12.9553087
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.57,
+        "height_m": 5.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120478,
+          12.955812
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.77,
+        "height_m": 11.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8134665,
+          12.9557789
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.89,
+        "height_m": 11.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.812848,
+          12.955867
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.06,
+        "height_m": 13.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8135391,
+          12.9558306
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.72,
+        "height_m": 6.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118523,
+          12.9551995
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.73,
+        "height_m": 6.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121625,
+          12.9552517
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.01,
+        "height_m": 9.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128882,
+          12.9558565
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.63,
+        "height_m": 5.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118973,
+          12.9552185
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 1.01,
+        "height_m": 9.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8113891,
+          12.9558201
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.13,
+        "height_m": 14.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115687,
+          12.9559221
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.85,
+        "height_m": 7.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138419,
+          12.9559505
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.89,
+        "height_m": 12.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119268,
+          12.9552459
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.76,
+        "height_m": 9.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117075,
+          12.9558729
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.76,
+        "height_m": 7.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115147,
+          12.9558423
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.63,
+        "height_m": 5.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8129955,
+          12.9558138
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 1.07,
+        "height_m": 13.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8122064,
+          12.9552989
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.59,
+        "height_m": 5.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8113723,
+          12.955864
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.82,
+        "height_m": 10.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118494,
+          12.9552893
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "rain",
+        "drawn_size": 0.84,
+        "height_m": 11.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120586,
+          12.9552617
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.78,
+        "height_m": 7.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116267,
+          12.9558196
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.96,
+        "height_m": 12.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115344,
+          12.9551859
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.87,
+        "height_m": 7.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136625,
+          12.9552739
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 0.86,
+        "height_m": 7.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8119574,
+          12.9552973
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "fine",
+        "drawn_size": 1.07,
+        "height_m": 9.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138318,
+          12.955931
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "drawn_size": 0.69,
+        "height_m": 9.0,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8120533,
+          12.9552199
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.81,
+        "height_m": 7.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Placed where the aerial picture shows trees; its kind and height are estimated."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8114985,
+          12.9554265
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.08,
+        "height_m": 10,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8116331,
+          12.9554279
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.29,
+        "height_m": 12,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8117588,
+          12.9554582
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.08,
+        "height_m": 10,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811873,
+          12.9554832
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.29,
+        "height_m": 12,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.812003,
+          12.9554681
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.08,
+        "height_m": 10,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8126545,
+          12.955481
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.97,
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128976,
+          12.9556734
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.86,
+        "height_m": 8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.813034,
+          12.9556663
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.86,
+        "height_m": 8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8136112,
+          12.95562
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.97,
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8137092,
+          12.9556224
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.97,
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138187,
+          12.9556371
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 1.08,
+        "height_m": 10,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8139666,
+          12.9556558
+        ]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "drawn_size": 0.97,
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Seen in Street View; its kind and size by eye."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.811508,
+          12.9555798
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8115311,
+          12.9554333
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8118393,
+          12.9556274
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121773,
+          12.9556408
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8121811,
+          12.9554926
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q300"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8125091,
+          12.9556489
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128454,
+          12.9556474
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8128399,
+          12.9554992
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8131811,
+          12.9556236
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8135052,
+          12.955603
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8135042,
+          12.9554548
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q450"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8138271,
+          12.9556208
+        ]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "seen": "yes",
+        "sources": [
+          "sv-q600"
+        ],
+        "note": "Placed at an even distance; the line of poles was seen."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8120627,
+            12.9556433
+          ],
+          [
+            74.8120997,
+            12.9556442
+          ],
+          [
+            74.8121366,
+            12.9556452
+          ],
+          [
+            74.8121734,
+            12.9556461
+          ],
+          [
+            74.8122103,
+            12.955647
+          ],
+          [
+            74.8122472,
+            12.9556479
+          ],
+          [
+            74.812284,
+            12.9556488
+          ],
+          [
+            74.8123209,
+            12.9556498
+          ],
+          [
+            74.8123578,
+            12.9556507
+          ],
+          [
+            74.8123946,
+            12.9556516
+          ],
+          [
+            74.8124315,
+            12.9556525
+          ],
+          [
+            74.8124685,
+            12.9556534
+          ],
+          [
+            74.8125053,
+            12.9556543
+          ],
+          [
+            74.8125426,
+            12.955655
+          ],
+          [
+            74.8125795,
+            12.9556557
+          ],
+          [
+            74.8126173,
+            12.9556561
+          ],
+          [
+            74.8126541,
+            12.9556564
+          ],
+          [
+            74.8126923,
+            12.9556562
+          ],
+          [
+            74.8127292,
+            12.9556558
+          ],
+          [
+            74.8127673,
+            12.955655
+          ],
+          [
+            74.8128041,
+            12.9556542
+          ],
+          [
+            74.8128419,
+            12.9556529
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.4,
+        "thickness_m": 0.23,
+        "material": "steel",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#a3a5a2"
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q450",
+          "aerial-1"
+        ],
+        "note": "High fence of grey sheets on a bank of stone"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8135191,
+            12.9556075
+          ],
+          [
+            74.8135542,
+            12.9556074
+          ],
+          [
+            74.8135911,
+            12.955608
+          ],
+          [
+            74.8136255,
+            12.9556087
+          ],
+          [
+            74.8136624,
+            12.9556104
+          ],
+          [
+            74.8136962,
+            12.9556123
+          ],
+          [
+            74.8137329,
+            12.9556153
+          ],
+          [
+            74.8137671,
+            12.9556184
+          ],
+          [
+            74.8138037,
+            12.9556227
+          ],
+          [
+            74.8138383,
+            12.9556269
+          ],
+          [
+            74.8138748,
+            12.9556321
+          ],
+          [
+            74.8139084,
+            12.9556371
+          ],
+          [
+            74.8139447,
+            12.9556436
+          ],
+          [
+            74.8139766,
+            12.9556498
+          ],
+          [
+            74.8140124,
+            12.9556582
+          ],
+          [
+            74.8140438,
+            12.9556661
+          ],
+          [
+            74.8140791,
+            12.9556765
+          ],
+          [
+            74.8141114,
+            12.9556865
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2,
+        "thickness_m": 0.23,
+        "material": "plaster",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#8a8478"
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Old grey wall under trees"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8140559,
+            12.9555076
+          ],
+          [
+            74.814096,
+            12.9555182
+          ],
+          [
+            74.8141313,
+            12.9555286
+          ],
+          [
+            74.8141693,
+            12.9555407
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.2,
+        "thickness_m": 0.23,
+        "material": "steel",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#2f5a9a"
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-q600",
+          "aerial-1"
+        ],
+        "note": "Blue gate of sheets between grey posts"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            74.8132326,
+            12.955673
+          ],
+          [
+            74.8134165,
+            12.9556592
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 4.4,
+        "thickness_m": 0.2,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#8aa4b8"
+        },
+        "seen": "yes",
+        "sources": [
+          "sv-x511l"
+        ],
+        "note": "Fence of blue and cream sheets on a stained wall"
+      }
+    }
+  ]
+}
