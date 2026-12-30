@@ -1,0 +1,3 @@
+// The street's own measure for build.js and street.js: the middle of the lane from the arch to the north end of the square before the temple gate; s metres on, t metres to the right, which is north. Read from Street View and the open map (place.json): ESTIMATED, to about a metre.
+import { measure } from '../balmattaroad/measure.js';
+export const MAIN = measure([[-1298.52, 82.06], [-1309, 76.6], [-1316.64, 73.15], [-1324.33, 69.8], [-1332, 66.4], [-1339.68, 62.84], [-1347.34, 59.22], [-1355, 55.6], [-1362.68, 52.03], [-1370.36, 48.46], [-1378, 44.8], [-1383.96, 41.45], [-1390, 38.4], [-1398.5, 37], [-1405.5, 45], [-1412, 55], [-1415.3, 60.97], [-1418.5, 67]]);
