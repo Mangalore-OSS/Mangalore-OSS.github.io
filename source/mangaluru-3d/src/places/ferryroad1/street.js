@@ -22,7 +22,7 @@ const signs = {
   kfr1h50: [{ x: 0.4, y: 4, w: 3.6, h: 0.95, t: 'LOANS', bg: '#3a3f8a', fg: '#f0f0ea' }, { x: 11.6, y: 4, w: 4.6, h: 0.95, t: 'ELECTRICAL', bg: '#3a86b8', fg: '#f0f0ea' }, { x: 16.6, y: 4, w: 4.8, h: 0.95, t: 'PHOTO STUDIO', bg: '#1e1e20', fg: '#d8dadc' }],
 };
 const marks = [
-  ...strip(EARTH, 0, 14, -8.4, -6.8),
+  ...strip(EARTH, 0, 14, -8.4, -7.9),
   ...strip(EARTH, 14, 96, -8.2, -7.9),
   ...strip(GREEN, 38, 78, -8.6, -8.2),
   ...strip(EARTH, 222, 288, -8.7, -7.9),
