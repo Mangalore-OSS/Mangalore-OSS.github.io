@@ -93,7 +93,7 @@ function circle(k, S, P) {
 }
 /** Between the two roads: closed building site. */
 function site(k, S, P) {
-  setSeed(8551); divider(k, P, 'bm-kankanadi'); const F = [...rowOn('kadri', 74, 34, 7.6, 9), [791.3, -257.1], [793, -265.8], [802.4, -271], [820, -277.4], [846, -285.4]]; /* foot measured from the middle of the circle at three points */ blueFence(k, S, F);
+  setSeed(8551); divider(k, P, 'bm-kankanadi'); const F = [...rowOn('kadri', 55, 34, 7.6, 9), [791.3, -257.1], [793, -265.8], [802.4, -271], [820, -277.4], [846, -285.4]]; /* foot measured from the middle of the circle at three points */ blueFence(k, S, F);
   { stand(k, [791, -262.4], 262); k.box('paint', -0.9, 0, -1.6, 1.8, 2.35, 1.6, '#2a63ae'); k.box('paint', -1.05, 2.35, -1.75, 2.1, 0.1, 1.95, '#dfe2e2'); k.box('dark', -0.55, 1.05, 0, 1.1, 0.8, 0.03, '#23282b'); board(S, k, -0.8, 1.95, 0.05, 1.6, 0.34, 'POLICE', { word2: 'ಪೊಲೀಸ್', bg: '#eeece5', bg2: '#eeece5', fg: '#24407f', fg2: '#24407f' }); }
   for (let i = 0; i < 90; i++) { const s = rr(26, 74), k1 = rnd() < 0.5, [e, n] = k1 ? at('kankanadi', s, -rr(8.5, 9.3)) : at('kadri', s, rr(6.4, 7.3)); P.tuft(e, n, rr(0.25, 0.6)); }
   signal(k, at('kadri', 19.6, -6.9), 245, 5.2); // yellow and black arm over the faded zebra
