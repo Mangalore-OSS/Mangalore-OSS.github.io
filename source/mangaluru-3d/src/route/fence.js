@@ -3,7 +3,7 @@
 import { road, Road, SIDE } from './roads.js';
 import { LAMPS_ALL, BUILDINGS } from '../places/index.js';
 import { LEAN } from '../lean.js';
-import { eastOf } from '../places/balmatta.open.js';
+import { eastOf, OPEN as CIRCLE } from '../places/balmatta.open.js';
 
 const ALL = eastOf([
   { id: 'krr-1' }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri' }, { id: 'kadriroad1-white', to: 9, shut: ['to'], dice: [8500, 104] }, { id: 'balmatta' },
@@ -121,10 +121,12 @@ const ALL = eastOf([
   // on down past the great gate of the school to Bendoorwell
   ...[1, 2, 3, 4, 5].map((i) => ({ id: `bendoorwell2-${i}`, side: 6 })), ...['shivbagh', 'southeast', 'lobo', 'school', 'garden'].map((w, i) => ({ id: `bendoorwell2-${w}`, to: 9, shut: ['to'], dice: [9120 + i * 20, 0] })),
   // Bendoorwell, where Lower Bendoor Road leaves, and the straight past the hospital drive
-  ...[1, 2, 3, 4].map((i) => ({ id: `bendoorwell3-${i}`, side: 6, ...(i === 4 ? { shut: ['to'], dice: [9240, 0] } : {}) })), ...['lower', 'northwest', 'hospital', 'north'].map((w, i) => ({ id: `bendoorwell3-${w}`, to: w === 'lower' ? 16 : 9, shut: ['to'], dice: [9260 + i * 20, 0] })),
+  ...[1, 2, 3, 4].map((i) => ({ id: `bendoorwell3-${i}`, side: 6 })), ...['lower', 'northwest', 'hospital', 'north'].map((w, i) => ({ id: `bendoorwell3-${w}`, to: w === 'lower' ? 16 : 9, shut: ['to'], dice: [9260 + i * 20, 0] })),
+  // up to where the arm of Collector's Gate Circle begins: shut as long as that circle is (balmatta.open.js)
+  ...[1, 2, 3].map((i) => ({ id: `bendoorwell4-${i}`, side: 6, ...(i === 3 && !CIRCLE ? { shut: ['to'], dice: [9340, 0] } : {}) })),
 ]);
 /** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
-const ENDS = { kadri: { to: 46, shut: ['to'] }, balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(bendoorwell3|bendoorwell2|bendoorwell1|kadriroad|kambalaroad2|kambalaroad1|kuloorferry|kudrolilane|pumpwell|balmattaroad|bridgeroad|karangalpady|gfr|gfn|gfk|kpr|kpm|kpe|pintoslane|kadrikambala|kodialguttu|anegundi|mullers|kottara|fourthmile|kulursouth|kulur|kulurbridge|panamburyard|panamburgate|panamburport|panambursouth|panambur|baikampadysouth|thokurbridge|baikampady|gokulanagar|fieldroad|subhashitaroad|beachroad|munchurroad|campusroad|marutiroad|regentroad|fisheries|cross2nd|shivagiri|vidyanagar|marketroad|carstreet|templesquare|honnakatte|hosabettu|regentpark|iddya|surathkal|subhashitanagar|thadambail|munchur|nitkhostels|srinivasnagar|pvs|lalbaghbejai|bejai|kapikad|kuntikan|jail|lcpai|georgefernandes|ladyhill|orn|jyoti|balmattacross|hampan|ct-|sb-|stationroad|policelane|bm-|ksr-3|nhkottara)/.test(o.id);
+const ENDS = { kadri: { to: 46, shut: ['to'] }, balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(bendoorwell4|bendoorwell3|bendoorwell2|bendoorwell1|kadriroad|kambalaroad2|kambalaroad1|kuloorferry|kudrolilane|pumpwell|balmattaroad|bridgeroad|karangalpady|gfr|gfn|gfk|kpr|kpm|kpe|pintoslane|kadrikambala|kodialguttu|anegundi|mullers|kottara|fourthmile|kulursouth|kulur|kulurbridge|panamburyard|panamburgate|panamburport|panambursouth|panambur|baikampadysouth|thokurbridge|baikampady|gokulanagar|fieldroad|subhashitaroad|beachroad|munchurroad|campusroad|marutiroad|regentroad|fisheries|cross2nd|shivagiri|vidyanagar|marketroad|carstreet|templesquare|honnakatte|hosabettu|regentpark|iddya|surathkal|subhashitanagar|thadambail|munchur|nitkhostels|srinivasnagar|pvs|lalbaghbejai|bejai|kapikad|kuntikan|jail|lcpai|georgefernandes|ladyhill|orn|jyoti|balmattacross|hampan|ct-|sb-|stationroad|policelane|bm-|ksr-3|nhkottara)/.test(o.id);
 /** What is open on phones, whatever this page runs on: the map of the whole city says so (scripts/bake-mapgo.mjs). */
 export const ON_PHONES = ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })); const ONE = LEAN.on ? ON_PHONES : null;
 export const OPEN = ONE || ALL;
