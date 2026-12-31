@@ -11,8 +11,7 @@ export function dress(p, records, survey) {
     r.flatR = r.right + 0.9;
     // The existing level yard of Kottara extends over the descent.
     // Let this surveyed road keep its slope through the old pad.
-    // The short continuation of Ferry Road stays on the existing level pad.
-    r.holds = r.id !== 'nhkottara6-ferry';
+    r.holds = true;
     r.blend = p.id === 'nhkottara1' ? 6 : 22;
     if (p.id === 'nhkottara2' && r.median) r.flatL = r.flatR = 23;
   }

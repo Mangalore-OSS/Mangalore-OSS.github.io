@@ -9,11 +9,14 @@ import upper from './routes/upper.json' with { type: 'json' };
 import race from './looks/race.json' with { type: 'json' };
 import stalls from './things/street-stalls.json' with { type: 'json' };
 import laneLamps from './things/lane-lamps.json' with { type: 'json' };
+import kadriKambala from './memories/play-kadri-kambala.json' with { type: 'json' };
 
 /** In the order of the menu. The first one is the usual one. */
 export const ROUTE_FILES = [court, pvs, upper];
 export const LOOKS = [race];
 export const THING_SETS = [stalls, laneLamps];
+/** Things of long ago that are seen again for a minute, when somebody asks for them (src/game/kambala). For the checks: the page itself reads the file only on computers, so that phones do not carry it. */
+export const MEMORIES = [kadriKambala];
 
 const at = (p) => toMetres(p.lon, p.lat), byId = (L, f) => Object.fromEntries(L.map((x) => [x.id, f(x)]));
 /** For src/game/race/course.js. */

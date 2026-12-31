@@ -1,11 +1,11 @@
 # Mangaluru in 3D: the code
 
-A true-scale 3D copy of one part of Mangaluru that runs in a web browser: the main road from State Bank past the clock tower, Hampankatta Junction, City Centre and PVS Circle along MG Road to Lalbagh, with Maidan Road and Bunder Road beside it, and Bunts Hostel, KRR Road, Court Road, Balmatta Road from Jyoti Circle over Light House Hill, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. The lanes inside Central Market are not open yet. On a computer you can also walk through the City Centre mall by its escalators, stairs and lifts, out at the back up to Light House Hill, and on past the chapel and the high school down to Court Road. You can walk, race to City Centre, or get into almost any vehicle: auto-rickshaws, cars, buses, lorries, goods autos, motorbikes and scooters, parked or in traffic. It is a **work in progress**: about 5.4 % of the city's streets stand in 3D so far.
+A true-scale 3D copy of one part of Mangaluru that runs in a web browser: the main road from State Bank past the clock tower, Hampankatta Junction, City Centre and PVS Circle along MG Road to Lalbagh, with Maidan Road and Bunder Road beside it, and Bunts Hostel, KRR Road, Court Road, Balmatta Road from Jyoti Circle over Light House Hill, the outside of the St Aloysius campus, and Light House Hill with Lobo Prabhu Court. The lanes inside Central Market are not open yet. On a computer you can also walk through the City Centre mall by its escalators, stairs and lifts, out at the back up to Light House Hill, and on past the chapel and the high school down to Court Road. You can walk, race to City Centre, or get into almost any vehicle: auto-rickshaws, cars, buses, lorries, goods autos, motorbikes and scooters, parked or in traffic. It is a **work in progress**: about 5.9 % of the city's streets stand in 3D so far.
 
 Street picture checks
-- No comparison recorded — 1.62 km
-- Compared at some spots — 25.33 km
-- Compared once by day — 41.03 km
+- No comparison recorded — 3.22 km
+- Compared at some spots — 30.27 km
+- Compared once by day — 40.92 km
 - Compared several times by day — 0.28 km
 
 A phone gets one route for now, Bunts Hostel to City Centre; a computer gets everything.

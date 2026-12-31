@@ -2,6 +2,8 @@
 // Only for the picture; what counts stands in place.json and in src/data. Street View of May 2025, looked at 2026-12-29.
 import { toMetres } from '../../geo.js';
 import { shapeOf, landOf } from '../georgefernandeschurch/draw.js';
+import { back } from '../kadripark/plan.js';
+import { taken } from '../kadripark/grounds.js';
 import RECORDS from '../../data/street/kadriparkmiddle.json' with { type: 'json' };
 
 /** The road as one line [east, north, height, metres from the start], filled by draw(). */
@@ -24,6 +26,7 @@ const by = (kind, s, d, turn, o) => { const q = off(s, d); return [kind, q[0], q
 const SHAPE = (r) => (r.form === 'grate' ? 'grate' : r.lid === 'round' ? 'round' : 'plate'), C = ['#c6cac8', '#5a5f63', '#8f9497', '#a5302a', '#c6cac8', '#6f5f4c', '#33373b'];
 
 export function draw(P) {
+  P.gates = P.gates.filter((g) => !/^North gate of the park/.test(g.map.note)); // stands open: drawn with the inside of the park (../kadripark/build.js)
   LINE.length = 0; for (const r of P.roads.filter((q) => /^kpm-\d/.test(q.id))) for (const q of r.pts) { const a = LINE.at(-1), l = a ? Math.hypot(q[0] - a[0], q[1] - a[1]) : 0; if (!a || l > 0.05) LINE.push([...q, a ? a[3] + l : 0]); }
   Object.assign(P, { computers: true /* closed on phones: they do not build it */, seed: 7681, cleared: Array.from({ length: 27 }, (_, i) => i * 15).flatMap((s) => [-34, -20, -6, 8, 22, 36].map((d) => [...at(s, d), 12])), boards: [], marks: [], lids: [], bollards: [], cabinets: [], tufts: [], shrubs: [], pots: [],
     standing: [by('suv', 71, -7, 200, { color: '#33373b' }), by('hatch', 76, 8.1, 90, { color: C[0] }), by('suv', 72.3, 8, 90, { color: C[0] }), ...[[256.6, -6.8], [257.7, -5.6], [258.5, -8], [260.6, -8.2], [261.2, -6], [262, -6.6]].map(([s, d], i) => by(i % 3 ? 'scooter' : 'bike', s, d, 80 + i * 9, { i })), ...[301.2, 302.6, 303.8, 305.4, 306.8, 312, 313.4, 315.6, 316.8, 318, 319.2, 320.4].map((s, i) => by(i % 5 === 2 ? 'bike' : 'scooter', s, -5.3, 72 + (i * 7) % 24, { i })),
@@ -47,5 +50,6 @@ export function draw(P) {
   for (let s = 0; s < 45; s += 2.6) B(at(s, -12.6 - 1.6 * odd(i, 7)), 1.8, 'broad', 0.95); for (let s = 53; s < 82; s += 2.6) B(at(s, -13 - 2 * odd(i, 7)), 1.6, 'broad', 0.85); for (let s = 84; s < 240; s += 5.2) B(at(s, -14.6 - 3 * odd(i, 7)), 0.7 + 0.5 * odd(i, 11), odd(i, 5) > 0.7 ? 'flower' : 'fine', 1, 16); for (let s = 295; s < 389; s += 2.6) { B(at(s, -15.6 - 2 * odd(i, 7)), 1.1, 'fine', 1, 20); B(at(s + 1.2, -20 - 4 * odd(i, 5)), 2.4, 'broad', 0.85, 24); } // behind the wall and the fences: seen as a mass
   for (let s = 356; s < 389; s += 2) if (odd(i, 9) > 0.35) B(at(s, 12.7), 0.45, 'fine', 1.15, 14); else i++; // weeds at the foot of the old wall
   for (const [s, d, r] of [[344.6, -9.8, 0.55], [346, -9.6, 0.45], [352.4, -9.9, 0.5], [353.6, -9.7, 0.4], [364.6, -10.4, 0.5], [366.4, -10.2, 0.4], [378.6, -10.2, 0.5], [387.6, -10.4, 0.5]]) B(at(s, d), r, 'fine', 1.25, 16);
+  P.shrubs = P.shrubs.filter((b) => !taken(...back(b.e, b.n), b.r * 0.8)); // the inside of the park is drawn from pictures: no made-up bush on its paths, its track, before its stage
   return P;
 }

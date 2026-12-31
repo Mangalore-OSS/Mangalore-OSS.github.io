@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "A memory in the game",
+ "description": "Something that is no longer there and is seen again for a minute at its old place, when somebody asks for it. Invented play: never part of the real street and never in the dataset. Before it is asked for nothing of it is there.",
+ "type": "object",
+ "required": ["id", "name", "about", "made_by", "phones", "phones_because", "asks_within_m", "seconds", "hour", "voice", "later", "says"],
+ "additionalProperties": false,
+ "properties": {
+  "$schema": { "type": "string" },
+  "id": { "type": "string", "description": "Begins with play-. Small letters, figures and hyphens.", "pattern": "^play-[a-z0-9-]*$" },
+  "name": { "type": "string", "description": "Name.", "minLength": 3, "maxLength": 40 },
+  "about": { "type": "string", "description": "One or two sentences." },
+  "made_by": { "type": "string", "description": "Id of the file in src/contributors.", "pattern": "^by-[a-z0-9-]*$" },
+  "phones": { "type": "boolean", "description": "May a phone have it?" },
+  "phones_because": { "type": "string", "description": "Why, or why not.", "minLength": 20 },
+  "asks_within_m": { "type": "number", "description": "So near its place, in metres, somebody on foot sees the icon that asks for it. Nothing is built before the icon is pressed.", "minimum": 5, "maximum": 40 },
+  "seconds": {
+   "type": "object",
+   "description": "How long each part lasts, in seconds. The race itself takes as long as it takes.",
+   "required": ["comes", "waits", "cheers", "goes"],
+   "additionalProperties": false,
+   "properties": {
+    "comes": { "type": "number", "description": "The street blurs until the memory is there.", "minimum": 1, "maximum": 8 },
+    "waits": { "type": "number", "description": "From then to the start of the race.", "minimum": 4, "maximum": 60 },
+    "cheers": { "type": "number", "description": "After the race.", "minimum": 4, "maximum": 60 },
+    "goes": { "type": "number", "description": "The memory fades.", "minimum": 1, "maximum": 8 }
+   }
+  },
+  "hour": { "type": "number", "description": "Time of day in the memory.", "minimum": 0, "maximum": 24 },
+  "voice": { "type": "string", "description": "File name of a recording for the loudspeaker in src/game/kambala, or empty for a voice without words. Only of a person who agreed to the licence of this project." },
+  "later": {
+   "type": "object",
+   "description": "Houses of today that did not stand at the time of the memory. They are not seen while it runs; the real street and the dataset stay as they are.",
+   "required": ["seen_in", "houses", "with_ground", "shapes"],
+   "additionalProperties": false,
+   "properties": {
+    "seen_in": { "type": "string", "description": "The old pictures that show it, their dates, and the day they were looked at." },
+    "houses": { "type": "array", "description": "Ids of buildings in src/places.", "items": { "type": "string" } },
+    "with_ground": { "type": "array", "description": "Buildings that stand on the remembered ground itself and go with today's field. Only their cables are taken away one by one.", "items": { "type": "string" } },
+    "shapes": { "type": "array", "description": "Outlines of what is no house of its own in src/places: blocks of the rough town, the gateway of a block of flats, as [east, north] in metres of the scene.", "items": { "type": "array", "minItems": 3, "items": { "type": "array", "items": { "type": "number" } } } }
+   }
+  },
+  "says": {
+   "type": "object",
+   "description": "What is written on the screen.",
+   "required": ["asks", "opens", "won_near", "won_far"],
+   "additionalProperties": false,
+   "properties": { "asks": { "type": "string", "description": "What the icon does: its title, also for screen readers. It must say that it is imagined.", "pattern": "imagined" }, "opens": { "type": "string" }, "won_near": { "type": "string" }, "won_far": { "type": "string" } }
+  }
+ }
+}

@@ -2,7 +2,7 @@
 // Metres from each front: x left to right as one stands before it, y up from the ground there, z towards the viewer. Heights were read from one or two pictures: ESTIMATED.
 // Only what can be seen from the road is built; there are no insides. Real names stand in src/real-names, one file for each; without the file the general word given here is shown.
 import * as THREE from 'three';
-import { on, side, win, slope, ball, tank, mast, glaze, at as turned } from '../../route/parts.js';
+import { on, side, win, slope, ball, mast, glaze, at as turned } from '../../route/parts.js';
 import { plate, prism, paving, bush, handrail, steps } from '../../route/shape.js';
 import { groundHeight } from '../../terrain.js';
 import { rr, pick, setSeed } from '../../surfaces.js';
@@ -11,7 +11,12 @@ import { left, hole, cyl, roll, stand } from '../lcpairoad/kit.js';
 import { hip } from '../lcpaipark/shapes.js';
 import { word, begin, streaks, post, field, skin, gable, flat } from '../georgefernandeschurch/kit.js';
 import { kit, ground, RED, TILE, LEDGE, BRICK, DARKB, PALE } from './street.kit.js';
+import { back } from '../kadripark/plan.js';
+import { taken } from '../kadripark/grounds.js';
 import { off, near, seen, GROWN, LAMPS, BEDS, YOUNG, RISES } from './draw.js';
+
+/** Where the inside of the park is drawn from pictures (../kadripark), no tree is made up behind the fence. */
+const inPark = (e, n) => { const [u, v] = back(e, n); return (Math.abs(u) < 62 && v > 3) || taken(u, v); };
 
 const { at, run, place, walker, strips, bowLamp, discLamp, pin, planter, bench, COLOR, signs, platform, shade, chair, urn, oldWall } = kit({ off, near });
 
@@ -90,15 +95,13 @@ function gates(k, S, P) {
   { const L = on(k, at(272.2, -10.3), at(277.7, -10.3), groundHeight(...at(275, -10))); for (const x of [0.15, L - 0.25]) k.box('metal', x, -0.2, -0.16, 0.12, 6.4, 0.12, '#3a3c3e'); k.box('metal', -0.05, 2.95, -0.05, L + 0.1, 3.4, 0.08, '#24302a'); flat(k, S, 0.1, 5.75, L - 0.2, 0.5, 'SIGHTS OF THE DISTRICT', { bg: '#24382e', fg: '#dfe2d4' }); for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const w = (L - 0.5) / 4; k.box('paint', 0.15 + i * (w + 0.06), 3.2 + j * 1.3, 0.035, w, 1.05, 0.01, ['#7d8a6a', '#8f9a94', '#6a7a5a', '#a59a7a', '#5f7a86', '#8a7a5a', '#6f8a6a', '#94908a'][j * 4 + i]); k.box('paint', 0.15 + i * (w + 0.06), 3.2 + j * 1.3, 0.045, w, 0.36, 0.01, ['#4f5f3f', '#5f6f5a', '#4a5a3a', '#7a6a4a', '#3f5a66', '#5a4a34', '#4a6448', '#6a665e'][j * 4 + i]); } }
   { const A = at(267.4, -11), B = at(289.9, -10.9), L = on(k, A, B, groundHeight(...at(278, -10))), h = (x) => 0.95 + 2.5 * x / L; plate(k, 'plaster', [[0, -0.4], [L, -0.4], [L, h(L)], [0, h(0)]], -0.3, 0, '#5f7ea3'); plate(k, 'plaster', [[-0.05, h(0) - 0.24], [L, h(L) - 0.24], [L, h(L) + 0.05], [-0.05, h(0) + 0.05]], -0.34, 0.05, '#d59a70'); plate(k, 'plaster', [[-0.05, h(0) - 0.95], [L, h(L) - 0.95], [L, h(L) - 0.8], [-0.05, h(0) - 0.8]], 0, 0.04, '#d59a70'); for (let x = 0; x < L; x += 2.2) k.box('plaster', x, h(x) - 0.9, 0, 0.12, 0.75, 0.04, '#d59a70'); word(S, k, 12.4, 1.05, 0.03, 4.6, 0.7, 'MANGALURU', { bg: '#5f7ea3', fg: '#e4e5e2' }); k.box('paint', 18.2, 0.6, 0.01, 0.6, 1.05, 0.03, '#b5402f'); }
   { const Q = [[276.4, -8.4], [288.1, -8.2], [288.1, -9.9], [276.4, -9.9]]; platform(k, Q, 0.4, '#5a4636'); for (let s = 277; s < 288; s += 0.8) { const q = at(s, -9.1 + rr(-0.4, 0.4)); bush(P, q[0], groundHeight(...q) + 0.38, q[1], rr(0.25, 0.42), { h: 0.4, kind: pick(['fine', 'broad']), N: 14, tone: 1.1 }); } }
-  // flag behind the north gate: the pole is far away, its place and height are estimated
-  { const [e, n] = at(247, -60); stand(k, e, n); cyl(k, 'metal', 0, 0, 0, 0.22, 31, '#d4d6d6', 10, 0.1); for (const [y, c] of [[29.6, '#d8803a'], [28.7, '#e8e8e2'], [27.8, '#3f7a44']]) k.box('paint', 0.1, y, -0.03, 4, 0.9, 0.05, c, [0, -0.5, -0.06]); }
 }
 /** Old wall with a row of small arches; bamboo; green that is seen as a mass. */
 function behind(k, S, P) {
   const W = [[389.4, 13.4], [377, 13.6], [364, 14.4], [352.4, 14.8]].map((q) => at(...q)); oldWall(k, W, (i, x) => i === 1 && x > 0.8 && x < 11.6); on(k, W[0], W[1], groundHeight(...W[1])); k.box('conc', 4.6, 1.5, 0.05, 1.5, 0.95, 0.04, '#26282a');
   // bamboo: many thin stems that lean out from one foot
   for (const [s, d, m, H] of [[251, 23.4, 46, 12], [262, 23, 40, 11], [271.4, 20.7, 60, 12.5], [283, 24, 40, 11], [226, 24.4, 34, 11]]) { const [e, n] = at(s, d); stand(k, e, n, rr(0, 3)); for (let i = 0; i < m; i++) { const a = rr(0, 6.28), q = rr(0.1, 1), t = rr(1.2, 5.2), h = H * rr(0.6, 1); k.tube('wood', [[Math.cos(a) * q, 0, Math.sin(a) * q], [Math.cos(a) * (q + t * 0.35), h * 0.6, Math.sin(a) * (q + t * 0.35)], [Math.cos(a) * (q + t), h, Math.sin(a) * (q + t)]], 0.038, pick(['#8f8a5a', '#7f8450', '#9a8f62', '#6f7a48']), 5, 0.012); } for (let i = 0; i < 26; i++) { const a = rr(0, 6.28), t = rr(1.4, 5), h = H * rr(0.55, 0.98); P.shrub && bush(P, e + Math.cos(a) * t, groundHeight(e, n) + h, n + Math.sin(a) * t, rr(0.6, 1.1), { h: 0.9, kind: 'fine', N: 12, tone: rr(0.9, 1.25) }); } }
-  const grow = (s, d, z) => { const [e, n] = at(s, d); P.grow(pick(['broad', 'broad', 'fine']), e, n, z, false); }, low = (s, d, r) => { const [e, n] = at(s, d); bush(P, e, groundHeight(e, n), n, r, { h: r * 1.5, kind: pick(['broad', 'fine', 'broad']), N: 22, size: 0.8, tone: rr(0.75, 1.1) }); };
+  const grow = (s, d, z) => { const [e, n] = at(s, d); if (!inPark(e, n)) P.grow(pick(['broad', 'broad', 'fine']), e, n, z, false); }, low = (s, d, r) => { const [e, n] = at(s, d); if (!inPark(e, n)) bush(P, e, groundHeight(e, n), n, r, { h: r * 1.5, kind: pick(['broad', 'fine', 'broad']), N: 22, size: 0.8, tone: rr(0.75, 1.1) }); };
   for (let s = 0; s < 300; s += 6.4) { if (Math.abs(s - 60) < 10) continue; for (const d of [30, 39, 49]) grow(s + rr(-2, 2) + d / 10, d + rr(-2, 2), rr(1.05, 1.55)); } for (let s = 2; s < 300; s += 2.6) if (Math.abs(s - 60) > 8) low(s, (s < 56 ? 28 : 26.5) + rr(-0.6, 1.4), rr(1.7, 2.7)); for (let s = 355; s < 390; s += 6) for (const d of [21, 29, 38]) grow(s + rr(-2, 2), d, rr(1.1, 1.5));
   for (let s = 0; s < 82; s += 7) for (const d of [-24, -33]) if (s > 54 || s < 44) grow(s, d + rr(-2, 2), rr(1.1, 1.5)); for (let s = 82; s < 390; s += 7) for (const d of s < 262 ? [-40, -50, -60] : [-24, -33, -43]) grow(s + rr(-2, 2), d + rr(-3, 3), rr(1.1, 1.6)); for (let s = 84; s < 390; s += 3) low(s, s < 262 ? -36 + rr(-2, 1) : -21 + rr(-2, 1), rr(1.5, 2.5)); for (let s = 132; s < 240; s += 9) grow(s, -22 + rr(-3, 3), rr(0.7, 1));
   void S;
@@ -121,14 +124,9 @@ export function kpmshelter(k, S, b) {
   const [L, d] = begin(k, b, ground(b), 9644), C = '#7f434a'; void S; for (let i = 0; i <= 5; i++) for (const z of [-0.1, -d]) { const x = 0.05 + i * (L - 0.2) / 5; k.box('conc', x - 0.12, -0.05, z - 0.3, 0.36, 0.2, 0.7, '#232528'); k.box('metal', x, 0.1, z, 0.12, 2.5, 0.12, C); } for (const z of [-0.1, -d]) { k.box('metal', 0, 2.5, z, L, 0.12, 0.12, C); k.box('metal', 0, 0.9, z + 0.02, L, 0.07, 0.07, C); } slope(k, 'sheet', -0.6, L + 0.6, 2.6, 0.7, 2.85, -d - 0.6, 0.05, '#8f4a4a'); for (let x = 0; x < L; x += 0.9) k.box('metal', x, 2.56, -d - 0.5, 0.05, 0.06, d + 1, '#6a3438'); for (let i = 0; i < 3; i++) { const m = k.m; k.m = turned(k, 0.6 + i * 2.7, 0, -1.4); bench(k, '#7a5a5a', true); k.m = m; }
 }
 export function kpmguard(k, S, b) { const [L, d] = begin(k, b, ground(b), 9645); void S; k.box('plaster', 0, -0.4, -d, L, 3.6, d, '#cfc6b4'); k.box('conc', -0.8, 3.2, -d - 0.8, L + 1.6, 0.4, d + 1.6, '#5a5148'); win(k, 1, 1.4, 1.6, 1.1); win(k, L - 2.6, 1.4, 1.6, 1.1); }
-/** Small white house behind the fence, three black tanks on its flat roof. */
-export function kpmsmall(k, S, b) {
-  const [L, d] = begin(k, b, ground(b), 9646); void S; k.box('plaster', 0, -0.4, -d, L, 4, d, '#e2ded4'); k.box('conc', -1, 3.5, -d - 0.8, L + 2, 0.62, d + 1.8, '#4f463c'); streaks(k, -0.9, L + 0.9, 4.1, 0.5, 1.005, 26, '#2f2a25'); win(k, 1.2, 2.6, 2.1, 0.72, { nx: 3, frame: '#6a4a38' }); win(k, 4.2, 2.6, 2.7, 0.72, { nx: 3, frame: '#6a4a38' }); for (const x of [2.4, 3.9, 6.9]) tank(k, x, 4.12, -1.6, 0.55, 0.8); k.tube('metal', [[0, 2.2, 0.04], [L * 0.6, 2.2, 0.04], [L * 0.6, 0, 0.04]], 0.03, '#d6d4cc', 6);
-}
-/** Stage with a roof like a shell, open to the yard. */
-export function kpmstage(k, S, b) {
-  const [L, d] = begin(k, b, ground(b), 9647); void S; k.box('conc', -1, -0.5, -d, L + 2, 1.5, d + 2, '#b9b3a6'); k.box('plaster', 0.6, 1, -d + 0.4, L - 1.2, 4.4, 0.4, '#dcd8cc'); for (const x of [0.6, L - 1.2]) for (const z of [-0.6, -d + 1]) k.box('plaster', x, 0, z, 0.6, 6.4, 0.6, '#d9d4c8'); const N = 12; for (let i = 0; i < N; i++) { const X = (t) => -1.6 + (L + 3.2) * t, Y = (t) => 6 + 2.4 * Math.sin(Math.PI * (0.12 + t * 0.76)), a = i / N, c = (i + 1) / N, p = Math.atan2(Y(c) - Y(a), X(c) - X(a)), l = Math.hypot(Y(c) - Y(a), X(c) - X(a)); k.box('sheet', X(a), Y(a), -d - 1, l + 0.02, 0.14, d + 3, '#8f4a34', [0, 0, p]); } k.box('plaster', L + 1, -0.4, -d, 9, 3, 5, '#e2ded4');
-}
+/** Small white house behind the fence, and the stage: drawn as they look from both sides, from the road and from inside the park, in ../kadripark/outer.js. */
+export function kpmsmall() {}
+export function kpmstage() {}
 /** Ticket office of brown stone with one wide window. */
 export function kpmoffice(k, S, b) { const [L, d] = begin(k, b, ground(b), 9648); void S; k.box('coursed', 0, -0.4, -d, L, 3.3, d, BRICK); k.box('conc', -0.35, 2.85, -d - 0.3, L + 0.7, 0.28, d + 0.7, '#4f4742'); win(k, 0.75, 0.8, L - 1.5, 1.7, { nx: 2, frame: '#2f3133', glass: '#22282b' }); k.box('conc', 0.5, 0.66, 0, L - 1, 0.1, 0.4, '#8d867c'); }
 /** End block of the ramp: an open bay with stacked chairs, a board over it. */

@@ -24,7 +24,9 @@ const previous=city&&Object.assign({},...['bunts','court'].map(k=>JSON.parse(rea
 const covered=city&&read(Uint8Array.from(gunzipSync(readFileSync(out+'route.pcz'))).buffer).data.cells.map(([i,j])=>i+','+j);
 let areas;
 let places;
+// turn.sh watches the disk every other second and stops the run at LOW; under it, its limits (DISK to start, LOW while running, in MB) count here too.
 function disk(min=2) {
+  const mb=process.env[min>2?'DISK':'LOW']; if(mb)min=mb/1024;
   const {bavail,bsize}=statfsSync('/');
   if(bavail*bsize<=min*1024**3)throw Error('Need more than '+min+' GiB free on the system disk');
 }
