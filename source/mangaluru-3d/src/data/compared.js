@@ -120,7 +120,7 @@ spot('pumpwell pumpwellbypass pumpwelloldroad pumpwelleast', '124 to 127', 'Nine
 
 // The roads field covers the road and width only. It cannot certify every view.
 const roadsYes = id => `${placeFile(id)} roads “yes” (src/data/passes.js “yes = done and compared with pictures”)`;
-record('balmattacross milagres bejaikapikad kapikadroad carstreetcross carstreetnorth jailroadwest ladyhill kambalaroad1 kambalaroad2 carstreetwest kadriroad1 kadriroad2 kadriroad3', 'part', roadsYes);
+record('balmattacross milagres bejaikapikad kapikadroad carstreetcross carstreetnorth jailroadwest ladyhill kambalaroad1 kambalaroad2 carstreetwest kadriroad1 kadriroad2 kadriroad3 bendoorwell1 bendoorwell2 bendoorwell3 bendoorwell4', 'part', roadsYes);
 record('anegundi1 anegundi2 anegundi3 anegundi4 mullerslane bejainew policelane', 'part', roadsYes);
 record('kuntikan1 kuntikan2 kuntikan3 kuntikan4 kuntikan5 kuntikanfly1 kuntikanfly2 kuntikanfly3 kuntikanfly4 kuntikanfly5 kuntikanfly6', 'part', roadsYes);
 record('nhkottara1 nhkottara2 nhkottara3 nhkottara4 nhkottara5 nhkottara6', 'part', roadsYes);
