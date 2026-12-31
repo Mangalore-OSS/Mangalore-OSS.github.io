@@ -6,7 +6,7 @@ import { LEAN } from '../lean.js';
 import { eastOf } from '../places/balmatta.open.js';
 
 const ALL = eastOf([
-  { id: 'krr-1' }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri', to: 46, shut: ['to'] }, { id: 'balmatta' },
+  { id: 'krr-1' }, { id: 'krr-2' }, { id: 'krr-3' }, { id: 'kadri' }, { id: 'kadriroad1-white', to: 9, shut: ['to'], dice: [8500, 104] }, { id: 'balmatta' },
   { id: 'court-1' }, { id: 'court-2' }, { id: 'court-3' }, { id: 'courts-lane', to: 22, shut: ['to'] }, { id: 'court-4' },
   { id: 'ksr-1' }, { id: 'ksr-2' },
   { id: 'pvs-krr-1' }, { id: 'pvs-krr-2' }, { id: 'pvs-krr-3' }, { id: 'pvs-krr-4' }, { id: 'pvs-mg' }, { id: 'pvs-ksr' },
@@ -111,9 +111,14 @@ const ALL = eastOf([
   { id: 'nhkottara6-ramp', side: 9 },
   { id: 'nhkottara6-flyover', side: 9 },
   // End of Kuntikan descent
+  // Kadri Road from Bunts Hostel past the great rain tree and Mallikatta; the lanes are shut at their mouths, the one by the rain tree stands above beside `kadri`, whose barricades it took. No traffic. For computers
+  ...[1, 2, 3].map((i) => ({ id: `kadriroad1-${i}`, side: 6 })), ...['office', 'height', 'arya', 'ramp'].map((w, i) => ({ id: `kadriroad1-${w}`, to: 9, shut: ['to'], dice: [8520 + i * 12, 0] })),
+  // On past Mallikatta, round the garden at Kadri Temple Road and past the market; shut at the fork with Balmatta Road
+  ...[1, 2, 3, 4, 5, 6].map((i) => ({ id: `kadriroad2-${i}`, side: 6 })), { id: 'kadriroad2-west' }, { id: 'kadriroad2-east' }, ...['flats', 'glass', 'south', 'bank', 'mallikatta', 'brown', 'hall', 'lobo', 'temple', 'southeast'].map((w, i) => ({ id: `kadriroad2-${w}`, to: 9, shut: ['to'], dice: [8600 + i * 20, 0] })),
+  ...[1, 2, 3, 4, 5, 6].map((i) => ({ id: `kadriroad3-${i}`, side: 6, ...(i === 6 ? { shut: ['to'], dice: [8900, 0] } : {}) })), ...['george', 'north', 'park', 'market', 'balmatta'].map((w, i) => ({ id: `kadriroad3-${w}`, to: 9, shut: ['to'], dice: [8800 + i * 20, 0] })),
 ]);
 /** Phones keep to the one route for now, Bunts Hostel, Court Road, City Centre: KRR Road ends just past the mouth of Court Road, KS Rao Road by Bishop's House. PVS Circle and Inland Ornate are for computers (decided on 2026-12-23, until a phone has shown that it can carry both). */
-const ENDS = { balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(kambalaroad2|kambalaroad1|kuloorferry|kudrolilane|pumpwell|balmattaroad|bridgeroad|karangalpady|gfr|gfn|gfk|kpr|kpm|kpe|pintoslane|kadrikambala|kodialguttu|anegundi|mullers|kottara|fourthmile|kulursouth|kulur|kulurbridge|panamburyard|panamburgate|panamburport|panambursouth|panambur|baikampadysouth|thokurbridge|baikampady|gokulanagar|fieldroad|subhashitaroad|beachroad|munchurroad|campusroad|marutiroad|regentroad|fisheries|cross2nd|shivagiri|vidyanagar|marketroad|carstreet|templesquare|honnakatte|hosabettu|regentpark|iddya|surathkal|subhashitanagar|thadambail|munchur|nitkhostels|srinivasnagar|pvs|lalbaghbejai|bejai|kapikad|kuntikan|jail|lcpai|georgefernandes|ladyhill|orn|jyoti|balmattacross|hampan|ct-|sb-|stationroad|policelane|bm-|ksr-3|nhkottara)/.test(o.id);
+const ENDS = { kadri: { to: 46, shut: ['to'] }, balmatta: { to: 46, shut: ['to'] }, 'krr-1': { from: 90, shut: ['from'] }, 'ksr-1': { from: 5, shut: ['from'] }, 'ksr-2': { to: 348, shut: ['to'] } }, PHONES = (o) => !/^(kadriroad|kambalaroad2|kambalaroad1|kuloorferry|kudrolilane|pumpwell|balmattaroad|bridgeroad|karangalpady|gfr|gfn|gfk|kpr|kpm|kpe|pintoslane|kadrikambala|kodialguttu|anegundi|mullers|kottara|fourthmile|kulursouth|kulur|kulurbridge|panamburyard|panamburgate|panamburport|panambursouth|panambur|baikampadysouth|thokurbridge|baikampady|gokulanagar|fieldroad|subhashitaroad|beachroad|munchurroad|campusroad|marutiroad|regentroad|fisheries|cross2nd|shivagiri|vidyanagar|marketroad|carstreet|templesquare|honnakatte|hosabettu|regentpark|iddya|surathkal|subhashitanagar|thadambail|munchur|nitkhostels|srinivasnagar|pvs|lalbaghbejai|bejai|kapikad|kuntikan|jail|lcpai|georgefernandes|ladyhill|orn|jyoti|balmattacross|hampan|ct-|sb-|stationroad|policelane|bm-|ksr-3|nhkottara)/.test(o.id);
 /** What is open on phones, whatever this page runs on: the map of the whole city says so (scripts/bake-mapgo.mjs). */
 export const ON_PHONES = ALL.filter(PHONES).map((o) => ({ ...o, ...ENDS[o.id] })); const ONE = LEAN.on ? ON_PHONES : null;
 export const OPEN = ONE || ALL;
