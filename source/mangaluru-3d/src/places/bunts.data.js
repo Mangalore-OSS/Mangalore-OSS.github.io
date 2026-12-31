@@ -104,7 +104,7 @@ export default {
     { id: 'gym', name: 'Gym and salon block, Zubeda Kassam Chambers', p: [[223.7, 16.8], [214.2, 14.4], [218.4, -2.1], [227.9, 0.3]], custom: true, fl: 3, gh: 4.3, fh: 3, basis: 'measured' },
     { id: 'gymlaneflats', name: 'Cream flats with brown bands at the end of the lane beside the gym', p: [[227.6, -29.5], [215.8, -29.8], [216.1, -43.8], [227.9, -43.5]], fl: 5, gh: 3.2, fh: 3, style: 'balcony', bay: 3, wall: '#e2d2b4', trim: '#8f6a50', frame: '#6d4d3c', shops: 0, basis: 'estimated' }, // from (209.2, 31.8), heading 141, May 2025: bearings 163 to 174, 63 m from the height of its storeys
     { id: 'emporium', name: 'Lotus Paradise Centre with its chequered curtain wall', p: [[208.3, 8.3], [193.2, 3.1], [192.1, 2.6], [183, -7.35], [177.4, -34], [196, -36], [214, -11]], custom: true, fl: 4, gh: 5.8, fh: 3.4, basis: 'measured' },
-    { id: 'finsblock', name: 'Long cream block with ochre fins', p: [[174.8, -0.5], [141.2, -5.3], [144.7, -30.1], [158.6, -28.1], [156.8, -15.2], [176.5, -12.4]], custom: true, fl: 4, gh: 3.5, fh: 3, basis: 'measured' },
+    { id: 'finsblock', name: 'Long cream block with ochre fins', p: [[173.9, -0.6], [141.2, -5.3], [144.7, -30.1], [158.6, -28.1], [156.4, -12.2], [175.2, -9.5]], custom: true, fl: 4, gh: 4.2, fh: 3.1, basis: 'measured' }, // east end 1 m further in and 8.9 m deep, upper edge 14.6 m: looked at again 2026-12-30 (krr.west.js)
   ],
   walls: [
     { pts: [[326.6, 109.8], [335, 114], [344.3, 118.5]], h: 1.7, thick: 0.45, mat: 'rubble', color: '#cbb49a', note: 'stone wall of the hostel grounds' }, { pts: [[319.6, 106.8], [316, 104.6], [313.6, 118]], h: 1.7, thick: 0.35, mat: 'coursed', color: '#b0624c' },

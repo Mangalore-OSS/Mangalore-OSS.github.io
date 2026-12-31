@@ -1,0 +1,178 @@
+{
+  "$schema": "../../../schemas/place.schema.json",
+  "type": "FeatureCollection",
+  "name": "kudrolilane",
+  "place": {
+    "id": "kudrolilane",
+    "name": "Lane to Kudroli temple and the square at its gate",
+    "about": "The concrete lane from the orange arch on Kuloor Ferry Road to the square before the gate of Kudroli temple, about 150 m, with the two elephants, the golden gate towers and the row of small shops. The temple itself is not built here.",
+    "status": "built",
+    "made": {
+      "by": "sarwin89",
+      "with": "Claude Opus 5.6",
+      "setting": "high",
+      "date": "2026-12-30"
+    },
+    "views": [
+      {
+        "id": "kudrolilane",
+        "name": "Down the lane to the temple gate",
+        "lon": 74.8330413,
+        "lat": 12.8765847,
+        "heading_deg": 245
+      },
+      {
+        "id": "kudrolilane-gate",
+        "name": "The square before the temple gate",
+        "lon": 74.8321964,
+        "lat": 12.8762849,
+        "heading_deg": 232
+      },
+      {
+        "id": "kudrolilane-square",
+        "name": "The row of shops at the square",
+        "lon": 74.832049,
+        "lat": 12.8761854,
+        "heading_deg": 20
+      }
+    ],
+    "sources": [
+      {
+        "id": "sv-kudrolilane-a",
+        "type": "street-view",
+        "title": "Street View, the lane to Kudroli temple, just past the arch",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=bo4ObZxRUzB7TO2bdgXc0w&viewpoint=12.8765562,74.8330086&heading=245&pitch=0&fov=90",
+        "date_of_image": "2025-05",
+        "date_looked": "2026-12-30",
+        "headings_deg": [
+          245,
+          335,
+          155
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "sv-kudrolilane-b",
+        "type": "street-view",
+        "title": "Street View, the lane to Kudroli temple, by the building ground",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9wXT6rK9as8DprPZpQmGEg&viewpoint=12.8763775,74.8325776&heading=245&pitch=0&fov=90",
+        "date_of_image": "2025-05",
+        "date_looked": "2026-12-30",
+        "headings_deg": [
+          245,
+          335,
+          155
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "sv-kudrolilane-c",
+        "type": "street-view",
+        "title": "Street View, the lane to Kudroli temple, in the square before the temple gate",
+        "author": "Google",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=VQoDY2WVdr1_5btdfBeuvQ&viewpoint=12.8762655,74.8321439&heading=225&pitch=0&fov=90",
+        "date_of_image": "2025-05",
+        "date_looked": "2026-12-30",
+        "headings_deg": [
+          225,
+          270,
+          315,
+          0,
+          95,
+          180
+        ],
+        "licence": "Only what can be seen was noted; no picture is kept."
+      },
+      {
+        "id": "osm-kudrolilane",
+        "type": "map",
+        "title": "OpenStreetMap: way 1153303726; houses 1153303725, 1153310826, 1154549886, 1154549887, 1154549888, 1155071856, 1155071857 and 1153310821; the parking place 1153310824",
+        "author": "OpenStreetMap contributors",
+        "url": "https://www.openstreetmap.org/way/1153303726",
+        "date_looked": "2026-12-30",
+        "licence": "ODbL 1.0. Used for the course of the lane and for where these houses begin and end."
+      }
+    ],
+    "passes": {
+      "roads": "yes",
+      "lights": "part",
+      "trees": "part",
+      "shapes": "part",
+      "heights": "part",
+      "conditions": "part",
+      "windows": "part",
+      "boards": "part",
+      "surfaces": "part",
+      "night": "no",
+      "inside": "no",
+      "open": "The temple behind the wall is a place of its own and still to be built. The houses between the lane and the square were seen from one picture each. The road north of the square was only seen from afar, and no picture was looked at for night. Banners and the writing on the gate are left out."
+    },
+    "collected": {
+      "humps": "yes",
+      "parking": "yes",
+      "wires": "yes",
+      "footpath_widths": "yes",
+      "advertising": "yes",
+      "road_markings": "yes",
+      "building_ages": "yes",
+      "drains": "yes",
+      "ground": "yes"
+    }
+  },
+  "features": [
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8330946,12.8766018],[74.8330374,12.8765726],[74.8329797,12.8765443],[74.8329209,12.8765184],[74.8328617,12.8764931],[74.8328028,12.8764675],[74.8327441,12.8764412],[74.8326774,12.8764104]]},"properties":{"layer":"roads","code_id":"kudrolilane-1","name":"Lane to Kudroli temple","kind":"road","surface":"concrete","width_left_m":3.4,"width_right_m":3.4,"line_heights_m":[-14.6,-14.66,-14.73,-14.79,-14.85,-14.92,-14.98,-15.04],"basis_line":"measured","basis_width":"measured","basis_heights":"estimated","seen":"yes","sources":["sv-kudrolilane-a","sv-kudrolilane-b","osm-kudrolilane"],"draw":{"slab":true,"grey":0.44,"verge":0.4},"note":"Concrete, no kerbs. Heights: from the altitudes that Street View gives, whole metres only, set so that they meet kuloorferry3."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8326774,12.8764104],[74.832619,12.8763834],[74.8325607,12.8763565],[74.8325022,12.8763298],[74.8324437,12.8763031],[74.8323855,12.8762759],[74.8323285,12.8762464],[74.8322632,12.8762128]]},"properties":{"layer":"roads","code_id":"kudrolilane-2","name":"Lane to Kudroli temple","kind":"road","surface":"concrete","width_left_m":3.4,"width_right_m":3.4,"line_heights_m":[-15.04,-15.11,-15.17,-15.23,-15.3,-15.36,-15.4,-15.4],"basis_line":"measured","basis_width":"measured","basis_heights":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c","osm-kudrolilane"],"draw":{"slab":true,"grey":0.44,"verge":0.4},"note":"Straight on to the square. Heights: from the altitudes that Street View gives, whole metres only, set so that they meet kuloorferry3."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8322632,12.8762128],[74.8322007,12.8761989],[74.8321492,12.8762216],[74.8321071,12.8762695],[74.8320719,12.8763226],[74.8320382,12.8763764],[74.8320073,12.876432],[74.8319891,12.8764657]]},"properties":{"layer":"roads","code_id":"kudrolilane-3","name":"Lane to Kudroli temple","kind":"road","surface":"concrete","width_left_m":3.6,"width_right_m":3.6,"line_heights_m":[-15.4,-15.4,-15.4,-15.4,-15.4,-15.4,-15.4,-15.4],"basis_line":"estimated","basis_width":"estimated","basis_heights":"estimated","seen":"yes","sources":["sv-kudrolilane-c","osm-kudrolilane"],"draw":{"slab":true,"grey":0.44,"verge":0.4},"note":"Bends to the north across the square; how far it goes on was only seen from afar. Heights: from the altitudes that Street View gives, whole metres only, set so that they meet kuloorferry3."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.831966,12.8761945],[74.8320444,12.8761222],[74.8321181,12.876086],[74.8321641,12.8759866],[74.8322701,12.8760137],[74.8322931,12.8761448],[74.8322978,12.8762668],[74.8322185,12.8762397],[74.8321485,12.8763536],[74.8320637,12.876491],[74.8318776,12.8764883],[74.8319154,12.876312],[74.831966,12.8761945]]]},"properties":{"layer":"open-ground","kind":"forecourt","surface":"concrete","basis_position":"estimated","seen":"yes","sources":["sv-kudrolilane-c","osm-kudrolilane"],"note":"The square before the temple gate, all of concrete, no kerbs. Cars and autorickshaws stand along its edges."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8327786,12.8764111],[74.8327038,12.8763767],[74.8326288,12.876342],[74.8325535,12.8763073],[74.8324866,12.8762768],[74.8325601,12.8761219],[74.8326269,12.8761524],[74.8327033,12.8761875],[74.8327782,12.8762222],[74.8328519,12.876256],[74.8327786,12.8764111]]]},"properties":{"layer":"open-ground","kind":"forecourt","surface":"earth","basis_position":"estimated","seen":"yes","sources":["sv-kudrolilane-b"],"note":"Building ground of red earth, gravel, a low footing wall."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8330863,12.8765588],[74.8330109,12.8765205],[74.8329348,12.8764869],[74.8328591,12.8764544],[74.8328755,12.876418],[74.832951,12.8764504],[74.8330276,12.8764842],[74.833105,12.8765235],[74.8330863,12.8765588]]]},"properties":{"layer":"open-ground","kind":"forecourt","surface":"concrete","basis_position":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"note":"Forecourt in red tiles."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8330373,12.876651],[74.8329672,12.8766152],[74.8328925,12.8765822],[74.8328161,12.8765495],[74.8327824,12.8765348],[74.8327962,12.8765042],[74.83283,12.8765188],[74.8329062,12.8765516],[74.8329813,12.8765847],[74.833053,12.8766213],[74.8330373,12.876651]]]},"properties":{"layer":"open-ground","kind":"forecourt","surface":"earth","basis_position":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"note":"Strip of earth before the wall."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8330442,12.8766576],[74.8329992,12.8766346]]},"properties":{"layer":"walls","kind":"wall","height_m":1.7,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"draw":{"color":"#e6dcc0"},"note":"Cream wall."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8329992,12.8766346],[74.8329535,12.8766121]]},"properties":{"layer":"walls","kind":"gate","height_m":2,"material":"steel","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"draw":{"color":"#7a2f2b"},"note":"Sliding gate in dark red."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8329535,12.8766121],[74.8329074,12.8765916]]},"properties":{"layer":"walls","kind":"wall","height_m":1.7,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"draw":{"color":"#e6dcc0"},"note":"Cream wall."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8329074,12.8765916],[74.8328703,12.8765757]]},"properties":{"layer":"walls","kind":"gate","height_m":1.8,"material":"steel","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"draw":{"color":"#26282a"},"note":"Black gate, a lamp on each post."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8328725,12.8765707],[74.8328215,12.8765488],[74.8327751,12.8765287]]},"properties":{"layer":"walls","kind":"wall","height_m":1.7,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a"],"draw":{"color":"#9a968c"},"note":"Grey wall."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.832656,12.8764866],[74.8326061,12.8764634],[74.8325602,12.8764422]]},"properties":{"layer":"walls","kind":"wall","height_m":0.6,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b"],"draw":{"color":"#e3dac2"},"note":"Low plinth of the garden wall, grilles and posts stand on it."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8325602,12.8764422],[74.8325273,12.876427]]},"properties":{"layer":"walls","kind":"gate","height_m":1.7,"material":"steel","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b"],"draw":{"color":"#6b4b38"},"note":"Brown gate."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8325273,12.876427],[74.8324771,12.8764041],[74.832427,12.8763812],[74.8323928,12.8763655]]},"properties":{"layer":"walls","kind":"wall","height_m":0.6,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b"],"draw":{"color":"#e3dac2"},"note":"Low plinth of the garden wall."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8324056,12.8763395],[74.8323557,12.8763161],[74.8322961,12.8762845]]},"properties":{"layer":"walls","kind":"wall","height_m":1.5,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#d9a08c"},"note":"Pink wall before the trees."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8328196,12.8762383],[74.8327711,12.8762159],[74.832721,12.8761928],[74.8326878,12.8761773]]},"properties":{"layer":"walls","kind":"wall","height_m":0.5,"thickness_m":0.25,"material":"laterite","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b"],"draw":{"color":"#f0cdb4"},"note":"Footing of a new building."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8324707,12.8762676],[74.8324212,12.8762446],[74.8323742,12.8762219],[74.8323502,12.8762086]]},"properties":{"layer":"walls","kind":"wall","height_m":1.2,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#d9a08c"},"note":"Low pink wall with a post at its end."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.832025,12.8761646],[74.8319845,12.8762117]]},"properties":{"layer":"walls","kind":"wall","height_m":2.6,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#d98f8c","cap":"#e0a040"},"note":"Pink wall of the temple with a ledge of orange and gold; its board is left out."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8319697,12.8762324],[74.8319273,12.8762921]]},"properties":{"layer":"walls","kind":"gate","height_m":3.6,"material":"steel","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#2b2622"},"note":"Side gate, a dark grille between two golden towers."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8319144,12.8763156],[74.8318886,12.8763879],[74.8318518,12.8764838]]},"properties":{"layer":"walls","kind":"wall","height_m":2.6,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#d98f8c","cap":"#e0a040"},"note":"Pink wall of the temple goes on along the road."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8320914,12.8760887],[74.8321374,12.8760173],[74.8321651,12.8759811]]},"properties":{"layer":"walls","kind":"wall","height_m":2.2,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#8fa85c"},"note":"Green wall south of the gateway."}},
+    {"type":"Feature","geometry":{"type":"LineString","coordinates":[[74.8321651,12.8759811],[74.8322701,12.8760083]]},"properties":{"layer":"walls","kind":"wall","height_m":2.2,"thickness_m":0.25,"material":"plaster","basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"draw":{"color":"#d98f8c"},"note":"Pink wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8329466,12.8765723]},"properties":{"layer":"street-lights","kind":"street-light","height_m":5,"heads":1,"arm_deg":156,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","sv-kudrolilane-b"],"note":"Brown fluted post in an old style with one lantern, on a red foot."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8327608,12.8764916]},"properties":{"layer":"street-lights","kind":"street-light","height_m":5,"heads":1,"arm_deg":155,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","sv-kudrolilane-b"],"note":"Brown fluted post in an old style with one lantern, on a red foot."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8325938,12.8764147]},"properties":{"layer":"street-lights","kind":"street-light","height_m":5,"heads":1,"arm_deg":155,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","sv-kudrolilane-b"],"note":"Brown fluted post in an old style with one lantern, on a red foot."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.832427,12.8763384]},"properties":{"layer":"street-lights","kind":"street-light","height_m":5,"heads":1,"arm_deg":155,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","sv-kudrolilane-b"],"note":"Brown fluted post in an old style with one lantern, on a red foot."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8320591,12.87618]},"properties":{"layer":"street-lights","kind":"street-light","height_m":6.5,"heads":1,"arm_deg":60,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"note":"Old style, by the elephant."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8322296,12.8761402]},"properties":{"layer":"street-lights","kind":"street-light","height_m":6.5,"heads":1,"arm_deg":330,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"note":"Old style, at the edge of the square."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8328078,12.8765231]},"properties":{"layer":"poles","kind":"line-pole","material":"concrete","height_m":8,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"note":"By the grey wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8323149,12.8762886]},"properties":{"layer":"poles","kind":"line-pole","material":"concrete","height_m":8,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"note":"Before the trees."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8321282,12.8763807]},"properties":{"layer":"poles","kind":"line-pole","material":"concrete","height_m":8,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c"],"note":"By the shops."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.832354,12.8763614]},"properties":{"layer":"trees","kind":"broad","drawn_size":1.2,"height_m":12,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Behind the pink wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8322904,12.8763498]},"properties":{"layer":"trees","kind":"broad","drawn_size":1.15,"height_m":11.5,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Behind the pink wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8321641,12.8764205]},"properties":{"layer":"trees","kind":"broad","drawn_size":1.5,"height_m":15,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Its crown hangs over the shops."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8321172,12.8765109]},"properties":{"layer":"trees","kind":"broad","drawn_size":1.5,"height_m":15,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Its crown hangs over the shops."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.832483,12.8764347]},"properties":{"layer":"trees","kind":"broad","drawn_size":0.7,"height_m":7,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"In the garden."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8326007,12.8764849]},"properties":{"layer":"trees","kind":"broad","drawn_size":0.7,"height_m":7,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"In the garden."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8318463,12.8763301]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.1,"height_m":12.1,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm behind the temple wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8318186,12.8764024]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.15,"height_m":12.6,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm behind the temple wall."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8318739,12.8762216]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.05,"height_m":11.6,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm behind the side gate."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8327445,12.8761016]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.1,"height_m":12.1,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm behind the building ground."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8325346,12.8760753]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.1,"height_m":12.1,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm by the white house."}},
+    {"type":"Feature","geometry":{"type":"Point","coordinates":[74.8323807,12.8759142]},"properties":{"layer":"trees","kind":"palm","drawn_size":1.1,"height_m":12.1,"basis_position":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","sv-kudrolilane-c"],"note":"Coconut palm beyond the parked cars."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8331063,12.8765212],[74.8328766,12.8764156],[74.8329274,12.8763092],[74.8331571,12.8764148],[74.8331063,12.8765212]]]},"properties":{"layer":"buildings","code_id":"k4shutters","name":"Flats with shutters","kind":"building","storeys":4,"ground_floor_height_m":3.2,"floor_height_m":3.1,"height_m":12.5,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","osm-kudrolilane"],"draw":{"model":true},"note":"Blue and red-brown shutters, boards over them."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8328975,12.876613],[74.8329972,12.87666],[74.8329652,12.8767252],[74.8328655,12.8766782],[74.8328975,12.876613]]]},"properties":{"layer":"buildings","code_id":"k4eaves","name":"House with tiled eaves","kind":"building","storeys":2,"ground_floor_height_m":3.1,"floor_height_m":3,"height_m":6.4,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","osm-kudrolilane"],"draw":{"model":true},"note":"Eaves in pink and red tiles, a balcony with white balusters."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8326764,12.876476],[74.8327646,12.8765162],[74.832722,12.8766064],[74.8326337,12.8765662],[74.8326764,12.876476]]]},"properties":{"layer":"buildings","code_id":"k4yellow","name":"Yellow house","kind":"building","storeys":3,"ground_floor_height_m":3.3,"floor_height_m":3.1,"height_m":9.8,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-a","osm-kudrolilane"],"draw":{"model":true},"note":"Red boards over its shops."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8324076,12.8764222],[74.832628,12.8765235],[74.8325967,12.876589],[74.8323763,12.8764876],[74.8324076,12.8764222]]]},"properties":{"layer":"buildings","code_id":"k4school","name":"Building with a blue band","kind":"building","storeys":3,"ground_floor_height_m":3.4,"floor_height_m":3.2,"height_m":10,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","osm-kudrolilane"],"draw":{"model":true},"note":"Cream and grey, white pillars, a bay of glass in the middle; its front lies further back than on the open map."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8326758,12.8761598],[74.8325743,12.8761134],[74.8326131,12.8760314],[74.8327147,12.8760778],[74.8326758,12.8761598]]]},"properties":{"layer":"buildings","code_id":"k4stairs","name":"White house with stairs outside","kind":"building","storeys":2,"ground_floor_height_m":3,"floor_height_m":3,"height_m":6.4,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-b","osm-kudrolilane"],"draw":{"model":true},"note":"White, a dark roof of sheets."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8323725,12.8761009],[74.8322435,12.8760555],[74.8322808,12.8759534],[74.8324098,12.8759988],[74.8323725,12.8761009]]]},"properties":{"layer":"buildings","code_id":"k4terrace","name":"House at the parking place","kind":"building","storeys":2,"ground_floor_height_m":3,"floor_height_m":3,"height_m":6.4,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c","osm-kudrolilane"],"draw":{"model":true},"note":"Two floors, a reddish roof over its terrace."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.832154,12.8763572],[74.8322204,12.8762433],[74.8323107,12.8762885],[74.8322425,12.8764024],[74.832154,12.8763572]]]},"properties":{"layer":"buildings","code_id":"k4hall","name":"Pink hall","kind":"building","storeys":2,"ground_floor_height_m":3.4,"floor_height_m":3,"height_m":6.6,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c","osm-kudrolilane"],"draw":{"model":true},"note":"Pink, wide windows with black grilles in steps, red-brown sheets above."}},
+    {"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[74.8320656,12.8764874],[74.8321282,12.8763626],[74.8321614,12.8763789],[74.8320987,12.8765036],[74.8320656,12.8764874]]]},"properties":{"layer":"buildings","code_id":"k4row","name":"Row of small shops","kind":"building","storeys":1,"ground_floor_height_m":2.8,"floor_height_m":3,"height_m":3.1,"basis_front":"estimated","basis_depth":"estimated","basis_height":"estimated","seen":"yes","sources":["sv-kudrolilane-c","osm-kudrolilane"],"draw":{"model":true},"note":"Low, awnings in red and blue, fruit and drinks before them."}}
+  ]
+}

@@ -49,6 +49,8 @@ export default {
   lamps: [
     ...[[-405.5, -34.7], [-425.8, -49.7], [-443, -62.9], [-458.2, -75.2], [-476.3, -89.8]].map(([e, n]) => ({ e, n, H: 9.7, arm: 141.4, double: true, basis: 'measured' })),
     ...[[-505.9, -190.3, 38], [-489.3, -203.9, 36], [-467.6, -220, 34]].map(([e, n, arm]) => ({ e, n, H: 8.6, arm, double: true, drawn: true, basis: 'measured' })),
+    // the one on the very nose of the divider: from (-521.2, -163.7) its post stands in bearing 188 and its two heads in 179 and 196, 43 and 36 degrees up, which fits arms that point to compass 56 and 236 (Street View May 2025, looked 2026-12-30)
+    { e: -522.3, n: -174.4, H: 8.6, arm: 56, double: true, divider: true /* stands on it: src/improve leads no footpath round it */, drawn: true, basis: 'estimated', map: { height_m: 8.6, basis_position: 'estimated', basis_height: 'estimated', seen: 'yes', looked: '2026-12-30', note: 'brown double lamp on the nose of the divider; bearing read from one view of May 2025, pano sd4rHbtGxI3XMrM4N5OXrQ, heading 167, distance taken from the nose, height from its neighbours of the same kind; it may stand up to 2 m nearer to the circle' } },
     { e: -531.1, n: -111.2, H: 8.6, arm: 176, drawn: true, basis: 'measured' }, { e: -507.4, n: -127.2, H: 8.6, arm: 303, basis: 'measured' }, { e: -515.8, n: -143.6, H: 8.6, arm: 286, basis: 'measured' }, { e: -516.9, n: -162.1, H: 8.6, arm: 268, basis: 'measured' }, { e: -520.2, n: -185, H: 8.6, arm: 52, drawn: true, basis: 'seen' }, { e: -553, n: -113.6, H: 8.6, arm: 178, basis: 'seen' },
     // under the petrol station roof: rows of small white lamps, drawn here as three wide ones; they light the yard and the edge of the road (night drive of Oct 2026, 1:40 and 1:48)
     ...[[-558.6, -160.4], [-562.4, -151.8], [-566.2, -143.2]].map(([e, n]) => ({ e, n, H: 5.8, arm: 66, k: 1.25, glow: true, drawn: true, basis: 'estimated' })),
@@ -85,11 +87,15 @@ export default {
     { id: 'paradise', name: 'Paradise row', p: [[-477.7, -224.2], [-513.9, -195.4], [-522.8, -206.6], [-486.6, -235.4]] /* front parallel to the road, 2.4 m behind the kerb: Street View 2tiZ2vQ0E7lqiYIJbVjE0A, May 2025 */, custom: true, fl: 1, gh: 4.4, fh: 3, basis: 'measured' },
   ],
   hoardings: [
-    { a: [-466.4, -63.2], b: [-470.8, -57.6], h0: 3.9, h: 6.4, art: 'furnish', basis: 'measured' },
+    // blue panel between the bank and the hotel, facing the road: both ends crossed from (-437.6, -64.6) heading 231 and (-509, -122.4) heading 52 (panos dedmupeKwTAjbt7gIHzJOw and eB-6Ar5M0WO_wTssmfbikw, May 2025, looked 2026-12-30), good to about 0.5 m; it stood at (-466.4, -63.2) to (-470.8, -57.6) before, where the second picture shows no board
+    { a: [-465.9, -69], b: [-465.6, -63.2], h0: 3.4, h: 6.2, art: 'furnish', basis: 'measured' },
   ],
   trees: [
     { e: -426, n: -76, kind: 'broad', s: 1 }, ...[[-428, -99, 1.1], [-424.6, -104, 1.2], [-420.4, -97.4, 1.05], [-416.6, -103.6, 1.2], [-413.4, -92.4, 1.1], [-421.6, -89.4, 1], [-409.6, -97.4, 1.15], [-406.4, -88, 1.05], [-415.4, -84, 1.1]].map(([e, n, s]) => ({ e, n, kind: 'palm', s })), ...[[-511.6, -147.6, 0.95], [-512.8, -151.6, 0.8], [-509.6, -157, 1.05], [-471, -198, 1], [-468, -200.6, 0.95], [-462, -204, 1.1], [-458.4, -205, 0.95], [-472, -234.6, 1.05]].map(([e, n, s]) => ({ e, n, kind: 'palm', s })), { e: -418, n: -95, kind: 'broad', s: 0.9 }, { e: -411, n: -90, kind: 'fine', s: 0.9 },
     { e: -443.8, n: -44.9, kind: 'broad', s: 0.86 },
+    // the dark tree over the garden wall below Rama Bhavan: from (-473.4, -209.8) it fills bearings 313 to 324, up to 13 degrees; which trunk carries it and how far off it stands is ESTIMATED (behind the wall, before the building)
+    { e: -499.5, n: -177.5, kind: 'fine', s: 1.05, link: 'https://www.google.com/maps/@?api=1&map_action=pano&pano=USKvexDptRlx0ni2W-Zvjw&heading=319', map: { height_m: 11.5, crown_radius_m: 4.4, basis_position: 'estimated', basis_height: 'estimated', seen: 'yes', looked: '2026-12-30', note: 'dark tree with fine leaves behind the garden wall, green almost down to the wall; bearing and height from one view of May 2025, its distance is estimated; species not settled' },
+      shape: { r: 0.2, fork: 2.4, leaf: 'fine', size: 1, density: 4.4, twigs: 8, tone: 0.72, bark: '#6f6256', crown: [[0.3, 9.6, 0.4, 2.3, 2], [-1.6, 7.6, -1.2, 2.6, 1.9], [1.9, 7.2, 0.6, 2.6, 1.9], [-0.4, 5.6, -2, 2.6, 1.8], [-1.9, 4.8, 1, 2.4, 1.7], [1, 4.4, 1.8, 2.4, 1.7]] } },
   ],
   // [kind, e, n, compass degrees]: as people leave them
   standing: [

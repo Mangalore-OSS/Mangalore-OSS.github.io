@@ -63,6 +63,8 @@ const round = async ({ ids, x, home, most }, type) => { const L = await freeLine
 const upTo = (id, a, b) => Array.from({ length: b - a + 1 }, (_, i) => `${id}-${a + i}`);
 const DECEMBER = () => [
   ...tour('George Fernandes Road, the next stretches past the garden wall, the tall flats and the market to the junction at Bejai church', ['georgefernandes-6', 'georgefernandes-7', ...upTo('georgefernandes2', 1, 6), ...upTo('georgefernandes3', 1, 6), ...upTo('georgefernandes4', 1, 7), '<lcpaie-west'], 2.4, ['auto', 'car', 'bus']),
+  ...tour('Kuloor Ferry Road, from Ladyhill Circle to the arch of Kudroli temple', ['ladyhill-south', ...upTo('kuloorferry1', 1, 4), ...upTo('kuloorferry2', 1, 5), ...upTo('kuloorferry3', 1, 7)], 3.4 /* cars stand along the kerb and leave 5.1 m from the middle */, ['auto', 'car', 'bus'], 62),
+  ...tour('Kudroli lane, from the arch to the square', ['kuloorferry3-arch', ...upTo('kudrolilane', 1, 3)], 1.5, ['auto', 'car'], 40),
   ...tour('Kadri Park Road, from KPT to the barricades at NH 66', [...upTo('kpr', 1, 4), ...upTo('kpm', 1, 9), ...upTo('kpe', 1, 14)], 1.9, ['auto', 'car', 'bus'], 4),
   ...tour("Pinto's Lane from L C Pai Road and Kadri Kambala Road", ['lcpai-pinto', ...upTo('pintoslane', 1, 10), 'pintoslane-kambala-n', ...upTo('kadrikambala', 1, 5)], 1.5, ['auto', 'car'], 18),
   ...tour('Karangalpady Cross Road, from KRR Road by the north arm to Jail Road', [...upTo('karangalpady', 1, 4), ...upTo('karangalpady-north', 1, 2).map((w) => w.replace('north-', 'north'))], 1.6),

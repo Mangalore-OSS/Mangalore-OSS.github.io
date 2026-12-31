@@ -3,10 +3,11 @@
 // node scripts/bake-walls.mjs --check   only says whether the file still fits the street
 // node scripts/bake-walls.mjs west      only State Bank, square by square in pages of their own (?desk): needs little memory, no graphics card (CHROME=, FLAGS=), and leaves the other files as they are; a tile that now belongs to State Bank is taken out of walls.more.js. Half a minute to two minutes a square
 // node scripts/bake-walls.mjs near -497,-208,40 -640,1010,60       only what lies within so many metres of these points, in whichever file it belongs; the way to go since the whole city no longer loads at once within four minutes
-import { spawn } from 'node:child_process'; import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process'; import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, preview } from 'vite';
-const root = fileURLToPath(new URL('..', import.meta.url)), dir = mkdtempSync(join(tmpdir(), 'walls-')), FILES = ['data', 'more', 'west'].map((k) => root + `src/places/walls.${k}.js`), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), old = await Promise.all(FILES.map((f) => import(f).then((m) => m.default, () => null))), HEAD = ['on the route of the phones', 'where only computers go', 'at State Bank'], save = (i, t) => { writeFileSync(FILES[i], `// Made by scripts/bake-walls.mjs: every wall between shin and head height, 20 cm a cell, ${HEAD[i]}. Do not change by hand.\nexport default '${t}';\n`); console.log('written', FILES[i].split('/').pop(), Math.round(t.length / 1024) + ' KB', t === old[i] ? '(no change)' : ''); }; let c, web, code = 1;
-if (process.argv.includes('west') || process.argv.includes('near')) process.exit(await pieces());
+const some = process.argv.includes('west') || process.argv.includes('near'); // only a part of the city: the rest is taken over from the saved files
+const root = fileURLToPath(new URL('..', import.meta.url)), dir = mkdtempSync(join(tmpdir(), 'walls-')), FILES = ['data', 'more', 'west'].map((k) => root + `src/places/walls.${k}.js`), sleep = (ms) => new Promise((r) => setTimeout(r, ms)), old = await Promise.all(FILES.map(saved)), HEAD = ['on the route of the phones', 'where only computers go', 'at State Bank'], save = (i, t) => { writeFileSync(FILES[i], `// Made by scripts/bake-walls.mjs: every wall between shin and head height, 20 cm a cell, ${HEAD[i]}. Do not change by hand.\nexport default '${t}';\n`); console.log('written', FILES[i].split('/').pop(), Math.round(t.length / 1024) + ' KB', t === old[i] ? '(no change)' : ''); }; let c, web, code = 1;
+if (some) process.exit(await pieces());
 try {
   await build({ root, logLevel: 'error', build: { outDir: dir + '/out', emptyOutDir: true } }); web = await preview({ root, logLevel: 'error', build: { outDir: dir + '/out' }, preview: { port: 5391, strictPort: false } }); const url = web.resolvedUrls.local[0];
   c = spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--no-first-run', ...(process.env.FLAGS || '--use-angle=metal').split(' '), `--user-data-dir=${dir}/p`, '--remote-debugging-port=9392', 'about:blank'], { stdio: 'ignore' });
@@ -16,6 +17,11 @@ try {
   if (process.argv.includes('--check')) { code = text.every((t, i) => t === old[i]) ? 0 : 1; console.log(code ? 'The street has changed: run node scripts/bake-walls.mjs' : 'The saved walls fit the street'); } else { text.forEach((t, i) => save(i, t)); code = 0; }
 } finally { c?.kill(); await web?.close?.(); await sleep(400); rmSync(dir, { recursive: true, force: true }); }
 process.exit(code);
+/** What a file holds now, null if there is none yet. As a URL, because import() does not take a Windows path with a drive letter. If only a part is made again, a file that cannot be read has to stop the run: taken for empty, it would lose the walls of the rest of the city. */
+async function saved(f) {
+  if (!existsSync(f)) return null;
+  try { const t = (await import(pathToFileURL(f).href)).default; if (typeof t !== 'string') throw new Error('no walls in it'); return t; } catch (e) { if (some) throw new Error(`${f} is there but cannot be read, so nothing was written: ${e.message}`, { cause: e }); return null; }
+}
 /** Piece by piece. west: State Bank alone; near e,n,r ...: whatever lies within r metres of these points, wherever it is. Each square is opened with its four neighbours, so that whatever reaches over its edge is there too; where two pages know the same tile, the higher wall counts. Saved after every tenth square, so that a run that is cut short loses little: only tiles whose squares have all been seen are replaced. */
 async function pieces() {
   const { deflateRawSync, inflateRawSync } = await import('node:zlib'), { hidden } = await import('./hidden.mjs'), { squares } = await import('../src/route/build.js'), { wallsFor } = await import('../src/route/fence.js'), M = 32, B = (M / 0.2) ** 2 / 2, got = new Map(), check = process.argv.includes('--check');

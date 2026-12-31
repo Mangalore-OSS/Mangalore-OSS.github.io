@@ -1,4 +1,4 @@
-// Every road with a level (flyovers, bridges, ramps; the rules: docs/FLYOVERS.md), without a browser: node scripts/check-flyover.mjs        about a minute
+// Every road with a level (flyovers, bridges, ramps; the rules: docs/FLYOVERS.md), without a browser: node scripts/check-flyover.mjs        some minutes, two roads at a time
 // 1 the numbers: feet without a step, no gap between two pieces, slope, clearance, the ground below unchanged, the lamps on top
 // 2 every kind of vehicle over it in each lane that is allowed and on along the road on the ground; against the lanes up from the foot and over it; one person on foot
 // 3 nobody through a parapet, a wall or a pier: driven, walked and jumped against them, on top and from below
@@ -9,6 +9,11 @@ import { DECKS } from '../src/route/decks.js'; import { roads, road, around, RAI
 import { pieces, nearest, other, stands, address } from '../src/map3d/go.js';
 
 if (process.argv[2] === 'phone') { console.log(DECKS === null && !F.OPEN.some((o) => road(o.id)?.level) && !F.OPEN.some((o) => /surathkal/.test(o.id)) ? 'phone ok' : 'phone WRONG'); process.exit(0); } // started by itself below, as a phone
+if (!process.env.ONLY) { // one program for each road with a level, two at a time (each takes some 600 MB), the longest first: one after another they took a quarter of an hour once there were eleven
+  const { spawn } = await import('node:child_process'), t = Date.now(), D = [...DECKS.all].sort((a, b) => b.length - a.length), out = new Map(), said = new Set(); let wrong = 0;
+  await Promise.all([1, 2].map(async () => { while (D.length) { const d = D.shift(); let s = ''; const code = await new Promise((done) => { const c = spawn(process.execPath, [process.argv[1]], { env: { ...process.env, ONLY: '^' + d.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$' } }); c.stdout.on('data', (x) => (s += x)); c.stderr.on('data', (x) => (s += x)); c.on('close', done); }); if (code) wrong++; out.set(d.name, s + (code ? `WRONG at ${d.name}, exit ${code}\n` : '')); } }));
+  for (const d of DECKS.all) for (const l of out.get(d.name).split('\n')) { if (!l || /^(flyover ok|\d+ s)$/.test(l) || said.has(l)) continue; said.add(l); console.log(l); }
+  console.log(`${((Date.now() - t) / 1000).toFixed(0)} s`); console.log(wrong ? `WRONG: ${wrong} of ${DECKS.all.length} roads with a level` : 'flyover ok'); process.exit(wrong ? 1 : 0); }
 const bad = [], ok = (v, t) => { if (!v) bad.push(t); return v; }, look = [], t0 = Date.now(), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), p1 = (e, n) => `${e.toFixed(0)}, ${n.toFixed(0)}`;
 if (!DECKS) { console.log('no road with a level'); process.exit(0); }
 
