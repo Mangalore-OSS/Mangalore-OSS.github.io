@@ -2,7 +2,7 @@
 // Knows nothing about the place: it needs a height(e, n), meshes marked solid and the traffic.
 import * as THREE from 'three';
 import { me as body } from '../people/me.js';
-import { boxOf, overlap } from '../traffic.js';
+import { boxOf, overlap, standing } from '../traffic.js';
 import { dress } from '../fleet.js';
 import { drive, VEHICLES } from './handling.js';
 import { begin, step as falling, rider, HOLDS } from './spill.js';
@@ -67,11 +67,11 @@ export function buildPlay(o) {
   /** A box that knows its height (y) and how far its road lies above the ground (up), so that it touches nothing on another level. */
   const box = (e, n, h, L, W, y = me?.y, type = me?.type) => { const b = boxOf(e, n, h, L, W); if (decks) { const q = decks.on(e, n, y); b.y = q ? q.h : y; b.up = q ? q.h - height(e, n) : 0; b.tall = type === 'bus' || type === 'truck'; } return b; }, foot = (e, n, w = 0.44, y = me?.y) => box(e, n, 0, w, w, y, 'walk');
   let struck = null; const within = (q) => (e, n) => { const x = e - q.e, y = n - q.n; return Math.abs(x * q.c + y * q.s) < q.l + 0.06 && Math.abs(x * q.s - y * q.c) < q.w + 0.06; };
-  const boxHit = (b, own) => { for (const c of T.cars) if (c !== own && !c.out && overlap(b, c.box)) return true; for (const s of T.still) if (overlap(b, s)) return true; return false; };
+  const boxHit = (b, own) => { for (const c of T.cars) if (c !== own && !c.out && overlap(b, c.box)) return true; for (const s of standing(T.still, b)) if (overlap(b, s)) return true; return false; };
   /** The outline of a vehicle in steps of at most 20 cm, so that not even a thin post can slip inside. lead: 0 all of it, 1 the front half, -1 the back half. */
   const wallHit = (b, lead = 0) => { const at = (u, w) => u * lead >= (lead ? 0.2 : 0) && solid(b.e + b.c * b.l * u + b.s * b.w * w, b.n + b.s * b.l * u - b.c * b.w * w, b.y, b.tall), N = Math.ceil((b.l * 2) / CELL), M = Math.ceil((b.w * 2) / CELL); for (let i = 0; i <= N; i++) if (at((2 * i) / N - 1, -1) || at((2 * i) / N - 1, 1)) return true; for (let i = 0; i <= M; i++) if (at(-1, (2 * i) / M - 1) || at(1, (2 * i) / M - 1)) return true; return false; };
   /** May the vehicle move from box a to box b? Something it already touches (a car that came too close) never holds it when it moves away. */
-  const blocked = (a, b, dir) => { const near = (q) => overlap(b, q) && !(overlap(a, q) && Math.hypot(b.e - q.e, b.n - q.n) > Math.hypot(a.e - q.e, a.n - q.n)); const car = T.cars.find((c) => c !== me && !c.out && near(c.box)), still = car ? null : T.still.find(near), wall = !car && !still && wallHit(b) && (!wallHit(a) || wallHit(b, dir)); if (car || still || wall) struck ||= { car, still, from: b }; return !!(car || still || wall); };
+  const blocked = (a, b, dir) => { const near = (q) => overlap(b, q) && !(overlap(a, q) && Math.hypot(b.e - q.e, b.n - q.n) > Math.hypot(a.e - q.e, a.n - q.n)); const car = T.cars.find((c) => c !== me && !c.out && near(c.box)), still = car ? null : standing(T.still, b).find(near), wall = !car && !still && wallHit(b) && (!wallHit(a) || wallHit(b, dir)); if (car || still || wall) struck ||= { car, still, from: b }; return !!(car || still || wall); };
   const tooSteep = (e0, n0, e1, n1, d) => Math.abs(floor(e1, n1) - floor(e0, n0)) > d;
 
   // ---- the open area: wheels and feet slow down softly towards its edge and stop there; turning back is always possible
