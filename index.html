@@ -262,18 +262,28 @@
     .t-run .credit { font-size: 11.5px; color: hsla(202, 24%, 72%, 1); }
     .t-run .go, .t-run:hover .go { color: hsla(200, 50%, 98%, 1); text-shadow: 0 1px 10px hsla(205, 60%, 8%, 0.8); }
 
-    /* Old views: a place as one old picture shows it, rebuilt in 3D. Our own pictures of the 3D scene, never the old photographs themselves. */
-    .t-old { grid-row: span 4; background: hsla(28, 18%, 13%, 1); color: hsla(40, 44%, 97%, 1); outline: 0; isolation: isolate; }
-    .t-old.hill { grid-column: span 4; } .t-old.katta { grid-column: span 8; }
-    .t-old img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .t-old.hill img { object-position: 56% 30%; } .t-old.katta img { object-position: 50% 40%; }
-    .t-old::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to top, hsla(26, 34%, 6%, 0.94) 0%, hsla(26, 32%, 7%, 0.84) 24%, hsla(26, 30%, 8%, 0.46) 42%, hsla(26, 28%, 9%, 0) 60%), radial-gradient(60% 30% at 100% 0%, hsla(26, 30%, 8%, 0.4), hsla(26, 30%, 8%, 0)); }
-    .t-old::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px hsla(38, 40%, 90%, 0.1); transition: box-shadow 0.3s; }
-    .t-old:hover::after { box-shadow: inset 0 0 0 1px hsla(38, 80%, 76%, 0.5); } .t-old:focus-visible::after { box-shadow: inset 0 0 0 3px hsla(38, 92%, 70%, 1); }
+    /* Old places: one tile for one thing. Hampankatta fills it and is the way in; Light House Hill fades in at the side and has its own link.
+       Our own pictures of the 3D scenes, never the old photographs themselves. */
+    .t-old { grid-column: span 12; grid-row: span 4; background: hsla(28, 18%, 13%, 1); color: hsla(40, 44%, 97%, 1); outline: 0; isolation: isolate; --hill: 31%; }
+    .t-old img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .t-old > img { z-index: -3; width: 80%; object-position: 42% 30%; }
+    .t-old::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(to top, hsla(26, 34%, 6%, 0.94) 0%, hsla(26, 32%, 7%, 0.8) 22%, hsla(26, 30%, 8%, 0.4) 40%, hsla(26, 28%, 9%, 0) 56%), radial-gradient(40% 30% at 100% 0%, hsla(26, 30%, 8%, 0.45), hsla(26, 30%, 8%, 0)); }
+    .t-old::after { content: ""; position: absolute; z-index: 3; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px hsla(38, 40%, 90%, 0.1); transition: box-shadow 0.3s; }
+    .t-old:hover::after { box-shadow: inset 0 0 0 1px hsla(38, 80%, 76%, 0.5); }
     .t-old .kicker { --k: hsla(38, 92%, 72%, 1); }
-    .t-old .go, .t-old:hover .go { color: hsla(40, 44%, 97%, 1); text-shadow: 0 1px 10px hsla(26, 50%, 6%, 0.8); }
-    .t-old h2 { margin: 11px 0 0; font-weight: 900; } .t-old.katta h2 { font-size: clamp(26px, 2.8vw, 38px); line-height: 1.05; letter-spacing: -0.025em; }
+    .t-old .go, .t-old:hover .go { color: hsla(40, 44%, 97%, 1); text-shadow: 0 1px 10px hsla(26, 50%, 6%, 0.8); z-index: 3; pointer-events: none; }
+    .t-old a { color: inherit; text-decoration: none; outline: 0; }
+    .t-old .copy { position: static; max-width: calc(100% - var(--hill)); }
+    .t-old h2 { margin: 11px 0 0; font-size: clamp(26px, 2.8vw, 38px); font-weight: 900; line-height: 1.05; letter-spacing: -0.025em; }
+    .t-old h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
+    .t-old h2 a:focus-visible::after { border-radius: var(--radius); box-shadow: inset 0 0 0 3px hsla(38, 92%, 70%, 1); }
     .t-old p { color: hsla(38, 24%, 86%, 1); max-width: 52ch; } .t-old .credit { font-size: 11.5px; color: hsla(36, 16%, 74%, 1); }
+    .t-old .hill { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: var(--hill); display: flex; flex-direction: column; justify-content: flex-end; padding: var(--pad-y) var(--pad-x); }
+    .t-old .hill img { z-index: -2; left: -30%; width: 130%; object-position: 50% 30%; mask-image: linear-gradient(to right, transparent, hsla(0, 0%, 0%, 1) 34%); -webkit-mask-image: linear-gradient(to right, transparent, hsla(0, 0%, 0%, 1) 34%); }
+    .t-old .hill::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 26% at 100% 0%, hsla(26, 30%, 8%, 0.62), hsla(26, 30%, 8%, 0)); }
+    .t-old .hill b { font: 800 clamp(18px, 1.6vw, 21px)/1.15 Raleway, sans-serif; letter-spacing: -0.01em; transition: color 0.3s; }
+    .t-old .hill small { margin-top: 5px; font: 700 13px/1.4 Nunito, sans-serif; color: hsla(38, 24%, 86%, 1); }
+    .t-old .hill:hover b, .t-old .hill:focus-visible b { color: hsla(38, 92%, 72%, 1); } .t-old .hill:focus-visible { box-shadow: inset 0 0 0 3px hsla(38, 92%, 70%, 1); }
 
     .t-data { grid-column: span 12; grid-row: span 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: calc(var(--pad-y) - 4px) var(--pad-x); }
     .t-data h2 { margin: 0; font-size: 20px; }
@@ -287,7 +297,7 @@
 
     @media (max-width: 1040px) {
       .t-city, .t-news { grid-column: span 12; }
-      .t-places, .t-birth, .t-old.hill, .t-old.katta { grid-column: span 6; grid-row: span 4; }
+      .t-places, .t-birth { grid-column: span 6; grid-row: span 4; }
       .t-bell, .t-tender { grid-column: span 6; grid-row: span 3; }
     }
     @media (max-width: 680px) {
@@ -304,7 +314,14 @@
       .t-news .art { grid-column: 1; grid-row: 1; height: 180px; margin-top: 36px; }
       .t-news .copy { grid-column: 1; grid-row: 2; }
       .t-run { min-height: 520px; }
-      .t-old { min-height: 440px; }
+      /* On a phone Light House Hill is a band below the words, with the old road above them. */
+      .t-old { min-height: 730px; --band: 210px; padding-bottom: calc(var(--band) + 18px); }
+      .t-old > img { width: 100%; height: calc(100% - var(--band)); object-position: 46% 30%; }
+      .t-old::before { bottom: var(--band); background: linear-gradient(to top, hsla(26, 34%, 6%, 0.95) 0%, hsla(26, 32%, 7%, 0.88) 28%, hsla(26, 30%, 8%, 0.62) 42%, hsla(26, 28%, 9%, 0) 58%), radial-gradient(60% 24% at 100% 0%, hsla(26, 30%, 8%, 0.45), hsla(26, 30%, 8%, 0)); }
+      .t-old .copy { max-width: none; }
+      .t-old .hill { top: auto; width: 100%; height: var(--band); }
+      .t-old .hill img { left: 0; width: 100%; object-position: 50% 17%; mask-image: linear-gradient(to bottom, transparent, hsla(0, 0%, 0%, 1) 26%); -webkit-mask-image: linear-gradient(to bottom, transparent, hsla(0, 0%, 0%, 1) 26%); }
+      .t-old .hill::before { background: linear-gradient(to top, hsla(26, 34%, 6%, 0.9) 0%, hsla(26, 32%, 7%, 0.6) 34%, hsla(26, 28%, 9%, 0) 70%); }
       .t-run img { width: 100%; height: 62%; object-position: 50% 30%; mask-image: linear-gradient(to top, transparent, hsla(0, 0%, 0%, 1) 34%); -webkit-mask-image: linear-gradient(to top, transparent, hsla(0, 0%, 0%, 1) 34%); }
       .t-places { min-height: 300px; }
       .t-birth .art { min-height: 210px; }
@@ -357,27 +374,20 @@
         </div>
       </a>
 
-      <a class="tile t-old hill" href="visualization/mangaluru-3d/?then=lighthouse">
-        <img src="assets/old-light-house-hill.webp" width="900" height="1076" alt="3D reconstruction: the white lighthouse with its wooden cabin on top, on open grass beside a small tiled house, with a low wood behind it.">
-        <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
-        <div class="copy">
-          <span class="kicker"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Old view, about 1903 to 1914</span>
-          <h2>Light House Hill</h2>
-          <p>Stand where an old postcard was taken. The tower is still there.</p>
-          <p class="credit">A reconstruction after one picture in the Basel Mission Archives. Much of it is estimated. For computers.</p>
-        </div>
-      </a>
-
-      <a class="tile t-old katta" href="visualization/mangaluru-3d/?then=hampankatta">
+      <section class="tile t-old" aria-labelledby="old-title">
         <img src="assets/old-hampankatta.webp" width="1600" height="938" loading="lazy" alt="3D reconstruction: an open earthen place with a row of low tiled and thatched shops, people in white cloths, some under black umbrellas, and tall coconut palms behind.">
         <i class="go fa-solid fa-arrow-right" aria-hidden="true"></i>
         <div class="copy">
-          <span class="kicker"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Old view, about 1901 to 1920</span>
-          <h2>Hampankatta, over a century ago</h2>
-          <p>Walk a few steps into an old photograph, rebuilt in 3D.</p>
-          <p class="credit">A reconstruction after one picture in the Basel Mission Archives. The spot is estimated; the people and all outside the picture are imagined. For computers.</p>
+          <span class="kicker"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Old places in the 3D city</span>
+          <h2 id="old-title"><a href="visualization/mangaluru-3d/?then=hampankatta">Hampankatta, over a century ago</a></h2>
+          <p>Walk a few steps into an old photograph of about 1901 to 1920, rebuilt in 3D.</p>
+          <p class="credit">Each place is a reconstruction after one picture in the Basel Mission Archives. Much is estimated, and the people are imagined. For computers.</p>
         </div>
-      </a>
+        <a class="hill" href="visualization/mangaluru-3d/?then=lighthouse">
+          <img src="assets/old-light-house-hill.webp" width="900" height="1076" loading="lazy" alt="3D reconstruction: the white lighthouse with its wooden cabin on top, on open grass beside a small tiled house, with a low wood behind it.">
+          <b>Light House Hill</b><small>about 1903 to 1914</small>
+        </a>
+      </section>
 
       <a class="tile t-run" href="visualization/state-bank/">
         <img src="assets/state-bank.webp" width="900" height="950" loading="lazy" alt="A small furry tiger cub stands on the red roof of a moving bus on MG Road, with the green tracks of an imagined tram beside it.">
