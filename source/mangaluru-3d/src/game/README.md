@@ -20,6 +20,7 @@ Racing, driving, crashing, and everything else that is made up. It stands on top
 | `spill.js` | Falling off a motorbike or a scooter, harmlessly, and getting up again |
 | `play.js` | Steering, walking, cameras |
 | `kambala/` | The remembered Kadri Kambala, on request: [docs/KAMBALA.md](../../docs/KAMBALA.md) |
+| `kalasha/` | Pumpwell as it was before the flyover, with the Kalasha in the middle, on request: [docs/KALASHA.md](../../docs/KALASHA.md) |
 | `crash/` | Dents, glass, loose parts, people who bounce and get up again |
 
 Next to it, and shared with the city: the light and weather (`src/env.js`), the camera effects (`src/cinema.js`), the traffic (`src/traffic.js`).
