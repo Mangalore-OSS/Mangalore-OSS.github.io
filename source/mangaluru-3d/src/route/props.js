@@ -59,7 +59,7 @@ export function lamp(k, L, base = 0) {
 const sag = (k, a, b, d) => { const p = (t) => { const m = a.clone().lerp(b, t); m.y -= d * 4 * t * (1 - t); return m; }; k.frame(); k.tube('dark', [a, p(0.25), p(0.5), p(0.75), b], 0.0095, '#17181a', 3); };
 /** Concrete line poles with cross arms, the wires between them and the loose service cables to the shops. */
 /** Open halls whose roof reaches far over their front: a cable to the front, or to the office under it, would go through it. */
-const PORCH = new Set(['fshall', 'fsoffice']);
+const PORCH = new Set(['fshall', 'fsoffice', /* Kadri Kambala Road: open floors without walls, a cabin under a wide canopy, a flat roof behind a wall, a shed whose eaves hang over its front */ 'kkmoffice', 'kkmsecurity', 'kkmpodium', 'kkmshed']);
 export function line(k, list, houses) {
   const top = list.map(([e, n], i) => { const h = groundHeight(e, n), H = list[i].H /* a place may give the height */ || 8.6 + (i * 37 % 10) * 0.11, lean = ((i * 53) % 9 - 4) * 0.035, q = list[i + 1] || list[i - 1] || [e + 1, n], yaw = Math.atan2(q[1] - n, q[0] - e) + Math.PI / 2 + ((i * 29) % 7 - 3) * 0.05, t = new THREE.Vector3(e + lean, h + H, -n), ins = []; k.frame(); k.tube('conc', [V(e, h - 0.4, n), t], 0.16, list[i].color || (i % 3 ? '#7d7468' : '#6a6055'), 7, 0.11);
     for (const y of [0.25, 1.05]) { k.frame(t.x, t.y - y, n, yaw); k.box('metal', -0.85, 0, -0.05, 1.7, 0.09, 0.09, '#5a463a'); for (const x of [-0.75, 0.75]) { const g = new THREE.CylinderGeometry(0.045, 0.06, 0.2, 6); g.translate(x, 0.18, 0); k.add('paint', g, '#6b4a3a'); ins.push(new THREE.Vector3(x, 0.28, 0).applyMatrix4(k.m)); } }

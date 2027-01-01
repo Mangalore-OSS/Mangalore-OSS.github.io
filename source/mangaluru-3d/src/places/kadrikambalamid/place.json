@@ -1,0 +1,4672 @@
+{
+  "$schema": "../../../schemas/place.schema.json",
+  "type": "FeatureCollection",
+  "name": "kadrikambalamid",
+  "place": {
+    "id": "kadrikambalamid",
+    "name": "Kadri Kambala Road from the clinic to the crossroads with Pinto's Lane",
+    "about": "Kadri Kambala Road from the end of the wall of the clinic down to the crossroads with Pinto's Lane: 152 m, both sides. The second of two stretches from Kadri Road.",
+    "status": "built",
+    "made": {
+      "by": "Mangalore OSS",
+      "with": "Claude Opus 5.6",
+      "setting": "high",
+      "date": "2027-01-02"
+    },
+    "views": [
+      {
+        "id": "kadrikambalamid",
+        "name": "Kadri Kambala Road before the unfinished offices",
+        "lon": 74.8502822,
+        "lat": 12.8794037,
+        "heading_deg": 350
+      },
+      {
+        "id": "kadrikambalamid-flats",
+        "name": "Kadri Kambala Road at the entrance of the high flats",
+        "lon": 74.8502451,
+        "lat": 12.8800365,
+        "heading_deg": 345
+      },
+      {
+        "id": "kadrikambalamid-wall",
+        "name": "Kadri Kambala Road looking up from the crossroads",
+        "lon": 74.8501495,
+        "lat": 12.8806241,
+        "heading_deg": 170
+      }
+    ],
+    "sources": [
+      {
+        "id": "sv-a",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position A, at the open plot",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=WwhX1aMryWCmtVzd_Am6uQ&viewpoint=12.8793757,74.8502818&heading=350",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          350,
+          260,
+          80
+        ]
+      },
+      {
+        "id": "sv-b",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position B, at the pole with the transformer",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=cPqwI3IHfUb9NYcOzWCwlQ&viewpoint=12.8794679,74.8502682&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-c",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position C, before the unfinished offices",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=95iMLzghaBIv3ldiXkgdaA&viewpoint=12.8795612,74.8502513&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-d",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position D, before the yellow gate",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Xv71l2a2XOyoygsEzaDr5Q&viewpoint=12.8796511,74.8502302&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170
+        ]
+      },
+      {
+        "id": "sv-e",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position E, before the old house with three gables",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=qNXADsetVBJHzK86rfItnA&viewpoint=12.8797393,74.8502072&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-f",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position F, before the white house",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Bj2QPNszrGmxkUGZF0Q2dw&viewpoint=12.8798296,74.8501841&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170,
+          225
+        ]
+      },
+      {
+        "id": "sv-g",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position G, at the gate of the white house",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=P3x3_Tjwuurp3oqpPmf0eg&viewpoint=12.87992,74.8501639&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          340
+        ]
+      },
+      {
+        "id": "sv-h",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position H, at the mouth of the side lane",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Zs-O0U59kay5Y0NvtpE1Pw&viewpoint=12.8800101,74.8501501&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170
+        ]
+      },
+      {
+        "id": "sv-i",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position I, at the entrance of the high flats",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=t7rrZxdWx8VAWt1JXr9mlA&viewpoint=12.8800995,74.8501493&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-j",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position J, before the slate wall",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=l9liV6rU4vhSQZF6IQ1odQ&viewpoint=12.8801896,74.8501411&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170
+        ]
+      },
+      {
+        "id": "sv-k",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position K, before the small gatehouse",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=RspFL8SQm6RIYjyFMRKpxQ&viewpoint=12.8802791,74.85013&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          50
+        ]
+      },
+      {
+        "id": "sv-l",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position L, at the exit of the high flats",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=j9XJsxnleduXieadC5zuuw&viewpoint=12.8803682,74.8501133&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170
+        ]
+      },
+      {
+        "id": "sv-m",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position M, before the long laterite wall",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=G34LWTwYShzZTzQGABSDmQ&viewpoint=12.880457,74.8500975&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-n",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position N, before the brown wall",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=5YUUQuCOu5WR5AS75AVKEg&viewpoint=12.8805453,74.8500823&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          350,
+          170,
+          215
+        ]
+      },
+      {
+        "id": "sv-o",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position O, at the gate of the building site",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=Op2abHiYjbU32ewhMabdOQ&viewpoint=12.8806384,74.850068&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [260, 80]
+      },
+      {
+        "id": "sv-p",
+        "type": "street-view",
+        "title": "Kadri Kambala Road, position P, before the building with the arches",
+        "author": "Google Street View",
+        "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=ujd4x93l9GUYqmCA3wy2Kg&viewpoint=12.8807278,74.8500527&heading=260",
+        "date_of_image": "2025-05",
+        "date_looked": "2027-01-02",
+        "headings_deg": [
+          260,
+          80,
+          170,
+          345
+        ]
+      },
+      {
+        "id": "osm",
+        "type": "map",
+        "title": "OpenStreetMap: way 131993103 (line of the road), way 1085011049 (the side lane)",
+        "author": "OpenStreetMap contributors, ODbL",
+        "url": "https://www.openstreetmap.org/way/131993103",
+        "date_looked": "2027-01-02"
+      }
+    ],
+    "passes": {
+      "roads": "yes",
+      "lights": "yes",
+      "trees": "part",
+      "shapes": "part",
+      "heights": "part",
+      "conditions": "yes",
+      "windows": "part",
+      "boards": "part",
+      "surfaces": "part",
+      "night": "no",
+      "inside": "no",
+      "open": "Built and compared with the pictures in two rounds of 47 views each and a third of 18, all from the road and by day; the only older pictures are of January 2023. The line: the piece of road at Pinto's Lane, which was there before, begins 7.6 m further east than Street View shows the road. To meet it without a bend that is not there, the road leaves the line of Street View at n 400 and lies up to 11.6 m east of it (at n 494); walls, houses, lamps and records beside it are moved by the same amount, and everything moved by more than 1.5 m is marked as estimated. Night and rain: no picture was found, both are estimated. Backs and depths of all houses, the lane beyond its mouth, the gardens behind the walls and the species of most trees are estimated. A red triangle that warns of a hump stands on the west walk near n 512; the crossing at Pinto's Lane it may speak of looked flat in the pictures."
+    },
+    "collected": {
+      "humps": "yes",
+      "parking": "yes",
+      "wires": "yes",
+      "footpath_widths": "yes",
+      "advertising": "yes",
+      "road_markings": "yes",
+      "building_ages": "yes",
+      "drains": "yes",
+      "ground": "yes"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503097, 12.8792952],
+          [74.8503011, 12.8793765],
+          [74.8502942, 12.8794217],
+          [74.8502872, 12.8794669],
+          [74.8502793, 12.8795121],
+          [74.850273, 12.8795573],
+          [74.850268, 12.8796025],
+          [74.8502641, 12.8796477],
+          [74.8502635, 12.8796568]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "kadrikambalamid-1",
+        "name": "Kadri Kambala Road",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 4.3,
+        "width_right_m": 4.5,
+        "line_heights_m": [
+          0.65,
+          0.5,
+          0.4,
+          0.3,
+          0.19,
+          0.08,
+          -0.07,
+          -0.22,
+          -0.27
+        ],
+        "basis_line": "measured",
+        "basis_width": "measured",
+        "basis_heights": "estimated",
+        "draw": {
+          "slab": true,
+          "grey": 0.62,
+          "verge": 0.3
+        },
+        "note": "Grey concrete slabs, one long joint, no paint. Heights: from the altitude Street View gives (whole metres, 41 = 0). The 0.65 m by which the first stretch lies higher fade out up to n 419; from n 449 on the road falls a little steeper than in Street View, to end level with the crossroads at Pinto's Lane, which lies 1.8 m lower in this model.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c",
+          "sv-d",
+          "osm"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502635, 12.8796568],
+          [74.8502613, 12.8796929],
+          [74.8502593, 12.8797381],
+          [74.850258, 12.8797833],
+          [74.8502572, 12.8798285],
+          [74.8502568, 12.8798737],
+          [74.8502567, 12.8799189],
+          [74.8502566, 12.8799641],
+          [74.8502566, 12.8799822]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "kadrikambalamid-2",
+        "name": "Kadri Kambala Road",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 4.3,
+        "width_right_m": 4.5,
+        "line_heights_m": [
+          -0.27,
+          -0.46,
+          -0.7,
+          -1,
+          -1.3,
+          -1.67,
+          -2.05,
+          -2.45,
+          -2.61
+        ],
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "basis_heights": "estimated",
+        "draw": {
+          "slab": true,
+          "grey": 0.62,
+          "verge": 0.3
+        },
+        "note": "Grey concrete slabs, one long joint; the road begins to fall. Heights: from the altitude Street View gives (whole metres, 41 = 0). The 0.65 m by which the first stretch lies higher fade out up to n 419; from n 449 on the road falls a little steeper than in Street View, to end level with the crossroads at Pinto's Lane, which lies 1.8 m lower in this model.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h",
+          "osm"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502566, 12.8799822],
+          [74.8502564, 12.8800093],
+          [74.850256, 12.8800545],
+          [74.8502552, 12.8800997],
+          [74.8502538, 12.8801449],
+          [74.8502517, 12.8801901],
+          [74.8502486, 12.8802353],
+          [74.8502447, 12.8802805],
+          [74.8502394, 12.8803257],
+          [74.850233, 12.8803709],
+          [74.8502314, 12.88038]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "kadrikambalamid-3",
+        "name": "Kadri Kambala Road",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 4.4,
+        "width_right_m": 4.6,
+        "line_heights_m": [
+          -2.61,
+          -2.85,
+          -3.25,
+          -3.65,
+          -4.1,
+          -4.55,
+          -5.1,
+          -5.65,
+          -6.22,
+          -6.8,
+          -6.92
+        ],
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "basis_heights": "estimated",
+        "draw": {
+          "slab": true,
+          "grey": 0.62,
+          "verge": 0.3
+        },
+        "note": "Grey concrete slabs; along the east kerb a strip of old paving blocks, its edge to the concrete crumbling. Read between 8.4 and 10 m wide. Heights: from the altitude Street View gives (whole metres, 41 = 0). The 0.65 m by which the first stretch lies higher fade out up to n 419; from n 449 on the road falls a little steeper than in Street View, to end level with the crossroads at Pinto's Lane, which lies 1.8 m lower in this model.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j",
+          "sv-k",
+          "sv-l",
+          "osm"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502314, 12.88038],
+          [74.8502249, 12.8804161],
+          [74.8502163, 12.8804568],
+          [74.850205, 12.880502],
+          [74.8501932, 12.8805427],
+          [74.8501812, 12.8805789],
+          [74.8501713, 12.880606],
+          [74.8501606, 12.8806331],
+          [74.850149, 12.8806602]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "kadrikambalamid-4",
+        "name": "Kadri Kambala Road",
+        "kind": "road",
+        "surface": "concrete",
+        "width_left_m": 4.4,
+        "width_right_m": 4.4,
+        "line_heights_m": [
+          -6.92,
+          -7.41,
+          -7.95,
+          -8.56,
+          -9.1,
+          -9.5,
+          -9.8,
+          -9.95,
+          -10.1
+        ],
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "basis_heights": "estimated",
+        "draw": {
+          "slab": true,
+          "grey": 0.62,
+          "verge": 0.3
+        },
+        "note": "Grey concrete slabs, the strip of old paving blocks along the east kerb goes on. Heights: from the altitude Street View gives (whole metres, 41 = 0). The 0.65 m by which the first stretch lies higher fade out up to n 419; from n 449 on the road falls a little steeper than in Street View, to end level with the crossroads at Pinto's Lane, which lies 1.8 m lower in this model.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p",
+          "osm"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.850298, 12.8799696],
+          [74.8503579, 12.8799669],
+          [74.8504408, 12.8799632],
+          [74.850533, 12.8799587]
+        ]
+      },
+      "properties": {
+        "layer": "roads",
+        "code_id": "kadrikambalamid-lane",
+        "name": "Lane off Kadri Kambala Road beside the high old wall",
+        "kind": "lane",
+        "surface": "concrete",
+        "width_left_m": 2.2,
+        "width_right_m": 2.2,
+        "line_heights_m": [
+          -2.5,
+          -2.3,
+          -2,
+          -1.6
+        ],
+        "basis_line": "estimated",
+        "basis_width": "estimated",
+        "basis_heights": "estimated",
+        "draw": {
+          "grey": 0.55
+        },
+        "note": "Narrow lane to the east, earth and leaves along its edges. Only looked into from the street.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h",
+          "osm"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502591, 12.8792952],
+          [74.8502504, 12.8793765],
+          [74.8502435, 12.8794217],
+          [74.8502407, 12.8794398]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-1",
+        "side": "left",
+        "width_m": 2.2,
+        "material": "concrete",
+        "basis_line": "measured",
+        "basis_width": "measured",
+        "note": "Raised walk of plain concrete before the open plot, its kerb worn black and yellow; breaks off before the pole with the transformer.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502113, 12.8796803],
+          [74.8502106, 12.8796929],
+          [74.8502087, 12.8797381],
+          [74.8502074, 12.8797833],
+          [74.8502065, 12.8798285],
+          [74.8502062, 12.8798737],
+          [74.8502061, 12.8799189],
+          [74.8502059, 12.8799641],
+          [74.8502059, 12.8799822]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-2",
+        "side": "left",
+        "width_m": 2.2,
+        "material": "concrete",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of concrete slabs laid across the drain, one beside the other; the first slabs lie loose over a hole.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502059, 12.8799822],
+          [74.8502057, 12.8800093],
+          [74.8502056, 12.8800238]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-3",
+        "side": "left",
+        "width_m": 2.2,
+        "material": "concrete",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of concrete before the cabin.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502046, 12.8800943],
+          [74.8502031, 12.8801449],
+          [74.850201, 12.8801901],
+          [74.850198, 12.8802353],
+          [74.8501934, 12.880286]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-3",
+        "side": "left",
+        "width_m": 2.3,
+        "material": "concrete",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of concrete slabs laid across the drain, falling with the road; black and yellow kerb.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501872, 12.8803375],
+          [74.8501823, 12.8803709],
+          [74.8501807, 12.88038]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-3",
+        "side": "left",
+        "width_m": 2.2,
+        "material": "concrete",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of concrete slabs laid across the drain.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501807, 12.88038],
+          [74.8501742, 12.8804161],
+          [74.8501656, 12.8804568],
+          [74.8501543, 12.880502],
+          [74.8501425, 12.8805427],
+          [74.8501305, 12.8805789],
+          [74.8501241, 12.8805969]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-4",
+        "side": "left",
+        "width_m": 2.2,
+        "material": "concrete",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of concrete slabs, from the brown wall on a plain worn surface of concrete; low broken kerb.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503539, 12.8793567],
+          [74.8503517, 12.8793765],
+          [74.8503448, 12.8794217],
+          [74.8503379, 12.8794669],
+          [74.85033, 12.8795121],
+          [74.8503236, 12.8795573],
+          [74.8503187, 12.8796025],
+          [74.8503148, 12.8796477],
+          [74.8503142, 12.8796568]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-1",
+        "side": "right",
+        "width_m": 2,
+        "material": "paver",
+        "basis_line": "measured",
+        "basis_width": "measured",
+        "note": "Walk of grey tiles with red bands across, black and yellow kerb.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503142, 12.8796568],
+          [74.8503119, 12.8796929],
+          [74.85031, 12.8797381],
+          [74.8503087, 12.8797833],
+          [74.8503079, 12.8798285],
+          [74.8503075, 12.8798737],
+          [74.8503074, 12.8799189],
+          [74.8503073, 12.8799424]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-2",
+        "side": "right",
+        "width_m": 2,
+        "material": "paver",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of grey tiles with red bands across, black and yellow kerb; ends at the side lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503081, 12.8799967],
+          [74.850308, 12.8800093],
+          [74.8503076, 12.8800545],
+          [74.8503068, 12.8800997],
+          [74.8503054, 12.8801449],
+          [74.8503033, 12.8801901],
+          [74.8503002, 12.8802353],
+          [74.8502963, 12.8802805],
+          [74.850291, 12.8803257],
+          [74.8502846, 12.8803709],
+          [74.850283, 12.88038]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-3",
+        "side": "right",
+        "width_m": 2,
+        "material": "paver",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of grey tiles with red bands across, black and yellow kerb, lowered at the gates.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j",
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502812, 12.88038],
+          [74.8502746, 12.8804161],
+          [74.8502661, 12.8804568],
+          [74.8502547, 12.880502],
+          [74.8502429, 12.8805427],
+          [74.8502309, 12.8805789],
+          [74.8502211, 12.880606],
+          [74.8502104, 12.8806331],
+          [74.8501988, 12.8806602]
+        ]
+      },
+      "properties": {
+        "layer": "footpaths",
+        "kind": "footpath",
+        "road": "kadrikambalamid-4",
+        "side": "right",
+        "width_m": 2,
+        "material": "paver",
+        "basis_line": "estimated",
+        "basis_width": "measured",
+        "note": "Walk of grey tiles with red bands across, black and yellow kerb; goes on to the corner of the crossroads.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503479, 12.8794443]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 8,
+        "heads": 1,
+        "arm_deg": 262,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Grey steel post on the east walk before the old block wall, one arm over the road.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503208, 12.879655]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 8,
+        "heads": 1,
+        "arm_deg": 262,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Steel post that leans a little, creepers up to its head, beside the yellow gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850314, 12.8798846]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 8,
+        "heads": 1,
+        "arm_deg": 262,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Steel post on the east walk before the high old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502936, 12.8803275]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 8.6,
+        "heads": 1,
+        "arm_deg": 262,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Steel post at the small gatehouse, one flat head over the road.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501995, 12.879956]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 6.8,
+        "heads": 1,
+        "arm_deg": 80,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Tube lamp on a short arm on the line pole before the laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501565, 12.8804866]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 6.6,
+        "heads": 1,
+        "arm_deg": 80,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Tube lamp on an arm on the line pole beside the brown wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501002, 12.8806476]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 6.4,
+        "heads": 1,
+        "arm_deg": 80,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Lamp on an arm on the line pole at the building site.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503228, 12.8799949]
+      },
+      "properties": {
+        "layer": "street-lights",
+        "kind": "street-light",
+        "height_m": 6.6,
+        "heads": 1,
+        "arm_deg": 250,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Tube lamp on an arm on the pole at the corner of the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502523, 12.8793322]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.6,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Grey pole at the end of the wall of the clinic, orange coil and a small box on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502202, 12.8794751]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Pole that carries a transformer on a platform, two meter boxes below, thick cables, broken stone at its foot.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502067, 12.8796649]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 9.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Light grey pole with struts at the end of the forecourt.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501986, 12.8799542]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Pole before the laterite wall, many coils of cable, a lamp on an arm.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850195, 12.8802381]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Pole between the slate wall and the palms, red and black cables down its side.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850156, 12.8804848]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Pole at the end of the laterite wall, a small box, coils and a lamp on an arm.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8500991, 12.8806458]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Pole at the building site, thick coils of cable, rubbish at its foot.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502296, 12.8794697]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "steel",
+        "height_m": 6.5,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Slender steel tube beside the pole with the transformer.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503247, 12.8799931]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Pole at the corner of the lane, wires go off into the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503108, 12.8801178]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "concrete",
+        "height_m": 8.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Concrete pole with a stay before the wall grown with creepers.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501369, 12.8799244]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "steel",
+        "height_m": 7.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Steel post of a second transformer stand behind the wall, seen from the road only.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850135, 12.8799497]
+      },
+      "properties": {
+        "layer": "poles",
+        "kind": "line-pole",
+        "material": "steel",
+        "height_m": 7.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Second steel post of the transformer stand behind the wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501782, 12.879391]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 13.5,
+        "drawn_size": 1.5,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Tall thin tree, nearly bare, several trunks from one foot, a ladder leans on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501216, 12.8793313]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 10,
+        "drawn_size": 1.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Broad tree with large light green leaves behind the plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8500763, 12.8794]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 9,
+        "drawn_size": 1.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense dark tree at the back of the plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850051, 12.8794452]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 10,
+        "drawn_size": 1.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense dark tree at the back of the plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8500822, 12.8794579]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 11,
+        "drawn_size": 1.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Tall tree with a bent trunk behind the plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501128, 12.8794145]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 2,
+        "drawn_size": 0.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Bush on the heap of rubble.",
+        "seen": "yes",
+        "sources": [
+          "sv-a"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502168, 12.8793548]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 2.6,
+        "drawn_size": 0.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Papaya-like young tree among the weeds.",
+        "seen": "yes",
+        "sources": [
+          "sv-a"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.85018, 12.8796966]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 2.6,
+        "drawn_size": 0.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Fan palm behind the old wall, dry leaves hanging.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501687, 12.8797472]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 7,
+        "drawn_size": 0.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Young coconut palm with very long leaves behind the old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501694, 12.8797888]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.8,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Badam: flat crown of large leaves in tiers.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501774, 12.8797653]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 2.6,
+        "drawn_size": 0.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Round bush behind the old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501741, 12.8798539]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 1.6,
+        "drawn_size": 0.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Bush with yellow flowers at the drive.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501571, 12.8799334]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 15,
+        "drawn_size": 1.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Very large dark tree, its trunk thick with creepers.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8500853, 12.8799506]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 13,
+        "drawn_size": 1.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense dark tree behind it.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850008, 12.8799009]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 11,
+        "drawn_size": 1.3,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense tree beside the drive.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501128, 12.8799786]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 9,
+        "drawn_size": 1.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense dark tree behind the laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850179, 12.8802426]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 7,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Foxtail palm in the planter: ringed grey trunk, bushy leaves.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501779, 12.8802561]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 7.4,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Foxtail palm in the planter: ringed grey trunk, bushy leaves.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501764, 12.8802724]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 7.6,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Foxtail palm in the planter: ringed grey trunk, bushy leaves.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501366, 12.8803854]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 9,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palm behind the long laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501271, 12.8804071]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 8,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palm behind the long laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501269, 12.880427]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 8.6,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palm behind the long laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501135, 12.8804469]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 7.6,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palm behind the long laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501175, 12.8804613]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 9,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palm behind the long laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8499785, 12.8805789]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 7,
+        "drawn_size": 1.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense tree behind the building site.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8499731, 12.8805391]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 8,
+        "drawn_size": 1.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Light green trees behind the brown wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8499139, 12.8805517]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the brown wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8498546, 12.880615]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 12,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the building site.",
+        "seen": "yes",
+        "sources": [
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504207, 12.8794019]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 8.5,
+        "drawn_size": 1.2,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Tree with many thin trunks behind the old block wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503913, 12.8794814]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 6.6,
+        "drawn_size": 1.1,
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "note": "Light tree with small leaves beside the dark gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503785, 12.8795266]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 5.6,
+        "drawn_size": 0.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Light green tree with small leaves behind the old block wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503422, 12.8796658]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 5.2,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Small tree that leans over the wall beside the yellow gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503475, 12.8797002]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.4,
+        "drawn_size": 0.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Creeper with orange flowers over the yellow gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503473, 12.8797526]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Bush with large leaves before the old house.",
+        "seen": "yes",
+        "sources": [
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503447, 12.8797833]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 3.6,
+        "drawn_size": 0.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Bush before the old house.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850385, 12.8796333]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Clump of bananas on the overgrown plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504138, 12.8796206]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Clump of bananas on the overgrown plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504397, 12.8795989]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Clump of bananas on the overgrown plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505549, 12.8795176]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 17,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the overgrown plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505774, 12.8794923]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 14,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the overgrown plot.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8506243, 12.8795483]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the overgrown plot, further back.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505946, 12.8796658]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 14,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the yellow gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505727, 12.8797345]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the old house.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503767, 12.8798593]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 14,
+        "drawn_size": 1.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Large dense tree above the high old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504042, 12.8799099]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 15.5,
+        "drawn_size": 1.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Very large dark round tree above the high old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503622, 12.8798285]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 8,
+        "drawn_size": 1.1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense tree above the high old wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504778, 12.879937]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 11,
+        "drawn_size": 1.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense dark tree along the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503501, 12.8800455]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 8.6,
+        "drawn_size": 1.2,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Jackfruit: dense dark crown close behind the white wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503632, 12.8800274]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the white wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503848, 12.8800672]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 14,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the white wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503748, 12.880107]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13.5,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm before the cream house.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504406, 12.880022]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 12,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm on the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503946, 12.880013]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 7,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Trees with fine leaves along the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503461, 12.8801377]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 4,
+        "drawn_size": 0.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Fan palm behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503785, 12.8801956]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 10.5,
+        "drawn_size": 1.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Ficus: wide dark crown in tiers.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503458, 12.8802173]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.4,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Peacock flower: feathery leaves, orange flowers.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503358, 12.8801666]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 2.6,
+        "drawn_size": 0.5,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Bush with dark red leaves behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503271, 12.8803583]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palms behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503193, 12.8803836]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 4.2,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palms behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503213, 12.8804035]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 3.8,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Areca palms behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503208, 12.8804252]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 6.8,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Feather palm with long leaves behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503329, 12.8803438]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 3.8,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Round bush behind the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8503287, 12.8805011]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 10.5,
+        "drawn_size": 1.7,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Ficus: very wide dark crown, many trunks.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502749, 12.8805282]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13.5,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm that leans, close behind the low wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.850341, 12.8805698]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 14,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the long shed.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504443, 12.880615]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 14,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the long shed, further back.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8504439, 12.8806602]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 12,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the long shed, further back.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505064, 12.8805427]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 12,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the long shed, further back.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8505859, 12.8804523]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "palm",
+        "height_m": 13,
+        "drawn_size": 1,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Coconut palm behind the garden.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502725, 12.8805481]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 2,
+        "drawn_size": 0.4,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Young tree with light leaves behind the low wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8502103, 12.880709]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 3.2,
+        "drawn_size": 0.6,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Clump of bananas at the end of the long shed.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [74.8501972, 12.880747]
+      },
+      "properties": {
+        "layer": "trees",
+        "kind": "broad",
+        "height_m": 4.6,
+        "drawn_size": 0.8,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "note": "Dense small tree behind the low wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502434, 12.8793214],
+          [74.8501864, 12.8793277],
+          [74.850103, 12.8793332]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.7,
+        "thickness_m": 0.22,
+        "material": "concrete",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#8d8674"
+        },
+        "note": "Old wall of blocks with a white cap along the side of the clinic.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502164, 12.8794606],
+          [74.8501123, 12.879466],
+          [74.8500955, 12.8794977]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.5,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#9c9a92"
+        },
+        "note": "Smooth grey wall between the open plot and the ramp.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502169, 12.879523],
+          [74.8501817, 12.8795112],
+          [74.8501425, 12.8795031]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 0.5,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#a5a29a"
+        },
+        "note": "Low wall in steps between the ramp and the forecourt.",
+        "seen": "yes",
+        "sources": [
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501926, 12.8796703],
+          [74.8500965, 12.8796749],
+          [74.8499856, 12.8796803]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.3,
+        "thickness_m": 0.18,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#a39f95"
+        },
+        "note": "Grey wall along the passage beside the offices.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501998, 12.8796731],
+          [74.850197, 12.8797273],
+          [74.8501954, 12.8797815],
+          [74.8501946, 12.8798358],
+          [74.8501941, 12.8798918]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.05,
+        "thickness_m": 0.24,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#857a66"
+        },
+        "note": "Old wall with square pillars, dark with damp, a rusty railing of bars on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501941, 12.8798945],
+          [74.850194, 12.8799235]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.4,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#e2e0da",
+          "post": "#857a66",
+          "pillars_m": 0
+        },
+        "note": "White gate of wire squares, two leaves, closed.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501949, 12.8799307],
+          [74.8501949, 12.8799497]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.1,
+        "thickness_m": 0.24,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#857a66"
+        },
+        "note": "Old low wall with rubbish bags hanging on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501931, 12.8799506],
+          [74.8501929, 12.8799922],
+          [74.8501837, 12.8799931]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.3,
+        "thickness_m": 0.3,
+        "material": "laterite",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {},
+        "note": "Laterite wall with a slate cap beside the entrance of the flats.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501797, 12.8800934],
+          [74.8501781, 12.8801477],
+          [74.8501774, 12.8801648]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.2,
+        "thickness_m": 0.3,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#b3aa9b"
+        },
+        "note": "Rough grey wall with the name of the flats in raised letters; the name is not recorded.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501917, 12.8800952],
+          [74.85019, 12.8801495],
+          [74.8501894, 12.8801639]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 0.75,
+        "thickness_m": 0.25,
+        "material": "laterite",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {},
+        "note": "Front of a long planter, clipped green leaves in it.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501773, 12.8801666],
+          [74.8501735, 12.880229]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.1,
+        "thickness_m": 0.4,
+        "material": "coursed stone",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#4b4d4e"
+        },
+        "note": "Wall of slate strips between black pillars, made for water to run down.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501903, 12.8801648],
+          [74.8501872, 12.8802191],
+          [74.850186, 12.8802353]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 0.95,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#b3aa9b"
+        },
+        "note": "Basin before the slate wall, a band of blue tiles inside its rim.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501717, 12.8802299],
+          [74.8501669, 12.8802842]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.1,
+        "thickness_m": 0.3,
+        "material": "laterite",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {},
+        "note": "Laterite wall behind three palms.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501851, 12.8802362],
+          [74.8501806, 12.8802851]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 0.95,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#b3aa9b"
+        },
+        "note": "Planter with leaves before the laterite wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501666, 12.8802869],
+          [74.8501612, 12.8803321]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.6,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#e6e5e0",
+          "post": "#e6e5e0",
+          "pillars_m": 0
+        },
+        "note": "Exit of the flats: white gate that stands open, a white barrier pole beside it.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501713, 12.88037],
+          [74.8501616, 12.8804243],
+          [74.8501507, 12.8804731]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.5,
+        "thickness_m": 0.35,
+        "material": "laterite",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {},
+        "note": "Long high wall of laterite with a slate cap; towards its north end it stands on a plinth of plaster.",
+        "seen": "yes",
+        "sources": [
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501482, 12.8804758],
+          [74.8501334, 12.88053],
+          [74.8501157, 12.8805843],
+          [74.8501104, 12.8805987]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.4,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#6f4a38"
+        },
+        "note": "Brown rough wall with white posts and cap, dark lines across it, boards on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8501085, 12.8806015],
+          [74.8500924, 12.8806421]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 2.5,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#b9b6ad",
+          "post": "#e6e2d8",
+          "pillars_m": 0
+        },
+        "note": "Gate of the building site: one leaf of corrugated sheet, a yellow frame over it.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8500898, 12.8806503],
+          [74.8500837, 12.880662]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.4,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#6f4a38"
+        },
+        "note": "End of the brown wall beside the corner building.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503641, 12.8793558],
+          [74.8503568, 12.87941],
+          [74.8503482, 12.879466]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.3,
+        "thickness_m": 0.2,
+        "material": "concrete",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#6f695c"
+        },
+        "note": "Old wall of blocks between posts, black with moss, leaves along its foot.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503488, 12.8794678],
+          [74.8503446, 12.8794904]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 2,
+        "material": "steel",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "bars",
+          "color": "#22352c",
+          "post": "#6f695c",
+          "pillars_m": 2.5
+        },
+        "note": "Dark green gate of bars with round tops, pillars of stone beside it.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503426, 12.8794968],
+          [74.8503346, 12.879551],
+          [74.8503285, 12.8796053],
+          [74.8503239, 12.8796622]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.4,
+        "thickness_m": 0.22,
+        "material": "concrete",
+        "basis_position": "measured",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#6f695c"
+        },
+        "note": "Old wall of blocks on a base of stone, black with moss, weeds over it.",
+        "seen": "yes",
+        "sources": [
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503265, 12.8796649],
+          [74.8503247, 12.8796975]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 2.5,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "sheet",
+          "color": "#c99a3a",
+          "post": "#c9b98c",
+          "pillars_m": 0
+        },
+        "note": "Double gate of yellow sheet under a concrete beam.",
+        "seen": "yes",
+        "sources": [
+          "sv-c",
+          "sv-d",
+          "sv-e"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503218, 12.8796993],
+          [74.8503196, 12.8797535],
+          [74.8503185, 12.8797996]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.4,
+        "thickness_m": 0.24,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#7d776a"
+        },
+        "note": "Old plastered wall before the house with the three gables, black and white with age.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503203, 12.8798005],
+          [74.8503201, 12.8798096]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.5,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "bars",
+          "color": "#b98a3a",
+          "post": "#6f695c",
+          "pillars_m": 0
+        },
+        "note": "Small yellow iron gate, steps behind it.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503183, 12.8798105],
+          [74.8503177, 12.8798647],
+          [74.8503176, 12.8799189],
+          [74.8503175, 12.8799397],
+          [74.8503442, 12.8799461],
+          [74.8504409, 12.8799452]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 3.5,
+        "thickness_m": 0.4,
+        "material": "rubble",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#5f594c"
+        },
+        "note": "High old wall that holds the garden above the road, black with moss; goes round the corner into the lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503183, 12.8798105],
+          [74.8503177, 12.8798647],
+          [74.8503176, 12.8799189],
+          [74.8503175, 12.8799397],
+          [74.8503442, 12.8799461],
+          [74.8504409, 12.8799452]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "rail",
+        "height_m": 4.5,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#a3843f"
+        },
+        "note": "Pillars with three yellow tubes on the high old wall, creepers with red flowers through them.",
+        "seen": "yes",
+        "sources": [
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8504223, 12.879994],
+          [74.850332, 12.8799949],
+          [74.8503173, 12.8799994],
+          [74.8503168, 12.8800536],
+          [74.8503165, 12.8800726]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.5,
+        "thickness_m": 0.2,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#c9c3b6"
+        },
+        "note": "White plastered wall with long grey stains, from the lane to the black gate.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503175, 12.8800735],
+          [74.8503169, 12.8800997]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.5,
+        "material": "steel",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#1f2022",
+          "post": "#c9c3b6",
+          "pillars_m": 0
+        },
+        "note": "Black gate with rays and a sun of iron.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503159, 12.8801006],
+          [74.8503154, 12.8801187]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.75,
+        "thickness_m": 0.3,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#b9ab94"
+        },
+        "note": "Short cream wall with dry creepers and a brown cap.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503164, 12.8801205],
+          [74.8503142, 12.8801748],
+          [74.8503108, 12.880229],
+          [74.8503094, 12.8802489]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.9,
+        "thickness_m": 0.5,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#3f5a2c"
+        },
+        "note": "Wall grown over with small clipped leaves, its top goes down in steps.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503119, 12.8802507],
+          [74.8503092, 12.8802805]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#a8743f",
+          "post": "#4b4d4e",
+          "pillars_m": 0
+        },
+        "note": "Sliding gate of brown boards.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8503009, 12.8803285],
+          [74.8502928, 12.8803827],
+          [74.8502824, 12.8804369],
+          [74.8502766, 12.8804631]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.5,
+        "thickness_m": 0.5,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#3f5a2c"
+        },
+        "note": "Wall grown over with small clipped leaves, its top goes down in steps.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502789, 12.880465],
+          [74.8502723, 12.8804912]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "gate",
+        "height_m": 1.9,
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "leaf": "none",
+          "color": "#a8743f",
+          "post": "#a8a294",
+          "pillars_m": 0
+        },
+        "note": "Second sliding gate of brown boards.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502848, 12.880493],
+          [74.8502682, 12.880493],
+          [74.850264, 12.8805083]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 2.2,
+        "thickness_m": 0.3,
+        "material": "plaster",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "color": "#a8a294"
+        },
+        "note": "Grey pillars and a niche where rubbish bags are put down.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [74.8502638, 12.8805092],
+          [74.8502473, 12.8805635],
+          [74.8502276, 12.8806177],
+          [74.8502098, 12.8806602],
+          [74.8501858, 12.8807145],
+          [74.8502025, 12.8808256]
+        ]
+      },
+      "properties": {
+        "layer": "walls",
+        "kind": "wall",
+        "height_m": 1.15,
+        "thickness_m": 0.3,
+        "material": "laterite",
+        "basis_position": "estimated",
+        "basis_height": "estimated",
+        "draw": {},
+        "note": "Low old wall of laterite, its top goes down in steps; runs on to the corner of the crossroads, where it is recorded in `pintoslane`.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502428, 12.8793259],
+            [74.8502278, 12.8794398],
+            [74.8502509, 12.8794398],
+            [74.8502481, 12.8794579],
+            [74.8502186, 12.8794579],
+            [74.8501125, 12.8794642],
+            [74.8501114, 12.8793404],
+            [74.8502428, 12.8793259]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "forecourt",
+        "surface": "earth",
+        "basis_position": "measured",
+        "note": "Open plot of red earth with weeds, rubble and rubbish.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502478, 12.8794597],
+            [74.8502222, 12.8796676],
+            [74.8501945, 12.8796694],
+            [74.8501058, 12.8796731],
+            [74.8501278, 12.8796604],
+            [74.8501406, 12.8795158],
+            [74.8501021, 12.8795022],
+            [74.850114, 12.8794669],
+            [74.8502161, 12.8794624],
+            [74.8502478, 12.8794597]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "forecourt",
+        "surface": "concrete",
+        "basis_position": "measured",
+        "note": "Ramp and forecourt of new light concrete before the unfinished offices, open shafts in it.",
+        "seen": "yes",
+        "sources": [
+          "sv-b",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501923, 12.8798945],
+            [74.8501922, 12.8799235],
+            [74.8499802, 12.879928],
+            [74.8499804, 12.8798737],
+            [74.8501187, 12.8798683],
+            [74.8501923, 12.8798945]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "courtyard",
+        "surface": "concrete",
+        "basis_position": "estimated",
+        "note": "Drive beside the white house.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502148, 12.8800238],
+            [74.8502138, 12.8800934],
+            [74.8500802, 12.8800934],
+            [74.8500812, 12.8800238],
+            [74.8502148, 12.8800238]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "courtyard",
+        "surface": "cobble",
+        "basis_position": "estimated",
+        "note": "Entrance drive of the flats, paved with grey slabs.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502026, 12.8802869],
+            [74.8501967, 12.8803357],
+            [74.8500962, 12.8803357],
+            [74.8501021, 12.8802869],
+            [74.8502026, 12.8802869]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "courtyard",
+        "surface": "concrete",
+        "basis_position": "estimated",
+        "note": "Exit drive of the flats, falls from the garage to the road.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501319, 12.8806006],
+            [74.8501154, 12.8806421],
+            [74.8499726, 12.8806421],
+            [74.8500266, 12.8804794],
+            [74.8501445, 12.8804794],
+            [74.850107, 12.8806006],
+            [74.8501319, 12.8806006]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "forecourt",
+        "surface": "earth",
+        "basis_position": "estimated",
+        "note": "Building site behind the brown wall: red earth, rods of steel.",
+        "seen": "yes",
+        "sources": [
+          "sv-n",
+          "sv-o"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501147, 12.8806439],
+            [74.8501076, 12.8806602],
+            [74.8500477, 12.8806602],
+            [74.8500879, 12.8806439],
+            [74.8501147, 12.8806439]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "open-ground",
+        "kind": "forecourt",
+        "surface": "concrete",
+        "basis_position": "estimated",
+        "note": "Worn concrete before the corner building, scooters stand on it.",
+        "seen": "yes",
+        "sources": [
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501395, 12.8795167],
+            [74.8501288, 12.8796595],
+            [74.8498898, 12.8796423],
+            [74.8499005, 12.8794995],
+            [74.8501395, 12.8795167]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmoffice",
+        "name": "Unfinished office building of bare concrete",
+        "kind": "building",
+        "storeys": 6,
+        "ground_floor_height_m": 4.2,
+        "floor_height_m": 3.35,
+        "height_m": 21,
+        "basis_front": "measured",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#8f8d87",
+          "model": true
+        },
+        "note": "Not finished: bare grey concrete, two large frames that stand out over the ground floor, deep window boxes on the south side, pipes on the north side, a door of orange boards.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c",
+          "sv-d",
+          "sv-e",
+          "sv-f"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501102, 12.8797327],
+            [74.8501133, 12.8798539],
+            [74.8499935, 12.8798567],
+            [74.8499905, 12.8797356],
+            [74.8501102, 12.8797327]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmwhite",
+        "name": "White house with a round balcony",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.3,
+        "floor_height_m": 3.3,
+        "height_m": 7.4,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#f2f1ec",
+          "model": true
+        },
+        "note": "White, two storeys, a balcony on four pillars whose front bends outwards, flat hoods, windows with patterned bars.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g",
+          "sv-h"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8499622, 12.8798502],
+            [74.849962, 12.8798882],
+            [74.8498883, 12.8798878],
+            [74.8498885, 12.8798499],
+            [74.8499622, 12.8798502]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmout",
+        "name": "Low house under a tiled roof behind the white house",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 2.6,
+        "floor_height_m": 2.6,
+        "height_m": 4,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#d9cfb8",
+          "model": true
+        },
+        "note": "Only a corner of its tiled roof was seen past the white house.",
+        "seen": "yes",
+        "sources": [
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.850181, 12.8799904],
+            [74.8501817, 12.8800229],
+            [74.8501522, 12.8800234],
+            [74.8501515, 12.8799909],
+            [74.850181, 12.8799904]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmsecurity",
+        "name": "Cabin and wide roof at the entrance of the flats",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 5.2,
+        "floor_height_m": 5.2,
+        "height_m": 6.1,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#7d7062",
+          "model": true
+        },
+        "note": "Brown-grey cabin with dark glass and a grating of slats; over it and over the drive lies a flat concrete roof on round pillars, about 5.2 m above the road.",
+        "seen": "yes",
+        "sources": [
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8501115, 12.8800961],
+            [74.8500829, 12.8804071],
+            [74.8500315, 12.8804026],
+            [74.8500601, 12.8800916],
+            [74.8501115, 12.8800961]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmpodium",
+        "name": "Terrace with garage of the high flats",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 5.4,
+        "floor_height_m": 5.4,
+        "height_m": 5.6,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#8d8672",
+          "model": true
+        },
+        "note": "Olive-grey wall, the opening of the garage in it, plants and a white railing on the terrace on top. The high flats behind it are `pintower` in the place at Pinto's Lane.",
+        "seen": "yes",
+        "sources": [
+          "sv-i",
+          "sv-j",
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.85017, 12.8803357],
+            [74.8501661, 12.8803682],
+            [74.8501349, 12.8803647],
+            [74.8501388, 12.8803322],
+            [74.85017, 12.8803357]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmexit",
+        "name": "Cabin at the exit of the flats",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.9,
+        "floor_height_m": 3.9,
+        "height_m": 4,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#a39b8b",
+          "model": true
+        },
+        "note": "Grey plaster block without a window to the road, a round mirror on its south side.",
+        "seen": "yes",
+        "sources": [
+          "sv-k",
+          "sv-l",
+          "sv-m"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8504481, 12.8794941],
+            [74.8504636, 12.8793729],
+            [74.850555, 12.8793841],
+            [74.8505395, 12.8795053],
+            [74.8504481, 12.8794941]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmtiled",
+        "name": "Cream house under a tiled roof behind the old wall",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3,
+        "floor_height_m": 3,
+        "height_m": 5,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#d9cfae",
+          "model": true
+        },
+        "note": "One storey, cream boards, a veranda behind bars, tiled roof with a strip of sheets; half hidden by trees.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-b",
+          "sv-c"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8504875, 12.8796206],
+            [74.8504955, 12.8795465],
+            [74.850578, 12.8795551],
+            [74.8505699, 12.8796292],
+            [74.8504875, 12.8796206]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmgreen",
+        "name": "Light green house behind the overgrown plot",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3,
+        "height_m": 7,
+        "basis_front": "measured",
+        "basis_depth": "estimated",
+        "basis_height": "estimated",
+        "draw": {
+          "style": "blank",
+          "roof": "flat",
+          "wall": "#8cc4a0",
+          "model": true
+        },
+        "note": "Light green, flat roofs in steps, a tank on top; stands higher than the road, only its upper part was seen.",
+        "seen": "yes",
+        "sources": [
+          "sv-a",
+          "sv-c",
+          "sv-d"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8503661, 12.8798159],
+            [74.8503694, 12.8796866],
+            [74.85048, 12.8796893],
+            [74.8504767, 12.8798186],
+            [74.8503661, 12.8798159]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmgables",
+        "name": "Old house with three gables",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 4,
+        "floor_height_m": 3.4,
+        "height_m": 9.6,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#e2dac6",
+          "model": true
+        },
+        "note": "Cream, old, three gables of different width to the road, one of them ochre, a strip of sheets on brackets over the upper windows, creepers up the wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-d",
+          "sv-e",
+          "sv-f",
+          "sv-g"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8504093, 12.8801214],
+            [74.8504119, 12.8800365],
+            [74.8505224, 12.8800397],
+            [74.8505198, 12.8801247],
+            [74.8504093, 12.8801214]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmcream",
+        "name": "Cream house behind the black gate",
+        "kind": "building",
+        "storeys": 2,
+        "ground_floor_height_m": 3,
+        "floor_height_m": 3,
+        "height_m": 7.9,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "sheet",
+          "wall": "#dccfa9",
+          "model": true
+        },
+        "note": "Cream with brown edges, a sloping roof of sheets, a balcony, a porch under a low roof.",
+        "seen": "yes",
+        "sources": [
+          "sv-g",
+          "sv-h",
+          "sv-i",
+          "sv-j"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8503834, 12.8804252],
+            [74.8504098, 12.8801956],
+            [74.850538, 12.8802098],
+            [74.8505116, 12.8804394],
+            [74.8503834, 12.8804252]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmvilla",
+        "name": "Low villa with sloping brown roofs",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 3.2,
+        "floor_height_m": 3.2,
+        "height_m": 6.2,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "sheet",
+          "wall": "#e2ddd0",
+          "model": true
+        },
+        "note": "A wide brown roof that rises to the north, white and stone walls, much glass; a low tiled roof before it. Seen only over the green wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k",
+          "sv-l",
+          "sv-m",
+          "sv-n"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502991, 12.8803275],
+            [74.8503044, 12.8802823],
+            [74.8503392, 12.8802862],
+            [74.850334, 12.8803314],
+            [74.8502991, 12.8803275]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmgatehouse",
+        "name": "Gatehouse under a small tiled roof",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 2.8,
+        "floor_height_m": 2.8,
+        "height_m": 4.6,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "tile",
+          "wall": "#3f5a2c",
+          "model": true
+        },
+        "note": "Small square house grown over with leaves, a wide window in a white frame, a tiled roof with four slopes.",
+        "seen": "yes",
+        "sources": [
+          "sv-j",
+          "sv-k",
+          "sv-l"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.8502242, 12.8807235],
+            [74.8503037, 12.880521],
+            [74.8503553, 12.8805405],
+            [74.8502758, 12.880743],
+            [74.8502242, 12.8807235]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "buildings",
+        "code_id": "kkmshed",
+        "name": "Long low shed under a tiled roof",
+        "kind": "building",
+        "storeys": 1,
+        "ground_floor_height_m": 2.1,
+        "floor_height_m": 2.1,
+        "height_m": 3.7,
+        "basis_front": "estimated",
+        "basis_depth": "estimated",
+        "basis_height": "measured",
+        "draw": {
+          "style": "blank",
+          "roof": "gable",
+          "wall": "#d6d4cc",
+          "model": true
+        },
+        "note": "White wall without windows, old Mangalore tiles; stands along the road behind the low wall.",
+        "seen": "yes",
+        "sources": [
+          "sv-m",
+          "sv-n",
+          "sv-o",
+          "sv-p"
+        ]
+      }
+    }
+  ]
+}

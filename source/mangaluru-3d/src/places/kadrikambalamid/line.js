@@ -1,0 +1,6 @@
+// The middle of Kadri Kambala Road between the clinic and the crossroads with Pinto's Lane, and its height, by the northing: the same values as in place.json, for what is drawn beside the road. Places here are written as [n, d]: northing, and metres east (+) or west (-) of the middle.
+const MID = [[380,569.84],[389,568.9],[394,568.15],[399,567.4],[404,566.54],[409,565.85],[414,565.31],[419,564.89],[424,564.58],[429,564.37],[434,564.23],[439,564.14],[444,564.1],[449,564.09],[454,564.07],[459,564.05],[464,564.01],[469,563.92],[474,563.77],[479,563.54],[484,563.21],[489,562.78],[494,562.21],[499,561.51],[504,560.63],[508.5,559.7],[513.5,558.47],[518,557.19],[522,555.89],[525,554.82],[528,553.66],[531,552.4],[542.5,547.4],[550.6,543.5]];
+const HIGH = [[380,0.65],[389,0.5],[399,0.3],[409,0.08],[419,-0.22],[429,-0.7],[439,-1.3],[449,-2.05],[459,-2.85],[469,-3.65],[479,-4.55],[489,-5.65],[499,-6.8],[508.5,-7.95],[518,-9.1],[525,-9.8],[531,-10.1]];
+const read = (T, n) => { let i = 1; while (i < T.length - 1 && T[i][0] < n) i++; const [a, x] = T[i - 1], [b, y] = T[i]; return x + (y - x) * (n - a) / (b - a); };
+export const mid = (n) => read(MID, n), roadAt = (n) => read(HIGH, Math.max(380, Math.min(531, n)));
+export const q = (n, d) => [mid(n) + d, n];

@@ -18,7 +18,7 @@ const STANDING = [
   ['scooter', 568, 269, 350, { i: 3 }], ['hatch', 561, 357.4, 268, { color: '#e2e4e4' }], ['bike', 584.6, 318.4, 180, { i: 2 }], ['bike', 585.8, 318.5, 176, { i: 0 }],
 ];
 /** Ground that was looked through tree by tree: no guessed trees of the city map here. [e, n, r] */
-const CLEARED = [540, 554, 568, 582, 596, 610].flatMap((e) => [224, 238, 252, 266, 280, 294, 308, 322, 336, 350, 364, 378, 390].map((n) => [e, n, 11]));
+const CLEARED = [540, 554, 568, 582, 596, 610].flatMap((e) => [224, 238, 252, 266, 280, 294, 308, 322, 336, 350, 364, 378].map((n) => [e, n, 11]));
 /** The land between this street and Kadri Road: at each spot the heights of both, the nearer one counting more. ESTIMATED; what lies behind the houses was not seen. Kadri Road has a grid of its own over the same ground: in added.js this place stands before it, so that this one counts. */
 const LAND = (() => { const e = 530, n = 196, step = 5, nx = 33, ny = 44, h = [], K = MAIN.run(150, 430, 0, 4).map((p, i, a) => [...p, MAIN.high(150 + i * 280 / (a.length - 1))]);
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = e + i * step, y = n + j * step, on = Math.max(216, Math.min(381, y)), a = 1 / ((x - mid(on)) ** 2 + (y - on) ** 2 + 4); let b = 0, k = 0; for (const q of K) { const w = 1 / ((x - q[0]) ** 2 + (y - q[1]) ** 2 + 4); if (w > b) { b = w; k = q[2]; } } h.push(+((a * roadAt(on) + b * k) / (a + b) - 0.05).toFixed(2)); }
@@ -34,9 +34,7 @@ export function draw(P) {
   Object.assign(P, { computers: true /* closed on phones: they do not build it */, seed: 9040 /* a dice of its own, so that no parked vehicle elsewhere moves */, cleared: CLEARED, standing: STANDING, boards: [], marks: [], lids: [], bollards: [], cabinets: [], tufts: [], shrubs: [], pots: [], lands: [LAND] });
   P.dips = [{ at: [566.1, 269.6], deg: 270, run: 0.9, drop: 1.3, keep: 8, back: 2.5, wide: 7, edge: 1.4 }]; // the tiled house stands lower than the walk
   P.areas.push({ p: [[571.4, 235], [574, 232.2], [577.4, 230.6], [570.6, 224], [568, 226]], surface: 'concrete' }, { p: [[554, 218.4], [556.6, 219.6], [559.6, 221.8], [561.6, 224.5], [562.7, 227.1], [563.5, 229.4], [566, 226], [562, 217]], surface: 'concrete' }); // both rounded corners of the mouth: the road, no place of their own
-  // beyond the barricades the street goes on: PLACEHOLDER, its course from the map (way 131993103), everything else estimated; in no list and no count
-  const ON = { surface: 'concrete', slab: true, grey: 0.6, verge: 0.4, flatL: 6, flatR: 6, blend: 20, foot: {}, basis: 'estimated', placeholder: true };
-  P.side = [{ id: 'on-kksnorth', name: 'Kadri Kambala Road, going on', pts: [[569.84, 380, 0.63], [567.6, 392, 0.7], [565.4, 404, 0.6], [560.6, 424, 0.2], [553.6, 449.2, -0.8], [545.1, 491.2, -3.6], [541, 511.3, -5.2]], left: 4.3, right: 4.5, ...ON }];
+  // the street goes on in places/kadrikambalamid
   const M = (k, pts, o) => P.marks.push({ k, pts, ...o });
   for (const R of P.roads) Object.assign(R, { flatL: 3, flatR: 3, blend: 9 });
   for (const r of RECORDS) { if (r.kind !== 'drain') continue; const [e, n] = toMetres(r.lon, r.lat), a = mid(n + 1) - mid(n - 1), c = Math.hypot(a, 2), walk = /walk/.test(r.what), yard = /forecourt|paving/.test(r.what); P.lids.push({ e, n, kind: r.form === 'grate' ? 'grate' : 'plate', w: r.width_m, l: r.length_m || r.width_m, dir: [a / c, 2 / c], lay: r.form === 'grate' ? true : 'along', ...(r.form !== 'grate' && { color: walk || yard ? '#4a4540' : '#8b857a', ...(yard && { up: 0.03 }) }) }); }
@@ -59,7 +57,6 @@ export function draw(P) {
   row([562.5, 244.6], [563.4, 255], 14, 0.9, 0.75, 'broad', 1.1); row([561.4, 245.6], [562, 254], 8, 1.4, 0.8, 'fine', 1.05); row([565, 261.6], [563.8, 261.2], 3, 0.4, 0.5, 'broad', 1.35);
   row([575.4, 237.4], [577.3, 251.5], 16, 1.2, 0.95, 'broad', 1.08); row([578.9, 258.2], [580.6, 265], 9, 1, 1.1, 'broad', 1); row([580.9, 266.4], [584.1, 295], 46, 1.4, 1, 'broad', 1.12); row([582.4, 267], [585.6, 294], 34, 3, 1.4, 'broad', 0.95); row([587, 266], [590, 294], 24, 5, 1.7, 'broad', 0.82); row([577.2, 234.8], [585, 238], 12, 2, 1.1, 'broad', 1);
   row([582.4, 296.4], [582.2, 308], 12, 0.7, 0.55, 'broad', 1.05); row([563.6, 353], [558.6, 353.6], 10, 0.5, 0.55, 'broad', 1.2); row([562.3, 366.8], [561, 379], 18, 1, 0.72, 'broad', 1.15); row([560, 367], [558.6, 379], 14, 2, 1.15, 'broad', 1); row([562.5, 358.8], [562.2, 363], 7, 0.8, 0.6, 'broad', 1.05); row([579.4, 367], [578.4, 380], 9, 1.2, 0.8, 'fine', 1.1); row([566.6, 292.8], [562, 292.6], 5, 0.5, 0.45, 'broad', 1.1); row([566.8, 296], [567, 309], 5, 0.6, 0.6, 'broad', 1.15);
-  row([571, 382.6], [580, 386], 8, 2, 0.9, 'broad', 0.8); row([561.6, 383], [556, 394], 14, 4, 1.1, 'broad', 0.95);
   const T = (a, b, m, w) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = -(b[1] - a[1]) / L, y = (b[0] - a[0]) / L; for (let q = 0; q < m; q++) { const t = (q + noise(q, 1)) / m, d = (noise(q, 2) - 0.5) * w; P.tufts.push({ e: a[0] + (b[0] - a[0]) * t + x * d, n: a[1] + (b[1] - a[1]) * t + y * d, s: 0.1 + 0.24 * noise(q, 3) ** 1.5 }); } };
   T([573, 243.6], [577, 263], 70, 0.8); T([577.4, 266], [581, 294], 110, 0.8); T([582, 267], [586, 294], 240, 5); T([575, 238], [579, 262], 120, 3); T([571.8, 235.6], [574.3, 232.9], 24, 1); T([566.8, 326.4], [560.4, 325.4], 30, 1); T([562.6, 368], [560, 379], 90, 3); T([577.7, 367], [576.9, 380], 26, 0.4);
   return P;
