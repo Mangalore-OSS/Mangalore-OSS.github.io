@@ -1,0 +1,4 @@
+// Lets the clothes of the old view of Hampankatta fall once and keeps them: src/then/hampankatta/cloth.bin. Run it after every change of body, cut, posture or place of the people there; scripts/check-then.mjs says when.
+// node scripts/bake-then.mjs
+import { writeFileSync } from 'node:fs'; import { gzipSync } from 'node:zlib'; import { dressed } from './then-folk.mjs'; import { pack } from '../src/then/hampankatta/cloth.js';
+const t = performance.now(), F = dressed(null), raw = pack(F.crowd.people.map((x) => ({ id: x.p.id, stamp: x.stamp, cloth: x.cloth }))), z = gzipSync(raw, { level: 9 }); writeFileSync(new URL('../src/then/hampankatta/cloth.bin', import.meta.url), z); console.log(`${F.crowd.people.length} people, ${(raw.length / 1e6).toFixed(1)} MB, pressed ${(z.length / 1e6).toFixed(2)} MB, ${Math.round(performance.now() - t)} ms`);

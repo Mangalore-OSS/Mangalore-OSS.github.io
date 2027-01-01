@@ -82,7 +82,7 @@ export default {
   // Balmatta Road has no poles at its edge: the bundle of wires hangs on the lamps of the divider (all five pictures), see balmatta.street.js
   poles: [at('arya', 30, -5), at('arya', 62, -5), at('arya', 94, -5)],
   // short compound wall of bare mossy plaster between gate and roofless house (2.2 m), then an estimated one as far as the juice shop
-  walls: [{ pts: [by(598.2, -14.3), by(601.9, -13)], h: 2.2, thick: 0.3, mat: 'plaster', color: '#8f8c79', cap: '#77745f' }, { pts: row(626.6, 641, -12.4, 6), h: 2, thick: 0.3, mat: 'plaster', color: '#a19a86', cap: '#8a8371' }, { pts: rowOn('kadri', 40, 112, -9.2, 8), h: 1.3, thick: 0.4, mat: 'rubble', color: '#b3a894' }],
+  walls: [{ pts: [by(598.2, -14.3), by(601.9, -13)], h: 2.2, thick: 0.3, mat: 'plaster', color: '#8f8c79', cap: '#77745f' }, { pts: row(626.6, 641, -12.4, 6), h: 2, thick: 0.3, mat: 'plaster', color: '#a19a86', cap: '#8a8371' }, { pts: rowOn('kadri', 40, 53, -9.2, 8), h: 1.3, thick: 0.4, mat: 'rubble', color: '#b3a894' }],
   marks: [
     ...zebra('kadri', 13.6, 5.4, 10, 0.55),
     // two darker mended pieces of tar, about 3 x 2 m, before the curved house, the first one measured; slab joints about 3.5 m apart, cracks (heading 190)

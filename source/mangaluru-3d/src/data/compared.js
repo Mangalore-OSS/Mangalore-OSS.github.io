@@ -117,6 +117,9 @@ spot('pintoslane', 120, 'Ten spots beside Street View of May 2025');
 spot('kuloorferry1 kuloorferry2 kuloorferry3 kudrolilane', '128 and 136', 'Ten spots beside Street View of May 2025');
 spot('georgefernandes3', 132, 'Two spots beside Street View of May 2025');
 spot('georgefernandes4', 139, 'Three spots beside Street View of May 2025');
+spot('ferryroad1 ferryroad2 ferryroad3 ferryroad4 ferryroad5', '146 to 150', 'Eleven spots beside Street View of May 2025; the showroom at 1,375 m and the shops at 1,625 m stand some metres too near to the road');
+spot('kambalaroad1 kambalaroad2 carstreetwest', 154, 'Six spots beside Street View');
+spot('kadriroad1 kadriroad2 kadriroad3 bendoorwell1 bendoorwell2 bendoorwell3 bendoorwell4', '157 and 159', 'Eight spots beside Street View of May 2025');
 spot('pumpwell pumpwellbypass pumpwelloldroad pumpwelleast', '124 to 127', 'Nine spots beside Street View of April to June 2025');
 
 // The roads field covers the road and width only. It cannot certify every view.
@@ -126,6 +129,7 @@ record('anegundi1 anegundi2 anegundi3 anegundi4 mullerslane bejainew policelane'
 record('kuntikan1 kuntikan2 kuntikan3 kuntikan4 kuntikan5 kuntikanfly1 kuntikanfly2 kuntikanfly3 kuntikanfly4 kuntikanfly5 kuntikanfly6', 'part', roadsYes);
 record('nhkottara1 nhkottara2 nhkottara3 nhkottara4 nhkottara5 nhkottara6', 'part', roadsYes);
 record('templesquare', 'none', 'docs/PULL-REQUESTS.md #44 “NOT yet compared with Street View”. Despite roads “yes” in src/places/templesquare/place.json, the record does not say where a comparison was made.');
+record('kadripark', 'none', 'Inside the park there is hardly any Street View: #141 was built from films, and nobody here has put the two side by side yet');
 record('kodialguttu mullerscourt kapikadhill', 'none', id => `${placeFile(id)}: the record does not say whether the road was compared with pictures.`);
 
 // Here the entire road was hidden or seen only from above, even at its mouth.

@@ -1,11 +1,11 @@
 // Models of the buildings along Kadri Kambala Road between Kadri Road and the clinic: matched by eye to Street View (May 2025, looked at 2026-12-31), positions A to T in place.json.
 // Only what can be seen from the road is built; there are no insides, and backs are plain. The words on the boards are general ones, not the names that hang there; pictures, brands, faces, name plates and signs of companies are left out.
 import * as THREE from 'three';
-import { on, side, win, slope, glaze, ac, tank, shop, mast, pot, lattice } from '../../route/parts.js';
-import { plate, prism, steps, handrail } from '../../route/shape.js';
+import { on, side, win, slope, glaze, ac, tank, mast, pot } from '../../route/parts.js';
+import { plate, prism } from '../../route/shape.js';
 import { damp, wash } from '../../route/weathering.js';
 import { rr, pick, setSeed } from '../../surfaces.js';
-import { left, hole, cyl } from '../lcpairoad/kit.js';
+import { left, hole } from '../lcpairoad/kit.js';
 import { B, rail, roll } from '../georgefernandes2/kit.js';
 import { begin, saddle, disc, tiled, wood, ribbed, leafy, sheet, letters, TILES } from './kit.js';
 import { roadAt } from './draw.js';
@@ -13,28 +13,9 @@ import { street } from './street.js';
 
 const BLUE = () => pick(['#3f73a3', '#4a80b0', '#386894', '#5488b6', '#43749f']), SLATE = () => pick(['#6f8a9b', '#7f98a7', '#64808f', '#8ba2ae', '#76909f']), NIGHT = () => pick(['#26292c', '#2c2f31', '#222527']);
 
-/** Corner building: blue glass over shops on a raised floor, a basement below it. */
-export function kksglass(k, S, b, h, P) {
-  street(k, S); const [L, d] = begin(k, b, 9041), W = '#eeebe2', F = 1.3, top = 19.4; k.box('plaster', 0.2, -1.5, -d, L - 0.4, top + 1.3, d - 0.4, W);
-  // basement, slab, stairs, rail
-  k.box('conc', 0, F - 0.25, -1.4, L, 0.25, 2.5, '#9a9184'); hole(k, 0.3, -0.6, 7, 1.65, -0.35, '#24211f'); for (const x of [0.5, 3.9]) roll(k, x, -0.5, 3, 1.5, -0.3, '#6b6e70'); hole(k, 13.8, -0.6, L - 14.2, 1.65, -0.35, '#24211f'); roll(k, 15, -0.5, 3.2, 1.5, -0.3, '#74777a'); roll(k, 19, -0.5, 3, 1.5, -0.3, '#686b6d');
-  steps(k, 'conc', 7.6, 5.8, 3.2, 0, 1.05, F, '#7d5a48', '#5f4236'); for (const x of [7.6, 10.5, 13.4]) handrail(k, [[x, 0.05, 3.2], [x, F, 1.05]], 0.9, { color: '#3a3b3d' }); rail(k, 0.1, 7.5, F, 1.05, 0.95, '#2b2c2e'); rail(k, 13.5, L, F, 1.05, 0.95, '#2b2c2e');
-  // shops: glass, wooden shutter, boards
-  for (const [x, w, t] of [[0.4, 3.4, 0], [4, 3.3, 'mobile'], [7.6, 1.7, 0], [14.4, 3, 0], [17.6, 3, 'stores'], [20.8, 2.9, 0]]) if (t) shop(k, x, F, w, 2.3, t); else glaze(k, x, F, w, 2.4, 3, 1, { z: -0.36, frame: '#8f9294', glass: '#2b3338' }); k.box('wood', 9.5, F, -0.4, 4.7, 2.4, 0.08, '#6b4330'); for (let x = 9.6; x < 14.2; x += 0.32) k.box('dark', x, F, -0.315, 0.03, 2.4, 0.004, '#3f271c');
-  for (const x of [0, 3.8, 7.4, 14.25, 17.45, 20.65, L - 0.3]) k.box('plaster', x, -0.5, -0.4, 0.3, 5.2, 0.42, W);
-  for (const [x, y, w, h1, t, bg, fg] of [[0.2, 3.85, 3.5, 0.95, 'TUITION', '#c93f34', '#f4efe2'], [4, 3.85, 3.3, 0.95, 'MOBILES', '#e4c53a', '#26272a'], [7.6, 3.8, 6.6, 1.15, 'LANGUAGE CLASSES', '#2d4a86', '#f2f0ea'], [14.4, 3.85, 3, 0.95, 'TAILOR', '#e9e6dc', '#8a2f3a'], [17.6, 3.85, 3, 0.95, 'STORES', '#3f7a4a', '#f2efdc'], [20.8, 3.85, 2.9, 0.95, 'HAIR', '#5a3f78', '#efe6f4'], [0.2, 4.95, 7.1, 0.95, 'STUDY ABROAD', '#e8e6df', '#b8322f'], [14.4, 4.95, 9.3, 0.85, 'COMPUTERS', '#2b2d30', '#d9b84a']]) B(S, k, x, y, 0.2, w, h1, t, bg, fg);
-  k.box('acp', -0.05, 4.8, -0.4, L + 0.1, 0.14, 0.75, '#b9b6ad');
-  // curtain wall
-  const y0 = 5.95, nx = 16, ny = 9, cw = (L - 0.3) / nx, ch = (top - y0) / ny, wall = (n, W0) => { for (let i = 0; i < n; i++) for (let j = 0; j < ny; j++) { const x = 0.15 + i * W0, y = y0 + j * ch; k.box('glass', x + 0.03, y + 0.03, -0.12, W0 - 0.06, ch - 0.06, 0.05, SLATE()); if (rr(0, 1) < 0.07) k.box('glass', x + 0.08, y + 0.1, 0.02, W0 - 0.16, ch - 0.25, 0.04, '#93aab8', [-0.35, 0, 0]); } for (let i = 0; i <= n; i++) k.box('acp', 0.13 + i * W0, y0, -0.1, 0.05, top - y0, 0.09, '#8f9ca3'); for (let j = 0; j <= ny; j++) k.box('acp', 0.13, y0 + j * ch - 0.02, -0.1, n * W0, 0.05, 0.09, '#8f9ca3'); };
-  k.box('dark', 0.1, y0, -0.45, L - 0.2, top - y0, 0.3, '#33424c'); wall(nx, cw); k.box('acp', 0, top, -d, L, 0.45, d + 0.05, '#c9ccca');
-  side(k, L, () => { k.box('dark', 0.1, y0, -0.45, d - 0.6, top - y0, 0.3, '#33424c'); wall(5, (d - 0.6) / 5); wash(k, 0.02, -0.4, 0.003 - 0.2, d - 0.4, 3.2, W, { splash: 0.6, mildew: 0.35, seed: 4 }); for (let i = 0; i < 5; i++) S.add(k.m, 0.35 + i * 1.18, 1.75, -0.17, 1.05, 1, { t: pick(['CLASSES', 'ROOMS', 'MUSIC', 'DANCE']), bg: pick(['#c9a24a', '#a8423a', '#dcd8cc', '#4a6a86']), fg: pick(['#26272a', '#3a2620']), unlit: true }); B(S, k, 0.1, 2.95, -0.02, d - 0.6, 1.05, 'HAIR AND BEAUTY', '#5a3f78', '#efe6f4'); k.box('conc', -0.2, 4.4, -0.4, d, 0.16, 0.8, '#b9b2a4'); for (let y = 4.62; y < 5.6; y += 0.13) k.box('metal', 0.2, y, -0.2, d - 0.8, 0.05, 0.14, '#2b2c2e'); });
-  left(k, d, () => { S.add(k.m, 0.3, 6.5, 0.02 - 0.18, d - 1, 9, { t: 'JEWELLERY', bg: '#7a2430', fg: '#e6c25a', unlit: true }); });
-  for (const x of [5, 18]) tank(k, x, top + 0.4, -4, 0.7, 1.4); mast(k, 11, top + 0.4, -4, 7, 1.2);
-}
-
 /** Offices behind a deep concrete grid; the ground floor stands back. */
 export function kkscream(k, S, b) {
-  const [L, d] = begin(k, b, 9042), C = '#efe8cf', C2 = '#e2dabd', Y = [5.35, 8.5, 11.65, 14.8, 17.95]; k.box('plaster', 0, 4.1, -d, L, 15, d - 0.9, C); k.box('plaster', 0.3, -0.6, -d, L - 0.6, 4.9, d - 0.9, C); wash(k, 0.3, -0.3, -0.892, L - 0.6, 4.2, C, { splash: 0.5, mildew: 0.4, seed: 6 });
+  street(k, S); const [L, d] = begin(k, b, 9042), C = '#efe8cf', C2 = '#e2dabd', Y = [5.35, 8.5, 11.65, 14.8, 17.95]; k.box('plaster', 0, 4.1, -d, L, 15, d - 0.9, C); k.box('plaster', 0.3, -0.6, -d, L - 0.6, 4.9, d - 0.9, C); wash(k, 0.3, -0.3, -0.892, L - 0.6, 4.2, C, { splash: 0.5, mildew: 0.4, seed: 6 });
   roll(k, 6.4, -0.25, 2.5, 1.75, -0.84, '#8a5a4a'); hole(k, 3.95, -0.05, 1.6, 1.75, -0.86, '#2b2725'); win(k, 1.5, 1.9, 2.5, 1.1, { nx: 4, z: -0.86, frame: '#7a7368' }); B(S, k, 6, 1.75, -0.7, 2.5, 0.75, 'OFFICES', '#26272a', '#d9d6cc'); ac(k, 8.7, 2.85, -0.86); ac(k, L - 1.05, 1.9, -0.86);
   k.box('conc', -0.2, 3.85, -1.2, L + 0.4, 0.55, 1.5, C2); damp(k, 0, 3.86, 0.302, L, -0.5, '#6b5a3c', 0.5); damp(k, 0, 4.38, 0.302, L, 0.5, '#5f5138', 0.8);
   const n = 6, w = L / n; for (const [f, y] of Y.entries()) { for (let i = 0; i < n; i++) { k.box('dark', i * w + 0.12, y, -0.88, w - 0.24, 1.35, 0.04, '#2a2723'); k.box('glass', i * w + 0.16, y + 0.05, -0.85, w - 0.32, 1.25, 0.03, NIGHT()); k.box('metal', i * w + w / 2 - 0.02, y, -0.83, 0.04, 1.3, 0.03, '#8a857a'); if (f < 4 && rr(0, 1) < 0.22) ac(k, i * w + 0.25, y - 0.9, -0.86); } k.box('plaster', 0, y - 0.98, -0.95, L, 0.86, 0.95, C); k.box('conc', 0, y - 0.14, -0.95, L, 0.14, 1.05, C2); wash(k, 0, y - 0.97, 0.003, L, 0.84, C, { mildew: 0.45, splash: 0.15, fade: 0.6, seed: 20 + f, soot: '#6b5030' }); damp(k, 0, y - 0.14, 0.008, L, 0.55, '#8a6a44', 0.4); }
@@ -132,15 +113,6 @@ function tower(k, p, H, seed) {
 }
 export function kkstowera(k, S, b) { tower(k, b.p, 72, 9053); }
 export function kkstowerb(k, S, b) { tower(k, b.p, 72, 9054); }
-
-/** Orange house with a room that stands out, under a very large green sheet roof on steel. */
-export function kksgreen(k, S, b) {
-  const [L, d] = begin(k, b, 9055), O = '#f0b98a', V = '#8a6476'; k.box('plaster', 0, -0.6, -d, L, 6.4, d, O); wash(k, 0, -0.3, 0.004, L, 3, O, { splash: 0.8, seed: 3 }); k.box('plaster', 3.4, 2.75, 0, 5.2, 3.1, 1.5, '#f3c096'); k.box('plaster', 3.3, 2.6, 0, 5.4, 0.18, 1.6, V); k.box('plaster', 3.3, 5.8, 0, 5.4, 0.18, 1.6, V); for (const x of [3.36, 8.46]) k.box('plaster', x, 2.7, 1.38, 0.18, 3.1, 0.16, V); win(k, 4.4, 3.5, 3.2, 1.5, { nx: 4, z: 1.54, frame: '#6b4a5a' }); k.box('plaster', 4.2, 5.1, 1.5, 3.6, 0.1, 0.5, V);
-  win(k, 0.9, 3.5, 1.6, 1.4, { nx: 3, z: 0.03, frame: '#6b4a5a' }); win(k, 0.9, 0.9, 1.6, 1.3, { nx: 3, z: 0.03, frame: '#6b4a5a' }); win(k, 6, 0.9, 1.9, 1.3, { nx: 3, z: 0.03, frame: '#6b4a5a' }); hole(k, 4, 0, 1.1, 2.2, 0.03, '#4a2e22'); k.box('plaster', -0.1, 2.75, -d, L + 0.2, 0.16, d + 0.25, V); k.box('plaster', -0.15, 5.7, -d, L + 0.3, 0.2, d + 0.3, V);
-  left(k, d, () => { for (const y of [0.9, 3.5]) for (const x of [1.8, 5.4, 9.6]) { win(k, x, y, 1.6, 1.35, { nx: 3, z: 0.03, frame: '#6b4a5a' }); k.box('plaster', x - 0.2, y + 1.5, 0, 2, 0.1, 0.5, V); } for (const [x, y] of [[4, 2.95], [7.6, 3.6], [8, 2.95]]) ac(k, x, y, 0.02); damp(k, 0, 5.6, 0.02, d, 0.8, '#b0805c', 0.25); steps(k, 'conc', 0.2, 1.1, 5.4, 0, 0.6, 2.9, '#a89c8a'); rail(k, 0.2, 2.6, 2.9, 1.1, 0.9, '#8a8478'); });
-  side(k, L, () => { for (const y of [0.9, 3.5]) for (const x of [2, 6, 10]) win(k, x, y, 1.6, 1.35, { nx: 3, z: 0.03 }); });
-  const G = '#7f9087', A = [-1.9, 6.9], R = [4.6, 11.3], Z = [L + 1.7, 7.4]; saddle(k, 'sheet', A, R, Z, -d - 1.4, 2.3, 0.05, G); for (let z = 2.1; z > -d - 1.4; z -= 1.6) { k.tube('metal', [[A[0], A[1] - 0.05, z], [R[0], R[1] - 0.05, z], [Z[0], Z[1] - 0.05, z]], 0.04, '#6b7a70', 4); k.tube('metal', [[0, 8.1, z], [L, 8.1, z]], 0.035, '#6b7a70', 4); } for (const x of [0.1, 4.6, L - 0.1]) for (const z of [0, -d / 2, -d]) k.box('metal', x - 0.05, 5.8, z - 0.05, 0.1, x === 4.6 ? 5.4 : 2.4, 0.1, '#5f6b64'); for (let q = 0; q <= 9; q++) for (const [U, W] of [[A, R], [R, Z]]) k.tube('metal', [[U[0] + (W[0] - U[0]) * q / 9, U[1] + (W[1] - U[1]) * q / 9 + 0.07, 2.3], [U[0] + (W[0] - U[0]) * q / 9, U[1] + (W[1] - U[1]) * q / 9 + 0.07, -d - 1.4]], 0.02, '#6b7c72', 4); rail(k, 0, L, 5.9, 0.1, 0.8, '#8a8478');
-}
 
 /** White house: low gable of concrete, a tall red wall in its middle, bent bars before the balconies. */
 export function kksgable(k, S, b, h, P) {

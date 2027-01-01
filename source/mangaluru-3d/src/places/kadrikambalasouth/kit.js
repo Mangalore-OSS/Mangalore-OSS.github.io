@@ -4,10 +4,12 @@ import { on, win } from '../../route/parts.js';
 import { plate } from '../../route/shape.js';
 import { rr, pick, setSeed } from '../../surfaces.js';
 import { depth } from '../lcpairoad/kit.js';
-import { roadAt } from './draw.js';
+import { groundHeight } from '../../terrain.js';
+import { roadAt, mid } from './draw.js';
 
 /** Sets the frame to the front of a building: x from left to right, y = height over the road before it. Returns the length of the front and the depth. */
-export const begin = (k, b, seed) => { setSeed(seed); return [on(k, b.p[0], b.p[1], roadAt((b.p[0][1] + b.p[1][1]) / 2)), depth(b)]; };
+/** Stands a house on the height of the street before it; one far back from the street on its own ground. */
+export const begin = (k, b, seed) => { setSeed(seed); const e = (b.p[0][0] + b.p[1][0]) / 2, n = (b.p[0][1] + b.p[1][1]) / 2; return [on(k, b.p[0], b.p[1], Math.abs(e - mid(n)) > 20 ? groundHeight(e, n) : roadAt(n)), depth(b)]; };
 /** Two sheets of a roof whose ridge runs from the front to the back: outline [x, y] of the left eave, the ridge, the right eave. */
 export const saddle = (k, mat, A, R, Z, z0, z1, t, c) => { plate(k, mat, [A, R, [R[0], R[1] + t], [A[0], A[1] + t]], z0, z1, c); plate(k, mat, [R, Z, [Z[0], Z[1] + t], [R[0], R[1] + t]], z0, z1, c); };
 export const disc = (k, mat, x, y, z, r, t, c, n = 22) => { const g = new THREE.CylinderGeometry(r, r, t, n); g.rotateX(Math.PI / 2); g.translate(x, y, z); k.add(mat, g, c); };
