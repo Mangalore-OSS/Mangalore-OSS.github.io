@@ -1,0 +1,56 @@
+// Where every plant of this old view stands: the coconut garden behind the houses, the trees behind the photographer whose shadows lie over the square, and gardens all round.
+// SEEN in the photograph: every palm of PALMS, the fan palm, the leafy crowns with sky between them, the pale tree that forks, the young palms low behind the roofs. ADDED BY US: which kinds the leafy trees are, and all that stands outside the picture.
+import { stream } from '../../people/mesh.js';
+import { at, ground, room, toHouse, TREE } from './field.js';
+import { garden, street } from './ground.js';
+import { palmery } from './palms.js';
+import { woods } from './trees.js';
+import { add, mix3 } from './soft.js';
+import { FREE } from './beyond.js';
+
+/** Coconut palms: heart of the crown and foot of the stem as dots of the picture (the foot is where the line of the stem would meet the ground), metres ahead, how far the leaves reach in dots, how many leaves. */
+export const PALMS = [
+  [66, 164, 71, 47, 46, 28], [80, 172, 97, 49, 43, 27], [155, 166, 160, 52, 54, 30], [159, 120, 171, 60, 38, 26], [173, 90, 186, 56, 36, 29], [225, 52, 243, 58, 39, 31], [245, 140, 250, 62, 42, 28], [225, 146, 214, 66, 34, 24],
+  [303, 44, 339, 54, 44, 33], [311, 100, 332, 60, 40, 27], [326, 142, 322, 64, 42, 27], [369, 124, 362, 44, 52, 33], [397, 48, 436, 53, 40, 30], [482, 24, 531, 44, 50, 34], [524, 54, 548, 53, 41, 30], [451, 168, 446, 40, 42, 26], [474, 122, 470, 48, 38, 25], [606, 114, 600, 50, 38, 26],
+  [17, 251, 15, 75, 22, 22], [65, 250, 66, 80, 22, 20],
+];
+/** Young palms without a trunk to speak of, low behind the roofs: heart, metres ahead, reach in dots, leaves. */
+const YOUNG = [[366, 236, 33, 40, 12], [205, 232, 38, 46, 13], [252, 214, 39, 42, 14], [436, 206, 34, 46, 14], [470, 180, 36, 42, 14], [520, 226, 30, 32, 10], [300, 236, 34, 30, 10], [184, 240, 42, 34, 12]];
+/** The fan palm at the right: a round dense head of stiff leaves cut into long fingers, no stem to be seen. Talipot, palmyra or another: the picture does not settle it. Species open. */
+export const FAN = { x: 590, y: 163, d: 32, reach: 60 };
+/** Leafy crowns between the palms: x and y of the top, metres ahead, half width in dots, kind, share of the height where the leaves begin. */
+const CROWNS = [[372, 78, 68, 50, 'round', 0.32], [428, 82, 66, 44, 'round', 0.3], [345, 132, 70, 34, 'long', 0.25], [508, 84, 66, 42, 'round', 0.3], [474, 156, 62, 40, 'long', 0.1], [540, 128, 64, 30, 'round', 0.2], [150, 190, 48, 46, 'round', 0.18], [112, 216, 56, 30, 'long', 0.15], [196, 184, 60, 30, 'long', 0.15], [236, 204, 46, 26, 'round', 0.15], [284, 184, 66, 34, 'long', 0.1], [324, 194, 58, 36, 'long', 0.06], [396, 178, 52, 44, 'long', 0.06], [440, 196, 50, 34, 'round', 0.06], [612, 200, 48, 40, 'long', 0.1], [648, 226, 50, 26, 'round', 0.1], [560, 186, 54, 32, 'long', 0.08]];
+/** The trees behind the photographer: [right, ahead, height, half breadth]. ADDED BY US, but the photograph asks for them: its lower third lies in their shade. */
+const SHADE = [[-9.2, -6.4, 15, 5.8], [8.6, -7.2, 15, 5.6], [-17.5, -5.2, 13.2, 5.2], [17, -6.4, 13, 5], [1.6, -11.5, 19, 6.6], [-11, -14.5, 19, 6.8], [12.4, -15.5, 17, 6.4], [-24, -9, 15, 6], [24, -9, 15, 6], [-5.4, -5.2, 10.6, 4.6], [3.6, -4.9, 10.2, 4.2]];
+
+export function* greenSteps(root) {
+  const r = stream(300), C = palmery(19010), T = woods(19020), P3 = (u, d, h = ground(u, d)) => [u, h, -d];
+  PALMS.forEach(([x, y, fx, d, reach, N], i) => { const [u, , h] = at(x, y, d), [fu] = at(fx, 318, d), back = r.range(-1.1, 1.1); C.coco(P3(fu, d), [u, h, -(d + back)], reach / 710 * d / 0.92 * r.range(0.9, 1.08), N + 13, d < 66, { dead: [3, 2, 5, 2, 4, 3, 2, 3, 6, 4, 1, 5, 3, 5, 3, 3, 2, 2, 1, 1][i], droop: [1.1, 0.85, 1.05, 0.9, 1.0, 1.15, 0.9, 0.8, 1.2, 1.05, 0.9, 1.1, 0.95, 1.15, 1.1, 0.95, 0.85, 1, 1, 1][i] }); });
+  for (const [x, y, d, reach, N] of YOUNG) { const [u, , h] = at(x, y, d); C.coco(P3(u + r.range(-0.6, 0.6), d), [u, h - 0.9, -d], reach / 710 * d / 0.6, N + 6, true, { young: true, droop: 0.8, nuts: 0 }); } yield null;
+  { const [u, , h] = at(FAN.x, FAN.y, FAN.d); C.fanPalm(P3(u, FAN.d), [u, h, -FAN.d], FAN.reach / 710 * FAN.d, 52); }
+  for (const [x, y, d, w, kind, low] of CROWNS) { const [u, , h] = at(x, y, d), g = ground(u, d); T.tree(P3(u, d), h - g, w / 710 * d, { kind, low, tone: 0.72, clumps: 30, fill: 30, size: 0.92, group: x < 331 ? 'left' : 'right', trunk: 0.24 }); yield null; }
+  // the pale tree right of the middle: it leans, forks, and its arms are nearly bare
+  { const q = (x, y, d) => { const [u, , h] = at(x, y, d); return [u, h, -d]; }, d = 36.5, pale = (t, a) => { const v = 0.9 + 0.15 * Math.sin(a * 21 + t * 9); return [0.42 * v, 0.38 * v, 0.31 * v]; }, foot = P3(at(430, 318, d)[0], d), S = T.wood; S.stem([foot, q(427, 250, d), q(423, 214, d), q(417, 192, d)], [0.2, 0.13, 0.115, 0.1], 10, pale); S.stem([q(417, 192, d), q(406, 182, d - 0.3), q(394, 168, d - 0.6), q(389, 152, d - 0.8), q(386, 138, d - 0.7)], [0.085, 0.07, 0.055, 0.04, 0.016], 8, pale); S.stem([q(418, 193, d), q(430, 182, d + 0.3), q(446, 170, d + 0.7), q(456, 156, d + 0.9)], [0.08, 0.065, 0.05, 0.02], 8, pale); S.stem([q(424, 218, d), q(436, 206, d - 0.4), q(444, 192, d - 0.6)], [0.07, 0.055, 0.03], 7, pale); for (const [x, y, n] of [[386, 138, 5], [389, 152, 4], [456, 156, 5], [444, 192, 5]]) for (let i = 0; i < n; i++) { const a = r() * 6.28, l = r.range(0.7, 1.7), o = q(x, y, d), e = add(o, [Math.cos(a) * l, r.range(0.2, 1) * l, Math.sin(a) * l * 0.6]); S.stem([o, add(mix3(o, e, 0.5), [0, 0.1, 0]), e], [0.022, 0.015, 0.006], 5, pale); T.bush(add(e, [0, -0.3, 0]), 0.42, { n: 3, tone: 0.95, kind: 'round', group: 'right' }); } }
+  // plantains and undergrowth behind the roofs, low, so that the sky stays open between the stems
+  for (const [x, d, H] of [[205, 33, 3.6], [262, 31, 3.4], [372, 27.5, 3.9], [440, 28, 3.7], [470, 30, 4.2], [120, 47, 4], [340, 30, 3.6], [505, 29, 4.4]]) { const [u] = at(x, 260, d); T.plant(P3(u, d), H); }
+  for (let i = 0; i < 130; i++) { const u = r.range(-17, 24), d = r.range(26.5, 47); if (toHouse(u, d) < 1.1 || street(u, d) || garden(u, d) < 0.45) continue; T.bush(P3(u, d), r.range(0.9, 2.2), { group: 'low', tone: r.range(0.75, 1.05) }); if (i % 30 === 29) yield null; }
+
+  // ---- behind the photographer: a big old tree with a high fork (its shadow in the picture says where it stood and how high it parts), others beside it
+  { const [u, d] = TREE; T.tree(P3(u, d), 15.5, 5, { kind: 'round', fork: 9, trunk: 0.27, group: 'shade', fill: 21, size: 0.9, bark: [0.36, 0.31, 0.25], centres: [[-2.2, 10.7, 0.5, 1.5], [-3.6, 11, 1.6, 1.6], [-4.9, 11.2, 0.6, 1.4], [-1.4, 11.9, 2.2, 1.6], [2.1, 10.8, 0.4, 1.5], [3.4, 11.2, 1.6, 1.6], [4.8, 11.3, 0.5, 1.4], [1.2, 12.1, 1.4, 1.6], [0.1, 12.6, 3, 1.7], [-2.9, 12.6, 1, 1.5], [2.9, 12.7, 2.6, 1.5], [-0.4, 11.3, 4, 1.5], [0.6, 13.2, 1.8, 1.4], [-5.6, 10.9, 2.6, 1.2], [5.7, 10.8, 2.4, 1.2], [0.2, 11, -0.9, 1.3]] }); yield null; }
+  // SEEN at the upper left edge of both prints: thin dark strands that hang down close before the lens, like the air roots of a fig tree (the same hang over the Karkala road in another picture of the archive, item 66981). How they hang on and from which tree is ESTIMATED: a bough that reaches out over the photographer
+  { const q = (x, y, d) => { const [u, , h] = at(x, y, d); return [u, h, -d]; }, S = T.wood, grey = () => [0.15, 0.115, 0.085], [tu, td] = TREE, tip = [-1.75, 7.1, -4.5], bough = [[tu, 5.6, -td], [tu - 0.1, 6.2, -td - 1.6], [-1.35, 6.75, -1.6], [-1.5, 6.95, -3.2], tip]; S.stem(bough, [0.12, 0.085, 0.066, 0.05, 0.028], 8, () => [0.3, 0.26, 0.21]);
+    for (const [x, y, d, w] of [[85, 56, 3.9, 0.0075], [86, 30, 4.05, 0.004], [97, 14, 4.2, 0.0025], [109, 47, 4.1, 0.0062], [110.5, 24, 4.0, 0.003], [100, 5, 3.7, 0.003], [70, 9, 4.4, 0.003]]) { const e = q(x, y, d), P = [], n = 14, top = [e[0] * 0.5 - 0.78, 6.9, e[2] * 0.6 - 1.4]; for (let i = 0; i <= n; i++) { const t = i / n, k = (1 - t) ** 3; P.push([e[0] * (1 - k) + top[0] * k + 0.014 * Math.sin(t * 17 + x) * Math.min(1, t * 3), top[1] + (e[1] - top[1]) * t, e[2] * (1 - k) + top[2] * k + 0.012 * Math.cos(t * 13 + x)]); } S.stem(P, P.map((_, i) => w * (1.25 - 0.55 * i / n) * (i === n ? 0.3 : 1)), 5, grey); } yield null; }
+  for (const [u, d, H, W] of SHADE) { T.tree(P3(u, d), H, W, { kind: H > 16 ? 'long' : 'round', low: 0.5, clumps: H < 12 ? 40 : 46, fill: (H < 12 ? 9 : 12) - (u < -4 ? 3 : 0), size: H < 12 ? 0.62 : 0.72, group: 'shade', trunk: H * 0.022, tone: 0.95 }); yield null; }
+
+  // ---- ADDED BY US, nothing known: gardens all round, thinner and simpler with distance, wherever beyond.js left the ground free
+  for (let i = 0, n = 0; i < 400 && n < 62; i++) { const w = r() * 6.2832, R = r.range(17, 66), u = Math.sin(w) * R, d = 6 + Math.cos(w) * R; if (!FREE(u, d, 2) || toHouse(u, d) < 3 || room(u, d) > -7 || street(u, d) || (d > 14 && Math.abs(u) < d * 0.5 + 4)) continue; n++; if (r() < 0.66) { const H = r.range(8, 19); C.coco(P3(u, d), [u + r.range(-0.13, 0.13) * H, ground(u, d) + H, -d + r.range(-0.13, 0.13) * H], r.range(3.6, 4.9), Math.round(r.range(24, 33)), R < 30); } else T.tree(P3(u, d), r.range(8, 14), r.range(3, 5.4), { kind: r() < 0.5 ? 'long' : 'round', low: 0.24, clumps: 22, fill: 19, size: 1.2, group: 'round' + Math.floor(w / 1.6), tone: 0.95 }); if (n % 6 === 5) yield null; }
+  for (let i = 0; i < 420; i++) { const w = i / 420 * 6.2832 + r.range(-0.03, 0.03), R = r.range(46, 74), u = Math.sin(w) * R, d = 6 + Math.cos(w) * R; if (toHouse(u, d) < 2 || !FREE(u, d, 1) || street(u, d) || (d > 18 && Math.abs(u) < d * 0.5 + 2)) continue; T.bush(P3(u, d), r.range(1.6, 3.6), { group: 'far' + Math.floor(w / 1.6), n: 12, tone: r.range(0.7, 1) }); if (i % 40 === 39) yield null; }
+  // the far edge: a closed belt of trees and palms before the end of the ground, also behind the garden of the photograph, there low enough not to be seen over it
+  for (let i = 0; i < 190; i++) { const w = i / 190 * 6.2832 + r.range(-0.02, 0.02), R = r.range(63, 75), u = Math.sin(w) * R, d = 6 + Math.cos(w) * R; if (street(u, d) || !FREE(u, d, 1)) continue; T.bush(P3(u, d), r.range(3.6, 6.4), { group: 'belt' + Math.floor(w / 1.6), n: 24, tone: r.range(0.6, 0.9), kind: 'round' }); if (i % 30 === 29) yield null; }
+  for (let i = 0; i < 46; i++) { const w = i / 46 * 6.2832 + r.range(-0.05, 0.05), R = r.range(54, 73), u = Math.sin(w) * R, d = 6 + Math.cos(w) * R, seen = d > 18 && Math.abs(u) < d * 0.5 + 6, H = seen ? r.range(6, 9.5) : r.range(10, 19); if (street(u, d) || !FREE(u, d, 1) || toHouse(u, d) < 2) continue; C.coco(P3(u, d), [u + r.range(-0.12, 0.12) * H, ground(u, d) + H, -d + r.range(-0.12, 0.12) * H], r.range(3.8, 4.8), 28, false); } yield null;
+  for (let i = 0; i < 1500; i++) { const u = r.range(-34, 36), d = r.range(-26, 44); if (garden(u, d) < 0.25 + 0.5 * r() || toHouse(u, d) < 0.4 || !FREE(u, d, 0.2)) continue; T.tuft(P3(u, d), r.range(0.1, 0.34)); } yield null;
+  for (const [u, d] of TREES_AT) for (let i = 0; i < 9; i++) { const a = i * 0.7, q = r.range(0.4, 0.75); T.tuft(P3(u + Math.sin(a) * q, d + Math.cos(a) * q), r.range(0.08, 0.2)); }
+  yield* T.draw(root); const S = yield* C.draw(root); return S;
+}
+/** Trunks one can walk into: [u, d]. */
+export const TREES_AT = [TREE, ...SHADE.map(([u, d]) => [u, d])];

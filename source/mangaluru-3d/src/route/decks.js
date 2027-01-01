@@ -39,8 +39,11 @@ function chains(list) {
   return first.map((p) => { const o = [p]; for (let q = p; (q = list.find((b) => joins(q, b) && !o.includes(b)));) o.push(q); return o; });
 }
 
+const NONE = [];
 export class Decks {
-  constructor(list) { this.all = chains(list).map((p) => new Deck(p)); }
+  constructor(list) { this.every = chains(list).map((p) => new Deck(p)); }
+  /** Set while somebody sees a place as it was before there were flyovers (src/game/kalasha): then none counts. */ away = false;
+  get all() { return this.away ? NONE : this.every; }
   /** Piers and end walls: walls of concrete that a place puts under a bridge, as [end, end, half their thickness]. */
   get posts() { return (this._posts ||= PLACES.flatMap((p) => [...(p.walls || []), ...(p.drawnWalls || [])]).filter((w) => w.pts && w.map?.material === 'concrete').flatMap((w) => { const a = w.pts[0], b = w.pts.at(-1), D = this.all.map((d) => d.near((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)).find((q) => q?.part.bridge && q.out < -1); return D ? [{ D: D.D, s: D.s, r: D.r, a, b, half: w.thick / 2 }] : []; })); }
   has(e, n) { return this.all.some((D) => D.near(e, n)); }

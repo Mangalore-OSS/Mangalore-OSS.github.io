@@ -21,6 +21,9 @@ A list of old photographs, drawings and prints of the city, gathered **for archi
 | [Lighthouse and praying place for muslims in Mangalore](https://www.bmarchives.org/items/show/66420) | Light House Hill | 1878 to 1892 | unknown | BMA QC-30.010.0021 |
 | [Mangalore lighthouse](https://www.bmarchives.org/items/show/65916) | Light House Hill | not dated | unknown | BMA QC-30.001.0349 |
 | [Lighthouse Hill, Magalore](https://www.bmarchives.org/items/show/66637) | Light House Hill | not dated | Basel Mission Press | BMA QC-30.012.0109 |
+| [Hampankatta shop in Mangalore, May 1938. The red crosses indicate which rooms are available for us](https://www.bmarchives.org/items/show/66841) | Hampankatta | May 1938 | unknown | BMA QC-30.017.0032 |
+| [Hampankatta shop in Mangalore, May 1938. The Entrance and display window are marked with red crosses](https://www.bmarchives.org/items/show/66842) | Hampankatta | May 1938 | unknown | BMA QC-30.017.0033 |
+| [Bus](https://www.bmarchives.org/items/show/54756) | A street, exact place not known to us | 1927 to 1944 | unknown | BMA C-30.82.086 |
 
 ## Rules for this list
 

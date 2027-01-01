@@ -19,8 +19,9 @@ export class Obstacles {
   mark(e, n, d = 1.8) { const i = Math.floor(e / TILE), j = Math.floor(n / TILE), k = i + ',' + j; let t = this.tiles.get(k); if (!t) this.tiles.set(k, (t = new Uint8Array(NT * NT))); const c = Math.min(NT - 1, Math.floor((e - i * TILE) / CELL)) + NT * Math.min(NT - 1, Math.floor((n - j * TILE) / CELL)), v = Math.min(255, Math.ceil(d * 100)); if (v > t[c]) t[c] = v; }
   at(e, n) { return this.top(e, n) >= LOW; }
   /** How far what stands here reaches above the ground, in centimetres; 0 for nothing. Looked at up to 1.8 m only: 160 and more is a wall. */
-  top(e, n) { const i = Math.floor(e / TILE), j = Math.floor(n / TILE), t = this.tiles.get(i + ',' + j), v = t ? t[Math.min(NT - 1, Math.floor((e - i * TILE) / CELL)) + NT * Math.min(NT - 1, Math.floor((n - j * TILE) / CELL))] : 0; return v < 160 && this.extra ? Math.max(v, this.extra(e, n)) : v; }
+  top(e, n) { const i = Math.floor(e / TILE), j = Math.floor(n / TILE), t = this.tiles.get(i + ',' + j), v = t && !this.gone?.(e, n) ? t[Math.min(NT - 1, Math.floor((e - i * TILE) / CELL)) + NT * Math.min(NT - 1, Math.floor((n - j * TILE) / CELL))] : 0; return v < 160 && this.extra ? Math.max(v, this.extra(e, n)) : v; }
   /** extra(e, n): what stands there only for now, for example the pillars of an imagined line; same unit as top(). */ extra = null;
+  /** gone(e, n): is what stands there today not there just now, because somebody sees the place as it was before it was built? */ gone = null;
   /** Is there a wall on the straight line between two points? Three lines side by side, so a thin pole does not count. Remembered per metre. */
   between(e0, n0, e1, n1) {
     const M = (this.seen ||= new Map()), k = Math.round(e0) + ',' + Math.round(n0) + ',' + Math.round(e1) + ',' + Math.round(n1), m = M.get(k); if (m !== undefined) return m; if (M.size > 4000) M.clear();
@@ -67,7 +68,7 @@ export function buildPlay(o) {
   /** A box that knows its height (y) and how far its road lies above the ground (up), so that it touches nothing on another level. */
   const box = (e, n, h, L, W, y = me?.y, type = me?.type) => { const b = boxOf(e, n, h, L, W); if (decks) { const q = decks.on(e, n, y); b.y = q ? q.h : y; b.up = q ? q.h - height(e, n) : 0; b.tall = type === 'bus' || type === 'truck'; } return b; }, foot = (e, n, w = 0.44, y = me?.y) => box(e, n, 0, w, w, y, 'walk');
   let struck = null; const within = (q) => (e, n) => { const x = e - q.e, y = n - q.n; return Math.abs(x * q.c + y * q.s) < q.l + 0.06 && Math.abs(x * q.s - y * q.c) < q.w + 0.06; };
-  const boxHit = (b, own) => { for (const c of T.cars) if (c !== own && !c.out && overlap(b, c.box)) return true; for (const s of standing(T.still, b)) if (overlap(b, s)) return true; return false; };
+  const boxHit = (b, own) => { if (o.alone?.()) return false; /* a memory without today's traffic */ for (const c of T.cars) if (c !== own && !c.out && overlap(b, c.box)) return true; for (const s of standing(T.still, b)) if (overlap(b, s)) return true; return false; };
   /** The outline of a vehicle in steps of at most 20 cm, so that not even a thin post can slip inside. lead: 0 all of it, 1 the front half, -1 the back half. */
   const wallHit = (b, lead = 0) => { const at = (u, w) => u * lead >= (lead ? 0.2 : 0) && solid(b.e + b.c * b.l * u + b.s * b.w * w, b.n + b.s * b.l * u - b.c * b.w * w, b.y, b.tall), N = Math.ceil((b.l * 2) / CELL), M = Math.ceil((b.w * 2) / CELL); for (let i = 0; i <= N; i++) if (at((2 * i) / N - 1, -1) || at((2 * i) / N - 1, 1)) return true; for (let i = 0; i <= M; i++) if (at(-1, (2 * i) / M - 1) || at(1, (2 * i) / M - 1)) return true; return false; };
   /** May the vehicle move from box a to box b? Something it already touches (a car that came too close) never holds it when it moves away. */

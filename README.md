@@ -168,7 +168,7 @@ A 3D terrain map of the numbered city bus routes. Search any place, landmark or 
 A list of old photographs, drawings and prints of the city, each with its archive, reference number, years and a link to the archive's own page. The pictures themselves are not here. It is the start of [seeing the city through the ages](https://github.com/Mangalore-OSS/Mangalore-OSS.github.io/issues/160).
 
 - Data: [`data/old-photos/`](data/old-photos/)
-- Scope: 17 pictures from the Basel Mission Archives, 5 of them of Light House Hill.
+- Scope: 20 pictures from the Basel Mission Archives, 5 of them of Light House Hill and 3 of Hampankatta.
 
 ### Mangaluru in 3D
 
@@ -182,6 +182,7 @@ A true-scale 3D copy of parts of the city that you can drive, ride or walk throu
   - Compared at some spots — 30.27 km
   - Compared once by day — 40.92 km
   - Compared several times by day — 0.28 km
+- Old views, on a computer: [Hampankatta, about 1901 to 1920](visualization/mangaluru-3d/?then=hampankatta) and [Light House Hill, about 1903 to 1914](visualization/mangaluru-3d/?then=lighthouse), each rebuilt after one picture in the [Basel Mission Archives](https://www.bmarchives.org/). On foot near the place, a small clock with the years opens them. They are reconstructions: the spot at Hampankatta is estimated within about 60 m, and the people and all outside the pictures are imagined. Also there: [the old Kalasha circle at Pumpwell](visualization/mangaluru-3d/?at=2064_-690_3.14_walk), built by [gothu007](https://github.com/gothu007) after old films and news pictures, [partly imagined](source/mangaluru-3d/docs/KALASHA.md). None of it is in the data of the real city.
 - Imagined: [a tram from State Bank to KSRTC](visualization/mangaluru-3d/?at=-336.2_74_0_walk&tram=long) laid over today's road, with its [plan](source/mangaluru-3d/docs/TRAM-LINE.md) and [a model of what it might do to the traffic](source/mangaluru-3d/docs/TRAM-SIM.md), also when drivers cut into its lane. An idea and assumed numbers, not a real project and not a forecast.
 - Imagined too, for the same way: a [metro on pillars](visualization/mangaluru-3d/?at=-336.2_74_0_walk&metro=up) and a [metro under the street](visualization/mangaluru-3d/?at=-336.2_74_0_walk&metro=down&eye=see), with stations, trains and a look through the ground. [One page](source/mangaluru-3d/docs/METRO-LINES.md) puts the three side by side: road taken, houses, bends, time. They are our own ideas; nobody plans them. Pipes and cables are not drawn, because no plan of them is open to us.
 - Imagined as well: a [water metro station at Sultan Battery](visualization/mangaluru-3d/?imagine=water), with a garden inside and a boat you can ride. It is our own idea, not an official plan. The riverside around it follows pictures; many heights there are estimates.
