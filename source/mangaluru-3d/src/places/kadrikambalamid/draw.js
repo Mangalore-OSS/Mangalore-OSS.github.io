@@ -25,7 +25,7 @@ const CLOAK = { ...DENSE, tone: 0.7, density: 20, crown: [[0, 4.9, 0, 1.3, 1], [
 const TIERS = { ...DENSE, r: 0.1, fork: 1.6, tone: 1.15, density: 22, size: 0.75, crown: [[0, 5.3, 0, 1.3, 0.35], [1.6, 4.1, 0.5, 1.5, 0.35], [-1.7, 4, -0.5, 1.5, 0.35], [0.4, 3.9, -1.7, 1.4, 0.35], [-0.5, 4.2, 1.6, 1.4, 0.35], [2.4, 3, -0.6, 1.1, 0.3], [-2.3, 2.8, 0.8, 1.1, 0.3]] };
 
 /** The east walk from the outer end of the last piece of this street to the corner of the crossroads, along the road of places/pintoslane, which has no walk there. */
-export const CORNER = { kind: 'tiles', a: [[530.72, 4.8], [532.7, 4.79], [536, 4.8], [540, 4.8], [543, 4.8], [545.5, 4.85], [547.6, 5], [549, 6]].map(([n, d]) => q(n, d)), b: [[531.7, 6.9], [533, 6.6], [536.5, 6.4], [540, 7.2], [543, 8.5], [545.5, 9.8], [547.6, 11], [549, 12.2]].map(([n, d]) => q(n, d)), h: 0.15 };
+export const CORNER = { kind: 'tiles', a: [[530.72, 4.64], [532.7, 4.64], [536, 4.65], [540, 4.7], [543, 4.8], [545.5, 4.85], [547.6, 5], [549, 6]].map(([n, d]) => q(n, d)), b: [[530.7, 6.9], [533, 6.6], [536.5, 6.4], [540, 7.2], [543, 8.5], [545.5, 9.8], [547.6, 11], [549, 12.2]].map(([n, d]) => q(n, d)), h: 0.15 };
 
 /** Walls and gates with a shape of their own, for street.js: filled by draw(). */
 export const WALLS = [];
