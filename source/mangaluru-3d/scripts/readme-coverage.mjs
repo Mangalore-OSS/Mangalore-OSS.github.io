@@ -33,8 +33,7 @@ const T = revised('README.md', [
   ['road comparisons', new RegExp(String.raw` (?:${original.source}|${oldChecks.source})|\r?\n- ${currentChecks.source}`, 'g'), '\n- ' + summary('  ')],
 ]);
 const index = revised('index.html', [
-  ['street share', /<b>[\d.]+%<\/b><small>of the city’s streets in 3D<br>[\d.,]+ of [\d,]+ km<\/small>/g, `<b>${P.in_3d_percent}%</b><small>of the city’s streets in 3D<br>${P.streets_in_3d_km} of ${city} km</small>`],
-  ['counts', /[\d,]+ buildings, [\d,]+ trees and [\d,]+ street lights so far/g, `${buildings} buildings, ${trees} trees and ${lamps} street lights so far`],
+  ['street share', /<b>[\d.]+%<\/b><small>of streets so far<\/small>/g, `<b>${P.in_3d_percent}%</b><small>of streets so far</small>`],
 ]);
 const source = 'source/mangaluru-3d/README.md';
 const text = revised(source, [

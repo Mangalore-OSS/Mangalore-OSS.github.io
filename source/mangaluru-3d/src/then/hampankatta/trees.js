@@ -1,5 +1,6 @@
 // Leafy trees, plantains, bushes and grass of this old view. A tree is a trunk, boughs to some thirty separate clumps of leaves, and between the clumps air, so that the sky shows through, as behind the houses in the photograph.
 // KINDS ARE NOT KNOWN: the photograph shows leaves as small dark dots only. The shapes are those of a mango-like tree (long hanging leaves) and a fig-like one (short broad leaves); no species is meant.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
@@ -26,6 +27,7 @@ function plantain(r, el) { const S = new Sheet(), n = 15, P = [[0, 0, 0]]; let a
 const grass = (r) => { const S = new Sheet(); for (let i = 0; i < 16; i++) { const a = r() * TAU, l = r.range(0.5, 1), o = r.range(0.1, 0.7), p = [r.range(-0.12, 0.12), 0, r.range(-0.12, 0.12)], d = [Math.cos(a) * Math.sin(o), Math.cos(o), Math.sin(a) * Math.sin(o)]; S.blade([p, add(p, d, l * 0.55), add(add(p, d, l * 0.9), [d[0], -0.5, d[2]], l * 0.2)], [0.016, 0.012, 0], [unit([-Math.sin(a), 0, Math.cos(a)])], (u) => { const v = 0.7 + 0.5 * u; return [v, v, v]; }, 0.2); } return S.done(); };
 
 /** Bark: long cracks, plates between them, grey and green lichen, damp dark below. */
+const barkStuff = recipe('bark', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }); m.userData = { key: 'then-bark', patch: rind }; return m; });
 const rind = (sh) => { sh.vertexShader = 'varying vec2 vTk; varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTk=uv; vLp=position;'); sh.fragmentShader = 'varying vec2 vTk; varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   float close=1.-smoothstep(9.,34.,length(vViewPosition)), bA=rvN(vec3(vLp.x*15.,vLp.y*2.6,vLp.z*15.)), bB=rvN(vec3(vLp.x*46.,vLp.y*11.,vLp.z*46.)), crack=smoothstep(.0,.2,abs(bA-.5)), lich=rvN(vLp*vec3(1.7,1.1,1.7)+5.); diffuseColor.rgb*=(.55+.5*mix(.8,crack,close))*(.8+.36*bB)*(.75+.5*rvN(vLp*.8)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.30,.31,.25)*(.7+.5*bB),smoothstep(.56,.74,lich)*.6);`)
   .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -50,7 +52,7 @@ export function woods(seed = 21) {
   function* draw(root) {
     const R = stream(61); for (const [kind, M] of Object.entries(leaves)) { const mat = leafMaterial('then-leaf', { through: [1.1, 1.25, 0.3], rough: 0.55, wind: 0.02 }), forms = [twig(R, kind), twig(R, kind)], close = LEAN.on && [spray(R, kind, 15), spray(R, kind, 15)]; for (const [group, L] of M) for (const k of [0, 1]) { const m = L.filter((_, i) => i % 2 === k); if (!m.length) continue; for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; } /* in no order, so that a lower level of detail thins all trees alike (src/quality.js) */ const I = place(many((close && /^(shade|side|low\d)/.test(group) ? close : forms)[k], mat, m, 'then-leaves-' + group), 'trees'); I.userData.leaves = m.length; root.add(I); yield null; } }
     const mat = leafMaterial('then-plantain', { through: [1.4, 1.6, 0.4], rough: 0.4, wind: 0.02 }); for (const v of [0, 1]) if (banana[v].length) root.add(place(many(plantain(R, v ? 0.45 : 1.25), mat, banana[v], 'then-plantain'), 'trees')); if (tufts.length) root.add(place(many(grass(R), leafMaterial('then-grass', { through: [1, 1.1, 0.3], rough: 0.8, wind: 0.05 }), tufts, 'then-grass'), 'trees', { cast: false })); yield null;
-    const g = wood.done(), m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }); m.userData = { key: 'then-bark', patch: rind }; const w = place(new THREE.Mesh(g, m), 'trees'); w.name = 'then-wood'; root.add(w); yield null;
+    const g = wood.done(), m = barkStuff(); const w = place(new THREE.Mesh(g, m), 'trees'); w.name = 'then-wood'; root.add(w); yield null;
   }
   return { tree, bush, plant, tuft, draw, wood, get trees() { return trees; } };
 }

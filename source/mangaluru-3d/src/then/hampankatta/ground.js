@@ -1,4 +1,5 @@
 // The open square of trodden earth, the street to the bazaar, and what lies about on it. A drawing after one photograph (field.js); what lies outside its frame is GUESSED.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
@@ -16,7 +17,7 @@ export const garden = (u, d) => { if (street(u, d)) return 0; const green = Math
 /** Two cart tracks over the square, metres from the middle of the nearer one: they come from the street to the bazaar and leave to the right. ADDED BY US. */
 const TRACKS = `float track(vec2 p){ float d=-p.y, u=p.x, c=d-(12.6-.052*u*u*(u<0.?.2:1.)-.3*sin(u*.31)+2.2*(1.-smoothstep(-13.,-2.,u))); float w=min(abs(c-.68),abs(c+.68)); float e=d-(8.9+.16*u+.5*sin(u*.23+1.)); return min(w,min(abs(e-.66),abs(e+.66))*1.25); }`;
 /** Earth close by, worked out where one looks, so that nothing repeats: trodden laterite with cart ruts, footmarks, clods, small stones, pale dust that gathers in the hollows. */
-const soil = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97 }); m.userData = { key: 'then-earth', patch(sh) {
+const soil = recipe('square', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.97 }); m.userData = { key: 'then-earth', patch(sh) {
   sh.vertexShader = 'varying vec2 vGp; varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vGp=position.xz; vLp=position;');
   sh.fragmentShader = `varying vec2 vGp; varying vec3 vLp; ${TRACKS}
     vec2 h2(vec2 p){ return fract(sin(vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3))))*43758.5453); }
@@ -27,7 +28,7 @@ const soil = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: tr
     diffuseColor.rgb*=.72+.2*teA+.15*teB+.13*teC+.1*(teE-.5)*tN; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.8,.75,.69),smoothstep(.52,.8,teD)*.55); diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.2,1.17,1.12)+.012,rim*.5+(1.-smoothstep(.2,.5,teD))*.3*teA); diffuseColor.rgb*=1.-.26*rut-.2*ft; diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.35+.02,stone*.5);`)
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
     { float H=teD*.045+teB*.017+teC*.0055*(1.-smoothstep(3.,14.,tFar))+teE*.0016*(1.-smoothstep(1.5,5.,tFar))-rut*.03+rim*.012-ft*.011+stone*.008; vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(H)*r1+dFdy(H)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr*.8*(1.-smoothstep(14.,48.,tFar))); }`);
-} }; return m; };
+} }; return m; });
 
 /** Lines of the mesh: close together where one walks and looks, wide apart far out. */
 const lines = (a, b, fine) => { const L = []; for (let x = a; x <= b + 1e-6; x += fine) L.push(x); for (const s of [1, -1]) for (let x = s > 0 ? b : a, g = fine; Math.abs(x) < FAR;) { g = Math.min(3, g * 1.3); x += s * g; s > 0 ? L.push(x) : L.unshift(x); } return L; };

@@ -1,5 +1,6 @@
 // The long low roof of palm leaves: a sagging shell, and on it courses of plaited mats, leaflet over leaflet, with loose tips and a hanging, uneven edge. In the photograph the roof is smooth and pale, in flat courses with a fine broken pattern: plaited leaf, not loose straw.
 // After one photograph (field.js). The lines of the ridge and the eaves are read from it, the back of the roof is GUESSED.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
@@ -39,7 +40,7 @@ export function fringe(S, E, L, r, { each = 0.017, long = [0.05, 0.19], tone = (
   const fat = LEAN.on ? 1.9 : 1; each *= LEAN.on ? 2.2 : 1;
   for (let i = 0, n = Math.round(L / each); i < n; i++) { const s = (i + r()) / n, { p, n: m } = E(s), h = r.range(...long) * (0.45 + 1.1 * noise(s * L * 1.7 + 50, 7, 256)) * (r() < 0.03 ? 1.9 : 1), o = r.range(-0.05, 0.035), a = [p.x + m.x * o, p.y - 0.01 + 0.05 * r(), p.z + m.z * o], w = r.near(0, 0.35), side = unit([m.z, 0, -m.x]), b = [a[0] + side[0] * w * h * 0.4 + m.x * 0.02, a[1] - h * 0.55, a[2] + side[2] * w * h * 0.4 + m.z * 0.02], c = [a[0] + side[0] * w * h, a[1] - h, a[2] + side[2] * w * h], v = tone(s) * r.range(0.6, 1.15); S.blade([a, b, c], [0.0032 * fat, 0.0036 * fat, 0.0008], [side], (t) => base.map((q) => q * v * lerp(0.75, 1.1, t)), 0.3); }
 }
-export const leafStuff = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, side: THREE.DoubleSide, envMapIntensity: 0.75 }); m.name = 'then-thatch'; m.userData = { key: 'then-thatch', patch(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', THROUGH([0.35, 0.28, 0.16])); } }; return m; };
+export const leafStuff = recipe('thatch', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, side: THREE.DoubleSide, envMapIntensity: 0.75 }); m.name = 'then-thatch'; m.userData = { key: 'then-thatch', patch(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', THROUGH([0.35, 0.28, 0.16])); } }; return m; });
 
 export function* thatchSteps(root) {
   const r = stream(77), S = new Sheet();

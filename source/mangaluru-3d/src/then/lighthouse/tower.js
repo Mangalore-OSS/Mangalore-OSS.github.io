@@ -1,6 +1,7 @@
 // The lighthouse of the postcard: a broad worn plinth, a square pedestal with a sunk panel and a tablet in relief on each face, a round column, a square gallery of boards and rails under a low hipped roof of tiles. No lantern: on the postcard there is none.
 // SEEN: all of the south and the west side. ESTIMATED: the other two sides, the sizes (field.js), and the low door on the east side; two older drawings show openings there (QC-30.010.0021, QC-30.001.0349), the postcard does not show that side.
 // Drawn round its own axis: x along the walls to the east, y up from the top of the plinth, z to the south.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { Kit } from '../../kit.js';
 import { noise } from '../../textures.js';
@@ -59,10 +60,11 @@ function door(L, k) {
 }
 
 /** Wood that was once painted white: the paint peels and leaves grey boards. dark: bare old wood. */
-export const woodwork = () => { const make = (key, paint) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }); m.userData = { key, patch(sh) { sh.vertexShader = 'varying vec3 vLp; varying vec2 vWm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position; vWm=uv;'); sh.fragmentShader = `varying vec3 vLp; varying vec2 vWm; float woodH;\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+const oldWood = recipe('woodwork', (key, paint) => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }); m.userData = { key, patch(sh) { sh.vertexShader = 'varying vec3 vLp; varying vec2 vWm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position; vWm=uv;'); sh.fragmentShader = `varying vec3 vLp; varying vec2 vWm; float woodH;\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { float nr=1.-smoothstep(3.,16.,length(vViewPosition)), g=rvN(vec3(vWm.x*6.+vWm.y*6.,dot(vLp,vec3(61.,9.,57.)),2.)), a=rvN(vLp*2.3), b=rvN(vLp*vec3(23.)), s=rvN(vec3(vLp.x*9.,vLp.y*.8,vLp.z*9.)); vec3 w=vec3(.29,.25,.2)*(.6+.55*g)*(.75+.4*b); float peel=${paint ? 'smoothstep(.56,.62,a*.5+b*.34+g*.2)' : '1.'}; vec3 c=diffuseColor.rgb*(.86+.1*b)*(1.-.45*smoothstep(.55,.85,s)); ${paint ? 'diffuseColor.rgb=mix(c,w,peel)' : 'diffuseColor.rgb*=(.5+.6*g)*(.7+.5*b)'}; woodH=(g*.0015*peel-peel*.0012)*nr; }`)
   .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  { vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(woodH)*r1+dFdy(woodH)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr); }`); } }; return m; }; return { paint: make('then-painted', true), old: make('then-oldwood', false), iron: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0.4 }) }; };
+  { vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(woodH)*r1+dFdy(woodH)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr); }`); } }; return m; });
+export const woodwork = () => { return { paint: oldWood('then-painted', true), old: oldWood('then-oldwood', false), iron: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, metalness: 0.4 }) }; };
 
 /** In steps into the group G that stands on the axis. lime: the material of src plaster.js. */
 export function* towerSteps(G, lime, woods) {

@@ -1,6 +1,7 @@
 // Coconut palms and the fan palm of this old view, leaf by leaf. The town has its own palms (src/plantkit.js); this view has others on purpose, by order: half of the photograph is palms,
 // and there every frond is a feather: a thin rib that bends down, with very many narrow leaflets that hang, twist and end at different lengths, and light between them.
 // How a coconut palm is built (fronds 4 to 6 m, some 100 leaflets on each side, old ones brown along the trunk, nuts and flower stalks below the crown) is general knowledge, not measured here. Species of the fan palm: open.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
@@ -37,12 +38,12 @@ function fan(r, el, q = 1) {
 }
 
 /** Bark of the trunk: a ring every hand's breadth where a frond once sat, cracks, pale and dark patches. */
-const bark = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }); m.name = 'then-stem'; m.userData = { key: 'then-stem', patch(sh) {
+const bark = recipe('stem', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }); m.name = 'then-stem'; m.userData = { key: 'then-stem', patch(sh) {
   sh.vertexShader = 'varying vec2 vTk; varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTk=uv; vLp=position;'); sh.fragmentShader = 'varying vec2 vTk; varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
     float rk=vTk.y/.082+.9*rvN(vLp*vec3(5.,1.6,5.)), rf=fract(rk), scar=smoothstep(.0,.16,rf)*smoothstep(1.,.86,rf), crack=rvN(vec3(vLp.x*34.,vLp.y*5.,vLp.z*34.)), old=rvN(vLp*vec3(2.1,.7,2.1)+4.); float close=1.-smoothstep(16.,48.,length(vViewPosition));
     diffuseColor.rgb*=mix(1.,(.52+.5*scar)*(.72+.42*crack),.35+.65*close)*(.74+.5*old); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.39,.34),smoothstep(.62,.8,rvN(vLp*vec3(3.3,2.2,3.3)+9.))*.5);`)
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-    if(close>0.){ float H=(scar*.006+crack*.005)*close; vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(H)*r1+dFdy(H)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr); }`); } }; return m; };
+    if(close>0.){ float H=(scar*.006+crack*.005)*close; vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(H)*r1+dFdy(H)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr); }`); } }; return m; });
 
 const LIVE = [82, 70, 58, 46, 35, 24, 13, 2, -10, -24, -40, -57], BROWN = [-62, -76, -88];
 /** Collects palms, then draws them all together: draw(root) in steps. */

@@ -1,5 +1,6 @@
 // The row of houses: at the right a higher one with a second, lower roof before it, at the left three along the street to the bazaar, one behind the other. The thatched one between them is in thatch.js.
 // The corners of the roofs are dots of the photograph, set at the distance that gives them the size of a house (field.js). Walls, doors and what stands under the eaves: seen as light and dark only, the rest GUESSED.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { Kit } from '../../kit.js';
 import { stream } from '../../people/mesh.js';
@@ -11,13 +12,13 @@ import { beyondSteps } from './beyond.js';
 const go = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k), by = (p, v, k, h = 0) => [p[0] + v[0] * k, p[1] + v[1] * k, p[2] + h];
 
 /** Old boards, upright, a hand and a half broad, grey-brown, with gaps, grain and nail heads; worked out from the metres of the wall. */
-const boards = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }); m.userData = { key: 'then-boards', patch(sh) { sh.vertexShader = 'varying vec2 vTk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTk=uv;'); sh.fragmentShader = 'varying vec2 vTk;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+const boards = recipe('boards', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92 }); m.userData = { key: 'then-boards', patch(sh) { sh.vertexShader = 'varying vec2 vTk;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vTk=uv;'); sh.fragmentShader = 'varying vec2 vTk;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   float pk=vTk.x/.19, pi=floor(pk), pf=fract(pk), gap=smoothstep(0.,.045,pf)*smoothstep(1.,.955,pf), gr=rvN(vec3(vTk.x*95.+pi*17.,vTk.y*3.2+pi*5.,pi)), g2=rvN(vec3(vTk.x*24.+pi*9.,vTk.y*.9,pi*3.)), tone=rvN(vec3(pi*7.3,2.,5.)); diffuseColor.rgb*=(.55+.75*tone)*(.68+.4*gr)*(.78+.35*g2)*(.25+.75*gap); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.33)))*1.1,.35);`)
   .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  { float H=(gap*.006+gr*.0012)*(1.-smoothstep(12.,34.,length(vViewPosition))); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gq=sign(dt)*(dFdx(H)*r1+dFdy(H)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gq); }`); } }; return m; };
+  { float H=(gap*.006+gr*.0012)*(1.-smoothstep(12.,34.,length(vViewPosition))); vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gq=sign(dt)*(dFdx(H)*r1+dFdy(H)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gq); }`); } }; return m; });
 /** Round posts: grain and cracks along the stem, a little dust at the foot. */
-const poles = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94 }); m.userData = { key: 'then-poles', patch(sh) { sh.vertexShader = 'varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position;'); sh.fragmentShader = 'varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-  float gr=rvN(vLp*vec3(120.,4.,120.)), g2=rvN(vLp*vec3(31.,1.7,31.)+4.); diffuseColor.rgb*=(.5+.62*gr)*(.62+.6*g2);`); } }; return m; };
+const poles = recipe('poles', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94 }); m.userData = { key: 'then-poles', patch(sh) { sh.vertexShader = 'varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position;'); sh.fragmentShader = 'varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  float gr=rvN(vLp*vec3(120.,4.,120.)), g2=rvN(vLp*vec3(31.,1.7,31.)+4.); diffuseColor.rgb*=(.5+.62*gr)*(.62+.6*g2);`); } }; return m; });
 export function* houseSteps(root, mats0) {
   const mats = { ...mats0, board: boards(), pole: poles() };
   const k = new Kit(mats), T = tiler(), r = stream(66), G = ground, { A, B } = AXES;

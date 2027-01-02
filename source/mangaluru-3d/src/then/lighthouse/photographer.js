@@ -1,6 +1,7 @@
 // The one who took the picture, at the estimated spot: a wooden field camera for glass plates on a tripod, its front pushed up as the postcard asks for, the dark cloth thrown over its back, and a man beside it who counts the seconds, with the rubber ball of the shutter in his hand.
 // The camera follows one in the Guildhall Museum in Rochester (England), looked at in a photograph on Wikimedia Commons: red-brown mahogany, square black bellows that grow to the back, brass barrel with a flared rim, slotted struts, light staves. A LIKELY KIND for about 1903 to 1914; nobody knows which one was used.
 // That he stands upright beside it, cloth over the back and a case below, is as in pictures of photographers at work of about 1900 to 1905 (Europe, North America). Who took the postcard is UNKNOWN; he is MADE UP, a plain head, dressed as a man in a trade on this coast might have been.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { place } from '../../reveal.js';
 import { PHOTO, ground } from './field.js';
@@ -13,8 +14,8 @@ const wood = [0.33, 0.125, 0.045], ash = [0.52, 0.33, 0.145], dark = [0.02, 0.01
 function box(S, x0, x1, y0, y1, z0, z1, c, at = (p) => p) { const N = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], Q = [[[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]], [[0, 0, 1], [0, 1, 1], [0, 1, 0], [0, 0, 0]], [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]]], o = at([0, 0, 0]); N.forEach((n, f) => { const m = at(n).map((v, i) => v - o[i]), q = Q[f].map(([a, b, d], i) => S.v(at([a ? x1 : x0, b ? y1 : y0, d ? z1 : z0]), m, c.map((v) => v * (0.9 + 0.07 * ((f * 2 + i) % 3))), (a ? x1 : x0) + (d ? z1 : z0), b ? y1 : y0)); S.quad(...q); }); }
 
 /** Polished wood: long grain, a little gloss. */
-const grain = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, side: THREE.DoubleSide }); m.userData = { key: 'then-mahogany', patch(sh) { sh.vertexShader = 'varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position;'); sh.fragmentShader = 'varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-  { float a=rvN(vLp*vec3(170.,11.,40.)), b=rvN(vLp*vec3(60.,4.,16.)+3.), c=rvN(vLp*19.); diffuseColor.rgb*=(.62+.42*a)*(.72+.42*b)*(.88+.2*c); }`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=.36+.3*rvN(vLp*31.);'); } }; return m; };
+const grain = recipe('mahogany', () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, side: THREE.DoubleSide }); m.userData = { key: 'then-mahogany', patch(sh) { sh.vertexShader = 'varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vLp=position;'); sh.fragmentShader = 'varying vec3 vLp;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+  { float a=rvN(vLp*vec3(170.,11.,40.)), b=rvN(vLp*vec3(60.,4.,16.)+3.), c=rvN(vLp*19.); diffuseColor.rgb*=(.62+.42*a)*(.72+.42*b)*(.88+.2*c); }`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=.36+.3*rvN(vLp*31.);'); } }; return m; });
 
 /** The camera, its legs, the case and the tube of the shutter. Returns { root }: hidden while one looks through it. */
 export function apparatus() {

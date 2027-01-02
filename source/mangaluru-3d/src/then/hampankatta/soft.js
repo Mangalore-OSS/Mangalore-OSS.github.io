@@ -1,4 +1,5 @@
 // Shared by everything thin or soft in this old view: a small builder for strips and tubes, and the material of leaves and cloth, through which the sun shines a little.
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { LEAN } from '../../lean.js';
 import { fewer } from '../slim.js';
@@ -37,19 +38,20 @@ export class Sheet {
 export const EVEN = (code) => code.replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample\( 0, 5, phi \)[\s\S]*?\) \* 0\.2;/, 'shadow = 0.0; for ( int i = 0; i < 20; i ++ ) shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, 20, phi ) * radius * 2.6, shadowCoord.z ) ); shadow /= 20.0;');
 export const THROUGH = (rgbk) => `#include <lights_fragment_begin>
   #if NUM_DIR_LIGHTS > 0
-    reflectedLight.directDiffuse+=directLight.color*diffuseColor.rgb*vec3(${rgbk.map((v) => v.toFixed(3)).join()})*max(dot(-geometryNormal,directLight.direction),0.)*.3183;
+    reflectedLight.directDiffuse+=directLight.color*diffuseColor.rgb*${rgbk === 'uThrough' ? rgbk : `vec3(${rgbk.map((v) => v.toFixed(3)).join()})`}*max(dot(-geometryNormal,directLight.direction),0.)*.3183;
   #endif`;
 /** Leaves: green light through them, a gloss on the upper side, a slow movement in the wind. key: a name for the program. wind: metres at a point one metre from the middle of the piece. */
-export function leafMaterial(key, { through = [0.9, 1, 0.25], rough = 0.5, wind = 0.012, color = '#ffffff' } = {}) {
+export const leafMaterial = recipe('leaf', (key, { through = [0.9, 1, 0.25], rough = 0.5, wind = 0.012, color = '#ffffff' } = {}) => {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: rough, color, envMapIntensity: 0.85 }); m.name = key;
-  m.userData = { key, patch(sh) {
+  const one = LEAN.bare, W = one ? ['uWind', 'uWind*.7'] : [wind.toFixed(4), (wind * 0.7).toFixed(4)]; /* in the small world of a phone all leaves are one program that is told its numbers, for every program costs a sixth of a second */
+  m.userData = { key: one ? 'then-any-leaf' : key, patch(sh) { if (one) { sh.uniforms.uWind = { value: wind }; sh.uniforms.uThrough = { value: new THREE.Vector3(...through) }; sh.vertexShader = 'uniform float uWind;\n' + sh.vertexShader; sh.fragmentShader = 'uniform vec3 uThrough;\n' + sh.fragmentShader; }
     sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
-        { vec3 wp=instanceMatrix[3].xyz; float far=length(position), g=sin(uTime*.83+wp.x*.21+wp.z*.17)+.6*sin(uTime*1.9+wp.x*.9+wp.y*.7+far*1.3); transformed.y+=${wind.toFixed(4)}*g*far; transformed.z+=${(wind * 0.7).toFixed(4)}*far*sin(uTime*1.3+wp.z*.8+far); }
+        { vec3 wp=instanceMatrix[3].xyz; float far=length(position), g=sin(uTime*.83+wp.x*.21+wp.z*.17)+.6*sin(uTime*1.9+wp.x*.9+wp.y*.7+far*1.3); transformed.y+=${W[0]}*g*far; transformed.z+=${W[1]}*far*sin(uTime*1.3+wp.z*.8+far); }
       #endif`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', THROUGH(through)); } };
+    sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', THROUGH(one ? 'uThrough' : through)); } };
   return m;
-}
+});
 /** Many of one shape: M = [[matrix, [r, g, b]] ...]. */
 export function many(geo, mat, M, name) { M = fewer(M, name); const I = new THREE.InstancedMesh(geo, mat, M.length), c = new THREE.Color(); M.forEach(([m, q], i) => { I.setMatrixAt(i, m); I.setColorAt(i, c.setRGB(...q)); }); I.computeBoundingSphere(); I.name = name; return I; }
 const O = new THREE.Object3D(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), B = new THREE.Matrix4();

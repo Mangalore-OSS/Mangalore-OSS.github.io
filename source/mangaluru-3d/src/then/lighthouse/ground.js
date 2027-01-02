@@ -1,5 +1,6 @@
 // The top of the hill: short dry grass, bare red earth, a pale worn path below the tower, the dark bank behind it, laterite stones, a broken slab.
 // SEEN in the postcard: where path, bank and slab lie, and that the grass is short and dark with many light tips. ESTIMATED: the lie of the land outside the picture (field.js).
+import { recipe } from '../ready.js';
 import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
@@ -16,7 +17,7 @@ const trod = (u, d) => Math.max(0.7 * (1 - ss(Math.hypot(u, d + 0.6), 0.6, 2.2))
 
 /** Dark turf: SEEN behind the path up to the trees, and in all of the nearer half of the picture, where it is also in the shade. 0 to 1. */
 export const turf = (u, d) => { const e = 42.6 + 2.6 * ss(u, 0, 6) + 0.5 * n2(u * 0.6, 3); const side = 1 - ss(Math.abs(u) + 6 * n2(u * 0.2, d * 0.2), 20, 34); return side * Math.max(ss(d, e - 0.7, e + 0.5) * (1 - 0.6 * ss(d, 66, 84)), 0.4 * (1 - ss(d + 5 * n2(u * 0.3, d * 0.3), 30, 36))); };
-const soil = () => { const m = new THREE.MeshStandardMaterial({ roughness: 0.97 }); m.name = 'then-hill'; m.userData = { key: 'then-hill', patch(sh) {
+const soil = recipe('hill', () => { const m = new THREE.MeshStandardMaterial({ roughness: 0.97 }); m.name = 'then-hill'; m.userData = { key: 'then-hill', patch(sh) {
   sh.vertexShader = 'attribute vec3 wear; varying vec3 vWear; varying vec3 vLp;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWear=wear; vLp=position;');
   sh.fragmentShader = 'varying vec3 vWear, vLp; float earthH;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
   { float far=length(vViewPosition), nr=1.-smoothstep(6.,24.,far); vec3 P=vec3(vLp.x,0.,vLp.z); float a=rvN(P*.37), b=rvN(P*1.7+5.), c=rvN(P*6.3), e=rvN(P*23.), f=rvN(P*71.);
@@ -26,7 +27,7 @@ const soil = () => { const m = new THREE.MeshStandardMaterial({ roughness: 0.97 
     float tip=rvN(vec3(vLp.x*33.+vLp.z*9.,0.,vLp.z*29.-vLp.x*8.)), tip2=rvN(vec3(vLp.x*84.-vLp.z*20.,1.,vLp.z*71.+vLp.x*22.)); vec3 grass=mix(vec3(.075,.074,.034),vec3(.135,.118,.057),b*.6+c*.4); grass=mix(grass,vec3(.36,.3,.155),smoothstep(.5,.85,tip*.55+tip2*.45)*(.35+.5*a)); grass*=.72+.5*e;
     { float w1=rvN(P*.085+30.), w2=rvN(P*.26+11.); grass=mix(grass,grass*mix(vec3(1.02,1.,.9),vec3(.78,1.06,.8),smoothstep(16.,45.,far)),smoothstep(.4,.7,w1)); grass=mix(grass,grass*vec3(1.5,1.32,1.15),smoothstep(.52,.78,w2*.6+w1*.4)*smoothstep(20.,50.,far)*.8); } diffuseColor.rgb=mix(mix(grass,vec3(.05,.052,.024)*(.6+.8*c*e+.5*tip),vWear.z),earth,bare); earthH=b*.03+c*.011+e*.0045*nr+f*.0016*nr+(1.-bare)*(tip*.02+tip2*.012)*(1.-smoothstep(14.,50.,far)); }`)
   .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-  { vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(earthH)*r1+dFdy(earthH)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr*.8*(1.-smoothstep(22.,80.,length(vViewPosition)))); }`); } }; return m; };
+  { vec3 sx=dFdx(-vViewPosition), sy=dFdy(-vViewPosition), r1=cross(sy,normal), r2=cross(normal,sx); float dt=dot(sx,r1); vec3 gr=sign(dt)*(dFdx(earthH)*r1+dFdy(earthH)*r2); normal=normalize(max(abs(dt),1e-9)*normal-gr*.8*(1.-smoothstep(22.,80.,length(vViewPosition)))); }`); } }; return m; });
 const lines = (a, b, fine, mid) => { const L = []; for (let x = a; x <= b + 1e-6; x += fine) L.push(x); for (const s of [1, -1]) for (let x = s > 0 ? L.at(-1) : a, g = fine; Math.abs(x - mid) < FAR;) { g = Math.min(7, g * 1.13); x += s * g; s > 0 ? L.push(x) : L.unshift(x); } return L; };
 
 export function* groundSteps(root) {

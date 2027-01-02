@@ -48,21 +48,22 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
       rw=instanceMatrix*rw;
     #endif
     vRW=(modelMatrix*rw).xyz;
-    if(uWave.w>0.){ float wd=distance(vRW.xz,uWave.xy)-uWave.z; vRW.y+=uWave.w*exp(-wd*wd/(uWave.z*1.4+26.)); gl_Position=projectionMatrix*viewMatrix*vec4(vRW,1.); }`);
+    ${LEAN.bare ? '' : `if(uWave.w>0.){ float wd=distance(vRW.xz,uWave.xy)-uWave.z; vRW.y+=uWave.w*exp(-wd*wd/(uWave.z*1.4+26.)); gl_Position=projectionMatrix*viewMatrix*vec4(vRW,1.); }`}`);
   sh.uniforms.uWave = XRAY.wave; sh.uniforms.uCut = XRAY.cut; sh.vertexShader = 'uniform vec4 uWave;\n' + sh.vertexShader;
   if (u.sway) sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
     #ifdef USE_INSTANCING
       vec3 sp=instanceMatrix[3].xyz; float sw=sin(uTime*1.1+sp.x*.35+sp.z*.27)+.5*sin(uTime*2.7+sp.x*1.3+sp.y);
       transformed.xy+=vec2(.018,.012)*sw*(position.y+.5);
     #endif`);
-  sh.fragmentShader = `varying vec3 vRW; uniform float uT; uniform float uTime; uniform vec3 uL;\n${NOISE}` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', LEAN.still ? '#include <clipping_planes_fragment>' : `#include <clipping_planes_fragment>
+  sh.fragmentShader = `varying vec3 vRW; uniform float uT; uniform float uTime; uniform vec3 uL;\n${NOISE}` + sh.fragmentShader.replace('#include <clipping_planes_fragment>', LEAN.still || LEAN.bare ? '#include <clipping_planes_fragment>' : `#include <clipping_planes_fragment>
     if(uT<${REVEAL_END.toFixed(1)}+20.){ float st=uL.x+length(vRW.xz-vec2(-6.,8.))*uL.y+max(vRW.y,0.)*uL.z+rvN(vRW*1.7)*1.1; if(uT<st) discard; }
     ${u.xray ? 'if(distance(vRW.xz,uCut.xy)>uCut.z) discard;' : 'if(uCut.z>0.&&distance(vRW.xz,uCut.xy)<uCut.z) discard;'}`);
   sh.fragmentShader = 'uniform vec3 uCut;\n' + sh.fragmentShader;
+  if (u.macro && LEAN.bare) { sh.uniforms.uMac = { value: new THREE.Vector2(u.macro, u.streak || 0) }; sh.fragmentShader = 'uniform vec2 uMac;\n' + sh.fragmentShader; }
   if (u.macro) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
     { float m=rvN(vRW*vec3(.35,.5,.35))*.6+rvN(vRW*vec3(1.6,.9,1.6)+7.)*.4;
       float streak=rvN(vec3(vRW.x*3.1,vRW.y*.22,vRW.z*3.1));
-      diffuseColor.rgb*=mix(1.,.62+.62*m,${u.macro.toFixed(2)}); diffuseColor.rgb*=1.-${(u.streak || 0).toFixed(2)}*smoothstep(.45,.85,streak); }`);
+      diffuseColor.rgb*=mix(1.,.62+.62*m,${LEAN.bare ? 'uMac.x' : u.macro.toFixed(2)}); diffuseColor.rgb*=1.-${LEAN.bare ? 'uMac.y' : (u.streak || 0).toFixed(2)}*smoothstep(.45,.85,streak); }`);
   if (u.foliage) {
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n normal=normalize(vNormal); nonPerturbedNormal=normal;')
       .replace('#include <opaque_fragment>', `
@@ -88,15 +89,15 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
       if(nearK>0.){ float bh=rvN(vRW*${G[0].toFixed(1)})*${G[1].toFixed(4)}*nearK; vec3 bx=dFdx(-vViewPosition), by=dFdy(-vViewPosition), r1=cross(by,normal), r2=cross(normal,bx); float bd=dot(bx,r1); vec3 bg=sign(bd)*(dFdx(bh)*r1+dFdy(bh)*r2); normal=normalize(max(abs(bd),1e-9)*normal-bg); }`); }
   // Rain darkens and polishes everything out of doors, most of all what faces the sky.
   sh.uniforms.uWet = AIR.wet; sh.uniforms.uNight = AIR.night; sh.fragmentShader = 'uniform float uWet; uniform float uNight;\n' + sh.fragmentShader;
-  if (u.key !== 'ground' && (u.layer || 'always') !== 'always') sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  if (!LEAN.bare && u.key !== 'ground' && (u.layer || 'always') !== 'always') sh.fragmentShader = sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
     if(uWet>.01){ vec3 wN=normalize(cross(dFdx(vRW),dFdy(vRW))); float wu=uWet*${u.foliage ? '(.4+.6*smoothstep(.1,.8,abs(wN.y)))' : '(.4+.6*smoothstep(.1,.8,wN.y))*smoothstep(-.6,-.2,wN.y)'}; /* the underside of a roof stays dry */ diffuseColor.rgb*=1.-${u.foliage ? '.38' : '.42'}*wu; roughnessFactor=mix(roughnessFactor,roughnessFactor*${u.foliage ? '.62' : '.4'}+.04,wu); }`);
-  if (sh.fragmentShader.includes('RE_Direct') || sh.fragmentShader.includes('#include <lights_physical_pars_fragment>')) { sh.uniforms.uLm = LAMPLIGHT.map; sh.uniforms.uLmB = LAMPLIGHT.box; sh.uniforms.uLmOn = LAMPLIGHT.on;
+  if (!LEAN.bare && (sh.fragmentShader.includes('RE_Direct') || sh.fragmentShader.includes('#include <lights_physical_pars_fragment>'))) { sh.uniforms.uLm = LAMPLIGHT.map; sh.uniforms.uLmB = LAMPLIGHT.box; sh.uniforms.uLmOn = LAMPLIGHT.on;
     sh.fragmentShader = 'uniform sampler2D uLm; uniform vec4 uLmB; uniform float uLmOn;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
     if(uLmOn>.01){ vec3 wn=transformDirectionByInverseViewMatrix(normal,viewMatrix); vec2 lp=(vRW.xz+wn.xz*.9-uLmB.xy)*uLmB.zw; if(lp.x>0.&&lp.y>.002&&lp.x<1.&&lp.y<.998){ lp.y*=.5; vec4 le=texture2D(uLm,lp); ${LEAN.on ? 'vec3 ld=texture2D(uLm,lp+vec2(0.,.5)).xyz;' : 'vec4 l4=texture2D(uLm,lp+vec2(0.,.5)); vec3 ld=l4.xyz;'} float up=vRW.y-le.a;
       ${u.foliage ? 'float ls=.15;' : 'float ls=max(dot(wn,ld),0.)+.3*(1.-length(ld))+.05;'} ${LEAN.on ? '' : 'if(l4.w>.5&&up<-.5) ls*=.08; /* under a bridge: in the shade of the lamps on top of it (src/lampmap.js) */'} ${u.indoor === 'back' ? 'if(!gl_FrontFacing) ls*=.16;' : u.indoor ? 'ls*=.16;' : ''} reflectedLight.directDiffuse+=le.rgb*uLmOn*ls*(1.-.93*smoothstep(6.,12.,up))*BRDF_Lambert(material.diffuseContribution); } }`); }
   if (u.litglass) sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
     if(uNight>.02){ vec3 gn=transformDirectionByInverseViewMatrix(nonPerturbedNormal,viewMatrix); float ga=floor(atan(gn.z,gn.x)/.2618+.5)*.2618; vec2 gp=vec2(dot(vRW.xz,vec2(-sin(ga),cos(ga))),dot(vRW.xz,vec2(cos(ga),sin(ga)))); /* rooms are counted along the wall, so a lit one ends at an upright line */ vec3 c0=vec3(floor(gp.x/2.3),floor(vRW.y/3.1),floor(gp.y/9.)); float hs=rvH(c0+3.7), on=vRW.y<4.3?1.:step(.62,hs)*(.35+.65*rvH(c0+1.3))*(.55+.45*fract(vRW.y/3.1)); totalEmissiveRadiance+=uNight*on*mix(vec3(1.,.66,.34),vec3(.72,.88,1.),step(.6,rvH(c0+9.1)))*(vRW.y<4.3?.95:.5)*(.7+.3*rvN(vRW*1.7)); }`);
-  if (LOOKS) { sh.uniforms.uSnow = LOOKS.snow; sh.uniforms.uLeaf = LOOKS.leaf; sh.uniforms.uCoat = LOOKS.coat; sh.uniforms.uNeon = LOOKS.neon; sh.fragmentShader = 'uniform float uSnow,uNeon; uniform vec4 uLeaf,uCoat;\n' + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+  if (LOOKS && !LEAN.bare) { sh.uniforms.uSnow = LOOKS.snow; sh.uniforms.uLeaf = LOOKS.leaf; sh.uniforms.uCoat = LOOKS.coat; sh.uniforms.uNeon = LOOKS.neon; sh.fragmentShader = 'uniform float uSnow,uNeon; uniform vec4 uLeaf,uCoat;\n' + sh.fragmentShader.replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
     ${u.foliage ? 'if(uLeaf.a>0.){ float ll=dot(diffuseColor.rgb,vec3(.3,.6,.1)); diffuseColor.rgb=mix(diffuseColor.rgb,uLeaf.rgb*clamp(.35+ll*3.2,0.,1.15),uLeaf.a); }' : ''}
     if(uSnow>0.){ vec3 sN=normalize(cross(dFdx(vRW),dFdy(vRW))); vec2 sl=vRW.xz-vec2(-293.4,448.4), sd=vec2(-.1951,-.9808); float su=dot(vec2(sl.x,-sl.y),vec2(.9808,-.1951)), sx=dot(vec2(sl.x,-sl.y),sd);
       float sk=${u.foliage ? '.35+.65*smoothstep(.3,.7,rvN(vRW*1.3))' : 'smoothstep(.22,.62,sN.y+.22*(rvN(vRW*2.1)-.5))+.32*smoothstep(.62,.85,rvN(vRW*vec3(.9,2.2,.9)))*step(-.3,sN.y)'};
@@ -108,7 +109,7 @@ THREE.Material.prototype.onBeforeCompile = function (sh) {
 };
 THREE.Material.prototype.customProgramCacheKey = function () {
   const u = this.userData || {};
-  return [u.macro || 0, u.streak || 0, !!u.foliage, !!u.sway, !!u.litglass, u.indoor || '', !!u.xray, u.mesh || 0, (u.layer || 'always') === 'always', u.key || '', this.fog === false, !LEAN.on && !this.normalMap && !this.bumpMap && (this.metalness > 0.3 ? 'm' : this.roughness < 0.3 ? 'g' : 'p')].join();
+  return [LEAN.bare ? !!u.macro : u.macro || 0, LEAN.bare ? 0 : u.streak || 0, !!u.foliage, !!u.sway, !!u.litglass, u.indoor || '', !!u.xray, u.mesh || 0, (u.layer || 'always') === 'always', u.key || '', this.fog === false, !LEAN.on && !this.normalMap && !this.bumpMap && (this.metalness > 0.3 ? 'm' : this.roughness < 0.3 ? 'g' : 'p')].join();
 };
 
 const depth = {};
