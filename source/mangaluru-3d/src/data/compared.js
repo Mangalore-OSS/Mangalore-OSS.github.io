@@ -119,6 +119,7 @@ spot('georgefernandes4', 139, 'Three spots beside Street View of May 2025');
 spot('ferryroad1 ferryroad2 ferryroad3 ferryroad4 ferryroad5', '146 to 150', 'Eleven spots beside Street View of May 2025; the showroom at 1,375 m and the shops at 1,625 m stand some metres too near to the road');
 spot('kambalaroad1 kambalaroad2 carstreetwest', 154, 'Six spots beside Street View');
 spot('kadriroad1 kadriroad2 kadriroad3 bendoorwell1 bendoorwell2 bendoorwell3 bendoorwell4', '157 and 159', 'Eight spots beside Street View of May 2025');
+record('sturrockroad', 'part', 'the pull request of Sturrock Road “Nine spots beside Street View of June 2025”');
 spot('pumpwell pumpwellbypass pumpwelloldroad pumpwelleast', '124 to 127', 'Nine spots beside Street View of April to June 2025');
 
 // The roads field covers the road and width only. It cannot certify every view.
