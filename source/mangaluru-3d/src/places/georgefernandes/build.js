@@ -143,12 +143,18 @@ export function gfkiosk(k, S, b) {
   k.box('metal', -0.3, g + 2.2, -d - 0.1, L + 0.6, 0.12, d + 0.3, '#5d6670'); B(S, k, -0.15, g + 2.3, 0.25, L + 0.3, 0.95, 'MILK AND CURD', '#234c9c', '#f2f3f0'); for (const x of [0.1, L - 0.15]) k.tube('metal', [[x, g - 0.2, 0.9], [x, g + 1.95, 1]], 0.025, '#8f9496', 5);
 }
 
-/** Auto stand: a rounded roof of red sheet that runs away from the road, yellow and blue booths under it, flags. */
+/** Auto stand: a rounded roof of red sheet on posts that runs away from the road, a board between the posts on its west side, flags at the front (B 140, C 150, D 180, E 225). The outline is that of the roof. */
 export function gfautostand(k, S, b) {
-  const [L, d] = begin(k, b, 7820), g = -4.6, R = '#b8452c'; { const n = 12, P = Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * (0.12 + 0.76 * i / n); return [L / 2 - Math.cos(a) * L * 0.56, g + 2.35 + Math.sin(a) * 1.25]; }), a = P, c = P.map(([x, y]) => [x, y - 0.06]).reverse(); plate(k, 'sheet', [...a, ...c], -d, 0.5, R); for (let z = -d + 0.4; z < 0.4; z += 1.1) k.tube('metal', a.map(([x, y]) => [x, y + 0.02, z]), 0.03, '#9c3a26', 4); }
-  for (let z = -0.2; z > -d; z -= 3.4) for (const x of [0.15, L - 0.25]) k.box('metal', x, g - 0.4, z, 0.1, 3.4, 0.1, '#7b6a55'); k.box('conc', 0, g - 0.6, -d, L, 0.65, d - 0.4, '#8a8378');
-  k.box('paint', L - 2, g, -9.5, 2, 1.1, 4.5, '#d3a22c'); k.box('paint', L - 2, g + 1.1, -9.5, 2, 1.2, 4.5, '#2f5a92'); k.box('paint', L - 1.9, g, -4.6, 1.9, 2.2, 2.8, '#35506f'); left(k, 0, () => 0); side(k, L, () => { word(S, k, 6, g + 2, 0.12, 4.6, 0.62, 'AUTO STAND', { bg: '#cf6a2c', fg: '#f3ead8' }); for (const x of [2, 5.2]) hole(k, x, g + 0.9, 2.2, 1.1, 0.03, '#26282b'); });
-  for (const [x, z] of [[0.6, 0.3], [L - 0.6, -2]]) { k.tube('metal', [[x, g + 2.6, z], [x, g + 5, z]], 0.02, '#8f8b80', 5); plate(k, 'paint', [[x, g + 4.95], [x + 1, g + 4.45], [x + 0.55, g + 4.35], [x + 0.9, g + 3.9], [x, g + 4.05]], z, z + 0.02, '#dd7a2a'); } B(S, k, 1.2, g + 2.2, 0.55, L - 2.4, 0.5, 'AUTO STAND', '#cf6a2c', '#f6ecda');
+  const [L, d] = begin(k, b, 7820), g = -4.8, R = '#b8452c'; { const n = 12, P = Array.from({ length: n + 1 }, (_, i) => { const a = Math.PI * (0.12 + 0.76 * i / n); return [L / 2 - Math.cos(a) * L * 0.538, g + 2.5 + Math.sin(a) * 1.25]; }), a = P, c = P.map(([x, y]) => [x, y - 0.06]).reverse(); plate(k, 'sheet', [...a, ...c], -d, 0, R); for (let z = -d + 0.4; z < 0; z += 1.1) k.tube('metal', a.map(([x, y]) => [x, y + 0.02, z]), 0.03, '#9c3a26', 4); plate(k, 'paint', a.map(([x, y]) => [L / 2 + (x - L / 2) * 0.97, y - 0.07]), -0.1, -0.06, '#cf5a26'); }
+  for (let z = -1.95; z > -d; z -= 3.45) for (const x of [0.4, L - 0.4]) k.box('metal', x - 0.05, g - 0.4, z, 0.1, 3.4, 0.1, '#7b6a55'); for (const x of [0, L - 0.1]) k.box('metal', x, g + 2.86, -d, 0.1, 0.12, d, '#b9b5ab'); for (let i = 0; i < 16; i++) k.box('conc', L - 0.62, g - 0.6, -1.8 - (i + 1) * 0.6, 0.3, 0.64, 0.6, i % 2 ? '#3a3835' : '#c9a032'); // painted kerb towards the yard
+  side(k, L - 0.3, () => word(S, k, 2.1, g + 1.9, 0.12, 4, 0.75, 'AUTO STAND', { bg: '#cf6a2c', fg: '#f3ead8' }));
+  for (const [x, z] of [[0.1, -0.2], [L - 0.1, -0.15]]) { k.tube('metal', [[x, g + 2.6, z], [x, g + 5, z]], 0.02, '#8f8b80', 5); plate(k, 'paint', [[x, g + 4.95], [x + 1, g + 4.45], [x + 0.55, g + 4.35], [x + 0.9, g + 3.9], [x, g + 4.05]], z, z + 0.02, '#dd7a2a'); } B(S, k, L / 2 - 1.1, g + 3, 0.1, 2.2, 0.42, 'AUTO STAND', '#cf6a2c', '#f6ecda');
+}
+
+/** Small kiosk in the yard beside the stand: blue above, yellow below, ribbed sheet over it (C 150, D 180). */
+export function gfstandkiosk(k, S, b) {
+  const [L, d] = begin(k, b, 7821), g = -4.9; k.box('conc', -0.25, g - 0.3, -d - 0.2, L + 0.5, 0.5, d + 0.5, '#8a4a3c'); k.box('paint', 0, g + 0.2, -d, L, 0.95, d, '#d3a22c'); k.box('paint', 0, g + 1.15, -d, L, 1.4, d, '#2f4f86'); hole(k, 0.15, g + 1.2, L - 0.3, 1.05, 0.03, '#23262b'); side(k, L, () => hole(k, 0.2, g + 1.25, d - 0.4, 1, 0.03, '#23262b'));
+  slope(k, 'sheet', -0.35, L + 0.45, g + 2.5, 0.7, g + 2.95, -d - 0.4, 0.04, '#8f9aa3'); for (const x of [-0.25, L + 0.3]) k.tube('metal', [[x, g + 0.1, 0.55], [x, g + 2.5, 0.6]], 0.025, '#8f9496', 5);
 }
 
 /** Blue glass and stone bands, used by both halves of the block. */
@@ -238,7 +244,7 @@ function street(k, S) {
   setSeed(7840); const post = (e, n, h, c = '#7b6a5c', r = 0.05) => { stand(k, e, n); k.tube('metal', [[0, -0.3, 0], [0, h, 0]], r, c, 7); };
   divider(k);
   // bare frame of a hoarding over the way into the bus station (C 180)
-  { const a = [-338.6, 1103.6], b = [-330.1, 1103.4], y = groundHeight(...a), L = on(k, b, a, y), c = '#6b4438'; for (const x of [0, L]) k.box('metal', x - 0.09, -0.4, -0.09, 0.18, 5.4, 0.18, c); for (const h of [3.7, 5]) k.box('metal', 0, h, -0.05, L, 0.09, 0.09, c); for (let i = 1; i < 6; i++) k.box('metal', L * i / 6, 3.7, -0.03, 0.05, 1.35, 0.05, c); for (const h of [4.15, 4.6]) k.box('metal', 0, h, -0.03, L, 0.04, 0.04, c); k.box('paint', -0.1, 0, -0.1, 0.2, 1.2, 0.2, '#c9a032'); }
+  { const a = [-338.6, 1103.6], b = [-328.7, 1102.9], y = groundHeight(...a), L = on(k, b, a, y), c = '#6b4438'; for (const x of [0, L]) k.box('metal', x - 0.09, -0.4, -0.09, 0.18, 5.4, 0.18, c); for (const h of [3.7, 5]) k.box('metal', 0, h, -0.05, L, 0.09, 0.09, c); for (let i = 1; i < 6; i++) k.box('metal', L * i / 6, 3.7, -0.03, 0.05, 1.35, 0.05, c); for (const h of [4.15, 4.6]) k.box('metal', 0, h, -0.03, L, 0.04, 0.04, c); k.box('paint', -0.1, 0, -0.1, 0.2, 1.2, 0.2, '#c9a032'); }
   // blue notice board over the wall
   { const a = [-342.6, 1104.7], b = [-340, 1104.7], L = on(k, b, a, groundHeight(...a)); for (const x of [0.2, L - 0.2]) k.tube('metal', [[x, 0, 0], [x, 3.1, 0]], 0.035, '#8f9496', 6); B(S, k, 0, 1.75, 0.1, L, 1.35, 'VEHICLES PARK AT OWN RISK', '#2a3a86', '#e6e4da', 'NOTICE'); }
   // shrine box, stone box beside it, arch of the lane with its boards (E 180)

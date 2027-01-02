@@ -130,8 +130,20 @@ export function gfcreamflats(k, S, b) {
   k.box('plaster', 0, -4.5, -d, L, 17.5, d, C); k.box('plaster', -0.3, 13, -d - 0.3, L + 0.6, 0.7, d + 0.6, '#a89a76'); for (const y of [3.4, 6.5, 9.6]) k.box('plaster', -0.05, y, -d - 0.05, L + 0.1, 0.16, d + 0.1, '#c9b78c'); wall(5, L); side(k, L, () => wall(3, d)); left(k, d, () => wall(3, d)); for (const x of [4, 11, 17]) k.tube('metal', [[x, -4, 0.08], [x, 13, 0.08]], 0.05, '#a89a7c', 5); tank(k, 5, 13.6, -5, 0.8, 1.4);
   { const x = L + 0.6; k.box('plaster', x - 4, -3.5, 1.5, 4, 3.8, 3, '#b39a5c'); slope(k, 'sheet', x - 4.4, x + 0.4, 0.2, 5, 0.9, 1.2, 0.05, '#8d3f38'); win(k, x - 2.6, -1.6, 0.9, 0.8, { z: 4.5 }); } // low yellow shed at the water
 }
-/** White house in the garden. */
-export function gfwhitehouse(k, S, b) { const [L, d] = begin(k, b, 7861), W = '#ecece8'; k.box('plaster', 0, -1, -d, L, 7.6, d, W); for (const y of [2.9, 6.1]) k.box('plaster', -0.5, y, -d - 0.5, L + 1, 0.4, d + 1.2, '#dcdcd7'); for (const y of [0.9, 4]) for (const x of [1, 3.6, 6.4]) win(k, x, y, 1.5, 1.4, { z: 0.02 }); k.box('plaster', 0, 6.5, -0.2, L, 0.9, 0.2, W); k.box('plaster', L - 3.4, 6.5, -d, 3.4, 1.3, 4, W); side(k, L, () => { for (const y of [0.9, 4]) for (const x of [1.4, 5]) win(k, x, y, 1.4, 1.3, { z: 0.02 }); }); }
+/** White house in the garden: a low veranda to the east, a taller part with a forward bay, a terrace with a balustrade to the west (B2 172, C2 195, D2 216). It stands about a metre lower than the road; the ground here does not, so its lowest metre is in the earth. */
+export function gfwhitehouse(k, S, b) {
+  const [L, d] = begin(k, b, 7861), W = '#ecece8', T = '#dcdcd7', X = 6.9, E = 9.75; // the bay lies between X and E
+  // ground floor behind the veranda, its piers and its flat roof
+  k.box('plaster', 0, -1.4, -d, L, 3.2, d - 1.3, W); k.box('plaster', -0.3, 1.75, -d, X + 0.3, 0.22, d + 0.3, T); for (const x of [0, 3.35, X - 0.35]) k.box('plaster', x, -1.4, -0.35, 0.35, 3.15, 0.35, W); for (const [x, w] of [[0.5, 2.6], [3.9, 2.4]]) hole(k, x, -0.4, w, 1.9, -1.25, '#2a2b2c');
+  // second floor, third floor set back at the east end, slabs over them
+  k.box('plaster', 2.3, 1.9, -d, L - 2.3, 3, d - 1.3, W); hole(k, 2.6, 2.6, 0.8, 1.7, -1.25, '#2a2b2c'); k.box('plaster', 2.1, 4.9, -d - 0.2, L - 1.9, 0.24, d - 0.8, T); k.box('plaster', 3.75, 5.1, -d + 1, E - 3.75, 2.4, d - 2.3, W); k.box('plaster', 3.5, 7.5, -d + 0.8, E - 3.3, 0.28, d - 1.9, T);
+  // the bay: two arched openings, a ledge, a small window under its own ledge
+  k.box('plaster', X, -1.4, -1.5, E - X, 8.9, 3.4, W); for (const [y, h] of [[0.82, 0.16], [4.9, 0.24], [7.5, 0.28]]) k.box('plaster', X - 0.15, y, -1.5, E - X + 0.3, h, 3.55, T); for (const x of [X + 0.15, X + 1.45]) plate(k, 'dark', [[x, -1.2], [x + 1.15, -1.2], [x + 1.15, 0.1], [x + 0.98, 0.45], [x + 0.575, 0.6], [x + 0.17, 0.45], [x, 0.1]], 1.9, 1.92, '#2a2624');
+  win(k, X + 0.25, 3.15, 1.15, 0.85, { z: 1.92, frame: '#4a4744' }); k.box('plaster', X + 0.05, 4.1, 1.9, 1.55, 0.08, 0.35, T); k.tube('metal', [[X + 0.06, 0.9, 1.95], [X + 0.06, 7.4, 1.95]], 0.03, '#c9c8c2', 5);
+  // west part: veranda, balcony, terrace with its balustrade
+  k.box('plaster', E, 0.82, -1.4, L - E + 0.2, 0.18, 1.6, T); hole(k, E + 0.4, -1, 2.2, 1.75, -1.25, '#2a2b2c'); hole(k, E + 0.5, 1.6, 1.5, 2, -1.25, '#2a2b2c'); hole(k, E + 3.2, 1.8, 1.6, 1.4, -1.25, '#2a2b2c'); k.box('plaster', E, 5.1, -1.5, L - E, 0.1, 0.22, W); k.box('plaster', E, 5.72, -1.52, L - E + 0.05, 0.13, 0.26, W); for (let x = E + 0.12; x < L; x += 0.24) k.box('plaster', x, 5.2, -1.45, 0.11, 0.53, 0.12, W);
+  tank(k, 5.1, 8.3, -3, 0.6, 1.3); for (const x of [4.7, 5.5]) for (const z of [-3.4, -2.6]) k.box('metal', x - 0.03, 7.7, z - 0.03, 0.06, 0.62, 0.06, '#8f9496');
+}
 /** Low yellow house with a gable of sheet on posts over its terrace. */
 export function gfbrickframe(k, S, b) { const [L, d] = begin(k, b, 7863), F = [0.2, 3.5, 6.8, 10.1, 13.4]; frame(k, L, d, F, { c: '#8f8374', step: 3.2, over: 0.2 }); for (let f = 0; f < 4; f++) for (const [x, w] of [[0.6, 2.2], [3.6, 2.4], [6.6, 2.2]]) if (rr(0, 1) < 0.6) k.box('laterite', x, F[f], -0.5, w, rr(0.9, 2.8), 0.2, pick(['#9a5f42', '#a3684a', '#8c5740'])); side(k, L, () => { for (let f = 0; f < 4; f++) k.box('laterite', 0.7, F[f], -0.3, d - 1.6, 2.7, 0.2, '#955c41'); }); left(k, d, () => { for (let f = 0; f < 4; f++) k.box('laterite', 0.7, F[f], -0.3, d - 1.6, f % 2 ? 1.1 : 2.7, 0.2, '#955c41'); }); }
 
