@@ -1,5 +1,7 @@
 // Shared by everything thin or soft in this old view: a small builder for strips and tubes, and the material of leaves and cloth, through which the sun shines a little.
 import * as THREE from 'three';
+import { LEAN } from '../../lean.js';
+import { fewer } from '../slim.js';
 
 export const lerp = THREE.MathUtils.lerp, ss = THREE.MathUtils.smoothstep, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;
 export const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = (a) => Math.hypot(a[0], a[1], a[2]), unit = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }, mix3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
@@ -21,10 +23,11 @@ export class Sheet {
       const l = this.v(add(P[i], s, -W[i]), unit(add(m, s, -bow)), c, 0, t), r = this.v(add(P[i], s, W[i]), unit(add(m, s, bow)), c, 1, t); if (a >= 0) this.quad(a, b, r, l); a = l; b = r; } }
   /** A round stem through the points P with radii R. u: round, w: metres along it. */
   stem(P, R, sides, colour, { flat = 1, bump = null, up = [0.31, 0.12, 0.94] } = {}) {
+    if (LEAN.on) sides = Math.max(3, Math.round(sides * 0.55));
     let far = 0, was = -1, x0 = null; const n = P.length; for (let i = 0; i < n; i++) { const d = unit(sub(P[Math.min(n - 1, i + 1)], P[Math.max(0, i - 1)])), x = unit(cross(x0 || up, d)), y = cross(d, x); x0 = cross(d, x); x0 = y; if (i) far += len(sub(P[i], P[i - 1])); const k = this.n;
       for (let j = 0; j <= sides; j++) { const a = j / sides * TAU, m = add([x[0] * Math.cos(a), x[1] * Math.cos(a), x[2] * Math.cos(a)], y, Math.sin(a) * flat), r = R[i] * (bump ? bump(j % sides / sides, far) : 1); this.v(add(P[i], m, r), unit(m), colour(i / (n - 1), j / sides), j / sides, far); if (was >= 0 && j) this.quad(was + j - 1, was + j, k + j, k + j - 1); } was = k; } }
   /** A closed pebble: radii r round p. */
-  ball(p, r, nu, nv, colour) { const k = this.n; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const t = i / nu * TAU, f = j / nv * Math.PI, d = [Math.sin(f) * Math.sin(t), Math.cos(f), Math.sin(f) * Math.cos(t)]; this.v([p[0] + d[0] * r[0], p[1] + d[1] * r[1], p[2] + d[2] * r[2]], unit([d[0] / r[0], d[1] / r[1], d[2] / r[2]]), colour(d), i / nu, j / nv); if (i && j) { const q = k + j * (nu + 1) + i; this.quad(q - nu - 2, q - 1, q, q - nu - 1); } } }
+  ball(p, r, nu, nv, colour) { if (LEAN.on) { nu = Math.max(5, Math.round(nu * 0.6)); nv = Math.max(3, Math.round(nv * 0.6)); } const k = this.n; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const t = i / nu * TAU, f = j / nv * Math.PI, d = [Math.sin(f) * Math.sin(t), Math.cos(f), Math.sin(f) * Math.cos(t)]; this.v([p[0] + d[0] * r[0], p[1] + d[1] * r[1], p[2] + d[2] * r[2]], unit([d[0] / r[0], d[1] / r[1], d[2] / r[2]]), colour(d), i / nu, j / nv); if (i && j) { const q = k + j * (nu + 1) + i; this.quad(q - nu - 2, q - 1, q, q - nu - 1); } } }
   get tris() { return this.I.length / 3; }
   done() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2)); g.setIndex(this.I); return g; }
 }
@@ -48,7 +51,7 @@ export function leafMaterial(key, { through = [0.9, 1, 0.25], rough = 0.5, wind 
   return m;
 }
 /** Many of one shape: M = [[matrix, [r, g, b]] ...]. */
-export function many(geo, mat, M, name) { const I = new THREE.InstancedMesh(geo, mat, M.length), c = new THREE.Color(); M.forEach(([m, q], i) => { I.setMatrixAt(i, m); I.setColorAt(i, c.setRGB(...q)); }); I.computeBoundingSphere(); I.name = name; return I; }
+export function many(geo, mat, M, name) { M = fewer(M, name); const I = new THREE.InstancedMesh(geo, mat, M.length), c = new THREE.Color(); M.forEach(([m, q], i) => { I.setMatrixAt(i, m); I.setColorAt(i, c.setRGB(...q)); }); I.computeBoundingSphere(); I.name = name; return I; }
 const O = new THREE.Object3D(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), B = new THREE.Matrix4();
 /** A matrix that puts a shape at p with its x along `x` and its y as near to `y` as that allows. */
 export function placed(p, x, y, s = 1) { X.set(...x).normalize(); Z.crossVectors(X, Y.set(...y)).normalize(); Y.crossVectors(Z, X); B.makeBasis(X, Y, Z); O.quaternion.setFromRotationMatrix(B); O.position.set(...p); Array.isArray(s) ? O.scale.set(...s) : O.scale.setScalar(s); O.updateMatrix(); return O.matrix.clone(); }

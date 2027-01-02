@@ -12,12 +12,15 @@ import { folkSteps } from './folk.js';
 import { plaster } from './plaster.js';
 import { apparatus, LENS } from './photographer.js';
 import { release } from '../../lean.js';
+import { calm } from '../slim.js';
+import { fetched } from '../hampankatta/cloth.js';
 export { Print } from './print.js';
 
-/** In steps. o: { enter }. The place lies round its own middle, the photographer: x to the right, y up, -z the way the lens looked. */
-export function* build({ enter }) {
+/** In steps. o: { enter, dry: the clothes, for a check without a browser }. The place lies round its own middle, the photographer: x to the right, y up, -z the way the lens looked. */
+export function* build({ enter, dry = null }) {
+  let baked; if (typeof document !== 'undefined' && typeof DecompressionStream !== 'undefined' && !dry) fetched(new URL('./cloth.bin', import.meta.url)).then((m) => { baked = m; }); else baked = dry || null;
   const root = new THREE.Group(), T = new THREE.Group(), lime = plaster(), woods = woodwork(); root.name = 'then-lighthouse'; let looking = false; T.position.set(TOWER[0], TOP, -TOWER[1]); T.rotation.y = Math.PI / 2 - TURN; root.add(T);
-  yield* groundSteps(root); yield* towerSteps(T, lime, woods); yield* houseSteps(T, lime, woods); yield* greenSteps(root); yield* farSteps(root); const F = yield* folkSteps({ enter }), A = apparatus(); root.add(F.root, A.root); { const a = (180 + SUN.right) * Math.PI / 180, e = SUN.up * Math.PI / 180; root.getObjectByName('then-clouds').material.uniforms.sun.value.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); } yield null;
+  yield* groundSteps(root); yield* towerSteps(T, lime, woods); yield* houseSteps(T, lime, woods); yield* greenSteps(root); yield* farSteps(root); while (baked === undefined) yield null; const F = yield* folkSteps({ enter, baked }), A = apparatus(); root.add(F.root, A.root); calm(root); { const a = (180 + SUN.right) * Math.PI / 180, e = SUN.up * Math.PI / 180; root.getObjectByName('then-clouds').material.uniforms.sun.value.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)); } yield null;
   return { root, /** The camera of the postcard: height of the lens, level, its upright angle, breadth to height, and how far its front is pushed up (a share of the height of the picture). */ photo: { eye: PHOTO.eye, pitch: 0, fov: FOV, aspect: ASPECT, shift: SHIFT },
     /** Where the sun stands: degrees from the way the lens looks, clockwise, and above the ground. */ sun: { turn: 180 + SUN.right, up: SUN.up, color: [1, 0.9, 0.74], power: 4.9, /** how much of the light of the open sky reaches the hill */ shade: 0.62, /** metres round the middle of the picture that get shadows, and how far ahead that middle lies */ reach: 44, /** shadows are drawn again every third picture */ every: 3 }, focus: 30,
     haze: { density: 0.00115, color: [0.74, 0.76, 0.74] }, sky: { zenith: [0.2, 0.33, 0.5], horizon: [0.66, 0.71, 0.72] }, exposure: 0.84,

@@ -21,4 +21,4 @@ export function unpack(bytes) {
   return map;
 }
 /** Fetched when the old view is opened, not before. Null if it cannot be had: then the clothes fall here and now. */
-export const fetched = () => fetch(new URL('./cloth.bin', import.meta.url)).then((r) => { if (!r.ok) throw Error(String(r.status)); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then((b) => unpack(new Uint8Array(b))).catch((e) => { console.warn('the clothes of the old view fall here and now', e); return null; });
+export const fetched = (file = new URL('./cloth.bin', import.meta.url)) => fetch(file).then((r) => { if (!r.ok) throw Error(String(r.status)); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then((b) => unpack(new Uint8Array(b))).catch((e) => { console.warn('the clothes of the old view fall here and now', e); return null; });

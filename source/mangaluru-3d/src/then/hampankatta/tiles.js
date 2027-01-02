@@ -3,14 +3,15 @@ import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
+import { LEAN } from '../../lean.js';
 
 const WIDE = 0.212, LONG = 0.325; // what one sees of a tile once its neighbours lie over it, metres
 const V = (p) => new THREE.Vector3(p[0], p[2], -p[1]), OLD = new THREE.Color('#6b5a4a'), LICHEN = new THREE.Color('#9a917c');
 /** One tile, lying in x (across) and y (up the slope), its upper side towards +z, its lower edge at y = 0. */
 function tile(far = false) {
-  const col = [], X = far ? [[0, 0.03], [0.036, 0.026], [0.066, 0.002], [0.112, 0.018], [0.158, 0.002], [0.2, 0.03], [0.226, 0.02]] : [[0, 0.026], [0.018, 0.037], [0.036, 0.024], [0.052, 0.006], [0.082, 0.001], [0.1, 0.012], [0.112, 0.019], [0.124, 0.012], [0.142, 0.001], [0.172, 0.006], [0.186, 0.022], [0.2, 0.03], [0.226, 0.02]], pos = [], nor = [], idx = [], N = X.length;
+  const col = [], X = LEAN.on ? [[0, 0.03], [0.05, 0.003], [0.112, 0.018], [0.172, 0.003], [0.226, 0.026]] : far ? [[0, 0.03], [0.036, 0.026], [0.066, 0.002], [0.112, 0.018], [0.158, 0.002], [0.2, 0.03], [0.226, 0.02]] : [[0, 0.026], [0.018, 0.037], [0.036, 0.024], [0.052, 0.006], [0.082, 0.001], [0.1, 0.012], [0.112, 0.019], [0.124, 0.012], [0.142, 0.001], [0.172, 0.006], [0.186, 0.022], [0.2, 0.03], [0.226, 0.02]], pos = [], nor = [], idx = [], N = X.length;
   const put = (x, y, z, n, v = 1) => { col.push(v, v, v); pos.push(x, y, z); nor.push(...n); }, slope = X.map((_, i) => { const a = X[Math.max(0, i - 1)], b = X[Math.min(N - 1, i + 1)], t = -(b[1] - a[1]) / (b[0] - a[0]), l = Math.hypot(t, 1); return [t / l, 0, 1 / l]; });
-  for (const [y, lift, low] of [[0, 0.034, 0.94], [0.05, 0.031, 1], [LONG + 0.05, 0, 1]]) X.forEach(([x, z], i) => put(x, y, z * low + lift, slope[i], (0.7 + Math.min(0.3, z * 13)) * (y > 0.2 ? 0.55 : 1))); for (let r = 0; r < 2; r++) for (let i = 0; i < N - 1; i++) { const a = r * N + i; idx.push(a, a + 1, a + N, a + 1, a + N + 1, a + N); }
+  const rows = LEAN.on ? 1 : 2; for (const [y, lift, low] of [[0, 0.034, 0.94], [0.05, 0.031, 1], [LONG + 0.05, 0, 1]].filter((_, i) => rows === 2 || i !== 1)) X.forEach(([x, z], i) => put(x, y, z * low + lift, slope[i], (0.7 + Math.min(0.3, z * 13)) * (y > 0.2 ? 0.55 : 1))); for (let r = 0; r < rows; r++) for (let i = 0; i < N - 1; i++) { const a = r * N + i; idx.push(a, a + 1, a + N, a + 1, a + N + 1, a + N); }
   const k = pos.length / 3; X.forEach(([x, z], i) => { put(x, 0, z * 0.94 + 0.034, [0, -1, 0], 0.4); put(x, 0.002, z * 0.4 - 0.012, [0, -1, 0], 0.16); if (i) { const a = k + i * 2; idx.push(a - 2, a - 1, a, a, a - 1, a + 1); } }); // the lip
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); return g;
 }

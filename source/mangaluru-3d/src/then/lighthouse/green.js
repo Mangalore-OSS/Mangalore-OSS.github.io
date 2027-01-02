@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
+import { LEAN } from '../../lean.js';
 import { at, ground, room, inHouse, inPlinth, wall, TOP } from './field.js';
 import { palmery } from '../hampankatta/palms.js';
 import { woods } from '../hampankatta/trees.js';
@@ -57,5 +58,5 @@ export function* greenSteps(root) {
 /** Seen from thirty metres and more a twig needs no veins: sprays of folded leaves, two triangles each, take the place of the twigs in all but the trees close by. */
 function lighter(root) {
   const forms = [0, 1].map((k) => { const r = stream(310 + k), S = new Sheet(), n = 28; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, a = i * 2.39996 + r.range(-0.3, 0.3), o = lerp(1.35, 0.35, t) + r.range(-0.25, 0.25), d = [Math.cos(a) * Math.sin(o), Math.cos(o), Math.sin(a) * Math.sin(o)], p = [d[0] * 0.1 + r.range(-0.1, 0.1), lerp(-0.24, 0.36, t), d[2] * 0.1 + r.range(-0.1, 0.1)], x = unit([d[0], d[1] - r.range(0.2, 0.7), d[2]]), s = unit(cross(x, [r.range(-0.4, 0.4), 1, r.range(-0.4, 0.4)])), l = r.range(0.24, 0.37), w = l * 0.25, N = cross(s, x), v = r.range(0.8, 1.2), c = [v, v, v], m = add(p, x, l * 0.5); S.quad(S.v(p, N, c, 0.5, 0), S.v(add(m, s, w), unit(add(N, s, 0.5)), c, 1, 0.5), S.v(add(p, x, l), N, c, 0.5, 1), S.v(add(m, s, -w), unit(add(N, s, -0.5)), c, 0, 0.5)); } return S.done(); }); let i = 0;
-  root.traverse((m) => { if (/^then-leaves-(?!shade)/.test(m.name)) m.geometry = forms[i++ % 2]; if (/^then-leaves-(slope|low|back)/.test(m.name)) m.castShadow = false; /* beyond the shadows anyway */ });
+  root.traverse((m) => { if (/^then-leaves-(?!shade)/.test(m.name)) if (!LEAN.on) m.geometry = forms[i++ % 2]; if (/^then-leaves-(slope|low|back)/.test(m.name)) m.castShadow = false; /* beyond the shadows anyway */ });
 }

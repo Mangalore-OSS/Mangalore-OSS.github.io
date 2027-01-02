@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
+import { LEAN } from '../../lean.js';
 import { ground, toHouse } from './field.js';
 import { Sheet, leafMaterial, many, placed, add } from './soft.js';
 
@@ -43,7 +44,7 @@ export function* groundSteps(root) {
 
   // pebbles of laterite, dry leaves from the trees behind the photographer, bits of palm leaf and husk
   const r = stream(1901), on = (n, u0, u1, d0, d1, f, name, geo, mat, cast) => { const M = []; let k = 0; while (M.length < n && k++ < n * 4) { const u = r.range(u0, u1), d = r.range(d0, d1); if (toHouse(u, d) < 0.12) continue; const q = f(u, d); if (q) M.push(q); } root.add(place(many(geo, mat, M, name), 'street', { cast })); };
-  { const g = new THREE.IcosahedronGeometry(1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = 0.8 + 0.4 * noise(p.getX(i) * 2.1 + 5, p.getY(i) * 2.1 + p.getZ(i) * 1.7 + 9, 256); p.setXYZ(i, p.getX(i) * v, p.getY(i) * v * 0.55, p.getZ(i) * v * 0.8); } g.computeVertexNormals(); g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(p.count * 3).fill(1), 3));
+  { const g = new THREE.IcosahedronGeometry(1, LEAN.on ? 0 : 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = 0.8 + 0.4 * noise(p.getX(i) * 2.1 + 5, p.getY(i) * 2.1 + p.getZ(i) * 1.7 + 9, 256); p.setXYZ(i, p.getX(i) * v, p.getY(i) * v * 0.55, p.getZ(i) * v * 0.8); } g.computeVertexNormals(); g.setAttribute('color', new THREE.Float32BufferAttribute(new Array(p.count * 3).fill(1), 3));
     on(2600, -14, 15, -7, 18, (u, d) => { if (d > 11 && r() < 0.5) return null; const s = r.range(0.004, 0.015) * (r() > 0.95 ? 2.3 : 1), v = r.range(0.7, 1.15), c = r() < 0.7 ? [0.24, 0.145, 0.095] : [0.3, 0.235, 0.17]; return [placed([u, ground(u, d) + s * 0.1, -d], [Math.cos(k_(r)), 0.05, Math.sin(k_(r))], [0.1, 1, 0], s), c.map((w) => w * v)]; }, 'then-stones', g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }), false); } yield null;
   { const S = new Sheet(), L = [0, 0.3, 0.62, 1]; S.blade(L.map((t) => [t - 0.5, 0.05 + 0.16 * Math.sin(t * 3.1) - 0.05 * t, 0.04 * Math.sin(t * 5)]), [0.03, 0.2, 0.17, 0], [[0, 0.35, 1], [0, 0.1, 1], [0, -0.2, 1], [0, -0.4, 1]], (t) => { const v = 0.85 + 0.25 * t; return [v, v, v]; }, 0.4); const leaf = leafMaterial('then-dry', { through: [0.5, 0.35, 0.15], rough: 0.85, wind: 0 });
     on(1500, -15, 16, -9, 18, (u, d) => { if (noise(u * 0.5 + 30, d * 0.5 + 8, 256) < r.range(0.35, 0.62) || (d > 9 && r() < 0.6)) return null; const a = r() * 6.283, s = r.range(0.05, 0.115), v = r.range(0.7, 1.2), c = r() < 0.55 ? [0.2, 0.125, 0.065] : r() < 0.5 ? [0.28, 0.2, 0.1] : [0.12, 0.085, 0.06]; return [placed([u, ground(u, d) + 0.004, -d], [Math.cos(a), r.range(-0.12, 0.12), Math.sin(a)], [r.range(-0.3, 0.3), 1, r.range(-0.3, 0.3)], s), c.map((w) => w * v)]; }, 'then-dry', S.done(), leaf, false); } yield null;

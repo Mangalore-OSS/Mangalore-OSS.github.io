@@ -1,8 +1,8 @@
-// The people of the old view of Hampankatta without a browser, for bake-then.mjs and check-then.mjs.
-import * as THREE from 'three'; import { existsSync, readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { folkSteps } from '../src/then/hampankatta/folk.js'; import { thatchSteps } from '../src/then/hampankatta/thatch.js'; import { unpack } from '../src/then/hampankatta/cloth.js';
-const FILE = new URL('../src/then/hampankatta/cloth.bin', import.meta.url);
-export const kept = () => (existsSync(FILE) ? unpack(new Uint8Array(gunzipSync(readFileSync(FILE)))) : null);
-export const dressed = (baked, only = null) => { const it = folkSteps({ baked, only }); let q; while (!(q = it.next()).done); return q.value; };
+// The people of the old views without a browser, for bake-then.mjs and check-then.mjs.
+import * as THREE from 'three'; import { existsSync, readFileSync } from 'node:fs'; import { gunzipSync } from 'node:zlib'; import { folkSteps } from '../src/then/hampankatta/folk.js'; import { folkSteps as onHill } from '../src/then/lighthouse/folk.js'; import { thatchSteps } from '../src/then/hampankatta/thatch.js'; import { unpack } from '../src/then/hampankatta/cloth.js';
+const FILE = (view) => new URL(`../src/then/${view}/cloth.bin`, import.meta.url);
+export const kept = (view = 'hampankatta') => (existsSync(FILE(view)) ? unpack(new Uint8Array(gunzipSync(readFileSync(FILE(view))))) : null);
+export const dressed = (baked, only = null, view = 'hampankatta') => { const it = (view === 'lighthouse' ? onHill : folkSteps)({ baked, only }); let q; while (!(q = it.next()).done); return q.value; };
 
 /** Umbrellas, baskets and bundles as clouds of points, from .. to seconds after the picture. Gives { bad: [what], least: { other, head, thatch } } in metres. */
 export function carried(F, { from, to, step }) {

@@ -11,8 +11,8 @@ const CSS = `.then-ask{position:absolute;left:50%;bottom:calc(var(--u-b) + 146px
 .u.then-on .u-keys :is([data-k=space],[data-k=b]){display:none}
 .then-veil{position:fixed;inset:0;z-index:3;pointer-events:none;background:hsla(37,32%,76%,1);opacity:0;transition:opacity .7s ease-in-out}.then-veil.on{opacity:1}
 .then-ask.then-lens{bottom:calc(var(--u-b) + 92px)}
-.then-frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;box-shadow:0 0 0 100vmax hsla(28,16%,7%,1)}.then-frame.thin{box-shadow:0 0 0 1px hsla(40,40%,92%,.75),0 0 0 100vmax hsla(28,16%,7%,.5)}
-@media(max-width:600px){.then-ask{bottom:calc(var(--u-b) + 236px)}}@media(max-height:500px){.then-ask{bottom:calc(var(--u-b) + 128px)}}@media(prefers-reduced-motion:reduce){.then-ask[aria-busy=true]{animation:none;opacity:.5}.then-veil{transition-duration:.01s}}`;
+.then-frame{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;box-shadow:0 0 0 100vmax hsla(28,16%,7%,1)}.then-frame.thin{z-index:1;box-shadow:0 0 0 1px hsla(40,40%,92%,.75),0 0 0 100vmax hsla(28,16%,7%,.5)}
+.then-through .u-pad{visibility:hidden}@media(max-width:600px){.then-ask{bottom:calc(var(--u-b) + 236px)}}@media(max-height:500px){.then-ask{bottom:calc(var(--u-b) + 128px)}.then-ask.then-lens{left:calc(var(--u-l,14px) + 4px);bottom:var(--u-b);transform:none}}@media(prefers-reduced-motion:reduce){.then-ask[aria-busy=true]{animation:none;opacity:.5}.then-veil{transition-duration:.01s}}`;
 let styled = false; const style = () => { if (styled) return; styled = true; const s = document.createElement('style'); s.textContent = CSS; document.head.append(s); };
 
 /** root: the interface (ui.el). act(view): it was pressed. show(views, wait): the views to offer, none = away; wait: one is being made ready. */

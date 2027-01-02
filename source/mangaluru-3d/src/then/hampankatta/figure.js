@@ -7,6 +7,7 @@ import { outlineOf } from '../../people/outline.js';
 import { skeleton, B, bone } from '../../people/pose.js';
 import { CELL } from '../../people/atlas.js';
 import { sheet, bars } from './drape.js';
+import { LEAN } from '../../lean.js';
 
 const TAU = Math.PI * 2, lin = (c) => hex(c).map((v) => (v / 255) ** 2.2);
 /** Only the named parts of a body from src/people/body.js. */
@@ -17,16 +18,16 @@ function part(o, names, hidden = null) {
 }
 
 /** rec: a record of src/people/record.js; wear: { cloth, shirt, shawl ... } as folk.js names them. Gives { J, skin: [parts], sheets: [{ sheet, tint, metres }], bars }. */
-export function figure(rec, wear, r, curl) {
+export function figure(rec, wear, r, curl, far = false /* phones: somebody a stone's throw away */) {
   const J = skeleton(rec), s = J.s, W = weights(J), out = outlineOf(rec), S = (p) => [p[0] * s, p[1] * s, p[2] * s], skin = hex(rec.skin), b = new Build(), hem = wear.cloth?.hem ?? 1;
-  const whole = buildBody({ ...rec, fine: true, drape: null, scarf: null, top: { kind: 'tee', color: rec.skin, color2: rec.skin, pat: 'plain', sleeve: 'none', tuck: true }, bottom: { kind: 'skirt', color: '#888', color2: '#888', len: 0.5 } }, 'near', { nocloth: true, nobag: true, curl });
+  const whole = buildBody({ ...rec, fine: !LEAN.on, drape: null, scarf: null, top: { kind: 'tee', color: rec.skin, color2: rec.skin, pat: 'plain', sleeve: 'none', tuck: true }, bottom: { kind: 'skirt', color: '#888', color2: '#888', len: 0.5 } }, far ? 'mid' : 'near', { nocloth: true, nobag: true, curl });
 
   // ---- trunk, legs, feet
-  b.ink(skin, skin, 'skin').on(CELL.skin); { const hid = wear.shirt && !wear.shirt.open /* an open jacket shows the breast */, o = out(hid ? -0.012 : -0.004), nu = 44, nv = 34, low = hid ? 7.5 : 0.9; b.grid(nu, nv, (i, j) => { const a = i / nu * TAU - Math.PI, k = lerp(low, 8.75, j / nv), p = o(a, k), back = Math.max(0, -Math.cos(a)), fr = Math.max(0, Math.cos(a)), x = p[0], y = p[1]; let h = 0;
+  b.ink(skin, skin, 'skin').on(CELL.skin); { const hid = wear.shirt && !wear.shirt.open /* an open jacket shows the breast */, o = out(hid ? -0.012 : -0.004), nu = LEAN.on ? 20 : 44, nv = LEAN.on ? 18 : 34, low = hid ? 7.5 : 0.9; b.grid(nu, nv, (i, j) => { const a = i / nu * TAU - Math.PI, k = lerp(low, 8.75, j / nv), p = o(a, k), back = Math.max(0, -Math.cos(a)), fr = Math.max(0, Math.cos(a)), x = p[0], y = p[1]; let h = 0;
     h -= 0.011 * bell(x, 0.018) * back * ss(8.4, 6.8, k) * ss(1, 2.4, k); /* the furrow of the spine */ h += 0.008 * bell(Math.abs(x) - 0.085, 0.035) * bell(y - 1.29, 0.075) * back; /* shoulder blades */ h += 0.007 * bell(Math.abs(x) - 0.07, 0.045) * bell(y - 1.265, 0.045) * fr - 0.005 * bell(x, 0.014) * bell(y - 1.25, 0.1) * fr; h -= 0.006 * bell(x, 0.012) * bell(y - 1.06, 0.012) * fr; /* breast and navel */ h += 0.0022 * Math.sin(y * 210) * bell(Math.abs(a) - 1.1, 0.5) * bell(y - 1.17, 0.07); /* ribs */
     p[0] += Math.sin(a) * h; p[2] -= Math.cos(a) * h; const q = S(p); return [q, i / nu, j / nv, W.trunk(q), 1 - 0.18 * bell(x, 0.012) * bell(y - 1.06, 0.01) * fr]; }, { close: true }); }
   const LEG = [[0.93, 0.08, 0.086, 0.0], [0.82, 0.077, 0.084, 0.002], [0.7, 0.068, 0.074, 0.002], [0.58, 0.058, 0.062, 0], [0.5, 0.052, 0.056, -0.004], [0.465, 0.052, 0.058, -0.007], [0.43, 0.05, 0.053, -0.002], [0.37, 0.051, 0.057, 0.008], [0.31, 0.049, 0.056, 0.012], [0.24, 0.041, 0.046, 0.013], [0.17, 0.033, 0.037, 0.014], [0.11, 0.03, 0.035, 0.016], [0.075, 0.031, 0.04, 0.018], [0.05, 0.03, 0.042, 0.02]], thin = 1 + 0.1 * rec.build, topY = Math.min(0.93, hem + (wear.cloth?.kind === 'dhoti' ? 0.3 : 0.16));
-  for (const i of [0, 1]) { const L = J.side[i], g = L.g; b.ink(skin, skin, 'skin').on(CELL.skin); b.tube(LEG.filter((q) => q[0] <= topY + 0.02).map(([y, w, d, z]) => { const t = clamp((0.885 - y) / 0.8), x = lerp(L.hip[0], L.ankle[0], t); return { p: [x + (y > 0.2 && y < 0.42 ? g * 0.003 : 0), y * s, z * s], a: w * s * thin, b: d * s * thin, d: [0, 1, 0], w: W.leg(i, [x, y * s, 0]) }; }), 18, { caps: [0, 0], shade: (u, v) => 0.94 + 0.06 * Math.cos(u * TAU + v * 3) });
+  for (const i of [0, 1]) { const L = J.side[i], g = L.g; b.ink(skin, skin, 'skin').on(CELL.skin); b.tube(LEG.filter((q) => q[0] <= topY + 0.02).map(([y, w, d, z]) => { const t = clamp((0.885 - y) / 0.8), x = lerp(L.hip[0], L.ankle[0], t); return { p: [x + (y > 0.2 && y < 0.42 ? g * 0.003 : 0), y * s, z * s], a: w * s * thin, b: d * s * thin, d: [0, 1, 0], w: W.leg(i, [x, y * s, 0]) }; }), LEAN.on ? 9 : 18, { caps: [0, 0], shade: (u, v) => 0.94 + 0.06 * Math.cos(u * TAU + v * 3) });
     // a bare foot: heel, instep, ball and five toes
     const w = [[bone(i, 'foot'), 1]], A = L.ankle, at = (x, y, z) => [A[0] + g * x * s, Math.max(0.001, y * s), A[2] + z * s], Z = [[0.062, 0.012, 0.03, 0], [0.052, 0.026, 0.052, 0], [0.026, 0.031, 0.078, 0], [-0.004, 0.032, 0.088, 0], [-0.034, 0.032, 0.076, 0.002], [-0.064, 0.036, 0.056, 0.004], [-0.094, 0.041, 0.042, 0.005], [-0.118, 0.043, 0.033, 0.004], [-0.138, 0.04, 0.024, 0.002], [-0.146, 0.034, 0.012, 0.002]], nr = 16;
     b.grid(nr, Z.length - 1, (a, j) => { const [z, W0, H, x0] = Z[j], t = a / nr * TAU, sn = Math.sin(t), cs = Math.cos(t), x = Math.sign(sn) * Math.abs(sn) ** 0.8 * W0; return [at(x + x0, cs > 0 ? 0.008 + H * cs ** 0.75 : 0.008 * (1 + cs), z), a / nr, 1 - j / 9, w, cs < -0.2 ? 0.55 : 1]; }, { close: true });

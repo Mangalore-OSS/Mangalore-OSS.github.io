@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { noise } from '../../textures.js';
 import { stream } from '../../people/mesh.js';
 import { place } from '../../reveal.js';
+import { LEAN } from '../../lean.js';
 import { ground } from './field.js';
 import { Sheet, THROUGH, add, unit, lerp, ss, clamp } from './soft.js';
 
@@ -24,6 +25,7 @@ const frameAt = (F, s, t, i) => { const e = 0.02, p = point(F, s, t, i), x = poi
 /** Plaited leaf: half fronds of the coconut palm, their leaflets plaited over and under each other into mats, laid in courses from the eaves up. Each course lies on the one below, is a little askew, and ends in loose tips.
  *  f(s, t) -> { p, n } a surface (s along, t up, both 0 to 1), W, H: its size in metres. tone(x, y): how light. row: what one sees of a course, wide: breadth of a mat, strip: of a leaflet. */
 export function plait(S, f, W, H, r, { row = 0.15, wide = 0.86, strip = 0.031, tone = () => 1, top = 1, tips = [0.008, 0.045], base = [0.262, 0.214, 0.15] } = {}) {
+  if (LEAN.on) strip *= 2; // phones: half as many leaves, twice as broad
   const rows = Math.ceil(H * top / row), on = (x, y, z) => { const { p, n } = f(clamp(x / W, 0, 1), y / H); return [p.x + n.x * z, p.y + n.y * z, p.z + n.z * z]; };
   for (let b = 0; b < rows; b++) { const y0 = b * row, off = (b % 2 ? 0.5 : 0) * wide + r.range(-0.12, 0.12); for (let a = -1; a * wide + off < W; a++) {
     const x0 = a * wide + off, slip = r.range(-0.022, 0.018) - (r() < 0.05 ? 0.05 : 0), skew = r.near(0, 0.016), mat = r.range(0.86, 1.1) * (r() < 0.07 ? 1.16 : r() < 0.09 ? 0.78 : 1), n = Math.round(wide * 1.1 / strip), high = row + 0.055, lift = 0.012 + 0.012 * r();
@@ -34,7 +36,8 @@ export function plait(S, f, W, H, r, { row = 0.15, wide = 0.86, strip = 0.031, t
 }
 /** Loose ends that hang from an edge: E(s) -> { p, n } along it, L metres long. */
 export function fringe(S, E, L, r, { each = 0.017, long = [0.05, 0.19], tone = () => 1, base = [0.235, 0.19, 0.13] } = {}) {
-  for (let i = 0, n = Math.round(L / each); i < n; i++) { const s = (i + r()) / n, { p, n: m } = E(s), h = r.range(...long) * (0.45 + 1.1 * noise(s * L * 1.7 + 50, 7, 256)) * (r() < 0.03 ? 1.9 : 1), o = r.range(-0.05, 0.035), a = [p.x + m.x * o, p.y - 0.01 + 0.05 * r(), p.z + m.z * o], w = r.near(0, 0.35), side = unit([m.z, 0, -m.x]), b = [a[0] + side[0] * w * h * 0.4 + m.x * 0.02, a[1] - h * 0.55, a[2] + side[2] * w * h * 0.4 + m.z * 0.02], c = [a[0] + side[0] * w * h, a[1] - h, a[2] + side[2] * w * h], v = tone(s) * r.range(0.6, 1.15); S.blade([a, b, c], [0.0032, 0.0036, 0.0008], [side], (t) => base.map((q) => q * v * lerp(0.75, 1.1, t)), 0.3); }
+  const fat = LEAN.on ? 1.9 : 1; each *= LEAN.on ? 2.2 : 1;
+  for (let i = 0, n = Math.round(L / each); i < n; i++) { const s = (i + r()) / n, { p, n: m } = E(s), h = r.range(...long) * (0.45 + 1.1 * noise(s * L * 1.7 + 50, 7, 256)) * (r() < 0.03 ? 1.9 : 1), o = r.range(-0.05, 0.035), a = [p.x + m.x * o, p.y - 0.01 + 0.05 * r(), p.z + m.z * o], w = r.near(0, 0.35), side = unit([m.z, 0, -m.x]), b = [a[0] + side[0] * w * h * 0.4 + m.x * 0.02, a[1] - h * 0.55, a[2] + side[2] * w * h * 0.4 + m.z * 0.02], c = [a[0] + side[0] * w * h, a[1] - h, a[2] + side[2] * w * h], v = tone(s) * r.range(0.6, 1.15); S.blade([a, b, c], [0.0032 * fat, 0.0036 * fat, 0.0008], [side], (t) => base.map((q) => q * v * lerp(0.75, 1.1, t)), 0.3); }
 }
 export const leafStuff = () => { const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.96, side: THREE.DoubleSide, envMapIntensity: 0.75 }); m.name = 'then-thatch'; m.userData = { key: 'then-thatch', patch(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_begin>', THROUGH([0.35, 0.28, 0.16])); } }; return m; };
 

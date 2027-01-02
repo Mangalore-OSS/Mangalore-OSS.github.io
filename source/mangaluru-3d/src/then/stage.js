@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { sunAt } from '../env.js';
 import { holds } from '../game/kambala/hold.js';
+import { LEAN } from '../lean.js';
 import { leaveButton, lensButton, veil } from './button.js';
 
 /** The layer of the old places. The mirror of the Kambala uses 5 (src/game/kambala/water.js). */
@@ -13,7 +14,7 @@ export const LAYER = 6;
 const damp = (k, dt) => 1 - Math.exp(-k * dt), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), EYE = 1.6, DAY = 0.75 /* seconds the veil takes */;
 
 /** o: { scene, renderer, camera, sky, sun, composer, env, clock, input, ui, height(e, n) of today, mats, admit(root), job(steps, done), cover: a veil that lies there already }. view: a record of list.js. code: its module, with build(). photo: from the photographer's place, nothing else on the screen. Print: the brown print laid over the picture (print.js), or null. */
-export function stage(o, view, code, { photo = false, Print = null } = {}) {
+export function stage(o, view, code, { photo = false, Print = null, quick = false /* opened by itself (alone.js): nothing of today is there to be covered first */ } = {}) {
   const { scene, camera, env, sun, clock } = o, V = o.cover || veil(), keys = new Set(), only = holds(o.shut, { button: '.then-out,.then-lens' }), A = view.heading * Math.PI / 180, me = { u: 0, d: 0, y: 0, yaw: 0, pitch: 0.06, v: 0, t: 0 }; let asked = performance.now(), took = 0, state = 'away', P = null, base = 0, t = 0, kept = null, out = null, glass = null, shade = null, through = false, print = null, frame_ = null, lens = 0, frames = 0, film = false, left = false, was = null, moved = false;
   const turnOf = new THREE.Euler(0, 0, 0, 'YXZ'), focus = new THREE.Vector3(), world = (u, d) => [view.e + u * Math.cos(A) + d * Math.sin(A), view.n - u * Math.sin(A) + d * Math.cos(A)];
   function* prepare() {
@@ -37,15 +38,15 @@ export function stage(o, view, code, { photo = false, Print = null } = {}) {
     const S = o.sky.material.uniforms; S.s.value.copy(dir); if (P.sky) { S.zen.value.set(...P.sky.zenith); S.hor.value.set(...P.sky.horizon); S.band.value.set(...P.sky.horizon); } if (P.exposure) o.renderer.toneMappingExposure = P.exposure;
     if (sun.shadow?.camera && P.sun.reach) { const c = sun.shadow.camera, r = P.sun.reach; shade = { left: c.left, right: c.right, top: c.top, bottom: c.bottom, radius: sun.shadow.radius }; Object.assign(c, { left: -r, right: r, top: r, bottom: -r }); sun.shadow.radius = 1.8; c.updateProjectionMatrix(); } /* a small place: finer shadows */ o.air.hazeD.value.copy(dir); scene.fog.density = P.haze.density; scene.fog.color.setRGB(...P.haze.color);
     P.root.visible = true; P.root.traverse((x) => x.layers.set(LAYER)); scene.traverse((x) => { if (x.isLight) x.layers.enable(LAYER); }); o.sky.layers.enable(LAYER); camera.near = 0.08; stand(); const dark = document.getElementById('fade'); if (dark) dark.style.opacity = 0; if (print) { print.setSize(innerWidth, innerHeight); o.composer.addPass(print); }
-    if (photo) { P.through?.(true); o.ui.show(false); frame_ = document.createElement('div'); frame_.className = 'then-frame'; document.body.append(frame_); } else { o.ui.el.classList.add('then-on'); /* no jumping and no looking back here: their keys go from the corner */ out = leaveButton({ root: o.ui.el, act: () => api.leave() }); if (P.through) glass = lensButton({ root: o.ui.el, act: () => look(!through) }); o.hint(view.says, 9000); }
+    if (photo) { P.through?.(true); o.ui.show(false); frame_ = document.createElement('div'); frame_.className = 'then-frame'; document.body.append(frame_); } else { o.ui.el.classList.add('then-on'); /* no jumping and no looking back here: their keys go from the corner */ out = leaveButton({ root: o.ui.el, act: () => api.leave() }); if (P.through) glass = lensButton({ root: o.ui.el, act: () => look(!through) }); o.hint(LEAN.on ? view.brief : view.says, LEAN.on ? 7000 : 9000); }
   }
   /** Through the photographer's camera, or back beside it. */
-  function look(yes) { if (state !== 'here' || photo || yes === through) return; through = yes; P.through(yes); keys.clear(); if (yes) { frame_ = document.createElement('div'); frame_.className = 'then-frame thin'; document.body.append(frame_); } else { frame_?.remove(); frame_ = null; lens = 58; camera.view = null; } }
+  function look(yes) { if (state !== 'here' || photo || yes === through) return; through = yes; P.through(yes); keys.clear(); o.ui.el.classList.toggle('then-through', yes); if (yes) { o.hint(''); frame_ = document.createElement('div'); frame_.className = 'then-frame thin'; document.body.append(frame_); } else { frame_?.remove(); frame_ = null; lens = 58; camera.view = null; } }
   function leave() {
     if (sun.shadow) sun.shadow.autoUpdate = true;
     if (shade) { const { radius, ...q } = shade; Object.assign(sun.shadow.camera, q); sun.shadow.radius = radius; sun.shadow.camera.updateProjectionMatrix(); shade = null; } glass?.remove(); glass = null; through = false;
     P.root.visible = false; o.sky.layers.disable(LAYER); scene.traverse((x) => { if (x.isLight) x.layers.disable(LAYER); }); if (print) { o.composer.removePass(print); print.dispose(); print = null; } env.set(kept, true); camera.view = null; camera.near = was.near; camera.fov = was.fov; camera.position.copy(was.p); camera.quaternion.copy(was.q); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
-    o.ui.el.classList.remove('then-on'); out?.remove(); out = null; frame_?.remove(); frame_ = null; if (photo) o.ui.show(true); o.hint(''); o.input.cancel();
+    o.ui.el.classList.remove('then-on', 'then-through'); out?.remove(); out = null; frame_?.remove(); frame_ = null; if (photo) o.ui.show(true); o.hint(''); o.input.cancel();
   }
   function finish() { state = 'done'; removeEventListener('keydown', key, true); removeEventListener('keyup', key, true); removeEventListener('blur', lost); only.set(false); V.show(false); setTimeout(() => V.remove(), 1200); P?.dispose(); P = null; }
 
@@ -63,14 +64,14 @@ export function stage(o, view, code, { photo = false, Print = null } = {}) {
   const api = {
     get state() { return state; }, /** Milliseconds from the press until the old place shows. */ get took() { return took; }, get on() { return state === 'here' || (state === 'out' && !!kept); }, get holds() { return only.on; }, view, get parts() { return { P, me, world, base, look }; }, /** The film (hampankatta/fly.js) moves the people and draws the pictures itself. */ film(yes) { film = yes; },
     /** While today's street goes on: before and after. */
-    update(dt) { if (state === 'in') { t += dt; if (t > DAY) { state = 'here'; t = 0; frames = 0; enter(); } } },
+    update(dt) { if (state === 'in') { t += dt; if (t > DAY || quick) { state = 'here'; t = 0; frames = 0; enter(); } } },
     /** One picture of the old place, in place of the street's (src/main.js, loop). */
     frame(dt, now) {
       if (film) return;
       t += dt; frames++; clock.uT.value = 1e3; clock.uTime.value = now; if (photo || through) still(); else walk(dt); if (glass) glass.show(through || (!!P.lens && Math.hypot(me.u - P.lens.u, me.d - P.lens.d) < 1.7), through); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); if (!film) P.update(photo ? 0 : dt, camera); if (sun.shadow) { const few = P.sun.every && !film && !photo; /* a view may ask for its shadows only every so many pictures: nearly everything stands still there */ sun.shadow.autoUpdate = !few; if (few && frames % P.sun.every === 0) sun.shadow.needsUpdate = true; }
       P.root.traverse((x) => { if (x.layers.mask !== 1 << LAYER) x.layers.set(LAYER); }); const [e, n] = world(0, P.focus ?? 9); focus.set(e, 0, -n); env.update(dt, focus); scene.environmentIntensity *= P.sun.shade; // shade under trees is darker than the open sky alone would make it
       const mask = camera.layers.mask; camera.layers.set(LAYER); try { o.composer.render(dt); } finally { camera.layers.mask = mask; }
-      if (state === 'here' && V.on && frames > 6 && t > 0.35) { V.show(false); took ||= performance.now() - asked; } // the first pictures come behind the veil
+      if (state === 'here' && V.on && (quick ? frames > 1 : frames > 6 && t > 0.35)) { V.show(false); took ||= performance.now() - asked; } // the first pictures come behind the veil
       if (state === 'out' && t > DAY) { leave(); kept = null; finish(); }
     },
     leave() { if (state === 'away') { left = true; return; } if (state === 'in') { state = 'done'; finish(); return; } if (state !== 'here') return; state = 'out'; t = 0; V.show(true); },

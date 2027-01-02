@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>State Bank to Lalbagh, Mangaluru</title>
 <meta name="description" content="Drive, ride or walk through a true-scale 3D copy of central Mangaluru: State Bank, the clock tower, Hampankatta, City Centre, Bunts Hostel, PVS Circle, MG Road and Lalbagh. Work in progress.">
+<script>
+/* ?then=<id> on a phone: that old place alone (src/then/door.js). A computer opens it inside the city. */
+(function(){const q=new URLSearchParams(location.search),t=q.get('then');if(['hampankatta','lighthouse'].includes(t)&&!q.has('photo')&&!q.has('old')&&(matchMedia('(pointer: coarse)').matches||q.get('detail')==='phone'))window.oldView=t;})();
+</script>
 <!-- Apps such as Facebook and Instagram add their own words to a shared link. They are taken out first, so that the page opens as it was shared. With nothing asked for in the address, a phone opens at the start of the race and a computer at City Centre. ?view=krrwest and the like open the city. This stands before the choice for phones, which reads the address. -->
 <script>
 (function sharedLink(){
@@ -192,6 +196,7 @@ if(document.documentElement.classList.contains('city')){
 <script type="module">
 import { start } from '/src/ready/start.js';
 if(new URLSearchParams(location.search).get('imagine')==='water') import('/src/imaginations/water/start.js'); // a small world of its own; the city is not loaded behind it
+else if(window.oldView) import('/src/then/door.js').then(m=>m.open(window.oldView)); // one old view by itself on a phone, without the city
 else if(document.documentElement.classList.contains('city')){
   const screen=document.querySelector('#load'), button=screen.querySelector('button');
   const opening=window.cityOpening;

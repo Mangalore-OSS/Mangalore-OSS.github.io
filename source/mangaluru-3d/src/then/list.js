@@ -8,7 +8,7 @@ export const THEN = true;
 export const VIEWS = [
   {
     id: 'hampankatta', name: 'Hampankatta', e: -311, n: -905, heading: 294, reach: 26, from: 1901, to: 1920,
-    says: 'Hampankatta, between 1901 and 1920. The place is estimated, within about 60 metres. Rebuilt after one photograph of the Basel Mission; the people and everything outside the picture are guessed.',
+    says: 'Hampankatta, between 1901 and 1920. The place is estimated, within about 60 metres. Rebuilt after one photograph of the Basel Mission; the people and everything outside the picture are guessed.', brief: 'Rebuilt from one photograph of about 1901 to 1920. The place is estimated, the people are imagined.',
     years_basis: 'The span the archive gives for the photograph. No exact year is known.',
     place_within: 60, // metres: how far off the spot may be, estimated
     place_basis: 'Likely, not certain: estimated, within about 60 metres. The archive\'s title is the evidence: on the left the street leads to the bazaar, on the right to the seat of the bishop. The bazaar lay west of the junction along Market Road, the bishop\'s house north of it at Kodialbail, so the row most likely stood in the corner between Market Road and KS Rao Road and was seen from the south-east. The line of the houses on the left then fits the line of Market Road, and the shadows fit a morning in late December. Two other spots were weighed: beside the old well at the fig tree, 60 metres to the north-east (for it the name, a platform with water under a tree; against it, no row of houses fits the streets there), and the middle of today\'s junction (the same against it). No house of the picture is known to stand.',
@@ -18,7 +18,7 @@ export const VIEWS = [
   },
   {
     id: 'lighthouse', name: 'Light House Hill', e: -107.35, n: -473.7, heading: 38.5, reach: 30, from: 1903, to: 1914,
-    says: 'Light House Hill, about 1903 to 1914. Rebuilt after one postcard of the Basel Mission Press. The tower still stands here; the spot of the photographer is estimated, the people and all outside the picture are guessed.',
+    says: 'Light House Hill, about 1903 to 1914. Rebuilt after one postcard of the Basel Mission Press. The tower still stands here; the spot of the photographer is estimated, the people and all outside the picture are guessed.', brief: 'Rebuilt from one postcard of about 1903 to 1914. All outside that picture, and the people, are imagined.',
     years_basis: 'Estimated. The card has no date. On it the tower has no lantern. A light still burned in January 1903, when it was announced that it would change on 15 March 1903 (London Gazette); a list of 1904 no longer has the tower, and the harbour light is dated 1903. Cards of this press are dated by the archives not later than July 1914.',
     place_basis: 'The tower is certain: it still stands in Tagore Park, with the same tablet on its west side. The spot of the photographer is estimated from the picture, within about ten metres: south-west of the tower, some 47 m away (37 to 55 possible), looking north-east.',
     camera: 'A folding wooden field camera for glass plates, its front pushed up, on a wooden tripod, with a dark cloth.', camera_basis: 'typical for the time; the raised front follows from the picture, where the tower stands upright above a low horizon',
