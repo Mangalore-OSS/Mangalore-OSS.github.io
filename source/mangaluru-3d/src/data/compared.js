@@ -98,6 +98,8 @@ record('campusroad', 'once', id => onceOnly(id) + ' Last listed view “127 m fr
 record('gokulanagar baikampady thokurbridge baikampadysouth panambur panambursouth panamburport panamburgate panamburyard kulurbridge kulur kulursouth fourthmile kottara', 'once', onceOnly);
 record('honnakattesouth', 'once', 'src/places/honnakattesouth/place.json “The model was compared with Street View in two rounds, the second at 25 of the 48 positions.”');
 record('kadrikambala', 'several', 'src/places/kadrikambala/place.json “Built and compared with the pictures in three rounds, all from the road.” “with the mouths of two side roads”');
+record('kadrikambalasouth', 'several', 'src/places/kadrikambalasouth/place.json “Built and compared with the pictures in two rounds of 45 views each, all from the road and by day.”');
+record('kadrikambalamid', 'several', 'src/places/kadrikambalamid/place.json “Built and compared with the pictures in two rounds of 47 views each and a third of 18, all from the road and by day”');
 
 // Reviewers looked at spots. Even several good matches do not cover a route.
 for (const [id, pr] of Object.entries({ lalbaghbejai: 15, bejaikavoor: 18, bejaijunction: 21, theresa: 24, jailroad: 23, honnakatte: 20 })) {
